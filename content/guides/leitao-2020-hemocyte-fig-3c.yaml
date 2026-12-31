@@ -1,0 +1,24 @@
+figure: leitao-2020-hemocyte-fig-3c
+workflow: gse148826-cell-proportions
+dataset: gse148826
+intro: 公開されている細胞の注釈を使い、寄生による選抜と感染で、どの血球が増えるか減るかを割合で比べる。
+differences:
+- 細胞の分類は原著の結果をそのまま使った。棒の高さは原著と同じで、枠の並びと凡例の位置だけが違う。
+image:
+  src: /made/leitao-2020-hemocyte-fig-3c.webp
+  alt: 公開データから描いた棒グラフ。LAM1 から LAM3 の割合は、選抜も感染もない条件で最も小さく、感染や選抜があると大きい。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: この図は反復のライブラリーを条件ごとに合わせて計算している。ばらつきを見るときは、ライブラリーごとに割合を出す。
+  origin: ai
+review:
+  state: pending

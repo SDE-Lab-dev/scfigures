@@ -68,3 +68,15 @@ T 細胞や B 細胞の受容体の配列から、同じ細胞に由来する集
 読まれた細胞が少ないと、まれなクローンや共通するクローンを見落とす: Rare clones and shared clones are missed when few cells are sequenced
 片方の鎖しか読めない細胞があり、クローンの決め方で数が変わる: Some cells have only one chain, and the counts depend on how clones are defined
 配列だけでは、何を認識する受容体かはわからない: The sequence alone does not show what the receptor recognizes
+細胞の割合の比較: Cell composition analysis
+細胞組成: Cell composition
+群間比較: Group comparison
+条件や提供者の間で、各細胞種が占める割合を比べる。: Compares the proportion of each cell type between conditions or donors.
+細胞を種類に分けたあと、試料ごとに各種類の細胞数を数え、全体に対する割合にする。割合の差から、病気や刺激で増えた細胞、減った細胞を探す。提供者が複数いれば、提供者を単位として差を検定する。: After cells are classified, the cells of each type are counted for each sample and converted to a share of the total. Differences in the shares point to cell types that increase or decrease with disease or stimulation. With several donors, differences are tested with the donor as the unit.
+病気や処理で、どの細胞が増えるか減るかを知りたい: You want to know which cells increase or decrease with disease or treatment
+試料ごとの細胞の構成を一覧で比べたい: You want to compare the cell composition of samples side by side
+すべての試料で、同じ基準で細胞が分類されていること: Cells are classified by the same criteria in all samples
+差を検定するなら、条件ごとに複数の提供者や反復があること: To test differences, each condition has several donors or replicates
+割合の合計は 1 なので、1 種類が増えると、ほかの種類は数が同じでも減って見える: Shares add up to 1, so when one type increases, the others appear to decrease even if their numbers do not change
+組織をばらばらにする操作で壊れやすい細胞は、実際より少なく数えられる: Cells that break easily during dissociation are counted as fewer than they are
+細胞を 1 つずつ独立な標本として検定すると、差を過大に見積もる: Testing with each cell as an independent sample overstates differences

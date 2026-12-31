@@ -1,0 +1,27 @@
+name: Cell composition analysis
+heading: 細胞の割合の比較
+aliases:
+- 細胞組成
+- differential abundance
+category: 群間比較
+order: 1
+tagline: 条件や提供者の間で、各細胞種が占める割合を比べる。
+figure: leitao-2020-hemocyte-fig-3c
+principle: 細胞を種類に分けたあと、試料ごとに各種類の細胞数を数え、全体に対する割合にする。割合の差から、病気や刺激で増えた細胞、減った細胞を探す。提供者が複数いれば、提供者を単位として差を検定する。
+questions:
+- 病気や処理で、どの細胞が増えるか減るかを知りたい
+- 試料ごとの細胞の構成を一覧で比べたい
+requirements:
+- すべての試料で、同じ基準で細胞が分類されていること
+- 差を検定するなら、条件ごとに複数の提供者や反復があること
+limitations:
+- 割合の合計は 1 なので、1 種類が増えると、ほかの種類は数が同じでも減って見える
+- 組織をばらばらにする操作で壊れやすい細胞は、実際より少なく数えられる
+- 細胞を 1 つずつ独立な標本として検定すると、差を過大に見積もる
+tools:
+- seurat
+related:
+- clustering-visualization
+origin: ai
+review:
+  state: pending

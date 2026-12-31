@@ -74,3 +74,6 @@ Harmony の次元: Harmony dimensions
 採取した時点の順番を使って psupertime で擬似時間のモデルを作り、遺伝子ごとに発現と擬似時間の関係を回帰で調べた。: Pseudotime models were built with psupertime using the order of collection times, and the relationship between expression and pseudotime was examined by regression for each gene.
 腫瘍の T 細胞が特定のクローンに偏っているか、血液の T 細胞と共通するかを調べるため。: To examine whether T cells in the tumor are dominated by certain clones and whether they are shared with T cells in blood.
 TCR の α 鎖と β 鎖の遺伝子の組み合わせと塩基配列が同じ細胞を 1 つのクローンとし、scRepertoire でクローンの割合と重なりを計算した。: Cells with the same gene combination and nucleotide sequence in the TCR alpha and beta chains were treated as one clone, and scRepertoire was used to calculate clone proportions and overlap.
+選抜と感染によって、どの種類の血球が増えたり減ったりするかを調べるため。: To examine which blood cell states increase or decrease with selection and infection.
+Seurat で 8 個のライブラリーを統合して細胞を分類し、条件ごとに各集団の細胞数を全体の細胞数で割った。: Eight libraries were integrated and cells were classified with Seurat, and the number of cells in each cluster was divided by the total for each condition.
+クラスタリングの resolution: Clustering resolution

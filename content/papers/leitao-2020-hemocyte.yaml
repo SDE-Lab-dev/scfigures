@@ -1,0 +1,35 @@
+title: Constitutive activation of cellular immunity underlies the evolution of resistance to infection in <i>Drosophila</i>
+doi: 10.7554/eLife.59095
+pmcid: PMC7785293
+pmid: '33357377'
+authors:
+- Leitão AB
+- Arunkumar R
+- Day JP
+- Geldman EM
+- Morin-Poulard I
+- Crozatier M
+- Jiggins FM
+journal: eLife
+publishedAt: '2020-12-24'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 寄生に対するショウジョウバエの血球の変化
+summary: 寄生蜂にさらされ続けて進化したショウジョウバエの幼虫では、感染していないときから、免疫にはたらく血球が増えていることを示した。
+topics:
+- 自然免疫
+- 寄生蜂への抵抗性の進化
+organisms:
+- Drosophila melanogaster
+tissue: 幼虫の血球
+datasets:
+- gse148826
+code:
+  state: open
+  url: https://github.com/arunkumarramesh/dmel_scRNA_hemocyte
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE148826
+review:
+  state: pending

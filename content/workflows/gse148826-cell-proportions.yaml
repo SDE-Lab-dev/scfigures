@@ -1,0 +1,71 @@
+title: 条件ごとの細胞の割合を計算し、棒グラフに描く
+summary: ショウジョウバエの幼虫の血球で、選抜と感染による割合の違いを比べる。
+language: r
+methods:
+- cell-composition
+dataset: gse148826
+tools:
+- seurat
+inputs:
+- file: GSE148826_intergrated_hemocytes.Robj.gz
+  contents: 19,344 細胞の発現量と、条件・細胞の種類の注釈が入った Seurat オブジェクト
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE148nnn/GSE148826/suppl/GSE148826_intergrated_hemocytes.Robj.gz
+  size: 約 661 MB
+setup: Rscript -e 'install.packages(c("Seurat", "ggplot2"))'
+run: Rscript gse148826-cell-proportions.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: 統合と細胞の分類が済んだ Seurat オブジェクトを GEO から取得する。
+  code: |-
+    url <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE148nnn/GSE148826/suppl/GSE148826_intergrated_hemocytes.Robj.gz"
+    file <- "GSE148826_intergrated_hemocytes.Robj.gz"
+    options(timeout = 3600)
+    if (!file.exists(file)) download.file(url, file, mode = "wb")
+  caution: 約 661 MB あるので、download.file の制限時間を延ばしている。
+- title: 条件と細胞の種類ごとに細胞を数える
+  description: 細胞ごとの注釈の表だけを取り出し、4 つの条件と 8 種類の血球の組み合わせで数える。
+  code: |-
+    load(file)
+    cells <- attr(integrated_hemocytes, "meta.data")
+    rm(integrated_hemocytes)
+
+    cells$parasitism <- ifelse(cells$population == "Selection", "High Parasitism", "No Parasitism")
+    cells$group <- paste(cells$parasitism, cells$treatment, sep = ", ")
+    groups <- c("No Parasitism, No Infection", "No Parasitism, Infection",
+                "High Parasitism, No Infection", "High Parasitism, Infection")
+    states <- c("LAM1", "LAM2", "LAM3", "PLASM1", "PLASM2", "CC", "MET", "AMP")
+    counts <- table(group = factor(cells$group, groups), state = factor(cells$seurat_clusters, states))
+    print(counts)
+  caution: 古い版の Seurat で作られたオブジェクトなので、変換せずに注釈の表を直接読んでいる。注釈の Selection は、図の High Parasitism にあたる。
+- title: 割合にする
+  description: 条件ごとに、各種類の細胞数をその条件の合計で割る。
+  code: |-
+    share <- as.data.frame(prop.table(counts, margin = 1), responseName = "share")
+    print(round(prop.table(counts, margin = 1), 3))
+  caution: margin = 1 は行（条件）ごとに合計を 1 にする指定。2 にすると、細胞の種類ごとの内訳になってしまう。
+- title: 棒グラフを描く
+  description: 細胞の種類ごとに枠を分け、4 つの条件を並べる。
+  code: |-
+    library(ggplot2)
+
+    colors <- setNames(c("#80B8D8", "#0072B2", "#EAAF80", "#D55E00"), groups)
+    plot <- ggplot(share, aes(group, share, fill = group)) +
+      geom_col(width = 0.9) +
+      facet_wrap(~state, ncol = 4, scales = "free_y") +
+      scale_fill_manual(values = colors, name = NULL) +
+      labs(x = NULL, y = "Proportion of cells") +
+      theme_classic(base_size = 13) +
+      theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), legend.position = "bottom",
+            strip.background = element_rect(fill = "grey80", colour = NA)) +
+      guides(fill = guide_legend(nrow = 2, byrow = TRUE))
+    ggsave("proportions.png", plot, width = 9, height = 5.4, dpi = 200)
+  caution: 縦軸の範囲は枠ごとに違う。枠の間で棒の高さを比べない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending

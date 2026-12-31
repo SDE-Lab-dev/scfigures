@@ -1,0 +1,18 @@
+paper: leitao-2020-hemocyte
+label: Figure 3C
+heading: 条件ごとの血球の割合
+plotType: barplot
+description: 寄生による選抜の有無と感染の有無を組み合わせた 4 条件で、8 種類の血球が占める割合を比べた棒グラフ。
+datasets:
+- gse148826
+license: CC BY 4.0
+url: https://doi.org/10.7554/eLife.59095
+image:
+  source: https://iiif.elifesciences.org/lax:59095%2Felife-59095-fig3-v2.tif/full/2000,/0/default.jpg
+  panel:
+  - 0
+  - 62.6
+  - 100
+  - 100
+review:
+  state: pending

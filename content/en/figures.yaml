@@ -33,3 +33,5 @@ UMAP の上の細胞の密度を、対照、短い虚血、長い虚血に分け
 患者と組織の組み合わせごとに、共通する T 細胞クローンの割合を CD8 と CD4 に分けて示したヒートマップ。: Heatmap of the share of T cell clones in common between combinations of patient and tissue, for CD8 and CD4 cells.
 多い T 細胞クローンの割合: Proportion of the largest T cell clones
 CD8 T 細胞の多いクローンについて、血液と腫瘍での割合を患者ごとに積み上げ、同じクローンを帯でつないだ図。: For the largest CD8 T cell clones, proportions in blood and tumor are stacked for each patient, and the same clones are connected by bands.
+条件ごとの血球の割合: Proportion of blood cell states by condition
+寄生による選抜の有無と感染の有無を組み合わせた 4 条件で、8 種類の血球が占める割合を比べた棒グラフ。: Bar plots comparing the proportions of eight blood cell states across four conditions, with or without selection by parasitism and with or without infection.
