@@ -1,0 +1,14 @@
+accession: V1_Breast_Cancer_Block_A_Section_1
+repository: 10x Genomics
+title: Human Breast Cancer (Block A Section 1)
+url: https://www.10xgenomics.com/datasets/human-breast-cancer-block-a-section-1-1-standard-1-1-0
+dataType: spatial transcriptomics
+organisms:
+- Homo sapiens
+tissue: 乳がん
+design: 浸潤性乳管がんの凍結切片 1 枚の Visium。3,798 スポットの発現と組織の画像がある。
+access: open
+terms: CC BY 4.0
+retrievedAt: '2027-01-01'
+review:
+  state: pending

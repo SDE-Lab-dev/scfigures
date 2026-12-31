@@ -107,3 +107,7 @@ T 細胞受容体: T cell receptor
 原発性肝がんの患者 7 人の組織を、CosMx と scRNA-seq で測定し、がん細胞の状態とまわりにいる細胞の関係を調べた。: Tissues from seven patients with primary liver cancer were measured with CosMx and scRNA-seq to examine how tumor cell states relate to the cells around them.
 肝がん: Liver cancer
 肝臓の腫瘍: Liver tumor
+空間データから細胞間の信号の向きを推定する: Inferring the direction of cell–cell signaling from spatial data
+リガンドと受容体の組み合わせの競合と、信号が届く距離を考えて、組織の中の細胞間コミュニケーションを推定する COMMOT を開発した。: COMMOT was developed to infer cell–cell communication in tissue, taking into account competition between ligands and receptors and the distance signals can travel.
+細胞間コミュニケーション: Cell–cell communication
+乳がん、脳など: Breast cancer, brain and others

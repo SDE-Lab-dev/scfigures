@@ -740,3 +740,21 @@ CosMx で測った肝がんの切片で、約 23 万 5 千の細胞を種類で�
 235,181 細胞の座標、細胞の種類、タンパク質の染色の強さなど: Positions, cell types, protein staining intensities and more for 235,181 cells
 約 32 MB: About 32 MB
 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, pandas 3.0.6, matplotlib 3.9.4), but a pinned environment is not yet provided.
+乳がんの Visium データを読み込む: Load breast cancer Visium data
+scanpy で 10x Genomics の公開データを取得し、スポットごとの合計をそろえて対数にする。: Download public data from 10x Genomics with scanpy, normalize the total of each spot and take the logarithm.
+初めて実行するときは、発現の行列と組織の画像をダウンロードする。: The expression matrix and tissue image are downloaded on the first run.
+ミッドカインのリガンドと受容体の組を選ぶ: Select midkine ligand–receptor pairs
+CellChatDB の組のうち、5% 以上のスポットで発現するものを残し、ミッドカイン（MK）の経路の 7 組を選ぶ。: Keep pairs in CellChatDB that are expressed in at least 5% of spots, and select the seven pairs in the midkine (MK) pathway.
+300 組をまとめて計算すると、とても時間がかかる。ほかの経路も比べたいときは、経路ごとに分けて実行できる。: Calculating all 300 pairs together takes a very long time. To compare other pathways, run them one at a time.
+信号の量と向きを推定する: Infer the amount and direction of signaling
+1000 画素以内にあるスポットの間で信号の量を推定し、量の多い 5 つの相手から向きを決める。: Infer the amount of signaling between spots within 1000 pixels, and set the direction from the five partners with the largest amounts.
+距離の単位は画像の画素。このデータではスポットの間隔 100 µm が約 273 画素なので、1000 画素は約 0.37 mm にあたる。実行した環境では約 4 分かかった。: Distance is in image pixels. In this dataset, the 100 µm spacing between spots is about 273 pixels, so 1000 pixels is about 0.37 mm. This took about four minutes in the run shown here.
+信号の向きと受け取る量を描く: Draw the direction and received amount
+左に組織の画像と矢印、右にスポットごとの受け取る信号の量を描く。: Draw arrows on the tissue image on the left, and the amount of signal received by each spot on the right.
+矢印の長さは見やすいように尺度を決めたもので、実際に信号が届く距離ではない。: The arrow length is scaled for display. It is not the distance the signal travels.
+空間データから細胞間の信号の向きを矢印で描く: Drawing the direction of cell–cell signaling as arrows on spatial data
+COMMOT を使い、乳がんの切片でミッドカインの信号の向きと受け取る量を推定する。: Use COMMOT to infer the direction and received amount of midkine signaling in a breast cancer section.
+3,798 スポットの遺伝子発現、座標、組織の画像: Gene expression, positions and tissue image for 3,798 spots
+約 40 MB: About 40 MB
+? 実行した版は記録したが（Python 3.11.8、commot 0.0.3、scanpy 1.10.4、anndata 0.10.9、numpy 1.26.4、scipy 1.17.1、pandas 3.0.6、pot 0.9.7.post1、matplotlib 3.11.2）、固定した環境はまだ提供していない。
+: The versions used are recorded (Python 3.11.8, commot 0.0.3, scanpy 1.10.4, anndata 0.10.9, numpy 1.26.4, scipy 1.17.1, pandas 3.0.6, pot 0.9.7.post1, matplotlib 3.11.2), but a pinned environment is not yet provided.

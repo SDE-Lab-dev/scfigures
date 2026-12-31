@@ -1,0 +1,84 @@
+title: 空間データから細胞間の信号の向きを矢印で描く
+summary: COMMOT を使い、乳がんの切片でミッドカインの信号の向きと受け取る量を推定する。
+language: python
+methods:
+- cell-cell-communication
+dataset: 10x-visium-breast-cancer
+tools:
+- commot
+inputs:
+- file: V1_Breast_Cancer_Block_A_Section_1
+  contents: 3,798 スポットの遺伝子発現、座標、組織の画像
+  url: https://www.10xgenomics.com/datasets/human-breast-cancer-block-a-section-1-1-standard-1-1-0
+  size: 約 40 MB
+setup: pip install commot scanpy==1.10.4 anndata==0.10.9 "numpy<2"
+run: python visium-midkine-direction.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 乳がんの Visium データを読み込む
+  description: scanpy で 10x Genomics の公開データを取得し、スポットごとの合計をそろえて対数にする。
+  code: |-
+    import scanpy as sc
+
+    adata = sc.datasets.visium_sge("V1_Breast_Cancer_Block_A_Section_1")
+    adata.var_names_make_unique()
+    sc.pp.normalize_total(adata)
+    sc.pp.log1p(adata)
+    print(adata.n_obs, "spots,", adata.n_vars, "genes")
+  caution: 初めて実行するときは、発現の行列と組織の画像をダウンロードする。
+- title: ミッドカインのリガンドと受容体の組を選ぶ
+  description: CellChatDB の組のうち、5% 以上のスポットで発現するものを残し、ミッドカイン（MK）の経路の 7 組を選ぶ。
+  code: |-
+    import commot as ct
+
+    pairs = ct.pp.ligand_receptor_database(species="human")
+    pairs = ct.pp.filter_lr_database(pairs, adata, min_cell_pct=0.05)
+    midkine = pairs[pairs.iloc[:, 2] == "MK"]
+    print(midkine.to_string(index=False, header=False))
+  caution: 300 組をまとめて計算すると、とても時間がかかる。ほかの経路も比べたいときは、経路ごとに分けて実行できる。
+- title: 信号の量と向きを推定する
+  description: 1000 画素以内にあるスポットの間で信号の量を推定し、量の多い 5 つの相手から向きを決める。
+  code: |-
+    ct.tl.spatial_communication(
+        adata, database_name="cellchat", df_ligrec=midkine, dis_thr=1000, heteromeric=True, pathway_sum=True
+    )
+    ct.tl.communication_direction(adata, database_name="cellchat", pathway_name="MK", k=5)
+    received = adata.obsm["commot-cellchat-sum-receiver"]["r-MK"]
+    received.to_csv("received.csv")
+    print(received.describe().round(2).to_string())
+  caution: 距離の単位は画像の画素。このデータではスポットの間隔 100 µm が約 273 画素なので、1000 画素は約 0.37 mm にあたる。実行した環境では約 4 分かかった。
+- title: 信号の向きと受け取る量を描く
+  description: 左に組織の画像と矢印、右にスポットごとの受け取る信号の量を描く。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    section = next(iter(adata.uns["spatial"].values()))
+    factor = section["scalefactors"]["tissue_hires_scalef"]
+    left = ct.pl.plot_cell_communication(
+        adata, database_name="cellchat", pathway_name="MK", plot_method="grid", background="image",
+        normalize_v=True, normalize_v_quantile=0.995, scale=1e-5, grid_density=0.5, arrow_color="black",
+    )
+    figure = left.figure
+    figure.set_size_inches(13, 6)
+    left.set_position([0, 0.02, 0.46, 0.88])
+    right = figure.add_axes([0.48, 0.02, 0.46, 0.88])
+    x, y = (adata.obsm["spatial"] * factor).T
+    points = right.scatter(x, y, c=received, cmap="coolwarm", s=17, linewidths=0, vmax=received.quantile(0.99))
+    right.set_aspect("equal")
+    right.axis("off")
+    for axis in (left, right):
+        axis.set_xlim(x.min() - 60, x.max() + 60)
+        axis.set_ylim(y.min() - 60, y.max() + 60)
+    left.set_title("MK signaling direction", fontsize=15)
+    right.set_title("Received signal", fontsize=15)
+    figure.colorbar(points, ax=None, cax=figure.add_axes([0.95, 0.35, 0.012, 0.3]))
+    figure.savefig("midkine.png", dpi=150)
+  caution: 矢印の長さは見やすいように尺度を決めたもので、実際に信号が届く距離ではない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、commot 0.0.3、scanpy 1.10.4、anndata 0.10.9、numpy 1.26.4、scipy 1.17.1、pandas 3.0.6、pot 0.9.7.post1、matplotlib 3.11.2）、固定した環境はまだ提供していない。
+review:
+  state: pending

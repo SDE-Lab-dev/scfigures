@@ -1,0 +1,16 @@
+paper: cang-2023-commot
+method: cell-cell-communication
+tools:
+- commot
+purpose: 組織の中で、どの領域がミッドカインの信号を出し、どちらへ向かうかを調べるため。
+procedure: CellChatDB の分泌型のリガンドと受容体の組を使い、COMMOT でスポットの間の信号の量を推定した。その結果から、信号の向きと受け取る量を求めた。
+parameters: []
+figures:
+- cang-2023-commot-fig-5a
+evidence:
+- section: Results
+  quote: By analyzing the breast cancer data with 3,798 spots and 36,601 genes, we found clear spatial signaling directionality of midkine signaling
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending

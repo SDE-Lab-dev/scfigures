@@ -1,0 +1,18 @@
+paper: cang-2023-commot
+label: Fig. 5a–b
+heading: 乳がんの中でミッドカインの信号が向かう先
+plotType: spatial
+description: 乳がんの Visium データから推定したミッドカイン（MK）の信号の向き（左）と、スポットごとに受け取る信号の量（右）。
+datasets:
+- 10x-visium-breast-cancer
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9911355/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41592-022-01728-4/MediaObjects/41592_2022_1728_Fig5_HTML.png
+  panel:
+  - 2
+  - 1.5
+  - 49.8
+  - 25.6
+review:
+  state: pending
