@@ -14,3 +14,4 @@ AnnData を中心にシングルセル解析の一連の処理を行う Python �
 採取した時点など、順番のある情報を使って擬似時間を求める R パッケージ。: R package that estimates pseudotime using ordered labels such as collection times.
 シングルセルの T 細胞・B 細胞受容体の配列をまとめ、クローンの割合や重なりを調べる R パッケージ。: R package that summarizes single-cell T and B cell receptor sequences and examines clone proportions and overlap.
 RNA velocity を確率モデル・動的モデルで推定する Python パッケージ。: Python package that infers RNA velocity with stochastic and dynamical models.
+シングルセル RNA-seq の発現から、染色体の大きな増減を推定する R パッケージ。: R package that infers large chromosomal gains and losses from single-cell RNA-seq expression.

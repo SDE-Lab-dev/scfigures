@@ -347,3 +347,29 @@ margin = 1 は行（条件）ごとに合計を 1 にする指定。2 にする�
 実行した版は記録し、インストールのコマンドでも指定しているが（Python 3.11.8、scVelo 0.3.3）、固定した環境はまだ提供していない。: The versions used are recorded and given in the install command (Python 3.11.8, scVelo 0.3.3), but a pinned environment is not yet provided.
 RNA velocity を計算し、矢印を UMAP に描く: Computing RNA velocity and drawing arrows on a UMAP
 マウスの赤血球の系列で、scVelo の動的モデルを使って分化の向きを推定する。: Infer the direction of differentiation in the mouse erythroid lineage with the dynamical model of scVelo.
+GEO からカウント行列、遺伝子名、細胞の注釈を、UCSC から遺伝子の染色体上の位置を取得する。: Download the count matrix, gene names and cell annotations from GEO, and chromosomal positions of genes from UCSC.
+カウント行列は約 582 MB ある。: The count matrix is about 582 MB.
+上皮細胞と、基準にする細胞を読み込む: Read epithelial cells and reference cells
+上皮細胞 18,423 個すべてと、免疫細胞・血管内皮細胞・線維芽細胞から無作為に選んだ 3,000 個のカウントだけを取り出す。: Take counts of all 18,423 epithelial cells and 3,000 cells sampled at random from immune cells, endothelial cells and fibroblasts.
+行列が大きいので、少しずつ読みながら必要な細胞だけを残す。: The matrix is large, so it is read in parts and only the needed cells are kept.
+遺伝子を染色体の順に並べ、基準との差をとる: Order genes along the chromosomes and subtract the reference
+5% を超える細胞で検出された遺伝子を位置の順に並べ、正規化した発現から基準の細胞の平均を引く。: Order genes detected in more than 5% of cells by position, and subtract the mean of the reference cells from normalized expression.
+極端な値の影響を減らすため、差は -3 から 3 の範囲に収める。: Differences are limited to the range -3 to 3 to reduce the effect of extreme values.
+100 遺伝子ずつ平均する: Average over 100 genes
+染色体ごとに 100 遺伝子の幅で平均し、基準の細胞のばらつきの範囲に入る値を 0 にする。: Average over windows of 100 genes within each chromosome, and set values within the variation of the reference cells to 0.
+窓が狭いと 1 つの遺伝子の影響が残り、広いと小さな増減が消える。: With a narrow window single genes still have an effect, and with a wide window small gains and losses disappear.
+がん細胞とそうでない細胞に分ける: Separate malignant and nonmalignant cells
+増減の大きさを細胞ごとに 1 つのスコアにまとめ、2 つの山の分布をあてはめて分ける。: Summarize the size of gains and losses as one score per cell, and separate cells by fitting a distribution with two peaks.
+全患者をまとめて分けているので、増減の小さいがん細胞は Non-malignant に入ることがある。: All patients are separated together, so cancer cells with small changes can fall into "Non-malignant".
+悪性かどうか、がんの型、患者、組織の順に細胞を並べ、左に注釈の帯をつける。: Order cells by malignancy, cancer type, patient and tissue, and add annotation bars on the left.
+細胞の数が画像の縦の画素数より多いので、近い行は混ぜて表示される。幅の狭い 18 番と 21 番の染色体は番号を省いた。: There are more cells than vertical pixels, so neighboring rows are blended. Numbers of the narrow chromosomes 18 and 21 are omitted.
+118,845 細胞のカウント行列: Count matrix of 118,845 cells
+約 582 MB: About 582 MB
+遺伝子名: Gene names
+約 0.2 MB: About 0.2 MB
+細胞の種類、患者、組織、HER2 の状態: Cell types, patients, tissues and HER2 status
+ヒトゲノム（hg38）での遺伝子の位置: Gene positions in the human genome (hg38)
+約 9 MB: About 9 MB
+発現からコピー数を推定し、染色体に沿ったヒートマップに描く: Inferring copy number from expression and drawing a heatmap along the chromosomes
+乳がんの上皮細胞で、染色体の増減を推定し、がん細胞とそうでない細胞を分ける。: Infer chromosomal gains and losses in epithelial cells from breast cancer and separate malignant from nonmalignant cells.
+実行した版は記録したが（Python 3.11.8、scikit-learn 1.5.2）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scikit-learn 1.5.2), but a pinned environment is not yet provided.

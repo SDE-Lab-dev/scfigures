@@ -79,3 +79,8 @@ Seurat で 8 個のライブラリーを統合して細胞を分類し、条件�
 クラスタリングの resolution: Clustering resolution
 マウス胚の細胞が分化する向きを推定し、実際の時間の順番と合うかを調べるため。: To infer the direction in which mouse embryo cells differentiate and check whether it agrees with the order of real time.
 スプライス前と後のカウントを正規化し、変動の大きい遺伝子を選んで近傍の細胞で平均した後、scVelo の動的モデルで向きを計算した。: Unspliced and spliced counts were normalized, highly variable genes were selected, values were averaged over neighboring cells, and directions were computed with the dynamical model of scVelo.
+上皮細胞を、がん細胞とそうでない細胞に分けるため。: To separate epithelial cells into malignant and nonmalignant cells.
+遺伝子を染色体上の順に並べ、100 遺伝子の幅で相対的な発現を平均してコピー数を推定した。細胞ごとの値から悪性度のスコアを求め、二峰性の分布から決めたしきい値で分けた。: Genes were sorted by genomic location and relative expression was averaged over windows of 100 genes to infer copy number. A malignancy score was calculated for each cell, and cells were separated by a threshold from the bimodal distribution.
+窓の幅: Window size
+100 遺伝子: 100 genes
+相対発現の範囲: Range of relative expression

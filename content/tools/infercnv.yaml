@@ -1,0 +1,8 @@
+name: inferCNV
+language:
+- R
+repository: https://github.com/broadinstitute/infercnv
+license: BSD-3-Clause
+description: シングルセル RNA-seq の発現から、染色体の大きな増減を推定する R パッケージ。
+review:
+  state: pending

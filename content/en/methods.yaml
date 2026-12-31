@@ -90,3 +90,14 @@ RNA 速度: RNA velocity
 処理済みの発現行列だけでは計算できない: It cannot be computed from a processed expression matrix alone
 次元削減の図に描いた矢印は、見かけの流れをつくることがある: Arrows drawn on a dimensionality reduction plot can create apparent flows
 転写や分解の速度が一定という仮定が崩れる系では誤る: It is wrong in systems where the assumption of constant transcription and degradation rates fails
+コピー数の推定: Copy number inference
+コピー数変化: Copy number variation
+遺伝子発現から染色体の増減を推定し、がん細胞を見分ける。: Infers chromosomal gains and losses from gene expression to identify cancer cells.
+染色体の一部が増えると、そこにある多くの遺伝子の発現がそろって上がり、失われるとそろって下がる。遺伝子を染色体上の順に並べ、近くの遺伝子の発現を平均して正常な細胞と比べると、大きな増減が見えてくる。: When part of a chromosome is gained, expression of many genes on it rises together, and when it is lost, expression falls together. Ordering genes along the chromosomes, averaging neighboring genes and comparing with normal cells reveals large gains and losses.
+腫瘍の試料で、がん細胞と正常な細胞を分けたい: You want to separate cancer cells from normal cells in a tumor sample
+同じ腫瘍の中に、染色体の変化が違う集団があるかを調べたい: You want to find whether one tumor contains groups with different chromosomal changes
+比較の基準にする正常な細胞が、同じデータの中にあること: Normal cells to use as a reference are present in the same data
+遺伝子の染色体上の位置がわかること: The chromosomal positions of genes are known
+小さな領域の増減や、点変異は見つけられない: Small gains and losses and point mutations cannot be found
+免疫にはたらく遺伝子のように、近くに並んで一緒に発現する遺伝子は、増減と見誤ることがある: Neighboring genes that are expressed together, such as immune genes, can be mistaken for gains or losses
+染色体の変化が少ないがんでは、正常な細胞と区別できない: Cancers with few chromosomal changes cannot be distinguished from normal cells

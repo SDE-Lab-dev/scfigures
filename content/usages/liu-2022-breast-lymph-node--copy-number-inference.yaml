@@ -1,0 +1,20 @@
+paper: liu-2022-breast-lymph-node
+method: copy-number-inference
+tools:
+- infercnv
+purpose: 上皮細胞を、がん細胞とそうでない細胞に分けるため。
+procedure: 遺伝子を染色体上の順に並べ、100 遺伝子の幅で相対的な発現を平均してコピー数を推定した。細胞ごとの値から悪性度のスコアを求め、二峰性の分布から決めたしきい値で分けた。
+parameters:
+- name: 窓の幅
+  value: 100 遺伝子
+- name: 相対発現の範囲
+  value: '[-3, 3]'
+figures:
+- liu-2022-breast-lymph-node-fig-7a
+evidence:
+- section: Methods
+  quote: applying a sliding window of 100 genes to calculate the average relative expression values within each chromosome
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

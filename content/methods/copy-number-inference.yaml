@@ -1,0 +1,28 @@
+name: Copy number inference
+heading: コピー数の推定
+aliases:
+- CNV
+- inferCNV
+- コピー数変化
+category: 細胞集団の同定
+order: 3
+tagline: 遺伝子発現から染色体の増減を推定し、がん細胞を見分ける。
+figure: liu-2022-breast-lymph-node-fig-7a
+principle: 染色体の一部が増えると、そこにある多くの遺伝子の発現がそろって上がり、失われるとそろって下がる。遺伝子を染色体上の順に並べ、近くの遺伝子の発現を平均して正常な細胞と比べると、大きな増減が見えてくる。
+questions:
+- 腫瘍の試料で、がん細胞と正常な細胞を分けたい
+- 同じ腫瘍の中に、染色体の変化が違う集団があるかを調べたい
+requirements:
+- 比較の基準にする正常な細胞が、同じデータの中にあること
+- 遺伝子の染色体上の位置がわかること
+limitations:
+- 小さな領域の増減や、点変異は見つけられない
+- 免疫にはたらく遺伝子のように、近くに並んで一緒に発現する遺伝子は、増減と見誤ることがある
+- 染色体の変化が少ないがんでは、正常な細胞と区別できない
+tools:
+- infercnv
+related:
+- clustering-visualization
+origin: ai
+review:
+  state: pending

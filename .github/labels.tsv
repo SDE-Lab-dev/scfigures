@@ -29,6 +29,7 @@ method: cell communication	ddd6fe	Cell-cell communication
 method: regulatory network	ddd6fe	Gene regulatory and co-expression networks
 method: metacell	ddd6fe	Metacell analysis
 method: composition	ddd6fe	Cell composition analysis
+method: copy number	ddd6fe	Copy number inference
 language: R	fde68a	Uses R
 language: Python	fde68a	Uses Python
 status: triage	fef3c7	Not looked at yet
