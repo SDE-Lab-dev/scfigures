@@ -69,7 +69,7 @@ New figures, corrections and code improvements are welcome. Fork the repository 
 
 ## Notes on the content
 
-Summaries, translations and code are mostly written by AI, and most have not been reviewed by a person. The figures made here are similar to the originals, not identical. For research and education only; not for medical decisions.
+Summaries, translations and code are mostly written by AI, and most have not been reviewed by a person. The figures made here are similar to the originals, not identical. Provided for research and education; not for medical decisions.
 
 ## License
 
