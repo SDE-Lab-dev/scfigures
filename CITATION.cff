@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use scFigures, please cite it as below. Please also cite the original paper of each figure and dataset you use.
+title: "scFigures: figures similar to those in single-cell RNA-seq papers, from public data and code"
+type: software
+authors:
+  - family-names: Koreeda
+    given-names: Tatsuya
+    affiliation: SDE Lab
+version: 0.1.0
+date-released: "2026-12-31"
+url: https://scfigures.sde-lab.com/
+repository-code: https://github.com/SDE-Lab-dev/scfigures
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - single-cell RNA-seq
+  - bioinformatics
+  - data visualization
+  - Model Context Protocol

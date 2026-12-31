@@ -76,6 +76,10 @@ New figures, corrections and code improvements are welcome. Fork the repository 
 
 Summaries, translations and code are mostly written by AI, and most have not been reviewed by a person. The figures made here are similar to the originals, not identical. Provided for research and education; not for medical decisions.
 
+## Cite
+
+Citation information is in [CITATION.cff](CITATION.cff), which GitHub shows as "Cite this repository". Please also cite the original paper and dataset of each figure you use.
+
 ## License
 
 - Code, including the analysis code in `content/workflows/`: [MIT](LICENSE)
