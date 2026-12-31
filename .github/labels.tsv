@@ -21,6 +21,7 @@ plot: network	bbf7d0	Network
 plot: dendrogram	bbf7d0	Dendrogram
 plot: alluvial	bbf7d0	Alluvial plot
 plot: bar plot	bbf7d0	Bar plot
+plot: enrichment	bbf7d0	GSEA enrichment plot
 method: integration	ddd6fe	Batch correction and integration
 method: clustering	ddd6fe	Clustering and visualization
 method: annotation	ddd6fe	Cell type annotation
@@ -30,6 +31,7 @@ method: regulatory network	ddd6fe	Gene regulatory and co-expression networks
 method: metacell	ddd6fe	Metacell analysis
 method: composition	ddd6fe	Cell composition analysis
 method: copy number	ddd6fe	Copy number inference
+method: gene set	ddd6fe	Gene set enrichment analysis
 language: R	fde68a	Uses R
 language: Python	fde68a	Uses Python
 status: triage	fef3c7	Not looked at yet

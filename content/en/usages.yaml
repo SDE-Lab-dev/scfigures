@@ -84,3 +84,5 @@ Seurat で 8 個のライブラリーを統合して細胞を分類し、条件�
 窓の幅: Window size
 100 遺伝子: 100 genes
 相対発現の範囲: Range of relative expression
+それぞれの条件で大きく変わる遺伝子に、上皮間葉転換の遺伝子が多いかを確かめるため。: To check whether genes that vary strongly in each condition include many epithelial-mesenchymal transition genes.
+Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallmark の遺伝子セットを使って fgsea で解析した。: Genes were ranked by variance from the vst method in Seurat and analyzed with fgsea using the hallmark gene set of MSigDB.

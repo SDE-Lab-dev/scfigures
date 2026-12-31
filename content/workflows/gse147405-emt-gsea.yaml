@@ -1,0 +1,160 @@
+title: 分散で順位づけした遺伝子で GSEA を行い、曲線を描く
+summary: 上皮間葉転換を起こした 12 条件で、関連する遺伝子がばらつきの大きい遺伝子に集まっているかを調べる。
+language: r
+methods:
+- gene-set-enrichment
+dataset: gse147405
+tools:
+- fgsea
+- seurat
+inputs:
+- file: GSE147405_A549_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  contents: A549 に TGFB1 を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_A549_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  size: 約 11 MB
+- file: GSE147405_A549_EGF_TimeCourse_UMI_matrix.csv.gz
+  contents: A549 に EGF を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_A549_EGF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 37 MB
+- file: GSE147405_A549_TNF_TimeCourse_UMI_matrix.csv.gz
+  contents: A549 に TNF を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_A549_TNF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 38 MB
+- file: GSE147405_DU145_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  contents: DU145 に TGFB1 を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_DU145_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  size: 約 10 MB
+- file: GSE147405_DU145_EGF_TimeCourse_UMI_matrix.csv.gz
+  contents: DU145 に EGF を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_DU145_EGF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 16 MB
+- file: GSE147405_DU145_TNF_TimeCourse_UMI_matrix.csv.gz
+  contents: DU145 に TNF を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_DU145_TNF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 15 MB
+- file: GSE147405_MCF7_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  contents: MCF7 に TGFB1 を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_MCF7_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  size: 約 7 MB
+- file: GSE147405_MCF7_EGF_TimeCourse_UMI_matrix.csv.gz
+  contents: MCF7 に EGF を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_MCF7_EGF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 11 MB
+- file: GSE147405_MCF7_TNF_TimeCourse_UMI_matrix.csv.gz
+  contents: MCF7 に TNF を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_MCF7_TNF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 8 MB
+- file: GSE147405_OVCA420_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  contents: OVCA420 に TGFB1 を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_OVCA420_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  size: 約 2 MB
+- file: GSE147405_OVCA420_EGF_TimeCourse_UMI_matrix.csv.gz
+  contents: OVCA420 に EGF を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_OVCA420_EGF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 6 MB
+- file: GSE147405_OVCA420_TNF_TimeCourse_UMI_matrix.csv.gz
+  contents: OVCA420 に TNF を加えた実験のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_OVCA420_TNF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 8 MB
+- file: h.all.v6.2.symbols.gmt
+  contents: MSigDB 6.2 版の hallmark の遺伝子セット
+  url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release/6.2/h.all.v6.2.symbols.gmt
+  size: 約 48 KB
+setup: Rscript -e 'install.packages(c("Seurat", "data.table", "ggplot2", "BiocManager")); BiocManager::install("fgsea")'
+run: Rscript gse147405-emt-gsea.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データと遺伝子セットを取得する
+  description: GEO から 12 条件のカウント行列を、MSigDB から hallmark の遺伝子セットを取得する。
+  code: |-
+    base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/"
+    folder <- "GSE147405"
+    counts_files <- c(
+      "GSE147405_A549_TGFB1_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_A549_EGF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_A549_TNF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_DU145_TGFB1_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_DU145_EGF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_DU145_TNF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_MCF7_TGFB1_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_MCF7_EGF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_MCF7_TNF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_OVCA420_TGFB1_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_OVCA420_EGF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_OVCA420_TNF_TimeCourse_UMI_matrix.csv.gz"
+    )
+    dir.create(folder, showWarnings = FALSE)
+    options(timeout = 3600)
+    for (file in counts_files) {
+      path <- file.path(folder, file)
+      if (!file.exists(path)) download.file(paste0(base, file), path, mode = "wb")
+    }
+    gene_sets <- "h.all.v6.2.symbols.gmt"
+    if (!file.exists(gene_sets)) {
+      download.file(paste0("https://data.broadinstitute.org/gsea-msigdb/msigdb/release/6.2/", gene_sets), gene_sets)
+    }
+  caution: 遺伝子セットは、原著と同じ 6.2 版を使う。
+- title: 条件ごとに、ばらつきの順に遺伝子を並べる
+  description: 1% 以上の細胞で検出された遺伝子について、Seurat の vst で発現量の影響を除いた分散を求め、大きい順に並べる。
+  code: |-
+    library(data.table)
+    library(Matrix)
+    library(Seurat)
+
+    rank_genes <- function(file) {
+      counts <- fread(file.path(folder, file), data.table = FALSE)
+      genes <- counts[[1]]
+      counts <- Matrix(as.matrix(counts[, -1]), sparse = TRUE)
+      rownames(counts) <- genes
+      counts <- counts[rowMeans(counts > 0) >= 0.01, ]
+      result <- FindVariableFeatures(counts, selection.method = "vst", verbose = FALSE)
+      cat(file, ncol(counts), "cells", nrow(counts), "genes\n")
+      sort(setNames(result$vst.variance.standardized, rownames(counts)), decreasing = TRUE)
+    }
+    ranks <- lapply(counts_files, rank_genes)
+    names(ranks) <- sub("GSE147405_(.*)_TimeCourse.*", "\\1", counts_files)
+  caution: 元の分散をそのまま使うと、発現の高い遺伝子ばかりが上位に並ぶ。
+- title: GSEA を計算する
+  description: 上皮間葉転換の遺伝子セットが順位の上位に集まっているかを、fgsea で計算する。
+  code: |-
+    library(fgsea)
+
+    emt <- gmtPathways(gene_sets)["HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION"]
+    set.seed(0)
+    scores <- rbindlist(lapply(ranks, function(x) fgseaMultilevel(emt, x, scoreType = "pos", nproc = 1)), idcol = "condition")
+    print(scores[, .(condition, pval, ES = round(ES, 3), NES = round(NES, 2), size)])
+  caution: 分散は正の値しかとらないので、scoreType = "pos" を指定する。
+- title: 曲線を描く
+  description: 細胞株を行、刺激を列にして、点の動きを緑の線、最大値を赤い破線、遺伝子セットの遺伝子の位置を黒い縦線で示す。
+  code: |-
+    library(ggplot2)
+
+    curves <- lapply(ranks, function(x) plotEnrichmentData(emt[[1]], x))
+    tidy <- function(name) {
+      table <- rbindlist(lapply(curves, function(x) x[[name]]), idcol = "condition")
+      table[, line := sub("_.*", "", condition)]
+      table[, factor := factor(sub(".*_", "", condition), levels = c("TGFB1", "EGF", "TNF"))]
+    }
+    curve <- tidy("curve")
+    ticks <- tidy("ticks")
+    top <- curve[, .(ES = max(ES)), by = .(line, factor)]
+    plot <- ggplot(curve, aes(rank, ES)) +
+      geom_hline(yintercept = 0, linewidth = 0.3) +
+      geom_hline(data = top, aes(yintercept = ES), colour = "red", linetype = "dashed", linewidth = 0.4) +
+      geom_line(colour = "green3", linewidth = 0.6) +
+      geom_segment(data = ticks, aes(x = rank, xend = rank, y = -0.05, yend = 0.05), linewidth = 0.15) +
+      facet_grid(line ~ factor, scales = "free_x", switch = "y") +
+      labs(title = "EMT Hallmarks (GSEA)", x = "Gene rank (variance)", y = "Enrichment score") +
+      theme_bw(base_size = 13) +
+      theme(plot.title = element_text(hjust = 0.5), strip.background = element_blank(), strip.placement = "outside",
+            panel.grid.minor = element_blank())
+    ggsave("gsea.png", plot, width = 8, height = 7.5, dpi = 200)
+  caution: 条件によって検出された遺伝子の数が違うので、横軸の右端は枠ごとに少しずれる。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、fgsea 1.32.2）、固定した環境はまだ提供していない。
+review:
+  state: pending

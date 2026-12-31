@@ -373,3 +373,32 @@ GEO からカウント行列、遺伝子名、細胞の注釈を、UCSC から�
 発現からコピー数を推定し、染色体に沿ったヒートマップに描く: Inferring copy number from expression and drawing a heatmap along the chromosomes
 乳がんの上皮細胞で、染色体の増減を推定し、がん細胞とそうでない細胞を分ける。: Infer chromosomal gains and losses in epithelial cells from breast cancer and separate malignant from nonmalignant cells.
 実行した版は記録したが（Python 3.11.8、scikit-learn 1.5.2）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scikit-learn 1.5.2), but a pinned environment is not yet provided.
+データと遺伝子セットを取得する: Download the data and gene sets
+GEO から 12 条件のカウント行列を、MSigDB から hallmark の遺伝子セットを取得する。: Download count matrices of 12 conditions from GEO and hallmark gene sets from MSigDB.
+遺伝子セットは、原著と同じ 6.2 版を使う。: Version 6.2 of the gene sets is used, as in the paper.
+条件ごとに、ばらつきの順に遺伝子を並べる: Rank genes by variance in each condition
+1% 以上の細胞で検出された遺伝子について、Seurat の vst で発現量の影響を除いた分散を求め、大きい順に並べる。: For genes detected in at least 1% of cells, calculate variance adjusted for expression level with the vst method in Seurat, and sort in descending order.
+元の分散をそのまま使うと、発現の高い遺伝子ばかりが上位に並ぶ。: With raw variance, the top would be filled with highly expressed genes.
+GSEA を計算する: Run GSEA
+上皮間葉転換の遺伝子セットが順位の上位に集まっているかを、fgsea で計算する。: Use fgsea to test whether the EMT gene set is concentrated near the top of the ranking.
+分散は正の値しかとらないので、scoreType = "pos" を指定する。: Variance takes only positive values, so scoreType = "pos" is set.
+曲線を描く: Draw the curves
+細胞株を行、刺激を列にして、点の動きを緑の線、最大値を赤い破線、遺伝子セットの遺伝子の位置を黒い縦線で示す。: With cell lines in rows and stimuli in columns, show the running score as a green line, its maximum as a red dashed line, and positions of genes in the set as black ticks.
+条件によって検出された遺伝子の数が違うので、横軸の右端は枠ごとに少しずれる。: The number of detected genes differs between conditions, so the right end of the horizontal axis varies slightly between panels.
+A549 に TGFB1 を加えた実験のカウント行列: Count matrix of A549 treated with TGFB1
+A549 に EGF を加えた実験のカウント行列: Count matrix of A549 treated with EGF
+A549 に TNF を加えた実験のカウント行列: Count matrix of A549 treated with TNF
+DU145 に TGFB1 を加えた実験のカウント行列: Count matrix of DU145 treated with TGFB1
+DU145 に EGF を加えた実験のカウント行列: Count matrix of DU145 treated with EGF
+DU145 に TNF を加えた実験のカウント行列: Count matrix of DU145 treated with TNF
+MCF7 に TGFB1 を加えた実験のカウント行列: Count matrix of MCF7 treated with TGFB1
+MCF7 に EGF を加えた実験のカウント行列: Count matrix of MCF7 treated with EGF
+MCF7 に TNF を加えた実験のカウント行列: Count matrix of MCF7 treated with TNF
+OVCA420 に TGFB1 を加えた実験のカウント行列: Count matrix of OVCA420 treated with TGFB1
+OVCA420 に EGF を加えた実験のカウント行列: Count matrix of OVCA420 treated with EGF
+OVCA420 に TNF を加えた実験のカウント行列: Count matrix of OVCA420 treated with TNF
+MSigDB 6.2 版の hallmark の遺伝子セット: Hallmark gene sets of MSigDB version 6.2
+約 48 KB: About 48 KB
+分散で順位づけした遺伝子で GSEA を行い、曲線を描く: Running GSEA on genes ranked by variance and drawing the curves
+上皮間葉転換を起こした 12 条件で、関連する遺伝子がばらつきの大きい遺伝子に集まっているかを調べる。: Examine whether related genes are concentrated among highly variable genes in 12 conditions that induce epithelial-mesenchymal transition.
+実行した版は記録したが（R 4.4.3、Seurat 4.3.0、fgsea 1.32.2）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0, fgsea 1.32.2), but a pinned environment is not yet provided.

@@ -1,0 +1,18 @@
+paper: cook-2020-emt
+label: Fig. 1f
+heading: 上皮間葉転換の遺伝子セットの GSEA
+plotType: enrichment
+description: 4 つの細胞株と 3 種類の刺激の組み合わせごとに、上皮間葉転換の遺伝子が、ばらつきの大きい遺伝子に偏っているかを示した曲線。
+datasets:
+- gse147405
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7195456/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-16066-2/MediaObjects/41467_2020_16066_Fig1_HTML.png
+  panel:
+  - 74.3
+  - 50.6
+  - 100
+  - 100
+review:
+  state: pending
