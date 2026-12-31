@@ -15,8 +15,8 @@ const rows = g.figures
     method: g.usages.filter((u) => u.data.figures.some((x) => x.id === f.id)).map((u) => g.method(u.data.method.id).data.heading),
   } }));
 const methods = g.methods
-  .map((m) => m.data.heading)
-  .filter((m) => rows.some((r) => r.facets.method.includes(m)));
+  .map((m) => ({ name: m.data.heading, count: rows.filter((r) => r.facets.method.includes(m.data.heading)).length }))
+  .filter((m) => m.count > 0);
 ---
 <Base
   description={t('A free knowledge base for finding figures in single-cell RNA-seq papers by analysis method, with the public data, code and steps for making a similar figure.', 'シングルセル RNA-seq の論文の Figure を解析手法から探し、似た図を作るための公開データ、コード、手順までたどれる無料のナレッジベース。')}

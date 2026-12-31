@@ -1,18 +1,30 @@
 ---
-import { i18n } from '../lib/i18n';
 // Table of contents of the methods. The radio buttons belong to the form in Filterable, which shows and hides the figures.
+// All figures are shown when nothing is selected. Choosing the selected method again clears the selection.
 interface Props {
   name: string;
   label: string;
-  options: string[];
+  options: { name: string; count: number }[];
 }
-const { t } = i18n(Astro.url);
 const { name, label, options } = Astro.props;
 ---
 <fieldset class="toc">
   <legend>{label}</legend>
-  <label><input type="radio" name={name} value="" form="filters" checked /><span>{t('All figures', 'すべての図')}</span></label>
   {options.map((o, i) => (
-    <label><input type="radio" name={name} value={o} form="filters" /><span class="no">{String(i + 1).padStart(2, '0')}</span><span>{o}</span></label>
+    <label><input type="radio" name={name} value={o.name} form="filters" /><span class="no">{String(i + 1).padStart(2, '0')}</span><span>{o.name}</span><span class="n">{o.count}</span></label>
   ))}
 </fieldset>
+<script>
+  for (const toc of document.querySelectorAll('.toc')) {
+    const radios = [...toc.querySelectorAll('input')];
+    const params = new URLSearchParams(location.search);
+    let last = radios.find((r) => r.value === params.get(r.name));
+    for (const r of radios) r.addEventListener('click', () => {
+      const again = r === last;
+      last = again ? undefined : r;
+      if (!again) return;
+      r.checked = false;
+      r.dispatchEvent(new Event('input'));
+    });
+  }
+</script>
