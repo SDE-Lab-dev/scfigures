@@ -1,0 +1,14 @@
+paper: he-2022-fetal-lung
+label: Figure 5A
+heading: 気道ニッチのリガンド・受容体
+plotType: dotplot
+description: CellPhoneDB の予測から人手で選んだ、気道のニッチでのリガンド・受容体の相互作用。
+datasets:
+  - e-mtab-11278
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7618435/
+image:
+  source: https://ars.els-cdn.com/content/image/1-s2.0-S0092867422014155-gr5_lrg.jpg
+  panel: [0, 0, 96, 15.9]
+review:
+  state: pending

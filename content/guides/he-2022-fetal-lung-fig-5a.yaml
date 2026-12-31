@@ -1,0 +1,36 @@
+figure: he-2022-fetal-lung-fig-5a
+workflow: he-2022-fetal-lung-dotplot
+dataset: e-mtab-11278
+intro: 著者が公開しているデータから、受精後 15〜22 週の気道の細胞を選び、リガンドと受容体の発現をドットプロットに描く。色が平均発現、点の大きさが発現している細胞の割合を表す。
+differences:
+- 細胞種を 6 つにまとめる対応は本文に書かれていないため、公開されている細胞種の名前から決めている。
+- 原著の図にある、注目する組を示す赤い枠と矢印、細胞種の樹形図は描いていない。
+- リガンドと受容体の組は、原著の図にあるものをそのまま使う。組を選ぶ計算（CellPhoneDB）は含まない。
+image:
+  src: /made/he-2022-fetal-lung-fig-5a.webp
+  alt: 公開データから描いたドットプロット。気道の線維芽細胞、平滑筋細胞、線毛細胞、神経内分泌細胞、基底細胞、分泌細胞について、リガンドと受容体の発現をシグナル経路ごとに示している。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 色は遺伝子ごとに 0〜1 にそろえてあるので、遺伝子どうしの発現量の大小は読み取れない。ほとんど発現していない遺伝子も、濃い色になることがある。
+  origin: ai
+- text: 細胞数の少ない分類では平均と割合が不安定になる。この図では神経内分泌細胞が 88 個で、もっとも少ない。
+  origin: ai
+review:
+  state: pending

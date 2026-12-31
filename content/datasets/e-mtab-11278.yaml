@@ -1,0 +1,14 @@
+accession: E-MTAB-11278
+repository: ArrayExpress
+title: A high-resolution single-cell multiomic atlas of the human fetal lung - scRNA / GEX / VDJ
+url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-11278
+dataType: scRNA-seq
+organisms:
+  - Homo sapiens
+tissue: 胎児肺
+design: 受精後 5〜22 週のヒト胎児肺。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: 2026-12-30
+review:
+  state: pending

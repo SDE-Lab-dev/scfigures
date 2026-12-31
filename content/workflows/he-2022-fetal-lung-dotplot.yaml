@@ -1,0 +1,112 @@
+title: 胎児肺の気道のリガンドと受容体の発現を、ドットプロットに描く
+summary: 著者が公開しているデータから気道の 6 種類の細胞を選び、シグナル経路ごとに並べたリガンドと受容体の発現を、ドットプロットに描く。
+language: python
+methods:
+- cell-cell-communication
+dataset: e-mtab-11278
+tools:
+- scanpy
+inputs:
+- file: Assembled10DomainsFiltered.h5ad
+  contents: ヒト胎児肺の 71,752 細胞の発現量（対数変換済み）と細胞種の注釈
+  url: https://cellgeni.cog.sanger.ac.uk/fetal-lung/Assembled10DomainsFiltered.h5ad
+  size: 約 1.7 GB
+setup: pip install "numpy<2" scanpy==1.10.4 matplotlib
+run: python he-2022-fetal-lung-dotplot.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: 著者が公開しているサイトから、全細胞の発現量と細胞種の注釈が入ったファイルを取得する。
+  code: |-
+    import os
+    import urllib.request
+
+    url = "https://cellgeni.cog.sanger.ac.uk/fetal-lung/Assembled10DomainsFiltered.h5ad"
+    folder = "He2022"
+    path = os.path.join(folder, os.path.basename(url))
+    os.makedirs(folder, exist_ok=True)
+    if not os.path.exists(path):
+        urllib.request.urlretrieve(url, path)
+  caution: ファイルは約 1.7 GB。本サイトでは配布していないので、配布元から直接取得する。
+- title: 受精後 15〜22 週の細胞を選ぶ
+  description: 原著が細胞間相互作用の解析で「後期」とした時期の細胞だけを残す。
+  code: |-
+    import scanpy as sc
+
+    adata = sc.read_h5ad(path)
+    print(adata.n_obs, "cells,", adata.n_vars, "genes")  # 71752, 26568
+    adata = adata[adata.obs["stage"].astype(float) >= 15].copy()
+    print(adata.n_obs, "cells from 15 to 22 weeks")
+- title: 細胞種を 6 つにまとめる
+  description: 原著の細かい細胞種の名前を、図にある 6 つの分類に対応させる。
+  code: |-
+    import pandas as pd
+
+    groups = {
+        "Airway fibro": ["Airway fibro"],
+        "Late airway SMC": ["Late airway SMC"],
+        "Ciliated": ["Ciliated", "MUC16+ ciliated", "Deuterosomal"],
+        "NE": ["Pulmonary neuroendocrine", "Pulmonary NE precursor", "Interm neuroendocrine",
+               "GHRL+ neuroendocrine", "GHRL+ NE precursor"],
+        "Basal": ["Late basal", "Mid basal", "Proximal basal"],
+        "Secretory": ["Club", "Proximal secretory 1", "Proximal secretory 2", "Proximal secretory 3",
+                      "Proximal secretory progenitors"],
+    }
+    group_of = {name: group for group, names in groups.items() for name in names}
+    labels = adata.obs["new_celltype"].astype(str)
+    missing = set(group_of) - set(labels)
+    assert not missing, missing
+    adata.obs["group"] = pd.Categorical(labels.map(group_of), categories=list(groups))
+    airway = adata[adata.obs["group"].notna()].copy()
+    print(airway.obs["group"].value_counts(sort=False).to_string())
+  caution: どの細胞種をどの分類に入れるかは本文に書かれていないため、名前から決めている。
+- title: 遺伝子を並べ、平均と割合を計算する
+  description: 原著の図と同じ遺伝子を、シグナル経路ごとに同じ順で並べる。平均発現と、発現している細胞の割合を表に書き出す。
+  code: |-
+    genes = {
+        "FGF-L": "FGF7 FGF9 FGF10 FGF18 FGF19",
+        "FGF-R": "FGFR1 FGFR2 FGFR3 FGFR4",
+        "NOTCH-L": "DLK1 DLL1 DLL3 DLL4 JAG1 JAG2",
+        "NOTCH-R": "NOTCH1 NOTCH2 NOTCH3 NOTCH4",
+        "TGFB-L": "TGFB1 TGFB2 TGFB3",
+        "TGFB-R": "TGFBR1 TGFBR2 TGFBR3",
+        "WNT-L": "RSPO1 WNT3A WNT4 WNT5A WNT7B",
+        "WNT-R": "FZD1 FZD2 FZD3 FZD6 LGR4 LGR6 ROR1 ROR2",
+        "Chemokine-L": "CXCL12",
+        "Chemokine-R": "CXCR4",
+        "BMP-L": "BMP2 BMP4",
+        "BMP-R": "BMPR1A BMPR2",
+        "VEGF-L": "VEGFA VEGFB",
+        "VEGF-R": "KDR",
+        "IGF-L": "IGF1",
+        "IGF-R": "IGF1R",
+        "EGF-L": "AREG BTC NRG1 NRG2 NRG4",
+        "EGF-R": "EGFR ERBB3 ERBB4",
+    }
+    genes = {family: names.split() for family, names in genes.items()}
+    expression = airway[:, sum(genes.values(), [])].to_df()
+    mean = expression.groupby(airway.obs["group"], observed=True).mean()
+    percent = 100 * (expression > 0).groupby(airway.obs["group"], observed=True).mean()
+    pd.concat({"mean": mean.T, "percent": percent.T}, axis=1).round(3).to_csv("dotplot_values.csv")
+    print(mean.idxmax().value_counts().to_string())
+  caution: 遺伝子の一覧は、原著の図から読み取ったもの。組を選ぶ計算（CellPhoneDB）は含まない。
+- title: 図を描く
+  description: 点の大きさを発現している細胞の割合、色を遺伝子ごとに 0〜1 にそろえた平均発現として描く。
+  code: |-
+    import matplotlib
+    matplotlib.use("Agg")
+
+    plot = sc.pl.dotplot(
+        airway, genes, groupby="group", standard_scale="var", color_map="Reds",
+        figsize=(17, 3.2), show=False, return_fig=True,
+    )
+    plot.style(cmap="Reds", dot_edge_lw=0)
+    plot.savefig("dotplot.png", dpi=150, bbox_inches="tight")
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

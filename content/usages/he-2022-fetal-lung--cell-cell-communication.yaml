@@ -1,0 +1,22 @@
+paper: he-2022-fetal-lung
+method: cell-cell-communication
+tools:
+  - cellphonedb
+purpose: 胎児肺のニッチごとに、シグナル伝達の候補を挙げるため。
+procedure: 発生時期を 3 つに分けて CellPhoneDB の statistical_analysis を実行し、結果を人手で選別した。
+parameters:
+  - name: データベース
+    value: v2.0.0
+  - name: 反復回数
+    value: 10,000
+  - name: 発生時期
+    value: 5–6／9–11／15–22 週
+figures:
+  - he-2022-fetal-lung-fig-5a
+evidence:
+  - section: Method Details > CellPhoneDB analysis
+    quote: Interaction pairs were manually curated from the outputs.
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending
