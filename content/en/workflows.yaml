@@ -216,3 +216,22 @@ GEO にある細胞ごとの UMAP の座標と細胞種を使い、若い人と�
 若い人の 34,590 細胞の UMAP の座標と細胞種: UMAP coordinates and cell types of 34,590 cells from young donors
 高齢者の 40,641 細胞の UMAP の座標と細胞種: UMAP coordinates and cell types of 40,641 cells from elderly donors
 約 1 MB: About 1 MB
+GEO から、カウント行列と、細胞ごとの細胞種の表を取得する。: Download the count matrix and the table of cell types from GEO.
+カウント行列は約 123 MB。回線が遅いときのために、待ち時間の上限を 1 時間に延ばしている。: The count matrix is about 123 MB. The time limit is extended to one hour for slow connections.
+カウント行列と細胞種を読み込む: Load the count matrix and cell types
+カウント行列の列を、細胞種の表と同じ順に並べる。: Arrange the columns of the count matrix in the same order as the table of cell types.
+このファイルは 2 回圧縮されているので、gzfile と gzcon を重ねて読み込む。: This file is compressed twice, so it is read with gzfile and gzcon together.
+細胞種を 10 にまとめる: Group cell types into ten
+近位尿細管の 3 つ、免疫細胞の 2 つ、間質の 2 つをそれぞれ 1 つにまとめ、原著の図と同じ 10 の分類にする。: Combine three proximal tubule types, two immune types and two stromal types to make the same ten groups as in the original figure.
+まとめ方は原著に書かれていないため、細胞種の名前から決めている。増殖中の細胞と名前のない細胞は使わない。: The paper does not state how the types were combined, so the groups are based on their names. Proliferating cells and unnamed cells are not used.
+細胞種ごとの平均から z スコアを計算する: Calculate z-scores from the mean of each cell type
+細胞ごとに総カウントで割って対数に変換し、細胞種ごとに平均する。その平均を、遺伝子ごとに z スコアにする。: Divide counts by the total of each cell, take the logarithm and average within each cell type. Convert the averages to z-scores for each gene.
+総カウントは、図に使う遺伝子だけでなく、すべての遺伝子から計算する。: Calculate the total counts from all genes, not only the genes shown in the figure.
+ヒートマップを描く: Draw the heatmap
+z スコアを、黒、紺、黄の色で描く。遺伝子と細胞種は原著の図と同じ順に並べる。: Draw z-scores in black, dark blue and yellow. Genes and cell types are in the same order as in the original figure.
+-1.5 より小さい値と 1.5 より大きい値は、両端の色で描く。: Values below -1.5 and above 1.5 are drawn in the colors at the ends of the scale.
+細胞種ごとの転写因子の発現を、ヒートマップに描く: Drawing a heatmap of transcription factor expression by cell type
+GEO にあるカウント行列と細胞種を使い、18 の転写因子の発現を細胞種ごとに平均し、z スコアのヒートマップに描く。: Use the count matrix and cell types in GEO to average the expression of 18 transcription factors in each cell type and draw a heatmap of z-scores.
+43,636 細胞、31,053 遺伝子のカウント行列: Count matrix of 43,636 cells and 31,053 genes
+約 123 MB: About 123 MB
+実行した版は記録したが（R 4.4.3、ggplot2 3.5.1）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, ggplot2 3.5.1), but a pinned environment is not yet provided.

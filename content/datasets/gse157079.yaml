@@ -1,0 +1,14 @@
+accession: GSE157079
+repository: GEO
+title: Single cell resolution regulatory landscape of the mouse kidney highlights cellular differentiation programs and renal disease targets
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157079
+dataType: scRNA-seq
+organisms:
+- Mus musculus
+tissue: 腎臓
+design: 生まれた日のマウスと成体のマウスの腎臓。シングルセル RNA-seq のほかに、シングル核 ATAC-seq を含む。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

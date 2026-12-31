@@ -1,0 +1,43 @@
+title: Single cell regulatory landscape of the mouse kidney highlights cellular differentiation programs and disease targets
+doi: 10.1038/s41467-021-22266-1
+pmcid: PMC8050063
+pmid: '33859189'
+authors:
+- Miao Z
+- Balzer MS
+- Ma Z
+- Liu H
+- Wu J
+- Shrestha R
+- Aranyi T
+- Kwan A
+- Kondo A
+- Pontoglio M
+- Kim J
+- Li M
+- Kaestner KH
+- Susztak K
+journal: Nature communications
+publishedAt: '2021-04-15'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 発生期と成体の腎臓の遺伝子発現制御
+summary: 生まれた日のマウスと成体のマウスの腎臓を、シングル核 ATAC-seq とシングルセル RNA-seq で調べた。細胞種ごとに開いているクロマチン領域と、そこに結合する転写因子の候補を示している。
+topics:
+- 腎臓
+- 発生
+- 転写因子
+organisms:
+- Mus musculus
+tissue: 腎臓
+datasets:
+- gse157079
+code:
+  state: open
+  url: https://github.com/Zhen-Miao/dev-kidney-snATAC
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157079
+review:
+  state: pending

@@ -1,0 +1,18 @@
+paper: miao-2021-developing-kidney
+label: Fig. 2a
+heading: 腎臓の細胞種ごとの転写因子の発現
+plotType: heatmap
+description: 細胞種に特徴的なモチーフをもつ転写因子の発現を、細胞種ごとの z スコアで示したヒートマップ（Fig. 2a の右）。
+datasets:
+- gse157079
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8050063/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-22266-1/MediaObjects/41467_2021_22266_Fig2_HTML.png
+  panel:
+  - 62.1
+  - 1.3
+  - 100
+  - 35.3
+review:
+  state: pending
