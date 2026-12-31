@@ -1,0 +1,86 @@
+title: ニッチごとの細胞の構成をヒートマップで描く
+summary: Visium で測った肺の 11 切片で、細胞の種類ごとの量がどのニッチに偏るかを割合で示す。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: zenodo-10012934
+tools: []
+inputs:
+- file: adata_vis_human_spatial_paper.h5ad
+  contents: 57,787 スポットのニッチの名前と細胞の量の推定値など
+  url: https://zenodo.org/records/10012934/files/adata_vis_human_spatial_paper.h5ad
+  size: 約 5.7 GB（一部だけを読む）
+setup: pip install pandas h5py fsspec aiohttp matplotlib
+run: python lung-niche-composition.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをデータの読み込みからそのまま最後まで実行した。ページの図は、この実行で作ったもの。
+codeLicense: MIT
+steps:
+- title: ニッチと細胞の量だけを読み込む
+  description: Zenodo にある h5ad ファイルから、スポットごとのニッチの名前と、cell2location で推定された 37 種類の細胞の量だけを読む。
+  code: |-
+    from pathlib import Path
+
+    import fsspec
+    import h5py
+    import pandas as pd
+
+    url = "https://zenodo.org/records/10012934/files/adata_vis_human_spatial_paper.h5ad"
+    prefix = "q05cell_abundance_w_sf_"
+
+    if not Path("niche_cells.csv").exists():
+        with fsspec.open(url, block_size=2**20, cache_type="blockcache").open() as remote:
+            with h5py.File(remote, "r") as h5:
+                label = h5["obs/Niche_NMF"]
+                cells = {"niche": label["categories"].asstr()[:][label["codes"][:]]}
+                h5["obsm/q05_cell_abundance_w_sf"].visititems(
+                    lambda name, node: cells.update({name.removeprefix(prefix): node[:]})
+                    if isinstance(node, h5py.Dataset) and name.startswith(prefix) else None
+                )
+        pd.DataFrame(cells).to_csv("niche_cells.csv", index=False)
+    spots = pd.read_csv("niche_cells.csv")
+    print(len(spots), "spots,", spots.shape[1] - 1, "cell types")
+  caution: ファイル全体は約 5.7 GB ある。必要な部分だけを通信で読むため、全体は取得しない。
+- title: ニッチごとの割合にする
+  description: ニッチごとにスポットの平均の量を求め、細胞の種類ごとに合計が 100% になるようにそろえる。
+  code: |-
+    names = {
+        "Alveolar": "Alveolar", "SMCs_Adv_Meso": "SMCs_Adv_Meso", "Fibroblast": "Fibroblast", "Immune": "Immune",
+        "Airway": "Airway", "Fibrotic": "Fibrotic", "Macrophage_FABP4": "Alveolar macrophage",
+        "Macrophage_SPP1": "Airway macrophage",
+    }
+    mean = spots.groupby("niche").mean().loc[list(names)].rename(index=names)
+    percent = mean / mean.sum() * 100
+    print(percent[["AT1", "Ciliated", "Myofibroblast"]].round(0).to_string())
+  caution: 平均ではなく合計を使うと、スポットの多い肺胞（Alveolar）のニッチがどの細胞でも大きくなる。
+- title: 細胞の種類を並べ替える
+  description: 細胞の種類を、割合が一番高いニッチごとにまとめ、その中で高い順に並べる。
+  code: |-
+    order = []
+    for niche in percent.index:
+        members = percent.columns[percent.idxmax() == niche]
+        order += list(percent.loc[niche, members].sort_values(ascending=False).index)
+    percent = percent[order]
+  caution: 割合が全体に低い細胞は、どのニッチにも偏っていない。並び順だけで特徴的な細胞と判断しない。
+- title: ヒートマップを描く
+  description: 割合を色で塗り、マスの中に数字を書く。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    figure, axis = plt.subplots(figsize=(15, 5.6))
+    image = axis.imshow(percent, cmap="Reds", vmin=0, vmax=90, aspect="auto")
+    for i, row in enumerate(percent.to_numpy()):
+        for j, value in enumerate(row):
+            axis.text(j, i, f"{value:.0f}", ha="center", va="center", fontsize=10, color="white" if value > 50 else "black")
+    axis.set_xticks(range(percent.shape[1]), percent.columns, rotation=90, fontsize=11)
+    axis.set_yticks(range(len(percent)), percent.index, fontsize=12)
+    figure.colorbar(image, ax=axis, pad=0.01, label="Normalized cell type abundance (%)")
+    figure.tight_layout()
+    figure.savefig("niche_composition.png", dpi=150)
+  caution: 割合は縦に足すと 100% になる。横に比べても、ニッチの中でどの細胞が多いかはわからない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、h5py 3.16.0、fsspec 2026.9.0、aiohttp 3.14.5、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending
