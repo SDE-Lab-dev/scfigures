@@ -81,6 +81,19 @@ a.tag:hover { background: #d3dffd; }
 .filters .q { flex: 1 1 15rem; }
 .filters .q input { width: 100%; }
 .filters button { font: inherit; font-size: 0.9rem; color: var(--blue); background: none; border: 0; padding: 0.55rem 0.2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+/* Filter shown on the left as a table of contents. On narrow screens it moves above the list */
+.sided { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 0 2.25rem; border-top: 1px solid var(--line); }
+.sided .main { min-width: 0; }
+.sided .filters { border-top: 0; }
+.sided .figgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.side { position: sticky; top: 3.75rem; align-self: start; max-height: calc(100dvh - 3.75rem); overflow-y: auto; margin: 0; padding: 1rem 0; border: 0; min-width: 0; }
+.side legend { float: left; width: 100%; padding: 0 0 0.5rem 0.75rem; font-size: 0.8rem; color: var(--ink-2); }
+.side label { clear: both; display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.5rem 0.75rem; border-left: 3px solid var(--line-soft); font-size: 0.92rem; line-height: 1.45; word-break: auto-phrase; cursor: pointer; }
+.side label:hover { color: var(--blue); }
+.side label:has(:checked) { color: var(--blue); font-weight: 600; background: var(--blue-wash); border-left-color: var(--blue); }
+.side label:has(:focus-visible) { outline: 3px solid #7d9bff; outline-offset: -3px; }
+.side input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.side .num { color: var(--ink-2); font-size: 0.8rem; font-weight: 400; }
 .count { font-size: 0.9rem; color: var(--ink-2); padding: 0.8rem 0 0.2rem; }
 .list { list-style: none; margin: 0; padding: 0; }
 .list > li { border-bottom: 1px solid var(--line-soft); padding: 1.25rem 0; display: grid; gap: 0.45rem; }
@@ -185,6 +198,11 @@ blockquote footer { color: var(--ink-2); font-size: 0.82rem; margin-top: 0.3rem;
   .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .facts dd { margin-bottom: 0.7rem; }
   .claims li { grid-template-columns: 1fr; gap: 0.3rem; }
+  .sided { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; max-height: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 0.25rem; }
+  .side legend { padding: 0; }
+  .side label { border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.7rem; }
+  .side label:has(:checked) { border-color: var(--blue); }
   .filters label { flex: 1 1 8.5rem; min-width: 0; }
   .filters select { width: 100%; }
   /* Wide tables become stacked rows on narrow screens */
@@ -195,4 +213,4 @@ blockquote footer { color: var(--ink-2); font-size: 0.82rem; margin-top: 0.3rem;
   .table.fold td[data-l]::before { content: attr(data-l) '：'; color: var(--ink-2); font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-@media print { .site-head, .filters { display: none; } }
+@media print { .site-head, .filters, .side { display: none; } .sided { display: block; } }
