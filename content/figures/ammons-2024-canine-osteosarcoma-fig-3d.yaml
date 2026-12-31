@@ -1,0 +1,18 @@
+paper: ammons-2024-canine-osteosarcoma
+label: Fig. 3d
+heading: 制御性 T 細胞で変化する遺伝子
+plotType: volcano
+description: 制御性 T 細胞と活性化した CD4 T 細胞を比べた火山図。横軸が発現の差、縦軸が統計的な確からしさで、右上が制御性 T 細胞で高い遺伝子。
+datasets:
+- gse252470
+license: CC BY 4.0
+url: https://www.nature.com/articles/s42003-024-06182-w/figures/3
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-024-06182-w/MediaObjects/42003_2024_6182_Fig3_HTML.png
+  panel:
+  - 39.75
+  - 30.2
+  - 69.4
+  - 53
+review:
+  state: pending

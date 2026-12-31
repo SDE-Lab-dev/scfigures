@@ -1,0 +1,100 @@
+title: 細胞を検体ごとに合計し、DESeq2 で比べて火山図を描く
+summary: 犬の骨肉腫の T 細胞で、制御性 T 細胞と活性化した CD4 T 細胞の発現の違いを、犬を単位にして調べる。
+language: r
+methods:
+- pseudobulk-differential-expression
+dataset: gse252470
+tools:
+- deseq2
+inputs:
+- file: exprMatrix.tsv.gz
+  contents: T 細胞の対数正規化された発現量
+  url: https://cells.ucsc.edu/canine-os-atlas/t-cell/exprMatrix.tsv.gz
+  size: 約 57 MB
+- file: meta.tsv
+  contents: 細胞の種類、犬の番号、総 UMI 数
+  url: https://cells.ucsc.edu/canine-os-atlas/t-cell/meta.tsv
+  size: 約 0.6 MB
+setup: Rscript -e 'install.packages(c("BiocManager", "data.table", "ggplot2", "ggrepel")); BiocManager::install("DESeq2")'
+run: Rscript canine-os-treg-pseudobulk.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 発現量と細胞の注釈を取得する
+  description: 著者が UCSC Cell Browser で公開している、T 細胞だけの発現量の行列と細胞の表を取得する。
+  code: |-
+    options(timeout = 3600)
+    base <- "https://cells.ucsc.edu/canine-os-atlas/t-cell/"
+    for (file in c("meta.tsv", "exprMatrix.tsv.gz")) {
+      if (!file.exists(file)) download.file(paste0(base, file), file, mode = "wb")
+    }
+  caution: GEO には細胞の分類がついていないので、分類のついたこちらを使う。
+- title: 比べる細胞を読み込み、カウントに戻す
+  description: 2 種類の細胞の列だけを読み、対数正規化された値を、細胞ごとの総 UMI 数を使って元のカウントに戻す。
+  code: |-
+    library(data.table)
+
+    cells <- fread("meta.tsv")
+    cells <- cells[celltype.l3 %in% c("CD4_act", "CD4_reg")]
+    expression <- fread(cmd = "gzip -dc exprMatrix.tsv.gz", select = c("symbol", cells$barcode))
+    expression <- as.matrix(expression, rownames = "symbol")[, cells$barcode]
+    counts <- sweep(expm1(expression) / 10000, 2, cells$nCount_RNA, "*")
+    cat("largest distance from a whole number:", signif(max(abs(counts - round(counts))), 2), "\n")
+    counts <- round(counts)
+  caution: DESeq2 には正規化していないカウントが必要になる。戻した値が整数になることを、ずれの最大値で確かめている。
+- title: 犬と細胞の種類ごとに合計する
+  description: 細胞が 25 個より多い組み合わせだけを使い、カウントを足し合わせて 1 つの検体として扱う。
+  code: |-
+    cells[, sample := paste(name, celltype.l3, sep = "_")]
+    size <- cells[, .(cells = .N), by = .(sample, name, celltype.l3)][cells > 25][order(sample)]
+    print(size)
+    used <- cells$sample %in% size$sample
+    counts <- counts[, used]
+    counts <- counts[rowSums(counts > 1) >= 10, ]
+    bulk <- t(rowsum(t(counts), cells$sample[used]))[, size$sample]
+    cat(nrow(bulk), "genes,", ncol(bulk), "pseudobulk samples\n")
+  caution: 先に、2 UMI 以上検出された細胞が 10 個に満たない遺伝子を除いている。
+- title: DESeq2 で比べる
+  description: 犬の違いをモデルに入れ、同じ犬の中での 2 種類の細胞の差を検定する。
+  code: |-
+    library(DESeq2)
+
+    design <- data.frame(group = factor(size$celltype.l3, levels = c("CD4_act", "CD4_reg")), animal = factor(size$name), row.names = size$sample)
+    dds <- DESeq(DESeqDataSetFromMatrix(bulk, design, ~ animal + group), quiet = TRUE)
+    contrast <- c("group", "CD4_reg", "CD4_act")
+    result <- results(dds, contrast = contrast, alpha = 0.05, lfcThreshold = 0.58, cooksCutoff = FALSE)
+    result <- as.data.frame(lfcShrink(dds, contrast = contrast, res = result, type = "normal", quiet = TRUE))
+    result$gene <- rownames(result)
+    result <- result[!is.na(result$padj), ]
+    result$change <- ifelse(result$padj >= 0.05, "none", ifelse(result$log2FoldChange > 0, "up", "down"))
+    result <- result[order(result$padj), ]
+    print(table(result$change))
+    print(head(result[, c("log2FoldChange", "padj")], 12))
+  caution: contrast は「CD4_reg から CD4_act を引いた差」の順に書く。逆にすると、図の左右が入れ替わる。
+- title: 火山図を描く
+  description: 横軸に発現の差、縦軸に補正後の P 値をとり、差のある遺伝子を色分けして、上位 20 遺伝子ずつに名前をつける。
+  code: |-
+    library(ggplot2)
+    library(ggrepel)
+
+    named <- result[result$change != "none" & !grepl("^ENSCAF", result$gene), ]
+    named <- do.call(rbind, lapply(split(named, named$change), head, 20))
+    plot <- ggplot(result, aes(log2FoldChange, -log10(padj), color = change)) +
+      geom_vline(xintercept = c(-0.58, 0.58), linetype = "dotdash") +
+      geom_hline(yintercept = -log10(0.05), linetype = "dotdash") +
+      geom_point(alpha = 0.4, size = 2) +
+      geom_label_repel(data = named, aes(label = gene), size = 2.7, max.overlaps = Inf, seed = 1, min.segment.length = 0) +
+      scale_color_manual(values = c(down = "blue", none = "grey", up = "red")) +
+      annotate("text", x = c(-1.9, 1.9), y = 1.08 * max(-log10(result$padj)), label = c("Up in activated CD4 T", "Up in regulatory T")) +
+      labs(x = "log2(FC) regulatory T vs activated CD4 T", y = "-log10(padj)") +
+      theme_classic() +
+      theme(legend.position = "none")
+    ggsave("volcano.png", plot, width = 6, height = 6, dpi = 250)
+  caution: 遺伝子名のない ENSCAF で始まる ID は、名前をつける対象から外している。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、DESeq2 1.46.0、data.table 1.16.4、ggplot2 3.5.1、ggrepel 0.9.6）、固定した環境はまだ提供していない。
+review:
+  state: pending

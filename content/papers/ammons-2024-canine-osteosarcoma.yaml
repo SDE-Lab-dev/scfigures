@@ -1,0 +1,34 @@
+title: Single-cell RNA sequencing reveals the cellular and molecular heterogeneity of treatment-naïve primary osteosarcoma in dogs
+doi: 10.1038/s42003-024-06182-w
+pmcid: PMC11043452
+pmid: '38658617'
+authors:
+- Ammons DT
+- Hopkins LS
+- Cronise KE
+- Kurihara J
+- Regan DP
+- Dow S
+journal: Communications biology
+publishedAt: '2024-04-24'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 犬の骨肉腫の細胞集団
+summary: 治療前の骨肉腫の犬 6 頭から腫瘍を採り、腫瘍細胞、T 細胞、樹状細胞、マクロファージなどを細かく分類して、ヒトの骨肉腫と比べた。
+topics:
+- 骨肉腫
+- 腫瘍の免疫細胞
+organisms:
+- Canis lupus familiaris
+tissue: 骨の腫瘍
+datasets:
+- gse252470
+code:
+  state: open
+  url: https://github.com/dyammons/canine_osteosarcoma_atlas
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252470
+review:
+  state: pending

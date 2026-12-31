@@ -452,3 +452,25 @@ UMAP を計算する: Calculate the UMAP
 Slc34a1 の UMI 数に 1 を足して 2 を底とする対数をとり、点の色で示す。: Add 1 to the UMI counts of Slc34a1, take the base-2 log, and show it by the color of points.
 近位尿細管以外の細胞にも弱い色がつく。原著は、その多くを混入 RNA によるものと推定している。: Cells outside the proximal tubule also have faint color. The paper estimates that most of this comes from background RNA.
 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、DropletUtils 1.26.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0, DropletUtils 1.26.0, ggplot2 3.5.1), but a pinned environment is not yet provided.
+発現量と細胞の注釈を取得する: Download expression and cell annotations
+著者が UCSC Cell Browser で公開している、T 細胞だけの発現量の行列と細胞の表を取得する。: Download the expression matrix and cell table of T cells published by the authors in the UCSC Cell Browser.
+GEO には細胞の分類がついていないので、分類のついたこちらを使う。: The data in GEO do not include cell types, so the annotated data are used here.
+比べる細胞を読み込み、カウントに戻す: Read the cells to compare and restore counts
+2 種類の細胞の列だけを読み、対数正規化された値を、細胞ごとの総 UMI 数を使って元のカウントに戻す。: Read only the columns of the two cell types, and restore the original counts from log-normalized values with the total UMI count of each cell.
+DESeq2 には正規化していないカウントが必要になる。戻した値が整数になることを、ずれの最大値で確かめている。: DESeq2 needs counts that are not normalized. The largest distance from a whole number is printed to confirm that the restored values are integers.
+犬と細胞の種類ごとに合計する: Sum by dog and cell type
+細胞が 25 個より多い組み合わせだけを使い、カウントを足し合わせて 1 つの検体として扱う。: Use only combinations with more than 25 cells, and sum their counts to treat them as one sample.
+先に、2 UMI 以上検出された細胞が 10 個に満たない遺伝子を除いている。: Genes with at least 2 UMIs in fewer than 10 cells are removed first.
+DESeq2 で比べる: Compare with DESeq2
+犬の違いをモデルに入れ、同じ犬の中での 2 種類の細胞の差を検定する。: Include the dog in the model, and test the difference between the two cell types within the same dog.
+contrast は「CD4_reg から CD4_act を引いた差」の順に書く。逆にすると、図の左右が入れ替わる。: The contrast is written as CD4_reg minus CD4_act. Reversing it swaps left and right in the figure.
+火山図を描く: Draw the volcano plot
+横軸に発現の差、縦軸に補正後の P 値をとり、差のある遺伝子を色分けして、上位 20 遺伝子ずつに名前をつける。: Plot the difference in expression on the horizontal axis and adjusted P values on the vertical axis, color genes that differ, and label the top 20 genes on each side.
+遺伝子名のない ENSCAF で始まる ID は、名前をつける対象から外している。: IDs starting with ENSCAF, which have no gene name, are not labeled.
+細胞を検体ごとに合計し、DESeq2 で比べて火山図を描く: Summing cells by sample, comparing with DESeq2 and drawing a volcano plot
+犬の骨肉腫の T 細胞で、制御性 T 細胞と活性化した CD4 T 細胞の発現の違いを、犬を単位にして調べる。: In T cells of canine osteosarcoma, examine differences in expression between regulatory and activated CD4 T cells, with the dog as the unit.
+T 細胞の対数正規化された発現量: Log-normalized expression of T cells
+約 57 MB: About 57 MB
+細胞の種類、犬の番号、総 UMI 数: Cell types, dog numbers and total UMI counts
+約 0.6 MB: About 0.6 MB
+実行した版は記録したが（R 4.4.3、DESeq2 1.46.0、data.table 1.16.4、ggplot2 3.5.1、ggrepel 0.9.6）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, DESeq2 1.46.0, data.table 1.16.4, ggplot2 3.5.1, ggrepel 0.9.6), but a pinned environment is not yet provided.

@@ -92,3 +92,5 @@ Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallma
 液滴を UMI 数の順に並べ、曲線の変曲点と Cell Ranger の判定を使って細胞を決めた。: Droplets were ordered by UMI count, and cells were defined with the inflection point of the curve and the calls of Cell Ranger.
 マーカー遺伝子が、本来は発現しない細胞でも検出されるかを見るため。: To see whether a marker gene is also detected in cells that do not normally express it.
 1 つの系統の細胞だけで UMAP を計算し、Slc34a1 の UMI 数の対数を色で示した。: A UMAP was calculated with cells of one strain, and the log of Slc34a1 UMI counts was shown by color.
+腫瘍の中の制御性 T 細胞を特徴づける遺伝子を調べるため。: To identify genes that characterize regulatory T cells in the tumor.
+カウントを犬と細胞の種類ごとに合計し、同じ犬の中で対にして DESeq2 で比べた。: Counts were summed for each dog and cell type, and compared with DESeq2 as pairs within the same dog.

@@ -180,3 +180,8 @@ GEO のカウント行列と、著者が公開している細胞の種類を使�
 UMAP の左右の向きと、小さな集団の位置が違う。まとまり方と発現の範囲は近い。: The UMAP is mirrored horizontally and small groups are in different positions. The grouping of cells and the range of expression are similar.
 公開データから描いた UMAP。左側の近位尿細管の細胞の大きな集団が濃い赤で、ほかの集団にも薄い赤の細胞が混じる。: UMAP drawn from public data. The large group of proximal tubule cells on the left is dark red, and faint red cells are also seen in other groups.
 ほかの細胞でも 62% で Slc34a1 が検出される。弱い色だけで細胞の種類を決めず、検出された割合と量の両方を見る。: Slc34a1 is detected in 62% of the other cells as well. Do not decide a cell type from faint color alone; look at both the detected percentage and the amount.
+著者が公開している T 細胞の発現量を犬ごとに合計し、制御性 T 細胞と活性化した CD4 T 細胞で発現が違う遺伝子を調べる。: Sum expression of T cells published by the authors for each dog, and find genes that differ between regulatory T cells and activated CD4 T cells.
+補正後の P 値が、原著の図と少しだけ違う。名前のついた遺伝子と、その並びはほぼ同じになる。: Adjusted P values differ slightly from the original figure. The labeled genes and their order are almost the same.
+T 細胞の数は、論文では 5,778 個、公開データでは 5,466 個と書かれている。原著の図がどちらを使ったかはわからない。: The number of T cells is 5,778 in the paper and 5,466 in the published data. It is not clear which was used for the original figure.
+公開データから描いた火山図。右側に TNFRSF4 と CTLA4、左側に CD52 と SELL が、差の大きい遺伝子として並ぶ。: Volcano plot drawn from public data. TNFRSF4 and CTLA4 on the right and CD52 and SELL on the left stand out as genes with large differences.
+細胞の種類は遺伝子の発現で分けている。その分類に使った遺伝子は差が出て当然なので、新しい発見としては扱わない。: Cell types were separated by gene expression. Genes used for that classification are expected to differ, so do not treat them as new findings.
