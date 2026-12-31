@@ -1,0 +1,18 @@
+paper: barile-2021-erythroid
+label: Fig. 3C
+heading: スプライス前と後の RNA 量
+plotType: velocity
+description: Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を横軸、スプライス前の量を縦軸にとった散布図。
+datasets:
+- e-mtab-6967-erythroid
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8258993/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13059-021-02414-y/MediaObjects/13059_2021_2414_Fig3_HTML.png
+  panel:
+  - 0
+  - 36
+  - 69
+  - 54
+review:
+  state: pending

@@ -1,0 +1,41 @@
+figure: barile-2021-erythroid-fig-3e
+workflow: erythroid-velocity-stream
+dataset: e-mtab-6967-erythroid
+intro: 公開データにあるスプライス前と後のカウントから、赤血球の分化の向きを推定し、転写の速さが途中で変わる遺伝子の影響を見る。
+differences:
+- 原著の図には潜在時間の段もあるが、こちらは矢印の段だけを描いた。遺伝子を除いた後の潜在時間は、原著と向きが合わなかった。
+- 遺伝子を除いた図で、Erythroid2 の付近の矢印は原著ほど一方向にそろわない。
+- 原著は scanpy と scVelo で遺伝子を 2,500 個ずつ選び、合わせて 4,000 個を使った。こちらは scVelo で選んだ 2,500 個を使った。
+- 近傍の細胞は、原著では元の UMAP の座標から、こちらではデータに付いている主成分から求めた。UMAP の座標から求めると、矢印の向きがそろわなかった。
+image:
+  src: /made/barile-2021-erythroid-fig-3e.webp
+  alt: 公開データから描いた矢印つきの UMAP。全遺伝子では Erythroid1 と Erythroid2 の矢印が分化と逆を向き、MURK 遺伝子を除くと、血液前駆細胞から Erythroid1 と、Erythroid3 の矢印が分化の向きになる。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scVelo
+    version: 0.3.3
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.11.4
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 2.2.3
+  - name: scipy
+    version: 1.13.1
+  - name: matplotlib
+    version: 3.8.4
+  - name: numba
+    version: 0.60.0
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 矢印の向きは、近傍の細胞の求め方と遺伝子の選び方で変わる。実際の時点やマーカー遺伝子と合うかを必ず確かめる。
+  origin: ai
+review:
+  state: pending

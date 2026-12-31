@@ -1,0 +1,18 @@
+paper: barile-2021-erythroid
+label: Fig. 3E
+heading: 赤血球の分化の向きを示す矢印
+plotType: velocity
+description: 全遺伝子を使った場合と、転写の速さが途中で変わる遺伝子を除いた場合の、RNA velocity の矢印。図の下の段には潜在時間がある。
+datasets:
+- e-mtab-6967-erythroid
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8258993/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13059-021-02414-y/MediaObjects/13059_2021_2414_Fig3_HTML.png
+  panel:
+  - 0
+  - 55.8
+  - 73.5
+  - 81
+review:
+  state: pending

@@ -77,3 +77,5 @@ TCR の α 鎖と β 鎖の遺伝子の組み合わせと塩基配列が同じ�
 選抜と感染によって、どの種類の血球が増えたり減ったりするかを調べるため。: To examine which blood cell states increase or decrease with selection and infection.
 Seurat で 8 個のライブラリーを統合して細胞を分類し、条件ごとに各集団の細胞数を全体の細胞数で割った。: Eight libraries were integrated and cells were classified with Seurat, and the number of cells in each cluster was divided by the total for each condition.
 クラスタリングの resolution: Clustering resolution
+マウス胚の細胞が分化する向きを推定し、実際の時間の順番と合うかを調べるため。: To infer the direction in which mouse embryo cells differentiate and check whether it agrees with the order of real time.
+スプライス前と後のカウントを正規化し、変動の大きい遺伝子を選んで近傍の細胞で平均した後、scVelo の動的モデルで向きを計算した。: Unspliced and spliced counts were normalized, highly variable genes were selected, values were averaged over neighboring cells, and directions were computed with the dynamical model of scVelo.

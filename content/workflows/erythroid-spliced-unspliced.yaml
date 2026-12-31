@@ -1,0 +1,69 @@
+title: スプライス前と後の RNA 量を散布図にする
+summary: マウスの赤血球の系列で、遺伝子ごとにスプライス前と後の RNA 量を比べる。
+language: python
+methods:
+- rna-velocity
+dataset: e-mtab-6967-erythroid
+tools:
+- scvelo
+- scanpy
+inputs:
+- file: erythroid_lineage.h5ad
+  contents: 赤血球の系列の 9,815 細胞の、スプライス前と後のカウント、細胞の種類、UMAP の座標
+  url: https://ndownloader.figshare.com/files/27686871
+  size: 約 486 MB
+setup: pip install scvelo==0.3.3 scanpy==1.10.4 anndata==0.11.4 numpy==1.26.4 pandas==2.2.3 scipy==1.13.1 matplotlib==3.8.4 numba==0.60.0
+run: python erythroid-spliced-unspliced.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: スプライス前と後のカウント、細胞の種類、UMAP の座標が入ったファイルを figshare から取得する。
+  code: |-
+    import urllib.request
+    from pathlib import Path
+
+    path = Path("erythroid_lineage.h5ad")
+    if not path.exists():
+        urllib.request.urlretrieve("https://ndownloader.figshare.com/files/27686871", path)
+  caution: 公開されている発現行列の多くには、スプライス前のカウントが入っていない。自分のデータでは velocyto などでリードから数え直す。
+- title: 正規化し、近傍の細胞で平均する
+  description: 変動の大きい遺伝子を 2,500 個選び、データに付いている主成分で似た細胞 30 個どうしでスプライス前と後の量を平均する。
+  code: |-
+    import scanpy as sc
+    import scipy.sparse
+    import scvelo as scv
+
+    cells = sc.read_h5ad(path)
+    cells.var_names_make_unique()
+    scv.pp.filter_and_normalize(cells, min_shared_counts=20, n_top_genes=2500)
+    sc.pp.neighbors(cells, n_neighbors=30, use_rep="X_pca", random_state=0)
+    scv.pp.moments(cells, n_pcs=None, n_neighbors=None)
+    for name in list(cells.obsp):
+        cells.obsp[name] = scipy.sparse.csr_matrix(cells.obsp[name])
+    print(cells.n_obs, "cells", cells.n_vars, "genes")
+  caution: スプライス前の RNA は少なく、平均しないと形が見えにくい。
+- title: 遺伝子ごとに散布図を描く
+  description: スプライス後の量を横軸、スプライス前の量を縦軸にとり、細胞の種類で色をつける。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    order = list(cells.obs["celltype"].cat.categories)
+    colors = dict(zip(order, cells.uns["celltype_colors"]))
+    figure, axes = plt.subplots(1, 2, figsize=(10, 4))
+    for ax, gene in zip(axes, ["Smim1", "Hba-x"]):
+        for name in order:
+            group = cells[cells.obs["celltype"] == name, gene]
+            ax.scatter(group.layers["Ms"], group.layers["Mu"], s=5, color=colors[name], label=name, linewidths=0)
+        ax.set(title=gene, xlabel="spliced", ylabel="unspliced", xticks=[], yticks=[])
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[1].legend(loc="center left", bbox_to_anchor=(1, 0.5), frameon=False, markerscale=3)
+    figure.savefig("phase.png", dpi=200, bbox_inches="tight")
+  caution: 分化の終わりで縦に急に伸びる形は、転写の速さが途中で上がったことを示す。
+environment:
+  state: not_pinned
+  note: 実行した版は記録し、インストールのコマンドでも指定しているが（Python 3.11.8、scVelo 0.3.3）、固定した環境はまだ提供していない。
+review:
+  state: pending

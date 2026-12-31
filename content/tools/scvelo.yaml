@@ -1,0 +1,8 @@
+name: scVelo
+language:
+- Python
+repository: https://github.com/theislab/scvelo
+license: BSD-3-Clause
+description: RNA velocity を確率モデル・動的モデルで推定する Python パッケージ。
+review:
+  state: pending

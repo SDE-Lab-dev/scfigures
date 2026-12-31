@@ -80,3 +80,13 @@ T 細胞や B 細胞の受容体の配列から、同じ細胞に由来する集
 割合の合計は 1 なので、1 種類が増えると、ほかの種類は数が同じでも減って見える: Shares add up to 1, so when one type increases, the others appear to decrease even if their numbers do not change
 組織をばらばらにする操作で壊れやすい細胞は、実際より少なく数えられる: Cells that break easily during dissociation are counted as fewer than they are
 細胞を 1 つずつ独立な標本として検定すると、差を過大に見積もる: Testing with each cell as an independent sample overstates differences
+RNA 速度: RNA velocity
+スプライス前後の RNA の量から、細胞の状態が変わる向きを推定する。: Infers the direction in which cell states change from the amounts of unspliced and spliced RNA.
+新しく転写された未成熟な RNA と、スプライスを終えた RNA の比を遺伝子ごとに見て、発現が増える途中か減る途中かを推定する。多数の遺伝子の向きを合わせ、次元削減の図の上に矢印として示すことが多い。: For each gene, the ratio of newly transcribed immature RNA to spliced RNA is used to infer whether expression is rising or falling. The directions of many genes are combined and usually shown as arrows on a dimensionality reduction plot.
+分化の向きを、起点を指定せずに推定したい: You want to infer the direction of differentiation without specifying a starting point
+軌跡推定で得た向きを別の情報で確かめたい: You want to check the direction from trajectory inference with other information
+未成熟 RNA を数えられるリードデータ（BAM など）があること: Read-level data (such as BAM files) that allow counting of immature RNA are available
+調べる変化の速さが RNA の代謝と合っていること: The speed of the change studied matches the timescale of RNA metabolism
+処理済みの発現行列だけでは計算できない: It cannot be computed from a processed expression matrix alone
+次元削減の図に描いた矢印は、見かけの流れをつくることがある: Arrows drawn on a dimensionality reduction plot can create apparent flows
+転写や分解の速度が一定という仮定が崩れる系では誤る: It is wrong in systems where the assumption of constant transcription and degradation rates fails
