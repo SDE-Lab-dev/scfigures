@@ -59,3 +59,5 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 マウスの脾臓の 2 切片で、場所によって発現が違う遺伝子を示した図。赤いほど発現が多い。: Genes whose expression differs by location in two sections of mouse spleen. Red means higher expression.
 マクロファージの集団ごとの経路: Pathways in groups of macrophages
 マクロファージの集団（列）ごとに、発現の高い遺伝子が多く含まれる経路（行）を示した図。点が大きいほど遺伝子が多く、赤いほど p 値が小さい。: Pathways (rows) that contain many of the highly expressed genes in each group of macrophages (columns). Larger dots mean more genes, and red means smaller p-values.
+一緒に変化する遺伝子のモジュール: Modules of genes that change together
+近位尿細管の細胞で、発現が一緒に変化する遺伝子を木でつなぎ、まとまりごとに下の帯の色を分けた図。: Genes whose expression changes together in proximal tubule cells are joined in a tree, and each module has its own color in the bar below.

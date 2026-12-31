@@ -1,0 +1,18 @@
+paper: balzer-2022-kidney-repair
+label: Fig. 6c
+heading: 一緒に変化する遺伝子のモジュール
+plotType: dendrogram
+description: 近位尿細管の細胞で、発現が一緒に変化する遺伝子を木でつなぎ、まとまりごとに下の帯の色を分けた図。
+datasets:
+- gse180420
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41467-022-31772-9/figures/6
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-31772-9/MediaObjects/41467_2022_31772_Fig6_HTML.png
+  panel:
+  - 54.7
+  - 0
+  - 100
+  - 17.6
+review:
+  state: pending

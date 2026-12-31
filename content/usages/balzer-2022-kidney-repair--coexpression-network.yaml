@@ -1,0 +1,20 @@
+paper: balzer-2022-kidney-repair
+method: coexpression-network
+tools:
+- wgcna
+purpose: 虚血の長さと時期ごとに働く遺伝子のまとまりと、その中心の遺伝子を見つけるため。
+procedure: 同じ条件の近位尿細管の細胞をまとめてメタセルを作り、WGCNA で遺伝子をモジュールに分けた。
+parameters:
+- name: module size
+  value: '50'
+- name: deepSplit
+  value: '4'
+figures:
+- balzer-2022-kidney-repair-fig-6c
+evidence:
+- section: Methods
+  quote: We applied WGCNA to our scRNA-seq dataset using the R package WGCNA
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending
