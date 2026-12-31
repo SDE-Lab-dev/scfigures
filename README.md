@@ -15,6 +15,7 @@ Make figures similar to those in single-cell RNA-seq papers, from public data an
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-2563eb)](LICENSE)
 [![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-ef9421?logo=creativecommons&logoColor=white)](LICENSE-CONTENT)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25824198-1682d4)](https://doi.org/10.5281/zenodo.25824198)
 [![Figures](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fscfigures.sde-lab.com%2Fdata%2Findex.json&query=%24.collections.figures.count&label=figures&color=7c3aed)](https://scfigures.sde-lab.com)
 [![Papers](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fscfigures.sde-lab.com%2Fdata%2Findex.json&query=%24.collections.papers.count&label=papers&color=db2777)](https://scfigures.sde-lab.com)
 [![Methods](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fscfigures.sde-lab.com%2Fdata%2Findex.json&query=%24.collections.methods.count&label=methods&color=0891b2)](https://scfigures.sde-lab.com/methods/)
@@ -78,7 +79,7 @@ Summaries, translations and code are mostly written by AI, and most have not bee
 
 ## Cite
 
-Citation information is in [CITATION.cff](CITATION.cff), which GitHub shows as "Cite this repository". Please also cite the original paper and dataset of each figure you use.
+Cite scFigures as <https://doi.org/10.5281/zenodo.25824198>, which always points to the latest version. Each release also has its own DOI on Zenodo. Citation information is in [CITATION.cff](CITATION.cff), which GitHub shows as "Cite this repository". Please also cite the original paper and dataset of each figure you use.
 
 ## License
 

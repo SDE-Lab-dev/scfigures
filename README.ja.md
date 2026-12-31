@@ -15,6 +15,7 @@
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-2563eb)](LICENSE)
 [![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-ef9421?logo=creativecommons&logoColor=white)](LICENSE-CONTENT)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25824198-1682d4)](https://doi.org/10.5281/zenodo.25824198)
 [![Figures](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fscfigures.sde-lab.com%2Fdata%2Findex.json&query=%24.collections.figures.count&label=figures&color=7c3aed)](https://scfigures.sde-lab.com)
 [![Papers](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fscfigures.sde-lab.com%2Fdata%2Findex.json&query=%24.collections.papers.count&label=papers&color=db2777)](https://scfigures.sde-lab.com)
 [![Methods](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fscfigures.sde-lab.com%2Fdata%2Findex.json&query=%24.collections.methods.count&label=methods&color=0891b2)](https://scfigures.sde-lab.com/methods/)
@@ -68,7 +69,7 @@ npm run check    # 型、ビルド、テスト。プルリクエストの前に�
 
 ## 引用
 
-引用の書き方は [CITATION.cff](CITATION.cff) にあり、GitHub の「Cite this repository」からも取り出せます。使った図の原著とデータも、あわせて引用してください。
+scFigures の DOI は <https://doi.org/10.5281/zenodo.25824198> で、いつも最新版につながります。版ごとの DOI は Zenodo にあります。引用の書き方は [CITATION.cff](CITATION.cff) にあり、GitHub の「Cite this repository」からも取り出せます。使った図の原著とデータも、あわせて引用してください。
 
 ## ライセンス
 
