@@ -1,0 +1,170 @@
+title: 発現からコピー数を推定し、染色体に沿ったヒートマップに描く
+summary: 乳がんの上皮細胞で、染色体の増減を推定し、がん細胞とそうでない細胞を分ける。
+language: python
+methods:
+- copy-number-inference
+dataset: gse167036
+tools: []
+inputs:
+- file: GSE167036_cell_counts_matrix.mtx.gz
+  contents: 118,845 細胞のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167036/suppl/GSE167036_cell_counts_matrix.mtx.gz
+  size: 約 582 MB
+- file: GSE167036_features.csv.gz
+  contents: 遺伝子名
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167036/suppl/GSE167036_features.csv.gz
+  size: 約 0.2 MB
+- file: GSE167036_meta_all.csv.gz
+  contents: 細胞の種類、患者、組織、HER2 の状態
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167036/suppl/GSE167036_meta_all.csv.gz
+  size: 約 4 MB
+- file: refGene.txt.gz
+  contents: ヒトゲノム（hg38）での遺伝子の位置
+  url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz
+  size: 約 9 MB
+setup: pip install pandas scipy scikit-learn matplotlib
+run: python gse167036-copy-number.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: GEO からカウント行列、遺伝子名、細胞の注釈を、UCSC から遺伝子の染色体上の位置を取得する。
+  code: |-
+    import urllib.request
+    from pathlib import Path
+
+    files = {
+        "GSE167036_cell_counts_matrix.mtx.gz": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167036/suppl/",
+        "GSE167036_features.csv.gz": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167036/suppl/",
+        "GSE167036_meta_all.csv.gz": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167036/suppl/",
+        "refGene.txt.gz": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/",
+    }
+    for name, base in files.items():
+        if not Path(name).exists():
+            urllib.request.urlretrieve(base + name, name)
+  caution: カウント行列は約 582 MB ある。
+- title: 上皮細胞と、基準にする細胞を読み込む
+  description: 上皮細胞 18,423 個すべてと、免疫細胞・血管内皮細胞・線維芽細胞から無作為に選んだ 3,000 個のカウントだけを取り出す。
+  code: |-
+    import numpy as np
+    import pandas as pd
+    import scipy.sparse
+
+    cells = pd.read_csv("GSE167036_meta_all.csv.gz")
+    genes = pd.read_csv("GSE167036_features.csv.gz")["x"].astype(str).to_numpy()
+    rng = np.random.default_rng(0)
+    epithelial = np.flatnonzero(cells["main_label"] == "Epithelial Cells")
+    normal = np.flatnonzero(cells["main_label"].isin(["CD4+ T", "CD8+ T", "B", "Macrophage", "TECs", "CAFs"]))
+    kept = np.concatenate([epithelial, np.sort(rng.choice(normal, 3000, replace=False))])
+    is_normal = np.arange(len(kept)) >= len(epithelial)
+
+    row_of_cell = np.full(len(cells) + 1, -1)
+    row_of_cell[kept + 1] = np.arange(len(kept))
+    parts = []
+    for part in pd.read_csv("GSE167036_cell_counts_matrix.mtx.gz", sep=" ", comment="%", header=None, skiprows=2, dtype="int32", chunksize=20_000_000):
+        rows = row_of_cell[part[1].to_numpy()]
+        use = rows >= 0
+        parts.append((part[2].to_numpy()[use], rows[use], part[0].to_numpy()[use] - 1))
+    values, rows, columns = (np.concatenate(x) for x in zip(*parts))
+    counts = scipy.sparse.csr_matrix((values.astype("float32"), (rows, columns)), shape=(len(kept), len(genes)))
+    cells = cells.iloc[kept].reset_index(drop=True)
+    print(counts.shape)
+  caution: 行列が大きいので、少しずつ読みながら必要な細胞だけを残す。
+- title: 遺伝子を染色体の順に並べ、基準との差をとる
+  description: 5% を超える細胞で検出された遺伝子を位置の順に並べ、正規化した発現から基準の細胞の平均を引く。
+  code: |-
+    chromosomes = [f"chr{i}" for i in range(1, 23)]
+    position = pd.read_csv("refGene.txt.gz", sep="\t", header=None, usecols=[2, 4, 12])
+    position.columns = ["chromosome", "start", "gene"]
+    position = position[position["chromosome"].isin(chromosomes)].drop_duplicates("gene")
+    position["order"] = position["chromosome"].map(chromosomes.index)
+
+    detected = np.asarray((counts > 0).mean(axis=0)).ravel() > 0.05
+    table = pd.DataFrame({"gene": genes[detected], "column": np.flatnonzero(detected)}).merge(position, on="gene")
+    table = table.sort_values(["order", "start"])
+
+    scale = 1e4 / np.asarray(counts.sum(axis=1)).ravel()
+    relative = np.log2(scipy.sparse.diags(scale) @ counts[:, table["column"].to_numpy()].toarray() + 1).astype("float32")
+    relative -= relative[is_normal].mean(axis=0)
+    relative = relative.clip(-3, 3)
+  caution: 極端な値の影響を減らすため、差は -3 から 3 の範囲に収める。
+- title: 100 遺伝子ずつ平均する
+  description: 染色体ごとに 100 遺伝子の幅で平均し、基準の細胞のばらつきの範囲に入る値を 0 にする。
+  code: |-
+    window = 100
+    smoothed, window_chromosome = [], []
+    for i in range(len(chromosomes)):
+        part = relative[:, (table["order"] == i).to_numpy()]
+        size = min(window, part.shape[1])
+        total = np.cumsum(np.pad(part, ((0, 0), (1, 0))), axis=1, dtype="float64")
+        smoothed.append((total[:, size:] - total[:, :-size]) / size)
+        window_chromosome += [i] * smoothed[-1].shape[1]
+    smoothed = np.hstack(smoothed)
+    window_chromosome = np.array(window_chromosome)
+    smoothed -= np.median(smoothed, axis=1, keepdims=True)
+
+    mean, sd = smoothed[is_normal].mean(axis=0), smoothed[is_normal].std(axis=0)
+    copy_number = np.where(smoothed > mean + sd, smoothed - mean - sd, np.where(smoothed < mean - sd, smoothed - mean + sd, 0))
+    score = np.log10((copy_number**2).mean(axis=1) + 1e-6)
+  caution: 窓が狭いと 1 つの遺伝子の影響が残り、広いと小さな増減が消える。
+- title: がん細胞とそうでない細胞に分ける
+  description: 増減の大きさを細胞ごとに 1 つのスコアにまとめ、2 つの山の分布をあてはめて分ける。
+  code: |-
+    from sklearn.mixture import GaussianMixture
+
+    own = score[~is_normal].reshape(-1, 1)
+    mixture = GaussianMixture(2, random_state=0).fit(own)
+    malignant = mixture.predict(own) == mixture.means_.argmax()
+    shown = cells[~is_normal].assign(malignant=np.where(malignant, "Malignant", "Non-malignant"), row=np.flatnonzero(~is_normal), score=own)
+    shown["sample"] = shown["sample_type"].map({"Tumor": "PT", "Lymph Node": "LNM"})
+    shown["cancer"] = shown["Her2_statu"].str.lower().map({"positive": "HER2+", "negative": "Luminal"})
+    shown["patient"] = shown["patient_id"].str.replace("patient", "Patient")
+    print(pd.crosstab(shown["patient"], [shown["malignant"], shown["sample"]]))
+  caution: 全患者をまとめて分けているので、増減の小さいがん細胞は Non-malignant に入ることがある。
+- title: ヒートマップを描く
+  description: 悪性かどうか、がんの型、患者、組織の順に細胞を並べ、左に注釈の帯をつける。
+  code: |-
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import to_rgb
+    from matplotlib.patches import Patch
+
+    shown = shown.sort_values(["malignant", "cancer", "patient", "sample", "score"], ascending=[False, True, True, False, True])
+    palettes = {
+        "malignant": {"Non-malignant": "#BDBDBD", "Malignant": "#A6CEE3"},
+        "patient": dict(zip([f"Patient_{i}" for i in range(1, 9)], ["#85C9A9", "#984EA3", "#D1BE5A", "#C75D60", "#A88CC8", "#8CC06D", "#DCCBB5", "#7FB3D5"])),
+        "sample": {"PT": "#E79A94", "LNM": "#7CC4A5"},
+        "cancer": {"HER2+": "#FDDCB0", "Luminal": "#BFA0D0"},
+    }
+    titles = {"malignant": "Malignant", "patient": "Patient", "sample": "Sample type", "cancer": "Cancer type"}
+    figure, axes = plt.subplots(1, 5, figsize=(12, 8), width_ratios=[0.25] * 4 + [11], gridspec_kw={"wspace": 0.03})
+    for ax, (column, colors) in zip(axes, palettes.items()):
+        ax.imshow(np.array([[to_rgb(colors[x])] for x in shown[column]]), aspect="auto", interpolation="nearest")
+        ax.set(xticks=[0], yticks=[])
+        ax.set_xticklabels([titles[column]], rotation=90)
+        ax.tick_params(length=0)
+        ax.spines[:].set_visible(False)
+    ax = axes[4]
+    image = ax.imshow(copy_number[shown["row"]], aspect="auto", cmap="RdBu_r", vmin=-0.4, vmax=0.4, interpolation="antialiased")
+    wide = [i for i in range(len(chromosomes)) if (window_chromosome == i).mean() > 0.007]  # no labels for narrow ones
+    ax.set(yticks=[], xticks=[np.flatnonzero(window_chromosome == i).mean() for i in wide])
+    ax.set_xticklabels([str(i + 1) for i in wide], fontsize=8)
+    ax.tick_params(length=0)
+    for i in range(1, len(chromosomes)):
+        ax.axvline(np.searchsorted(window_chromosome, i), color="black", linewidth=0.3)
+    ax.axhline((shown["malignant"] == "Non-malignant").sum(), color="white", linewidth=3)
+    top, legends = 1.0, []
+    for column, colors in palettes.items():
+        legend = ax.legend(handles=[Patch(color=c, label=n) for n, c in colors.items()], title=titles[column], loc="upper left", bbox_to_anchor=(1.01, top), frameon=False, fontsize=8, title_fontsize=9, alignment="left")
+        legends.append(ax.add_artist(legend))
+        top -= 0.06 + 0.027 * len(colors)
+    ax.legend_ = None
+    figure.colorbar(image, cax=ax.inset_axes([1.03, top - 0.2, 0.02, 0.15]), label="Relative expression")
+    figure.savefig("copy_number.png", dpi=170, bbox_inches="tight", bbox_extra_artists=legends)
+  caution: 細胞の数が画像の縦の画素数より多いので、近い行は混ぜて表示される。幅の狭い 18 番と 21 番の染色体は番号を省いた。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、scikit-learn 1.5.2）、固定した環境はまだ提供していない。
+review:
+  state: pending

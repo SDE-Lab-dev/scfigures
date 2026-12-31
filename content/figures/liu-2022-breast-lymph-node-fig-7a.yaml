@@ -1,0 +1,18 @@
+paper: liu-2022-breast-lymph-node
+label: Fig. 7a
+heading: 染色体に沿ったコピー数の推定
+plotType: heatmap
+description: 上皮細胞を行、遺伝子を染色体上の順に列に並べ、発現から推定したコピー数の増加を赤、減少を青で示したヒートマップ。
+datasets:
+- gse167036
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9649678/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-34581-2/MediaObjects/41467_2022_34581_Fig7_HTML.png
+  panel:
+  - 0
+  - 0
+  - 56
+  - 29.7
+review:
+  state: pending

@@ -39,3 +39,5 @@ CD8 T 細胞の多いクローンについて、血液と腫瘍での割合を�
 Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を横軸、スプライス前の量を縦軸にとった散布図。: Scatter plots of Smim1 and Hba-x, with spliced RNA of each cell on the horizontal axis and unspliced RNA on the vertical axis.
 赤血球の分化の向きを示す矢印: Arrows showing the direction of erythroid differentiation
 全遺伝子を使った場合と、転写の速さが途中で変わる遺伝子を除いた場合の、RNA velocity の矢印。図の下の段には潜在時間がある。: RNA velocity arrows with all genes and after removing genes whose transcription rate changes partway. The lower row of the original shows latent time.
+染色体に沿ったコピー数の推定: Inferred copy number along the chromosomes
+上皮細胞を行、遺伝子を染色体上の順に列に並べ、発現から推定したコピー数の増加を赤、減少を青で示したヒートマップ。: Heatmap with epithelial cells in rows and genes in chromosomal order in columns. Copy number gains inferred from expression are red and losses are blue.

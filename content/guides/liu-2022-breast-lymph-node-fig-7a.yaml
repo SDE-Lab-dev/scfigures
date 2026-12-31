@@ -1,0 +1,34 @@
+figure: liu-2022-breast-lymph-node-fig-7a
+workflow: gse167036-copy-number
+dataset: gse167036
+intro: GEO のカウント行列から上皮細胞を取り出し、遺伝子を染色体の順に並べて、がん細胞に見られる染色体の増減を推定する。
+differences:
+- 原著は inferCNV を使ったと説明している。こちらは方法の記載にある 100 遺伝子の移動平均を、Python で計算した。
+- 基準にした細胞の種類は原著に書かれていない。こちらは免疫細胞、血管内皮細胞、線維芽細胞を使った。
+- がん細胞を分けるしきい値の決め方が違い、Non-malignant の細胞が原著の図より多い。患者 4 などの Non-malignant には、弱い増減が残っている。
+image:
+  src: /made/liu-2022-breast-lymph-node-fig-7a.webp
+  alt: 公開データから描いたヒートマップ。Malignant の細胞では患者ごとに染色体の増減が違い、患者 2 では 1 番の一部が増え、3 番の一部が減っている。Non-malignant の細胞では増減が弱い。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: scipy
+    version: 1.13.1
+  - name: scikit-learn
+    version: 1.5.2
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 基準の細胞を変えても同じ増減が見えるかを確かめると、細胞の種類の違いによる見かけの変化を見分けやすい。
+  origin: ai
+review:
+  state: pending
