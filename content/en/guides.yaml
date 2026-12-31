@@ -105,3 +105,9 @@ GEO にある UMAP の座標と実験条件を使い、条件ごとに細胞が�
 公開されている座標から描いた細胞の密度。対照、短い虚血、長い虚血の 3 つを並べ、密度の高いところを黄色で示している。: Cell density drawn from published coordinates. Control, short ischemia and long ischemia are shown side by side, with high density in yellow.
 密度は条件ごとに細胞の総数で割った値なので、細胞が増えたか減ったかはわからない。どこに偏っているかを見る図として使う。: Density is divided by the total number of cells in each condition, so it does not show whether cells increased or decreased. Use it to see where cells are concentrated.
 なめらかさを強くすると、離れた集団がつながって見える。値を変えて、読み取りたい形が変わらないかを見る。: Strong smoothing makes separate groups look connected. Change the value and check that the pattern you want to show does not change.
+GEO にある細胞ごとの UMAP の座標と細胞種を使い、若い人の 34,590 細胞と高齢者の 40,641 細胞を並べて描く。: Use the UMAP coordinates and cell types of each cell in GEO to draw 34,590 cells from young donors and 40,641 cells from elderly donors side by side.
+座標と細胞種は著者が公開した値をそのまま使う。カウント行列からの統合、クラスタリング、細胞種の分類、UMAP の計算は含まない。: The coordinates and cell types are the values published by the authors. Integration, clustering, cell type classification and UMAP calculation from the count matrices are not included.
+凡例は図の下に置いている。左下の軸の矢印は描いていない。: The legend is placed below the plots. The axis arrows at the lower left are not drawn.
+公開されている座標から描いた UMAP。若い人と高齢者の骨髄の造血細胞を左右に並べ、細胞種で色分けしている。: UMAPs drawn from published coordinates. Bone marrow hematopoietic cells from young and elderly donors are shown side by side, colored by cell type.
+条件を並べて比べるときは、全部の細胞をまとめて UMAP を計算し、条件ごとに分けて描く。別々に計算した UMAP は、位置を比べられない。: To compare conditions side by side, compute one UMAP from all cells and then split the plot by condition. Positions cannot be compared between UMAPs computed separately.
+細胞の総数が条件で違うと、点の密さも変わる。割合の違いを示したいときは、提供者ごとの割合の図を添える。: When the total number of cells differs between conditions, the density of dots also changes. To show differences in proportion, add a plot of proportions for each donor.

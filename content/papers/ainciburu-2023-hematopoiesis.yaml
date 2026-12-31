@@ -1,0 +1,53 @@
+title: Uncovering perturbations in human hematopoiesis associated with healthy aging and myeloid malignancies at single-cell resolution
+doi: 10.7554/elife.79363
+pmcid: PMC9904760
+pmid: '36629404'
+authors:
+- Ainciburu M
+- Ezponda T
+- Berastegui N
+- Alfonso-Pierola A
+- Vilas-Zornoza A
+- San Martin-Uriz P
+- Alignani D
+- Lamo-Espinosa J
+- San-Julian M
+- Jiménez-Solas T
+- Lopez F
+- Muntion S
+- Sanchez-Guijo F
+- Molero A
+- Montoro J
+- Serrano G
+- Diaz-Mazkiaran A
+- Lasaga M
+- Gomez-Cabrero D
+- Diez-Campelo M
+- Valcarcel D
+- Hernaez M
+- Romero JP
+- Prosper F
+journal: eLife
+publishedAt: '2023-01-11'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 加齢と骨髄異形成症候群での造血幹細胞・前駆細胞
+summary: 若い健常者、高齢の健常者、骨髄異形成症候群の患者の骨髄から CD34 陽性細胞を集め、シングルセル RNA-seq で比べた。高齢者では造血幹細胞の割合が高いことを示している。
+topics:
+- 造血
+- 加齢
+- 骨髄異形成症候群
+organisms:
+- Homo sapiens
+tissue: 骨髄
+datasets:
+- gse180298
+code:
+  state: open
+  url: https://github.com/mainciburu/scRNA-Hematopoiesis
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE180298
+review:
+  state: pending

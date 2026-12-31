@@ -58,3 +58,7 @@ Leiden の解像度: Leiden resolution
 腎臓の細胞を分類し、虚血の条件で構成がどう変わるかを見るため。: To classify kidney cells and see how their composition changes with ischemia.
 18 検体を LIGER で統合し、共通の因子を使ってクラスタリングと UMAP の計算を行った。: The 18 samples were integrated with LIGER, and the shared factors were used for clustering and UMAP.
 クラスタリングの解像度: Clustering resolution
+若い人の細胞を分類し、高齢者の細胞と同じ座標で比べるため。: To classify cells from young donors and compare them with cells from elderly donors on the same coordinates.
+若い人の検体を Seurat で統合してクラスタリングし、細胞種を決めた。高齢者の細胞には、その結果を学習した分類器で細胞種をつけた。: Samples from young donors were integrated and clustered with Seurat to define cell types. Cells from elderly donors were labeled with a classifier trained on those results.
+変動の大きい遺伝子: Highly variable genes
+UMAP に使った主成分: Principal components for UMAP

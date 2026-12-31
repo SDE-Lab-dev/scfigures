@@ -1,0 +1,32 @@
+figure: ainciburu-2023-hematopoiesis-fig-1b
+workflow: gse180298-bone-marrow-umap
+dataset: gse180298
+intro: GEO にある細胞ごとの UMAP の座標と細胞種を使い、若い人の 34,590 細胞と高齢者の 40,641 細胞を並べて描く。
+differences:
+- 座標と細胞種は著者が公開した値をそのまま使う。カウント行列からの統合、クラスタリング、細胞種の分類、UMAP の計算は含まない。
+- 色は原著の図に近い色を選んでいる。点の大きさと、細胞の重なり方は少し違う。
+- 凡例は図の下に置いている。左下の軸の矢印は描いていない。
+image:
+  src: /made/ainciburu-2023-hematopoiesis-fig-1b.webp
+  alt: 公開されている座標から描いた UMAP。若い人と高齢者の骨髄の造血細胞を左右に並べ、細胞種で色分けしている。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 条件を並べて比べるときは、全部の細胞をまとめて UMAP を計算し、条件ごとに分けて描く。別々に計算した UMAP は、位置を比べられない。
+  origin: ai
+- text: 細胞の総数が条件で違うと、点の密さも変わる。割合の違いを示したいときは、提供者ごとの割合の図を添える。
+  origin: ai
+review:
+  state: pending

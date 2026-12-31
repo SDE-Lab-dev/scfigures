@@ -1,0 +1,84 @@
+title: 公開されている座標から、若い人と高齢者の造血細胞の UMAP を並べて描く
+summary: GEO にある細胞ごとの UMAP の座標と細胞種を使い、若い人と高齢者の細胞を同じ座標、同じ色で並べて描く。
+language: python
+methods:
+- clustering-visualization
+dataset: gse180298
+tools: []
+inputs:
+- file: GSE180298_young_metadata.txt.gz
+  contents: 若い人の 34,590 細胞の UMAP の座標と細胞種
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180298/suppl/GSE180298_young_metadata.txt.gz
+  size: 約 0.8 MB
+- file: GSE180298_elderly_metadata.txt.gz
+  contents: 高齢者の 40,641 細胞の UMAP の座標と細胞種
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180298/suppl/GSE180298_elderly_metadata.txt.gz
+  size: 約 1 MB
+setup: pip install pandas matplotlib
+run: python gse180298-bone-marrow-umap.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、空のフォルダーから、データの取得も含めて掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの。
+codeLicense: MIT
+steps:
+- title: 細胞ごとの表を取得する
+  description: GEO から、若い人と高齢者の細胞の UMAP の座標と細胞種が入った表を取得する。
+  code: |-
+    import os
+    import urllib.request
+
+    base = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180298/suppl/"
+    folder = "GSE180298"
+    files = {
+        "Young": "GSE180298_young_metadata.txt.gz",
+        "Elderly": "GSE180298_elderly_metadata.txt.gz",
+    }
+    os.makedirs(folder, exist_ok=True)
+    for file in files.values():
+        path = os.path.join(folder, file)
+        if not os.path.exists(path):
+            urllib.request.urlretrieve(base + file, path)
+  caution: 2 つで約 2 MB。カウント行列（約 450 MB）は、この図には使わない。
+- title: 細胞と提供者の数を確かめる
+  description: 若い人と高齢者のそれぞれで、細胞、提供者、細胞種ごとの細胞の数を数える。
+  code: |-
+    import pandas as pd
+
+    tables = {group: pd.read_csv(os.path.join(folder, file), sep="\t") for group, file in files.items()}
+    for group, cells in tables.items():
+        donors = cells.index.str.split("_").str[-1].nunique()
+        print(group, len(cells), "cells,", donors, "donors")
+    print(pd.DataFrame({g: t["CellType"].value_counts() for g, t in tables.items()}).fillna(0).astype(int).to_string())
+  caution: 提供者は、細胞の ID の末尾（young1、elderly1 など）から読み取る。
+- title: 若い人と高齢者の UMAP を並べて描く
+  description: 2 つの図で座標の範囲と細胞種の色をそろえ、下に凡例を置く。
+  code: |-
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    colors = {
+        "HSC": ("HSC", "#a6cee3"), "LMPP": ("LMPP", "#1f78b4"), "GMP": ("GMP", "#15712f"),
+        "GMP_Granulocytes": ("GMP-Granulocytes", "#b2df8a"), "Monocytes": ("Monocytes", "#8e0152"),
+        "pDC": ("pDC", "#e0bd6b"), "CLP": ("CLP", "#cab2d6"), "ProB": ("Pro-B", "#6a3d9a"),
+        "T_NK": ("T / NK", "#000000"), "MEP": ("MEP", "#fb9a99"), "Megakaryocytes": ("Megakaryocytes", "#e6a532"),
+        "Erythroid_early": ("Erythroid early", "#e0301e"), "Erythroid_late": ("Erythroid late", "#9b1c1f"),
+        "Basophils": ("Basophils", "#b15928"), "not assigned": ("Not assigned", "#8c8c8c"),
+    }
+    fig, axes = plt.subplots(1, 2, figsize=(9, 8), sharex=True, sharey=True, layout="constrained")
+    for ax, (group, cells) in zip(axes, tables.items()):
+        order = cells.sample(frac=1, random_state=0)
+        ax.scatter(order["UMAP1"], order["UMAP2"], s=2, c=[colors[c][1] for c in order["CellType"]], linewidths=0)
+        ax.set_title(group, fontsize=16, weight="bold")
+        ax.set_box_aspect(1.5)
+        ax.axis("off")
+    handles = [Line2D([], [], marker="s", linestyle="", markersize=10, color=c, label=n) for n, c in colors.values()]
+    fig.legend(handles=handles, loc="outside lower center", ncols=4, frameon=False, fontsize=11)
+    fig.savefig("umap.png", dpi=150, bbox_inches="tight")
+  caution: 座標の範囲をそろえないと、同じ細胞種が違う位置に見える。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending
