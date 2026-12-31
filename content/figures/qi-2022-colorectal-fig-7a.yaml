@@ -1,0 +1,18 @@
+paper: qi-2022-colorectal
+label: Fig. 7a
+heading: FAP+ 線維芽細胞から SPP1+ マクロファージへのリガンド
+plotType: heatmap
+description: NicheNet で予測した上位のリガンドと受容体の発現、およびその組み合わせを示すヒートマップ。
+datasets:
+- qi-2022-supplementary-data
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8976074/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-29366-6/MediaObjects/41467_2022_29366_Fig7_HTML.png
+  panel:
+  - 0
+  - 0
+  - 65.7
+  - 33.2
+review:
+  state: pending
