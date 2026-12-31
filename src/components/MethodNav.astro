@@ -1,32 +1,29 @@
 ---
-// Table of contents of the methods. The radio buttons belong to the form in Filterable, which shows and hides the figures.
-// All figures are shown when nothing is selected. Choosing the selected method again clears the selection.
+// List of methods beside the figures, each with a small image. The radio buttons belong to the form in Filterable, which shows and hides the figures.
+// "All" has an empty value, so Filterable ignores it.
 interface Props {
   name: string;
   label: string;
-  options: { name: string; count: number }[];
+  all: string;
+  total: number;
+  options: { name: string; count: number; image?: string; source: string }[];
   /** Writes the count with its unit, so it does not look like a page number. */
   unit: (count: number) => string;
 }
-const { name, label, options, unit } = Astro.props;
+const { name, label, all, total, options, unit } = Astro.props;
 ---
 <fieldset class="toc">
   <legend>{label}</legend>
-  {options.map((o, i) => (
-    <label><input type="radio" name={name} value={o.name} form="filters" /><span class="no">{String(i + 1).padStart(2, '0')}</span><span>{o.name}<span class="n">{unit(o.count)}</span></span></label>
+  <label class="all">
+    <input type="radio" name={name} value="" form="filters" checked />
+    <span class="pic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor" /></svg></span>
+    <span class="name">{all}<span class="n">{unit(total)}</span></span>
+  </label>
+  {options.map((o) => (
+    <label>
+      <input type="radio" name={name} value={o.name} form="filters" />
+      <span class="pic">{o.image && <img src={o.image} alt={o.source} title={o.source} width="52" height="40" decoding="async" />}</span>
+      <span class="name">{o.name}<span class="n">{unit(o.count)}</span></span>
+    </label>
   ))}
 </fieldset>
-<script>
-  for (const toc of document.querySelectorAll('.toc')) {
-    const radios = [...toc.querySelectorAll('input')];
-    const params = new URLSearchParams(location.search);
-    let last = radios.find((r) => r.value === params.get(r.name));
-    for (const r of radios) r.addEventListener('click', () => {
-      const again = r === last;
-      last = again ? undefined : r;
-      if (!again) return;
-      r.checked = false;
-      r.dispatchEvent(new Event('input'));
-    });
-  }
-</script>
