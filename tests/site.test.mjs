@@ -103,7 +103,7 @@ test('original figures are CC BY or CC0 and carry source and license', () => {
     const h = html(`figures/${f.id}`);
     assert.ok(h.includes(`src="/figures/panel/${f.id}.webp"`) && h.includes(`https://doi.org/${papers.get(f.paper).doi}`) && h.includes('creativecommons.org/'), f.id);
   }
-  const known = new Set(['/logo-dark.svg', ...figs.map((f) => `/figures/panel/${f.id}.webp`), ...yaml('guides').map((g) => g.image.src)]);
+  const known = new Set([...figs.map((f) => `/figures/panel/${f.id}.webp`), ...yaml('guides').map((g) => g.image.src)]);
   for (const { f, html: h } of pages)
     for (const [tag] of h.matchAll(/<img\s[^>]*>/g)) {
       if (tag.includes('id="lb-img"')) continue;
