@@ -123,3 +123,23 @@ GSEA では、すべての遺伝子を変化の大きさなどで順位づけし
 同じデータで分けた集団を同じデータで比べるので、p 値は実際より小さく出る: The clusters are defined and compared with the same data, so p values are smaller than they should be
 よく似た集団どうしの違いは、ほかの全細胞との比較では見えにくい: Differences between similar clusters are hard to see when each is compared with all other cells
 検出されにくい遺伝子は、実際に発現していても割合が低く出る: Genes that are hard to detect show low percentages even when they are expressed
+品質管理: Quality control
+空の液滴: Empty droplets
+混入 RNA: Ambient RNA
+細胞の入っていない液滴や状態の悪い細胞を見分け、解析から除く。: Identifies droplets without cells and cells in poor condition, and removes them from the analysis.
+液滴を使う測定では、細胞の入っていない液滴からも、液中に漏れた RNA が少しずつ検出される。UMI 数、検出された遺伝子の数、ミトコンドリア遺伝子の割合などを見て、解析に使う細胞を決める。: In droplet-based measurements, small amounts of RNA leaked into the solution are detected even in droplets without cells. UMI counts, the number of detected genes and the percentage of mitochondrial genes are used to decide which cells to analyze.
+どこまでを細胞として扱うかを決めたい: You want to decide which droplets to treat as cells
+検体の状態がよいかを、解析の前に確かめたい: You want to check the condition of a sample before analysis
+空の液滴を調べるには、除く前のすべての液滴を含むカウント行列があること: To examine empty droplets, a count matrix with all droplets before filtering is available
+RNA の少ない種類の細胞は、空の液滴とまちがえて除かれることがある: Cell types with little RNA may be mistaken for empty droplets and removed
+適したしきい値は組織と測定法によって変わる: Suitable thresholds depend on the tissue and the assay
+細胞の入った液滴にも混入 RNA はあり、液滴を選ぶだけでは除けない: Droplets with cells also contain ambient RNA, which is not removed by selecting droplets
+遺伝子発現の可視化: Gene expression visualization
+1 つの遺伝子の発現量を UMAP などに色で重ね、どの細胞で発現しているかを見る。: Shows the expression of one gene by color on a UMAP or similar plot, to see which cells express it.
+細胞の配置は変えずに、点の色だけを遺伝子の発現量で塗り分ける。クラスターの境界と発現の範囲を見比べて、細胞の種類を決める手がかりや、結果の確認に使う。: The positions of cells stay the same and only the colors change with expression of the gene. Comparing the range of expression with cluster boundaries helps decide cell types and check results.
+ある遺伝子が、どの細胞で発現しているかを見たい: You want to see which cells express a gene
+クラスターにつけた名前が正しいかを、マーカー遺伝子で確かめたい: You want to check cluster names with marker genes
+UMAP や t-SNE の座標が計算されていること: UMAP or t-SNE coordinates have been calculated
+点が重なるので、描く順番で印象が変わる: Points overlap, so the impression depends on the drawing order
+混入 RNA によって、本来は発現しない細胞にも弱い色がつくことがある: Ambient RNA can add faint color to cells that do not express the gene
+量の比較には、ドットプロットのように数値をまとめた図のほうが向いている: Plots that summarize values, such as dot plots, are better for comparing amounts

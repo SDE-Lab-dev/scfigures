@@ -1,0 +1,18 @@
+paper: janssen-2023-background-noise
+method: quality-control
+tools:
+- dropletutils
+purpose: 細胞の入った液滴と、空の液滴を分けるため。
+procedure: 液滴を UMI 数の順に並べ、曲線の変曲点と Cell Ranger の判定を使って細胞を決めた。
+parameters:
+- name: Cell Ranger
+  value: 3.0.2
+figures:
+- janssen-2023-background-noise-fig-3a
+evidence:
+- section: Methods > Processing and annotation of scRNA-seq and snRNA-seq data
+  quote: The function barcodeRanks was used to identify the inflection point on the total UMI curve
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

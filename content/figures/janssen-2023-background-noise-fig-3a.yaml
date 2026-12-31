@@ -1,0 +1,18 @@
+paper: janssen-2023-background-noise
+label: Fig. 3a
+heading: 細胞の入った液滴と空の液滴
+plotType: barcoderank
+description: 液滴を UMI 数の多い順に並べた曲線。UMI 数の多い左側が細胞の入った液滴、平らな部分が空の液滴にあたる。
+datasets:
+- gse218853
+license: CC BY 4.0
+url: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-02978-x/figures/3
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13059-023-02978-x/MediaObjects/13059_2023_2978_Fig3_HTML.png
+  panel:
+  - 0
+  - 0
+  - 36
+  - 43.5
+review:
+  state: pending

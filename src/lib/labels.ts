@@ -14,6 +14,7 @@ export const PLOT = {
   network: { en: 'Network', ja: 'ネットワーク' },
   dendrogram: { en: 'Dendrogram', ja: '樹形図' },
   enrichment: { en: 'Enrichment plot', ja: 'エンリッチメントプロット' },
+  barcoderank: { en: 'Barcode rank plot', ja: 'バーコードランクプロット' },
   barplot: { en: 'Bar plot', ja: '棒グラフ' },
   alluvial: { en: 'Alluvial plot', ja: '帯でつないだ積み上げ棒グラフ' },
 } as const;

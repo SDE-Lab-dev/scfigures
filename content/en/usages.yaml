@@ -88,3 +88,7 @@ Seurat で 8 個のライブラリーを統合して細胞を分類し、条件�
 Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallmark の遺伝子セットを使って fgsea で解析した。: Genes were ranked by variance from the vst method in Seurat and analyzed with fgsea using the hallmark gene set of MSigDB.
 骨髄系細胞を細かく分けた 11 の集団に、名前をつける根拠を示すため。: To show the basis for naming the 11 clusters of myeloid cells.
 集団ごとに特徴的に発現する遺伝子を選び、発現量と、発現している細胞の割合をドットプロットで示した。: Genes characteristic of each cluster were selected, and expression and the percentage of expressing cells were shown in a dot plot.
+細胞の入った液滴と、空の液滴を分けるため。: To separate droplets with cells from empty droplets.
+液滴を UMI 数の順に並べ、曲線の変曲点と Cell Ranger の判定を使って細胞を決めた。: Droplets were ordered by UMI count, and cells were defined with the inflection point of the curve and the calls of Cell Ranger.
+マーカー遺伝子が、本来は発現しない細胞でも検出されるかを見るため。: To see whether a marker gene is also detected in cells that do not normally express it.
+1 つの系統の細胞だけで UMAP を計算し、Slc34a1 の UMI 数の対数を色で示した。: A UMAP was calculated with cells of one strain, and the log of Slc34a1 UMI counts was shown by color.

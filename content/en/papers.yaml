@@ -76,3 +76,7 @@ T 細胞受容体: T cell receptor
 赤血球の分化: Erythroid differentiation
 マウスの原腸形成: Mouse gastrulation
 マウス胚: Mouse embryo
+混入 RNA がシングルセル解析に与える影響: Effect of background RNA on single-cell analysis
+遺伝的に区別できるマウスの腎臓を混ぜて測り、別の細胞から混入した RNA の量を細胞ごとに求めた。混入の多くは液中に漏れ出た RNA によるもので、マーカー遺伝子の見え方に影響すると報告している。: Kidneys of genetically distinguishable mice were mixed and measured to determine the amount of RNA from other cells in each cell. The paper reports that most of it comes from RNA leaked into the solution and that it affects how marker genes appear.
+混入 RNA: Ambient RNA
+手法の比較: Method comparison

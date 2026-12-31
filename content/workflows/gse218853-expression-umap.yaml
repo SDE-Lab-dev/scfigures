@@ -1,0 +1,86 @@
+title: 遺伝子の発現量を UMAP に重ねて描く
+summary: マウスの腎臓の細胞で UMAP を計算し、近位尿細管のマーカー遺伝子の発現量を色で示す。
+language: r
+methods:
+- gene-expression-visualization
+dataset: gse218853
+tools:
+- seurat
+- dropletutils
+inputs:
+- file: GSM6757772_rep2_filtered_feature_bc_matrix.h5
+  contents: Cell Ranger が細胞と判定した液滴のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6757nnn/GSM6757772/suppl/GSM6757772_rep2_filtered_feature_bc_matrix.h5
+  size: 約 63 MB
+- file: cell_metadata.RDS
+  contents: 著者が公開している、細胞の種類とマウスの系統
+  url: https://github.com/Hellmann-Lab/scRNA-seq_Contamination/blob/HEAD/Analysis/files/cell_metadata.RDS
+  size: 約 3.9 MB
+setup: Rscript -e 'install.packages(c("Seurat", "BiocManager", "ggplot2")); BiocManager::install("DropletUtils")'
+run: Rscript gse218853-expression-umap.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: カウント行列と細胞の注釈を取得する
+  description: カウント行列を GEO から、細胞の種類とマウスの系統を著者の GitHub から取得する。
+  code: |-
+    options(timeout = 3600)
+    matrix_file <- "GSM6757772_rep2_filtered_feature_bc_matrix.h5"
+    if (!file.exists(matrix_file)) {
+      download.file(paste0("https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6757nnn/GSM6757772/suppl/", matrix_file), matrix_file, mode = "wb")
+    }
+    if (!file.exists("cell_metadata.RDS")) {
+      download.file("https://raw.githubusercontent.com/Hellmann-Lab/scRNA-seq_Contamination/HEAD/Analysis/files/cell_metadata.RDS", "cell_metadata.RDS", mode = "wb")
+    }
+  caution: 注釈は RDS 形式なので、R でそのまま読める。
+- title: 使う細胞と遺伝子を選ぶ
+  description: CAST 系統の細胞だけを取り出し、ミトコンドリアの遺伝子を除く。
+  code: |-
+    library(DropletUtils)
+    library(Seurat)
+
+    counts_all <- read10xCounts(matrix_file, type = "HDF5", col.names = TRUE)
+    rownames(counts_all) <- make.unique(rowData(counts_all)$Symbol)
+    annotation <- readRDS("cell_metadata.RDS")
+    keep <- annotation$replicate == "rep2" & annotation$Strain == "CAST" & !is.na(annotation$celltype)
+    annotation <- annotation[keep & annotation$cell %in% colnames(counts_all), ]
+    genes <- !grepl("^mt-", rownames(counts_all))
+    matrix <- as(counts(counts_all)[genes, annotation$cell], "CsparseMatrix")
+    cat(ncol(matrix), "cells\n")
+    print(table(annotation$celltype))
+  caution: 系統を混ぜたまま計算すると、系統の違いが細胞の配置に影響する。
+- title: UMAP を計算する
+  description: 正規化のあと、変動の大きい 5,000 遺伝子で主成分を求め、30 個の主成分から UMAP を計算する。
+  code: |-
+    cells <- CreateSeuratObject(matrix)
+    cells <- NormalizeData(cells, verbose = FALSE)
+    cells <- FindVariableFeatures(cells, nfeatures = 5000, verbose = FALSE)
+    cells <- ScaleData(cells, verbose = FALSE)
+    cells <- RunPCA(cells, verbose = FALSE)
+    cells <- RunUMAP(cells, dims = 1:30, verbose = FALSE)
+  caution: 配置の向きや形は、Seurat と uwot の版によって変わる。
+- title: 発現量を色で重ねる
+  description: Slc34a1 の UMI 数に 1 を足して 2 を底とする対数をとり、点の色で示す。
+  code: |-
+    library(ggplot2)
+
+    position <- Embeddings(cells, "umap")
+    table <- data.frame(x = position[, 1], y = position[, 2], expression = log2(matrix["Slc34a1", ] + 1), proximal = annotation$celltype == "PT")
+    cat("detected in", round(100 * mean(table$expression[table$proximal] > 0)), "% of PT cells and", round(100 * mean(table$expression[!table$proximal] > 0)), "% of other cells\n")
+    center <- c(median(table$x[table$proximal]), quantile(table$y[table$proximal], 0.95) + 2)
+    plot <- ggplot(table, aes(x, y, color = expression)) +
+      geom_point(size = 0.6) +
+      scale_color_continuous(low = "lightgrey", high = "red") +
+      annotate("text", x = center[1], y = center[2], label = "PT cells") +
+      labs(title = "Slc34a1 expression (rep 2)", x = "UMAP 1", y = "UMAP 2", color = "log2(count+1)") +
+      theme_bw() +
+      theme(axis.text = element_blank(), axis.ticks = element_blank())
+    ggsave("umap_expression.png", plot, width = 5.6, height = 4.6, dpi = 250)
+  caution: 近位尿細管以外の細胞にも弱い色がつく。原著は、その多くを混入 RNA によるものと推定している。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、DropletUtils 1.26.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending

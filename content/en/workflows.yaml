@@ -417,3 +417,38 @@ GEO から、カウント行列、遺伝子名、細胞の注釈を取得する�
 細胞の種類と集団の名前: Cell types and cluster names
 マーカー遺伝子を探し、ドットプロットに描く: Finding marker genes and drawing a dot plot
 乳がんの骨髄系細胞で、集団ごとに特徴的な遺伝子を探し、発現量と割合を比べる。: Find genes characteristic of each cluster of myeloid cells in breast cancer, and compare expression and percentages.
+空の液滴を含む、すべての液滴のカウント行列: Count matrix of all droplets, including empty ones
+約 226 MB: About 226 MB
+Cell Ranger が細胞と判定した液滴のカウント行列: Count matrix of droplets called as cells by Cell Ranger
+約 63 MB: About 63 MB
+著者が公開している、細胞の種類とマウスの系統: Cell types and mouse strains published by the authors
+約 3.9 MB: About 3.9 MB
+液滴を UMI 数の順に並べ、細胞と空の液滴を分ける: Ordering droplets by UMI count to separate cells from empty droplets
+空の液滴を含むカウント行列から曲線を描き、細胞として扱う範囲を決める。: Draw the curve from a count matrix that includes empty droplets, and decide the range to treat as cells.
+カウント行列を取得する: Download the count matrices
+GEO から、すべての液滴の行列と、Cell Ranger が細胞と判定した液滴の行列を取得する。: Download the matrix of all droplets and the matrix of droplets called as cells by Cell Ranger from GEO.
+合わせて約 290 MB ある。: They total about 290 MB.
+カウント行列を読み込む: Read the count matrices
+すべての液滴の行列を読み込み、細胞と判定された液滴のバーコードを取り出す。: Read the matrix of all droplets and extract the barcodes of droplets called as cells.
+すべての液滴の行列には、UMI が 1 つもないバーコードも含まれる。: The matrix of all droplets also includes barcodes without any UMIs.
+変曲点を求め、細胞を決める: Find the inflection point and define cells
+UMI 数の曲線の変曲点を求め、それより多く、Cell Ranger でも細胞と判定された液滴を細胞とする。: Find the inflection point of the UMI curve, and define cells as droplets above it that are also called as cells by Cell Ranger.
+lower は、変曲点を探す UMI 数の下限。著者のコードと同じ 700 にしている。検体に合わせて変える。: lower is the lowest UMI count used when looking for the inflection point. It is set to 700 as in the code of the authors. Change it to suit your sample.
+液滴の順位を横軸、UMI 数を縦軸に描き、細胞と空の液滴の範囲に色をつける。: Plot droplet rank on the horizontal axis and UMI counts on the vertical axis, and color the ranges of cells and empty droplets.
+空の液滴の範囲（40,000〜75,000 番目）は、著者が曲線を見て決めたもの。: The range of empty droplets (ranks 40,000 to 75,000) was chosen by the authors from the curve.
+実行した版は記録したが（R 4.4.3、DropletUtils 1.26.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, DropletUtils 1.26.0, ggplot2 3.5.1), but a pinned environment is not yet provided.
+遺伝子の発現量を UMAP に重ねて描く: Showing gene expression on a UMAP
+マウスの腎臓の細胞で UMAP を計算し、近位尿細管のマーカー遺伝子の発現量を色で示す。: Calculate a UMAP of mouse kidney cells and show expression of a proximal tubule marker gene by color.
+カウント行列と細胞の注釈を取得する: Download the count matrix and cell annotations
+カウント行列を GEO から、細胞の種類とマウスの系統を著者の GitHub から取得する。: Download the count matrix from GEO, and cell types and mouse strains from the GitHub repository of the authors.
+注釈は RDS 形式なので、R でそのまま読める。: The annotations are in RDS format and can be read directly in R.
+使う細胞と遺伝子を選ぶ: Select cells and genes
+CAST 系統の細胞だけを取り出し、ミトコンドリアの遺伝子を除く。: Take only cells of the CAST strain and remove mitochondrial genes.
+系統を混ぜたまま計算すると、系統の違いが細胞の配置に影響する。: If strains are kept together, differences between them affect the positions of cells.
+UMAP を計算する: Calculate the UMAP
+正規化のあと、変動の大きい 5,000 遺伝子で主成分を求め、30 個の主成分から UMAP を計算する。: After normalization, calculate principal components with 5,000 highly variable genes, and calculate a UMAP from 30 components.
+配置の向きや形は、Seurat と uwot の版によって変わる。: Orientation and shape depend on the versions of Seurat and uwot.
+発現量を色で重ねる: Show expression by color
+Slc34a1 の UMI 数に 1 を足して 2 を底とする対数をとり、点の色で示す。: Add 1 to the UMI counts of Slc34a1, take the base-2 log, and show it by the color of points.
+近位尿細管以外の細胞にも弱い色がつく。原著は、その多くを混入 RNA によるものと推定している。: Cells outside the proximal tubule also have faint color. The paper estimates that most of this comes from background RNA.
+実行した版は記録したが（R 4.4.3、Seurat 4.3.0、DropletUtils 1.26.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0, DropletUtils 1.26.0, ggplot2 3.5.1), but a pinned environment is not yet provided.

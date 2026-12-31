@@ -1,0 +1,39 @@
+title: The effect of background noise and its removal on the analysis of single-cell expression data
+doi: 10.1186/s13059-023-02978-x
+pmcid: PMC10278251
+pmid: '37337297'
+authors:
+- Janssen P
+- Kliesmete Z
+- Vieth B
+- Adiconis X
+- Simmons S
+- Marshall J
+- McCabe C
+- Heyn H
+- Levin JZ
+- Enard W
+- Hellmann I
+journal: Genome biology
+publishedAt: '2023-06-19'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 混入 RNA がシングルセル解析に与える影響
+summary: 遺伝的に区別できるマウスの腎臓を混ぜて測り、別の細胞から混入した RNA の量を細胞ごとに求めた。混入の多くは液中に漏れ出た RNA によるもので、マーカー遺伝子の見え方に影響すると報告している。
+topics:
+- 混入 RNA
+- 手法の比較
+organisms:
+- Mus musculus
+tissue: 腎臓
+datasets:
+- gse218853
+code:
+  state: open
+  url: https://github.com/Hellmann-Lab/scRNA-seq_Contamination
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218853
+review:
+  state: pending

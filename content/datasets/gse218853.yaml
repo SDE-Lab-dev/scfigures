@@ -1,0 +1,14 @@
+accession: GSE218853
+repository: GEO
+title: The effect of background noise and its removal on the analysis of single-cell expression data
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218853
+dataType: scRNA-seq + snRNA-seq
+organisms:
+- Mus musculus
+tissue: 腎臓
+design: 3 系統のマウスの腎臓を混ぜた、細胞 3 検体と細胞核 2 検体。空の液滴を含むカウント行列もある。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending
