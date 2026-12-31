@@ -758,3 +758,23 @@ COMMOT を使い、乳がんの切片でミッドカインの信号の向きと�
 約 40 MB: About 40 MB
 ? 実行した版は記録したが（Python 3.11.8、commot 0.0.3、scanpy 1.10.4、anndata 0.10.9、numpy 1.26.4、scipy 1.17.1、pandas 3.0.6、pot 0.9.7.post1、matplotlib 3.11.2）、固定した環境はまだ提供していない。
 : The versions used are recorded (Python 3.11.8, commot 0.0.3, scanpy 1.10.4, anndata 0.10.9, numpy 1.26.4, scipy 1.17.1, pandas 3.0.6, pot 0.9.7.post1, matplotlib 3.11.2), but a pinned environment is not yet provided.
+データと遺伝子の位置を取得する: Download the data and gene positions
+GEO から CD34 陽性細胞の発現とピークのファイルを、UCSC から遺伝子の位置の表を取得する。: Download the expression and peak files for CD34+ cells from GEO, and a table of gene positions from UCSC.
+ピークと遺伝子の位置は、同じゲノムの版（hg38）でそろえる。: Peaks and gene positions must use the same genome version (hg38).
+メタセルごとに集計し、順位にする: Sum by metacell and convert to ranks
+ファイルに入っているメタセルの番号でカウントを足し合わせ、発現とピークを順位に変える。: Add up counts using the metacell labels in the file, and convert expression and peaks to ranks.
+先に順位を標準化しておくと、順位相関を行列の掛け算だけで計算できる。: Standardizing the ranks first allows Spearman correlations to be calculated by matrix multiplication alone.
+遺伝子と結びつくピークを決める: Link peaks to genes
+遺伝子の前後 100 kb のピークと発現の相関を、GC 含量と読まれた数が似た 100 個のピークと比べる。結びつくピークが 10 個以上ある遺伝子を残す。: Compare the correlation of each peak within 100 kb of a gene with 100 peaks of similar GC content and depth. Keep genes with 10 or more linked peaks.
+比較するピークは無作為に選ぶ。乱数の種を変えると、残る遺伝子の数が少し変わる。: Comparison peaks are chosen at random. The number of genes kept changes slightly with the random seed.
+開いているピークの割合を求める: Calculate the fraction of open peaks
+近い 3 つのメタセルを合わせて読まれた数をそろえ、ポアソン分布で開いているピークを決める。遺伝子ごとに、結びつくピークのうち開いている割合を計算する。: Pool the three nearest metacells, scale them to the same depth, and use a Poisson distribution to call open peaks. For each gene, calculate the fraction of linked peaks that are open.
+読まれた数をそろえないと、数の多いメタセルほど開いたピークが多く見える。: Without scaling to the same depth, metacells with more reads appear to have more open peaks.
+メタセルごとに分布を描く: Draw the distribution for each metacell
+造血幹細胞（HSC）から赤血球系（Ery）までのメタセルについて、割合の分布を 1 本ずつ線で描く。: For metacells from hematopoietic stem cells (HSC) to erythroid cells (Ery), draw the distribution of the fraction as one line each.
+線はなめらかにした推定なので、割合ではありえない 0 未満や 1 より大きい場所にも伸びる。: The lines are smoothed estimates, so they extend below 0 and above 1, which are not possible for a fraction.
+分化の間に変わる遺伝子の開き具合を分布で描く: Drawing how gene accessibility changes during differentiation
+骨髄の CD34 陽性細胞で、遺伝子と結びつくピークの開いている割合を求め、赤血球への分化の順に比べる。: In CD34+ bone marrow cells, calculate the fraction of open peaks linked to each gene and compare it along erythroid differentiation.
+遺伝子の位置（hg38）: Gene positions (hg38)
+? 実行した版は記録したが（Python 3.11.8、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+: The versions used are recorded (Python 3.11.8, anndata 0.10.9, pandas 3.0.6, numpy 1.26.4, scipy 1.13.1, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.

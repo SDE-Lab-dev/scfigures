@@ -16,6 +16,7 @@ export const PLOT = {
   enrichment: { en: 'Enrichment plot', ja: 'エンリッチメントプロット' },
   barcoderank: { en: 'Barcode rank plot', ja: 'バーコードランクプロット' },
   volcano: { en: 'Volcano plot', ja: '火山図' },
+  density: { en: 'Density curve', ja: '密度曲線' },
   scatter: { en: 'Scatter plot', ja: '散布図' },
   spatial: { en: 'Spatial plot', ja: '組織切片の図' },
   barplot: { en: 'Bar plot', ja: '棒グラフ' },
