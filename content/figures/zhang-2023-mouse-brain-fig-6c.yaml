@@ -1,0 +1,18 @@
+paper: zhang-2023-mouse-brain
+label: Fig. 6c
+heading: 偶然より近くにいる細胞の種類の組
+plotType: network
+description: マウスの大脳皮質で、偶然より多く近くに並んでいた細胞の種類どうしを弧で結んだ図。
+datasets:
+- zhuang-abca-1
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41586-023-06808-9/figures/6
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06808-9/MediaObjects/41586_2023_6808_Fig6_HTML.png
+  panel:
+  - 1.8
+  - 26
+  - 51.7
+  - 48
+review:
+  state: pending

@@ -1,0 +1,33 @@
+figure: zhang-2023-mouse-brain-fig-6c
+workflow: cortex-cell-proximity
+dataset: zhuang-abca-1
+intro: Allen Brain Cell Atlas の細胞の座標と分類から、マウスの大脳皮質で偶然より多く近くにいる細胞の種類の組を求め、弧で結んで描く。
+differences:
+- 弧は 63 組で、原著の図は 42 組。原著は、近さで選んだ 69 組のうち、リガンドと受容体の発現も高いものだけを描いている。ここでは発現量を使わず、近さだけで選ぶ。
+- 位置を動かす回数は、計算時間を短くするため 200 回にした。原著は 1,000 回。
+- 原著は 4 匹のマウスのデータを公開している。ここでは 1 匹だけを使うため、数の少ない細胞の組は原著と違うことがある。
+- 10% 以上が大脳皮質にある神経細胞に限る条件は、ここで加えたもの。原著での扱いは確認できていない。
+image:
+  src: /made/zhang-2023-mouse-brain-fig-6c.webp
+  alt: 公開データから描いた弧の図。横に大脳皮質の細胞の種類が並び、右側の血管や免疫などの細胞どうしが、太いオレンジ色の弧で多く結ばれている。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: scipy
+    version: 1.13.1
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 近くにいることは、影響し合っている証拠にはならない。血管をつくる細胞どうしのように、同じ構造に並ぶだけでも近くなる。候補を絞るには、リガンドと受容体の発現も合わせて見る。
+  origin: ai
+review:
+  state: pending
