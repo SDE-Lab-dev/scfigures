@@ -15,6 +15,7 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, jsonLd, noindex = false } = Astro.props;
+const side = Astro.slots.has('side');
 const { lang, t, L, bare, paths } = i18n(Astro.url);
 const full = title ? `${title} | scFigures` : t('scFigures | Single-cell RNA-seq analyses by the methods used in papers', 'scFigures | シングルセルRNA-seq解析を論文の手法から探す');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -78,7 +79,7 @@ const GA_ID = RELEASED ? 'G-5C6644JGXX' : '';
     </script>}
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c')} />}
   </head>
-  <body class:list={{ 'with-side': Astro.slots.has('side') }}>
+  <body>
     <a class="skip" href="#main">{t('Skip to content', '本文へ移動')}</a>
     <header class="site-head">
       <div class="wrap">
@@ -92,13 +93,12 @@ const GA_ID = RELEASED ? 'G-5C6644JGXX' : '';
         </p>
       </div>
     </header>
-    {Astro.slots.has('side') && (
-      <aside class="sidebar">
-        <a class="logo" href={L('/')}><img src="/logo-dark.svg" alt="scFigures" width="178" height="40" /></a>
-        <slot name="side" />
-      </aside>
-    )}
-    <main id="main" class="wrap"><slot /></main>
+    {side ? (
+      <div class="wrap book">
+        <aside><slot name="side" /></aside>
+        <main id="main"><slot /></main>
+      </div>
+    ) : <main id="main" class="wrap"><slot /></main>}
     <footer class="site-foot small">
       <div class="wrap">
         <div class="foot-cols">

@@ -15,14 +15,14 @@ const rows = g.figures
     method: g.usages.filter((u) => u.data.figures.some((x) => x.id === f.id)).map((u) => g.method(u.data.method.id).data.heading),
   } }));
 const methods = g.methods
-  .map((m) => ({ name: m.data.heading, count: rows.filter((r) => r.facets.method.includes(m.data.heading)).length }))
-  .filter((m) => m.count > 0);
+  .map((m) => m.data.heading)
+  .filter((m) => rows.some((r) => r.facets.method.includes(m)));
 ---
 <Base
   description={t('A free knowledge base for finding figures in single-cell RNA-seq papers by analysis method, with the public data, code and steps for making a similar figure.', 'シングルセル RNA-seq の論文の Figure を解析手法から探し、似た図を作るための公開データ、コード、手順までたどれる無料のナレッジベース。')}
   jsonLd={{ '@type': 'WebSite', name: 'scFigures', url: Astro.site?.href, inLanguage: lang }}
 >
-  <MethodNav slot="side" name="method" label={t('Methods', '解析手法')} total={rows.length} options={methods} />
+  <MethodNav slot="side" name="method" label={t('Methods', '解析手法')} options={methods} />
   <header class="page-head" style="border:0;padding-block:1.75rem 1rem;gap:.35rem"><h1 style="font-size:1.6rem">{t('Find single-cell RNA-seq analyses by the methods used in papers', 'シングルセルRNA-seq解析を論文の手法から探す')}</h1><p class="muted">{t('Select a figure to get the public data, code and steps for making a similar one.', '図を選ぶと、似た図を作るための公開データ、コード、手順を見られます。')}</p></header>
   <Filterable unit={t('figures', '件')} filters={[]}>
     <ul class="figgrid">

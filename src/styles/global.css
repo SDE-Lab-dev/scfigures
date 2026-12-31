@@ -81,44 +81,28 @@ a.tag:hover { background: #d3dffd; }
 .filters .q { flex: 1 1 15rem; }
 .filters .q input { width: 100%; }
 .filters button { font: inherit; font-size: 0.9rem; color: var(--blue); background: none; border: 0; padding: 0.55rem 0.2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
-/* Dark sidebar with the list of methods. On narrow screens it becomes a strip below the header */
-.sidebar { --night: #0b1836; --mist: #93a5cc; background: radial-gradient(28rem 20rem at 20% 110%, #17409e 0, transparent 70%), var(--night); color: var(--mist); }
-.toc fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-.toc legend { padding: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; }
-.toc label { position: relative; display: flex; align-items: baseline; gap: 0.8rem; cursor: pointer; line-height: 1.45; transition: color 0.15s, background 0.15s; }
+/* Table of contents of the methods, on the left like in a book. On narrow screens it is a row above the figures */
+.book { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2.5rem; }
+.book > aside { border-right: 1px solid var(--line); }
+.book + .site-foot { margin-top: 0; }
+.book > main { padding-bottom: 5rem; }
+.book .figgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.toc { position: sticky; top: 3.75rem; max-height: calc(100dvh - 3.75rem); overflow-y: auto; margin: 0; padding: 2rem 1rem 2rem 0; border: 0; min-width: 0; }
+.toc legend { float: left; width: 100%; padding: 0 0 0.7rem; font-weight: 600; }
+.toc label { clear: both; display: flex; align-items: baseline; gap: 0.75rem; padding: 0.5rem 0; font-size: 0.92rem; line-height: 1.5; color: var(--ink-2); cursor: pointer; }
 .toc input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.toc .no { font-weight: 600; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
-.toc .name { min-width: 0; overflow-wrap: anywhere; word-break: auto-phrase; }
-.toc .n { margin-left: auto; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.toc label:hover { color: #fff; }
-.toc label:hover .no, .toc label:has(:checked) .no { color: var(--c); }
-.toc label:has(:checked) { color: #fff; font-weight: 600; }
-.toc label:has(:focus-visible) { outline: 3px solid #7d9bff; outline-offset: -3px; }
-.dots g { transition: opacity 0.35s; }
-.toc:not(:has([data-i="0"]:checked)) .dots g { opacity: 0.14; }
-.toc:has(label:hover [data-i]:not([data-i="0"])) .dots g { opacity: 0.14; }
-@media (min-width: 64.01rem) {
-  .with-side { padding-left: 18.5rem; }
-  .with-side .site-head .brand { display: none; }
-  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 11; width: 18.5rem; display: grid; grid-template-rows: auto minmax(0, 1fr); }
-  .sidebar .logo { display: block; margin: 0 1.5rem; padding: 1.35rem 0 1.2rem; border-bottom: 1px solid #ffffff1f; }
-  .sidebar .logo img { display: block; height: 2.25rem; width: auto; }
-  .toc { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ffffff33 transparent; padding-top: 1.5rem; }
-  .toc legend { padding: 0 1.5rem 0.7rem; }
-  .toc label { padding: 0.72rem 1.5rem; font-size: 0.95rem; }
-  .toc label:hover { background: #ffffff0a; }
-  .toc label:has(:checked) { background: linear-gradient(90deg, #ffffff1f, #ffffff05); box-shadow: inset 3px 0 0 var(--c); }
-  .dots { display: block; width: 100%; margin-top: auto; padding: 2rem 0.75rem 1.25rem; flex: none; }
-}
-@media (max-width: 64rem) {
-  .sidebar { padding: 0.8rem 0; }
-  .sidebar .logo, .toc .dots { display: none; }
-  .toc fieldset { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding-inline: max(1rem, (100% - 74rem) / 2); }
+.toc .no { font-weight: 600; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.toc label:hover { color: var(--blue); }
+.toc label:has(:checked) { color: var(--ink); font-weight: 600; }
+.toc label:has(:checked) .no { color: var(--blue); }
+.toc label:has(:focus-visible) { outline: 3px solid #7d9bff; border-radius: 3px; }
+@media (max-width: 60rem) {
+  .book { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .book > aside { border-right: 0; border-bottom: 1px solid var(--line); }
+  .toc { position: static; display: flex; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; padding: 0; }
   .toc legend { position: absolute; left: -99rem; }
-  .toc label { flex: none; gap: 0.5rem; padding: 0.5rem 0.85rem; border-radius: 99px; background: #ffffff12; font-size: 0.88rem; }
-  .toc label:has(:checked) { background: #ffffff2b; box-shadow: inset 0 0 0 1px var(--c); }
+  .toc label { flex: none; gap: 0.4rem; padding: 0.7rem 0; }
 }
-.with-side .figgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 .count { font-size: 0.9rem; color: var(--ink-2); padding: 0.8rem 0 0.2rem; }
 .list { list-style: none; margin: 0; padding: 0; }
 .list > li { border-bottom: 1px solid var(--line-soft); padding: 1.25rem 0; display: grid; gap: 0.45rem; }
@@ -233,4 +217,4 @@ blockquote footer { color: var(--ink-2); font-size: 0.82rem; margin-top: 0.3rem;
   .table.fold td[data-l]::before { content: attr(data-l) '：'; color: var(--ink-2); font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-@media print { .site-head, .filters, .sidebar { display: none; } .with-side { padding-left: 0; } }
+@media print { .site-head, .filters, .toc { display: none; } .book { display: block; } }
