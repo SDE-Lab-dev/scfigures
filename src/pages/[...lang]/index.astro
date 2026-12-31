@@ -3,8 +3,7 @@ import Base from '../../layouts/Base.astro';
 import FigureCard from '../../components/FigureCard.astro';
 import Filterable from '../../components/Filterable.astro';
 import MethodNav from '../../components/MethodNav.astro';
-import { figureImage } from '../../lib/figure-image';
-import { graph, shortCite } from '../../lib/graph';
+import { graph } from '../../lib/graph';
 import { i18n, langPaths } from '../../lib/i18n';
 export function getStaticPaths() {
   return langPaths();
@@ -15,11 +14,8 @@ const rows = g.figures
   .map((f) => ({ f, facets: {
     method: g.usages.filter((u) => u.data.figures.some((x) => x.id === f.id)).map((u) => g.method(u.data.method.id).data.heading),
   } }));
-const methods = (await Promise.all(g.methods.map(async (m) => ({
-    image: (await figureImage(g.figure(m.data.figure.id)))?.panel.src,
-    source: `${shortCite(g.paper(g.figure(m.data.figure.id).data.paper.id))} ${g.figure(m.data.figure.id).data.label}`,
-    name: m.data.heading, count: rows.filter((r) => r.facets.method.includes(m.data.heading)).length,
-  }))))
+const methods = g.methods
+  .map((m) => ({ id: m.id, name: m.data.heading, count: rows.filter((r) => r.facets.method.includes(m.data.heading)).length }))
   .filter((m) => m.count > 0);
 ---
 <Base

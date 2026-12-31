@@ -1,29 +1,23 @@
 ---
-// List of methods beside the figures, each with a small image. The radio buttons belong to the form in Filterable, which shows and hides the figures.
+// List of methods beside the figures. The radio buttons belong to the form in Filterable, which shows and hides the figures.
 // "All" has an empty value, so Filterable ignores it.
+import MethodIcon from './MethodIcon.astro';
 interface Props {
   name: string;
   label: string;
   all: string;
   total: number;
-  options: { name: string; count: number; image?: string; source: string }[];
+  options: { id: string; name: string; count: number }[];
   /** Writes the count with its unit, so it does not look like a page number. */
   unit: (count: number) => string;
 }
 const { name, label, all, total, options, unit } = Astro.props;
 ---
 <fieldset class="toc">
-  <legend>{label}</legend>
-  <label class="all">
-    <input type="radio" name={name} value="" form="filters" checked />
-    <span class="pic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor" /></svg></span>
-    <span class="name">{all}<span class="n">{unit(total)}</span></span>
-  </label>
+  <legend class="sr">{label}</legend>
+  <label><input type="radio" name={name} value="" form="filters" checked /><MethodIcon id="all" /><span>{all}</span><span class="n">{unit(total)}</span></label>
+  <p class="group" aria-hidden="true">{label}</p>
   {options.map((o) => (
-    <label>
-      <input type="radio" name={name} value={o.name} form="filters" />
-      <span class="pic">{o.image && <img src={o.image} alt={o.source} title={o.source} width="52" height="40" decoding="async" />}</span>
-      <span class="name">{o.name}<span class="n">{unit(o.count)}</span></span>
-    </label>
+    <label><input type="radio" name={name} value={o.name} form="filters" /><MethodIcon id={o.id} /><span>{o.name}</span><span class="n">{unit(o.count)}</span></label>
   ))}
 </fieldset>

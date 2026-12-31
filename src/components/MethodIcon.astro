@@ -1,0 +1,16 @@
+---
+// Line icons for the list of methods. A method without its own icon gets the last one.
+const { id } = Astro.props as { id: string };
+const dot = (x: number, y: number, r = 1.6) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const icons: Record<string, string> = {
+  all: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  'clustering-visualization': dot(7, 7) + dot(11, 5.5) + dot(9.5, 10) + dot(17, 13) + dot(14.5, 17) + dot(19, 17.5) + dot(6, 17.5),
+  'batch-integration': '<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>',
+  'cell-cell-communication': '<circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 7h7M7.3 9.2l3.4 6.6M16.7 9.2l-3.4 6.6"/>',
+  'metacell-analysis': '<circle cx="12" cy="12" r="8.5"/>' + dot(9, 10) + dot(14.5, 9) + dot(12.5, 14.5),
+  'trajectory-inference': '<circle cx="5.5" cy="18.5" r="2"/><path d="M7 17c3-3 4-4 5-7M12 10c1-3 3-4.5 6.500-5M12 10c2 1.500 4 2.500 7 2.500"/>',
+  'rna-velocity': '<path d="M4 8c5-4 9 4 15 0M16 5.500l3.500 2.200-2.500 3.300M4 16c5-4 9 4 15 0M16 13.500l3.500 2.200-2.500 3.300"/>',
+  other: '<path d="M4 4v16h16M8 15l3.500-4 3 2.500L19 8"/>',
+};
+---
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[id] ?? icons.other} />
