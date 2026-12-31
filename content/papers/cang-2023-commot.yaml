@@ -1,0 +1,37 @@
+title: Screening cell–cell communication in spatial transcriptomics via collective optimal transport
+doi: 10.1038/s41592-022-01728-4
+pmcid: PMC9911355
+pmid: '36690742'
+authors:
+- Cang Z
+- Zhao Y
+- Almet AA
+- Stabell A
+- Ramos R
+- Plikus MV
+- Atwood SX
+- Nie Q
+journal: Nature Methods
+publishedAt: '2023-01-23'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: 空間データから細胞間の信号の向きを推定する
+summary: リガンドと受容体の組み合わせの競合と、信号が届く距離を考えて、組織の中の細胞間コミュニケーションを推定する COMMOT を開発した。
+topics:
+- 空間トランスクリプトーム
+- 細胞間コミュニケーション
+organisms:
+- Homo sapiens
+- Mus musculus
+tissue: 乳がん、脳など
+datasets:
+- 10x-visium-breast-cancer
+code:
+  state: open
+  url: https://github.com/zcang/COMMOT
+data:
+  state: open
+  url: https://doi.org/10.5281/zenodo.7272562
+review:
+  state: pending

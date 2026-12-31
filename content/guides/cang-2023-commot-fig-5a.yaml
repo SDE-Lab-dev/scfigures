@@ -1,0 +1,41 @@
+figure: cang-2023-commot-fig-5a
+workflow: visium-midkine-direction
+dataset: 10x-visium-breast-cancer
+intro: 10x Genomics が公開している乳がんの Visium データから、ミッドカインの信号の向きと、スポットごとに受け取る量を推定して描く。
+differences:
+- ミッドカインの 7 組だけを計算した。原著は 300 組をまとめて計算している。受け取る信号の量は、著者が公開している計算結果とほぼ同じ値になった（相関係数 1.00）。
+- 右の図の色の範囲と点の形は、原著と違う。
+image:
+  src: /made/cang-2023-commot-fig-5a.webp
+  alt: 公開データから描いた乳がんの切片。左は組織の画像に黒い矢印を重ねた図で、上側と左側では右向き、中央から右側では上向きの矢印が多い。右は受け取る信号の量で、右下に少ない場所がある。
+run:
+  date: '2027-01-01'
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: commot
+    version: 0.0.3
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: numpy
+    version: 1.26.4
+  - name: scipy
+    version: 1.17.1
+  - name: pandas
+    version: 3.0.6
+  - name: pot
+    version: 0.9.7.post1
+  - name: matplotlib
+    version: 3.11.2
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 矢印は RNA の量と距離から推定した候補で、タンパク質が実際に動いた向きを測ったものではない。
+  origin: ai
+- text: 左の図の組織の画像は、10x Genomics のデータ（CC BY 4.0）に入っているもの。
+  origin: ai
+review:
+  state: pending

@@ -79,3 +79,5 @@ scATAC-seq から推定した腎臓の細胞の分化: Kidney cell differentiati
 TAL1、MPO、IRF8 の発現と、一番よく相関するピークの開き具合を、メタセル（上）と 1 細胞（下）で比べた散布図。: Scatter plots of TAL1, MPO and IRF8 expression against the accessibility of the most correlated peak, for metacells (top) and single cells (bottom).
 肝がんの切片にいる細胞の種類: Cell types in a liver cancer section
 CosMx で測った肝内胆管がんの切片で、細胞を 1 つずつ種類の色で示した図。: Section of intrahepatic cholangiocarcinoma measured with CosMx, with each cell colored by its type.
+乳がんの中でミッドカインの信号が向かう先: Direction of midkine signaling in breast cancer
+乳がんの Visium データから推定したミッドカイン（MK）の信号の向き（左）と、スポットごとに受け取る信号の量（右）。: Direction of midkine (MK) signaling inferred from breast cancer Visium data (left), and the amount of signal received by each spot (right).
