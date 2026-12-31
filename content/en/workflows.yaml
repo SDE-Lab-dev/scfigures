@@ -311,3 +311,18 @@ T 細胞のクローンの重なりを計算し、ヒートマップに描く: C
 T 細胞受容体の配列からクローンを決め、患者と組織の間で共通する割合を CD8 と CD4 に分けて示す。: Define clones from T cell receptor sequences and show the share in common between patients and tissues for CD8 and CD4 cells.
 多い T 細胞クローンの割合を、帯でつないで描く: Drawing the proportions of large T cell clones connected by bands
 T 細胞受容体の配列からクローンを決め、CD8 T 細胞の多いクローンが血液と腫瘍で占める割合を比べる。: Define clones from T cell receptor sequences and compare the proportions of the largest CD8 T cell clones in blood and tumor.
+統合と細胞の分類が済んだ Seurat オブジェクトを GEO から取得する。: Download from GEO a Seurat object in which cells are already integrated and classified.
+約 661 MB あるので、download.file の制限時間を延ばしている。: The file is about 661 MB, so the time limit of download.file is extended.
+条件と細胞の種類ごとに細胞を数える: Count cells by condition and cell state
+細胞ごとの注釈の表だけを取り出し、4 つの条件と 8 種類の血球の組み合わせで数える。: Take only the table of cell annotations and count cells in each combination of four conditions and eight blood cell states.
+古い版の Seurat で作られたオブジェクトなので、変換せずに注釈の表を直接読んでいる。注釈の Selection は、図の High Parasitism にあたる。: The object was made with an old version of Seurat, so the annotation table is read directly without converting it. "Selection" in the annotation corresponds to "High Parasitism" in the figure.
+割合にする: Convert to proportions
+条件ごとに、各種類の細胞数をその条件の合計で割る。: For each condition, divide the number of cells of each state by the total for the condition.
+margin = 1 は行（条件）ごとに合計を 1 にする指定。2 にすると、細胞の種類ごとの内訳になってしまう。: margin = 1 makes each row (condition) add up to 1. With 2, the result would be the breakdown within each cell state.
+棒グラフを描く: Draw bar plots
+細胞の種類ごとに枠を分け、4 つの条件を並べる。: Separate panels by cell state and place the four conditions side by side.
+縦軸の範囲は枠ごとに違う。枠の間で棒の高さを比べない。: The range of the vertical axis differs between panels. Do not compare bar heights across panels.
+条件ごとの細胞の割合を計算し、棒グラフに描く: Calculating cell proportions by condition and drawing bar plots
+ショウジョウバエの幼虫の血球で、選抜と感染による割合の違いを比べる。: Compare how proportions of blood cell states in Drosophila larvae differ with selection and infection.
+19,344 細胞の発現量と、条件・細胞の種類の注釈が入った Seurat オブジェクト: Seurat object with expression of 19,344 cells and annotations of condition and cell state
+約 661 MB: About 661 MB

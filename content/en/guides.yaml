@@ -141,3 +141,7 @@ GEO にある T 細胞受容体の配列を使い、CD8 T 細胞の多いクロ�
 クローンの選び方は原著に書かれていない。血液と腫瘍を合わせて割合の大きい 10 件を選ぶと、原著の図と近い形になる。: The paper does not state how clones were selected. Selecting the 10 largest proportions across blood and tumor gives a figure close to the original.
 公開データから描いた帯でつないだ積み上げ棒グラフ。患者 1 と 2 では多いクローンの割合が血液より腫瘍で小さく、患者 3 では腫瘍のほうが大きい。: Stacked bars connected by bands, drawn from public data. The proportion of the largest clones is smaller in tumor than in blood for Patients 1 and 2, and larger in tumor for Patient 3.
 帯は同じクローンをつなぐだけで、血液から腫瘍へ移ったことを示すものではない。: The bands only connect the same clones. They do not show that cells moved from blood to tumor.
+公開されている細胞の注釈を使い、寄生による選抜と感染で、どの血球が増えるか減るかを割合で比べる。: Use the public cell annotations to compare by proportion which blood cells increase or decrease with selection by parasitism and infection.
+細胞の分類は原著の結果をそのまま使った。棒の高さは原著と同じで、枠の並びと凡例の位置だけが違う。: The cell classification of the paper was used as is. Bar heights are the same as in the paper, and only the arrangement of panels and the position of the legend differ.
+公開データから描いた棒グラフ。LAM1 から LAM3 の割合は、選抜も感染もない条件で最も小さく、感染や選抜があると大きい。: Bar plots drawn from public data. The proportions of LAM1 to LAM3 are lowest with neither selection nor infection, and higher with infection or selection.
+この図は反復のライブラリーを条件ごとに合わせて計算している。ばらつきを見るときは、ライブラリーごとに割合を出す。: This figure pools replicate libraries within each condition. To see variation, calculate proportions for each library.

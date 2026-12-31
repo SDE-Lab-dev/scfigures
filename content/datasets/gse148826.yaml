@@ -1,0 +1,14 @@
+accession: GSE148826
+repository: GEO
+title: Single cell sequencing reveals that constitutive activation of cellular immunity underlies the evolution of resistance to infection
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE148826
+dataType: scRNA-seq
+organisms:
+- Drosophila melanogaster
+tissue: 幼虫の血球
+design: 寄生蜂にさらして 26 世代選抜した集団と、選抜していない集団の、感染の有無による 4 条件。ライブラリーは 8 個、合計 19,344 細胞。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

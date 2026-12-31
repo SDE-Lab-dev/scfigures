@@ -1,0 +1,20 @@
+paper: leitao-2020-hemocyte
+method: cell-composition
+tools:
+- seurat
+purpose: 選抜と感染によって、どの種類の血球が増えたり減ったりするかを調べるため。
+procedure: Seurat で 8 個のライブラリーを統合して細胞を分類し、条件ごとに各集団の細胞数を全体の細胞数で割った。
+parameters:
+- name: Seurat
+  value: 3.1.1
+- name: クラスタリングの resolution
+  value: '0.3'
+figures:
+- leitao-2020-hemocyte-fig-3c
+evidence:
+- section: Methods
+  quote: was used to estimate proportions of cells in each cluster
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending
