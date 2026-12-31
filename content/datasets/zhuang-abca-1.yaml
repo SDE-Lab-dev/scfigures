@@ -1,0 +1,14 @@
+accession: Zhuang-ABCA-1
+repository: Allen Brain Cell Atlas
+title: Molecularly defined and spatially resolved cell atlas of the whole mouse brain (Zhuang-ABCA-1)
+url: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html
+dataType: spatial transcriptomics
+organisms:
+- Mus musculus
+tissue: 脳
+design: 成体のメスのマウス 1 匹の脳を前後方向に切った 147 切片の MERFISH。
+access: open
+terms: CC BY 4.0
+retrievedAt: '2026-12-31'
+review:
+  state: pending

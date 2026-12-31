@@ -590,3 +590,24 @@ scATAC-seq から細胞の種類に特異的なピークを探す: Finding cell 
 約 448 MB: About 448 MB
 細胞ごとの検体と分類: Sample and cell type of each cell
 実行した版は記録したが（R 4.4.3、data.table 1.16.4）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, data.table 1.16.4), but a pinned environment is not yet provided.
+細胞の位置と種類の表を取得する: Download the table of cell positions and types
+Allen Brain Cell Atlas から、すべての細胞の座標と分類が入った CSV を取得する。: Download a CSV with coordinates and types of all cells from the Allen Brain Cell Atlas.
+ファイルは約 871 MB ある。遺伝子の発現量や画像は使わない。: The file is about 871 MB. Expression values and images are not used.
+5 切片を選び、血管と免疫の細胞を除く: Select five sections and remove vascular and immune cells
+嗅球から延髄までの 5 切片を取り出す。血管と免疫の細胞は脳全体に散らばるので、原著と同じく除く。: Take five sections from the olfactory bulb to the medulla. Vascular and immune cells are scattered across the brain, so they are removed as in the paper.
+除く細胞の種類は組織によって違う。どこにでもある細胞を残すと、領域の違いが見えにくくなる。: Which cells to remove depends on the tissue. Keeping cells found everywhere makes regional differences harder to see.
+近くの細胞の種類の構成を求める: Calculate the composition of neighboring cell types
+細胞ごとに近い 50 細胞を選び、近いほど重くして、種類ごとに足し合わせる。: For each cell, take the 50 nearest cells, weight closer cells more, and sum the weights by type.
+近傍は必ず切片ごとに探す。まとめて探すと、別の切片の細胞が混ざる。: Always search for neighbors within each section. Searching all sections together mixes cells from different sections.
+構成の似た細胞をまとめる: Group cells with similar compositions
+構成のベクトルを使い、Leiden 法で細胞をクラスターに分ける。これを空間モジュールと呼ぶ。: Cluster cells with the Leiden method using the composition vectors. These clusters are called spatial modules.
+resolution を上げると、同じ領域がさらに細かく分かれる。知りたい構造の大きさに合わせて決める。: A higher resolution splits the same region further. Choose it to match the size of the structures of interest.
+切片の上にモジュールを描く: Draw the modules on the sections
+細胞の座標に、モジュールの色で点を打つ。: Draw a point at the position of each cell in the color of its module.
+縦と横の縮尺を同じにする。違うと、組織の形がゆがむ。: Use the same scale for both axes. Otherwise the tissue shape is distorted.
+近くの細胞の種類から組織の領域を分ける: Dividing tissue into regions from neighboring cell types
+MERFISH で測ったマウスの脳の 5 切片で、近くにある細胞の種類の構成が似た場所をまとめる。: Group places with similar neighboring cell types in five mouse brain sections measured with MERFISH.
+約 285 万細胞の座標と分類: Coordinates and types of about 2.85 million cells
+約 871 MB: About 871 MB
+? 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scikit-learn 1.5.2、scanpy 1.10.4、igraph 1.0.0、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+: The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, scikit-learn 1.5.2, scanpy 1.10.4, igraph 1.0.0, matplotlib 3.9.4), but a pinned environment is not yet provided.

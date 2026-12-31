@@ -106,3 +106,5 @@ Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallma
 同じ条件の近位尿細管の細胞をまとめてメタセルを作り、WGCNA で遺伝子をモジュールに分けた。: Proximal tubule cells of the same condition were combined into metacells, and genes were grouped into modules with WGCNA.
 腎臓の細胞の種類ごとに、特徴的に開いている領域を見つけるため。: To find regions characteristically open in each kidney cell type.
 細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。: Fisher exact tests were run for each peak between all pairs of cell types. Peaks significant in all pairs were defined as specific to the cell type.
+細胞の種類の並び方から、脳の領域を決めるため。: To define brain regions from the arrangement of cell types.
+細胞ごとに、近くの 50 細胞の種類を距離で重みづけして数え、その構成が似た細胞を Leiden 法でまとめた。境界のはっきりしないクラスターは、手作業でまとめた。: For each cell, the types of the 50 nearest cells were counted with distance weights, and cells with similar compositions were grouped with the Leiden method. Clusters without clear boundaries were merged by hand.

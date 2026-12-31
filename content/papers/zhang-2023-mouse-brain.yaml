@@ -1,0 +1,40 @@
+title: Molecularly defined and spatially resolved cell atlas of the whole mouse brain
+doi: 10.1038/s41586-023-06808-9
+pmcid: PMC10719103
+pmid: '38092912'
+authors:
+- Zhang M
+- Pan X
+- Jung W
+- Halpern AR
+- Eichhorn SW
+- Lei Z
+- Cohen L
+- Smith KA
+- Tasic B
+- Yao Z
+- Zeng H
+- Zhuang X
+journal: Nature
+publishedAt: '2023-12-13'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: マウスの脳全体の細胞の位置と種類
+summary: マウスの脳全体の約 1,000 万個の細胞で 1,100 を超える遺伝子を MERFISH で測定し、細胞の種類の位置と、近くにある細胞どうしの関係を調べた。
+topics:
+- 空間トランスクリプトーム
+- 脳
+organisms:
+- Mus musculus
+tissue: 脳
+datasets:
+- zhuang-abca-1
+code:
+  state: open
+  url: https://github.com/ZhuangLab/whole_mouse_brain_MERFISH_atlas_scripts_2023
+data:
+  state: open
+  url: https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html
+review:
+  state: pending
