@@ -1,0 +1,18 @@
+paper: du-2025-spatialbenchvisium
+label: Fig. 3a
+heading: 脾臓の切片に重ねた遺伝子の発現
+plotType: spatial
+description: マウスの脾臓の 2 切片で、場所によって発現が違う遺伝子を示した図。赤いほど発現が多い。
+datasets:
+- gse254652
+license: CC BY 4.0
+url: https://link.springer.com/article/10.1186/s13059-025-03543-4/figures/3
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13059-025-03543-4/MediaObjects/13059_2025_3543_Fig3_HTML.png
+  panel:
+  - 0
+  - 0
+  - 47.3
+  - 18.7
+review:
+  state: pending

@@ -1,0 +1,14 @@
+accession: GSE254652
+repository: GEO
+title: Benchmarking spatial transcriptomics technologies with the multi-sample SpatialBenchVisium dataset
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254652
+dataType: spatial transcriptomics
+organisms:
+- Mus musculus
+tissue: 脾臓
+design: マラリアに感染したマウスの脾臓 13 検体の Visium と、対応する scRNA-seq。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

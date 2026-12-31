@@ -1,0 +1,17 @@
+paper: du-2025-spatialbenchvisium
+method: spatial-transcriptomics
+tools: []
+purpose: 脾臓の中で、場所によって発現が違う遺伝子を見つけるため。
+procedure: 組織に覆われた点だけを残し、質の低い点を外した。変動の大きい遺伝子を scran で、場所によって変わる遺伝子を nnSVG で選んだ。
+parameters:
+- name: nnSVG
+  value: 1.0.4
+figures:
+- du-2025-spatialbenchvisium-fig-3a
+evidence:
+- section: Results
+  quote: Only spots covered by tissue were retained
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

@@ -1,0 +1,124 @@
+title: Visium の切片に遺伝子の発現を重ねる
+summary: マウスの脾臓の 2 切片で、点ごとの遺伝子のカウントを座標の上に描く。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: gse254652
+tools:
+- scanpy
+inputs:
+- file: GSM8047885_FFPE_CytAssist_WT_709_matrix.mtx.gz
+  contents: 切片 709 のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn/GSM8047885/suppl/GSM8047885_FFPE_CytAssist_WT_709_matrix.mtx.gz
+  size: 約 49 MB
+- file: GSM8047885_FFPE_CytAssist_WT_709_features.tsv.gz
+  contents: 切片 709 の遺伝子の一覧
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn/GSM8047885/suppl/GSM8047885_FFPE_CytAssist_WT_709_features.tsv.gz
+  size: 約 0.2 MB
+- file: GSM8047885_FFPE_CytAssist_WT_709_barcodes.tsv.gz
+  contents: 切片 709 の点のバーコード
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn/GSM8047885/suppl/GSM8047885_FFPE_CytAssist_WT_709_barcodes.tsv.gz
+  size: 約 10 KB
+- file: GSM8047885_FFPE_CytAssist_WT_709_tissue_positions.csv.gz
+  contents: 切片 709 の点の座標
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn/GSM8047885/suppl/GSM8047885_FFPE_CytAssist_WT_709_tissue_positions.csv.gz
+  size: 約 60 KB
+- file: GSM8047886_FFPE_CytAssist_WT_713_matrix.mtx.gz
+  contents: 切片 713 のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn/GSM8047886/suppl/GSM8047886_FFPE_CytAssist_WT_713_matrix.mtx.gz
+  size: 約 28 MB
+- file: GSM8047886_FFPE_CytAssist_WT_713_features.tsv.gz
+  contents: 切片 713 の遺伝子の一覧
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn/GSM8047886/suppl/GSM8047886_FFPE_CytAssist_WT_713_features.tsv.gz
+  size: 約 0.2 MB
+- file: GSM8047886_FFPE_CytAssist_WT_713_barcodes.tsv.gz
+  contents: 切片 713 の点のバーコード
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn/GSM8047886/suppl/GSM8047886_FFPE_CytAssist_WT_713_barcodes.tsv.gz
+  size: 約 10 KB
+- file: GSM8047886_FFPE_CytAssist_WT_713_tissue_positions.csv.gz
+  contents: 切片 713 の点の座標
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn/GSM8047886/suppl/GSM8047886_FFPE_CytAssist_WT_713_tissue_positions.csv.gz
+  size: 約 60 KB
+setup: pip install scanpy matplotlib
+run: python gse254652-spatial-expression.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 2 切片のデータを取得する
+  description: GEO から、FFPE の 2 切片のカウント行列と点の座標を取得する。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    base = "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8047nnn"
+    files = [
+        "GSM8047885_FFPE_CytAssist_WT_709_matrix.mtx.gz",
+        "GSM8047885_FFPE_CytAssist_WT_709_features.tsv.gz",
+        "GSM8047885_FFPE_CytAssist_WT_709_barcodes.tsv.gz",
+        "GSM8047885_FFPE_CytAssist_WT_709_tissue_positions.csv.gz",
+        "GSM8047886_FFPE_CytAssist_WT_713_matrix.mtx.gz",
+        "GSM8047886_FFPE_CytAssist_WT_713_features.tsv.gz",
+        "GSM8047886_FFPE_CytAssist_WT_713_barcodes.tsv.gz",
+        "GSM8047886_FFPE_CytAssist_WT_713_tissue_positions.csv.gz",
+    ]
+    for file in files:
+        if not Path(file).exists():
+            urlretrieve(f"{base}/{file.split('_')[0]}/suppl/{file}", file)
+  caution: 全検体をまとめたファイルは約 866 MB ある。ここでは必要な検体だけを取得する。
+- title: 座標と合わせ、質の低い点を外す
+  description: 組織に覆われた点だけを残し、RNA の量か遺伝子の数が極端に少ない点を外す。
+  code: |-
+    import numpy as np
+    import pandas as pd
+    import scanpy as sc
+
+    def is_low(values):
+        logs = np.log1p(values)
+        center = np.median(logs)
+        return logs < center - 3 * 1.4826 * np.median(np.abs(logs - center))
+
+    samples = {"709": "GSM8047885_FFPE_CytAssist_WT_709", "713": "GSM8047886_FFPE_CytAssist_WT_713"}
+    slices = {}
+    for name, prefix in samples.items():
+        spots = sc.read_mtx(f"{prefix}_matrix.mtx.gz").T
+        spots.var_names = pd.read_csv(f"{prefix}_features.tsv.gz", sep="\t", header=None)[1].astype(str)
+        spots.var_names_make_unique()
+        spots.obs_names = pd.read_csv(f"{prefix}_barcodes.tsv.gz", header=None)[0].astype(str)
+        positions = pd.read_csv(f"{prefix}_tissue_positions.csv.gz", index_col=0)
+        spots.obs = spots.obs.join(positions)
+        spots = spots[spots.obs["in_tissue"] == 1].copy()
+        sc.pp.calculate_qc_metrics(spots, percent_top=None, inplace=True)
+        low = is_low(spots.obs["total_counts"]) | is_low(spots.obs["n_genes_by_counts"])
+        slices[name] = spots[~low].copy()
+        print(name, "tissue spots:", len(low), "removed:", int(low.sum()))
+  caution: 空間データでは、RNA の少ない場所が組織の構造を表すこともある。外した点の位置も確かめる。
+- title: 切片の上に発現量を描く
+  description: 点の座標に 3 つの遺伝子のカウントを色で重ね、2 切片で同じ色の範囲を使う。
+  code: |-
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+
+    genes = ["Car2", "Tmcc2", "Gpx1"]
+    colors = LinearSegmentedColormap.from_list("counts", ["#d3d3d3", "#ff2a12"])
+    figure, axes = plt.subplots(len(genes), 2, figsize=(6.4, 8.4), layout="constrained")
+    for row, gene in zip(axes, genes):
+        counts = {name: spots.obs_vector(gene) for name, spots in slices.items()}
+        top = max(values.max() for values in counts.values())
+        print(gene, int(top))
+        for axis, (name, spots) in zip(row, slices.items()):
+            points = axis.scatter(
+                spots.obs["pxl_col_in_fullres"], spots.obs["pxl_row_in_fullres"],
+                c=counts[name], cmap=colors, vmin=0, vmax=top, s=12, linewidths=0,
+            )
+            axis.set(title=f"{gene} ({name})", xticks=[], yticks=[], aspect="equal")
+            axis.invert_yaxis()
+        figure.colorbar(points, ax=row, label="counts", ticks=[0, top], shrink=0.7)
+    figure.savefig("spatial.png", dpi=200)
+  caution: 切片ごとに色の範囲を変えると、切片どうしの量を比べられなくなる。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、pandas 3.0.6、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

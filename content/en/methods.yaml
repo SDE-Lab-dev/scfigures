@@ -165,3 +165,12 @@ UMAP や t-SNE の座標が計算されていること: UMAP or t-SNE coordinate
 組織と生物種が合う参照データやマーカーがあること: Reference data or markers that match the tissue and species
 参照にない細胞型は、最も似た別の細胞型に割り当てられる: Cell types missing from the reference are assigned to the most similar one
 細かい分類ほど、参照データや手法による違いが大きい: The finer the classification, the more results differ between references and methods
+空間トランスクリプトーム解析: Spatial transcriptomics
+空間解析: Spatial analysis
+組織切片のどこで、どの遺伝子が発現しているかを調べる。: Shows where in a tissue section each gene is expressed.
+位置のわかる点を並べたスライドに組織切片を載せ、点ごとに RNA を測る。点の座標に発現量を重ねると、組織の構造と遺伝子の関係を見られる。: A tissue section is placed on a slide with spots of known position, and RNA is measured at each spot. Overlaying expression on spot coordinates shows how genes relate to tissue structure.
+遺伝子が組織のどこで発現しているかを知りたい: Find out where in the tissue a gene is expressed
+組織の領域ごとに細胞の種類の違いを調べたい: Examine differences in cell types between tissue regions
+点ごとのカウント行列と座標があること: A count matrix and coordinates for each spot
+Visium の 1 点は直径 55 µm で、複数の細胞の RNA が混ざる: A Visium spot is 55 µm across and mixes RNA from several cells
+点ごとの RNA の量は、組織の厚みや細胞の密度でも変わる: The amount of RNA per spot also depends on tissue thickness and cell density
