@@ -36,6 +36,38 @@ UMAP の配置は、計算環境によって変わる。: The layout of the UMAP
 公開された発現行列を Seurat と Harmony で処理し、正常粘膜と腫瘍の UMAP を 9 種類の細胞で色分けして描く。: Process the public expression matrix with Seurat and Harmony, and draw UMAPs of normal mucosa and tumor colored by nine cell types.
 UMAP の配置と色は原著と違う。配置は計算環境や乱数によって変わる。: The layout and colors of the UMAP differ from the original. The layout changes with the computing environment and random numbers.
 公開されているのは選別済みの細胞なので、品質の悪い細胞や二重細胞を除く手順は含まない。: The public data contain cells that are already filtered, so removal of low-quality cells and doublets is not included.
-公開データから描いた UMAP。正常粘膜と腫瘍のそれぞれで、上皮細胞、T 細胞・ILC、B 細胞、形質細胞、骨髄系細胞、肥満細胞、間葉系細胞、内皮細胞、グリア細胞の 9 種類が分かれている。: "UMAP drawn from public data. In both normal mucosa and tumor, nine types are separated: epithelial cells, T cells and ILCs, B cells, plasma cells, myeloid cells, mast cells, mesenchymal cells, endothelial cells and glial cells."
+公開データから描いた UMAP。正常粘膜と腫瘍のそれぞれで、上皮細胞、T 細胞・ILC、B 細胞、形質細胞、骨髄系細胞、肥満細胞、間葉系細胞、内皮細胞、グリア細胞の 9 種類が分かれている。: 'UMAP drawn from public data. In both normal mucosa and tumor, nine types are separated: epithelial cells, T cells and ILCs, B cells, plasma cells, myeloid cells, mast cells, mesenchymal cells, endothelial cells and glial cells.'
 UMAP の配置は環境で変わるので、見た目の位置ではなく、細胞種の分かれ方を見る。: The layout of a UMAP changes with the environment, so look at how cell types separate, not at their positions.
 ページの図は、下のコードと同じ条件で計算した結果を、原著と見比べやすい配置に描き直したもの。: The figure on this page is redrawn from results calculated under the same conditions as the code below, arranged for easier comparison with the original.
+データを取得する: Get the data
+原著の補足データの発現行列と細胞の注釈、NicheNet が公開しているリガンドと標的遺伝子の行列を取得する。: Download the expression matrix and cell annotation in the supplementary data of the paper, and the ligand and target gene matrices published by NicheNet.
+データ本体は合わせて約 430 MB ある。本サイトでは配布していないので、配布元から直接取得する。: The data are about 430 MB in total. They are not distributed on this site, so get them directly from the source.
+線維芽細胞と骨髄系細胞を取り出す: Select fibroblasts and myeloid cells
+原著の注釈から、図に出てくる線維芽細胞など 8 種類と骨髄系細胞 7 種類を選び、発現量を正規化する。: From the annotation of the paper, choose the 8 types of fibroblasts and related cells and the 7 types of myeloid cells in the figure, and normalize expression.
+公開された注釈の MARCO+ Macrophage が、図の SPP1+ マクロファージに当たる。SPP1 の発現がもっとも高いことで確かめる。: MARCO+ Macrophage in the public annotation corresponds to SPP1+ macrophages in the figure. This is confirmed by the highest expression of SPP1.
+リガンドを順位付けする: Rank the ligands
+FAP+ 線維芽細胞の 10% を超える細胞で発現するリガンドについて、SPP1+ マクロファージで発現が変わる遺伝子をどれだけ説明できるかを、NicheNet の行列との相関で求める。: For ligands expressed in more than 10% of FAP+ fibroblasts, calculate how well each one explains the genes that change in SPP1+ macrophages, as the correlation with the NicheNet matrix.
+比較の相手は、原著と同じ THBS1+ マクロファージ。相手を変えると順位も変わる。: The reference is THBS1+ macrophages, as in the paper. A different reference changes the ranking.
+図に出す組を選び、発現をそろえる: Choose the pairs to show and scale expression
+上位 100 のリガンドのうち、原著の図にある遺伝子を選ぶ。平均発現は、遺伝子ごとに細胞種の間で標準化する。: From the top 100 ligands, choose the genes in the original figure. Mean expression is standardized across cell types for each gene.
+ほかのデータでは、順位の上位をそのまま使う。コードの最初の注釈に書き方がある。: For other data, use the top of the ranking. The first comment in the code shows how.
+図を描く: Draw the figure
+左にリガンドの発現、中央にリガンドと受容体の組、下に受容体の発現を並べる。: Place ligand expression on the left, ligand and receptor pairs in the middle, and receptor expression at the bottom.
+NicheNet の行列。リガンドが標的遺伝子を動かす見込みの強さ: 'NicheNet matrix: how strongly each ligand is expected to regulate each target gene'
+約 123 MB: About 123 MB
+NicheNet のリガンドと受容体の組の一覧: NicheNet list of ligand and receptor pairs
+約 0.03 MB: About 0.03 MB
+NicheNet の組ごとの重み。図の Score に使う: NicheNet weight of each pair, used as Score in the figure
+約 35 MB: About 35 MB
+FAP+ 線維芽細胞から SPP1+ マクロファージへのリガンドを、ヒートマップに描く: Drawing ligands from FAP+ fibroblasts to SPP1+ macrophages as heatmaps
+原著の補足データの発現行列と NicheNet の公開行列から、リガンドを順位付けし、リガンドと受容体の発現と組み合わせを 3 つのヒートマップに描く。: From the expression matrix in the supplementary data and the public NicheNet matrices, rank ligands and draw the expression and pairs of ligands and receptors as three heatmaps.
+2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: On 2026-12-31 the published code was run as is to the end. The figure on the page was made in that run (previously downloaded data files were used).
+実行した版は記録したが（R 4.4.3、Seurat 4.3.0、ggplot2 3.5.1）、renv.lock などの固定した環境はまだ提供していない。: Versions used were recorded (R 4.4.3, Seurat 4.3.0, ggplot2 3.5.1), but a pinned environment such as renv.lock is not provided yet.
+公開された発現行列と NicheNet の公開行列から、FAP+ 線維芽細胞のリガンドと SPP1+ マクロファージの受容体を選び、発現と組み合わせをヒートマップに描く。: From the public expression matrix and the public NicheNet matrices, choose ligands of FAP+ fibroblasts and receptors of SPP1+ macrophages, and draw their expression and pairs as heatmaps.
+図に出す遺伝子は、原著の図と同じものを指定している。候補からどう選んだかが、論文に書かれていないため。: The genes shown are set to those in the original figure, because the paper does not say how they were chosen from the candidates.
+リガンドの CCL20 と、受容体の CCR6、PLXNA2 は含まない。受容体の 2 つは、発現する細胞が条件の 10% に届かない。: The ligand CCL20 and the receptors CCR6 and PLXNA2 are not included. The two receptors are expressed in fewer than 10% of cells, the cutoff used.
+リガンドの順位は、nichenetr のパッケージを使わず、公開行列との相関を直接計算して求めている。: Ligands are ranked by calculating the correlation with the public matrix directly, without the nichenetr package.
+公開データから描いた 3 つのヒートマップ。左は 8 種類の線維芽細胞などでのリガンド 32 個の発現、中央はリガンドと受容体の組のスコア、下は 7 種類の骨髄系細胞での受容体 33 個の発現。: 'Three heatmaps drawn from public data. Left: expression of 32 ligands in 8 types of fibroblasts and related cells. Middle: scores of ligand and receptor pairs. Bottom: expression of 33 receptors in 7 types of myeloid cells.'
+発現量は細胞種の間で標準化しているので、遺伝子どうしの発現量の大小は読み取れない。: Expression is standardized across cell types, so expression levels cannot be compared between genes.
+スコアは、データベースにもとづく組の確からしさで、このデータで測った結合の強さではない。候補を絞ったあとは、実験や空間データで確かめる。: The score reflects how well a pair is supported by databases, not binding measured in these data. After narrowing down candidates, confirm them with experiments or spatial data.
+なし（乱数を使わない）: None (no random numbers used)

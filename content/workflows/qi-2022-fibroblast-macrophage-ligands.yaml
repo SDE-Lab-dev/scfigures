@@ -1,0 +1,184 @@
+title: FAP+ 線維芽細胞から SPP1+ マクロファージへのリガンドを、ヒートマップに描く
+language: r
+dataset: qi-2022-supplementary-data
+tools:
+- nichenet
+- seurat
+methods:
+- cell-cell-communication
+summary: 原著の補足データの発現行列と NicheNet の公開行列から、リガンドを順位付けし、リガンドと受容体の発現と組み合わせを 3 つのヒートマップに描く。
+inputs:
+- file: 41467_2022_29366_MOESM6_ESM.gz
+  contents: 発現行列（Supplementary Data 3、54,103 細胞、R の RDS 形式）
+  url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29366-6/MediaObjects/41467_2022_29366_MOESM6_ESM.gz
+  size: 約 263 MB
+- file: 41467_2022_29366_MOESM7_ESM.xlsx
+  contents: 細胞ごとの患者、組織、細胞種（Supplementary Data 4）
+  url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29366-6/MediaObjects/41467_2022_29366_MOESM7_ESM.xlsx
+  size: 約 3.4 MB
+- file: ligand_target_matrix.rds
+  contents: NicheNet の行列。リガンドが標的遺伝子を動かす見込みの強さ
+  url: https://zenodo.org/records/3260758/files/ligand_target_matrix.rds
+  size: 約 123 MB
+- file: lr_network.rds
+  contents: NicheNet のリガンドと受容体の組の一覧
+  url: https://zenodo.org/records/3260758/files/lr_network.rds
+  size: 約 0.03 MB
+- file: weighted_networks.rds
+  contents: NicheNet の組ごとの重み。図の Score に使う
+  url: https://zenodo.org/records/3260758/files/weighted_networks.rds
+  size: 約 35 MB
+setup: Rscript -e 'install.packages(c("Seurat", "readxl", "ggplot2", "patchwork"))'
+run: Rscript qi-2022-fibroblast-macrophage-ligands.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: 原著の補足データの発現行列と細胞の注釈、NicheNet が公開しているリガンドと標的遺伝子の行列を取得する。
+  code: |-
+    base <- paste0(
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29366-6/",
+      "MediaObjects/41467_2022_29366_"
+    )
+    zenodo <- "https://zenodo.org/records/3260758/files/"
+    dir.create("Qi2022", showWarnings = FALSE)
+    dir.create("NicheNet", showWarnings = FALSE)
+    options(timeout = 7200)
+    files <- c(
+      "Qi2022/matrix.rds" = paste0(base, "MOESM6_ESM.gz"),
+      "Qi2022/metadata.xlsx" = paste0(base, "MOESM7_ESM.xlsx"),
+      "NicheNet/ligand_target_matrix.rds" = paste0(zenodo, "ligand_target_matrix.rds"),
+      "NicheNet/lr_network.rds" = paste0(zenodo, "lr_network.rds"),
+      "NicheNet/weighted_networks.rds" = paste0(zenodo, "weighted_networks.rds")
+    )
+    for (f in names(files)) if (!file.exists(f)) download.file(files[[f]], f, mode = "wb")
+  caution: データ本体は合わせて約 430 MB ある。本サイトでは配布していないので、配布元から直接取得する。
+- title: 線維芽細胞と骨髄系細胞を取り出す
+  description: 原著の注釈から、図に出てくる線維芽細胞など 8 種類と骨髄系細胞 7 種類を選び、発現量を正規化する。
+  code: |-
+    library(Seurat)
+    library(ggplot2)
+    library(patchwork)
+
+    # Names in the metadata -> names in the figure
+    senders <- c(
+      "CD24+ fibroblasts" = "CD24+ fibroblasts", "CD73+ fibroblasts" = "NT5E+ fibroblasts",
+      "DES+ myofibroblasts" = "DES+ myofibroblasts", "FGFR2+ fibroblasts" = "FGFR2+ fibroblasts",
+      "ICAM1- telocytes" = "ICAM1- telocytes", "ICAM1+ telocytes" = "ICAM1+ telocytes",
+      "MFAP5+ myofibroblasts" = "MFAP5+ myofibroblasts", "FAP+ fibroblasts" = "FAP+ fibroblasts"
+    )
+    receivers <- c(
+      "MARCO+ Macrophage" = "SPP1+ macrophages", "Activated DC" = "Activated DCs", "cDC1" = "cDC1", "cDC2" = "cDC2",
+      "C1QC+ MRC1- Macrophage" = "C1QC+ MRC1- macrophages", "THBS1+ Macrophage" = "THBS1+ macrophages",
+      "VCAN+ Monocyte" = "VCAN+ macrophages"
+    )
+    counts <- readRDS("Qi2022/matrix.rds")
+    meta <- as.data.frame(readxl::read_excel("Qi2022/metadata.xlsx"))
+    type <- c(senders, receivers)[meta$`Cell Types`[match(colnames(counts), meta$Barcode)]]
+    keep <- !is.na(type)
+    obj <- CreateSeuratObject(counts[, keep])
+    Idents(obj) <- factor(unname(type[keep]), levels = c(senders, receivers))
+    rm(counts)
+    obj <- NormalizeData(obj)
+    print(table(Idents(obj)))
+    AverageExpression(obj, features = "SPP1")$RNA[, receivers] # highest in SPP1+ macrophages
+  caution: 公開された注釈の MARCO+ Macrophage が、図の SPP1+ マクロファージに当たる。SPP1 の発現がもっとも高いことで確かめる。
+- title: リガンドを順位付けする
+  description: FAP+ 線維芽細胞の 10% を超える細胞で発現するリガンドについて、SPP1+ マクロファージで発現が変わる遺伝子をどれだけ説明できるかを、NicheNet の行列との相関で求める。
+  code: |-
+    ligand_target <- readRDS("NicheNet/ligand_target_matrix.rds") # genes x ligands
+    lr <- readRDS("NicheNet/lr_network.rds")
+    lr <- unique(as.data.frame(lr[!lr$database %in% c("ppi_prediction", "ppi_prediction_go"), c("from", "to")]))
+
+    expressed <- function(cluster, cutoff = 0.1) {
+      x <- GetAssayData(obj, slot = "counts")[, WhichCells(obj, idents = cluster)]
+      rownames(x)[Matrix::rowMeans(x > 0) > cutoff]
+    }
+    in_sender <- expressed("FAP+ fibroblasts")
+    in_receiver <- expressed("SPP1+ macrophages")
+
+    # Genes that differ between SPP1+ macrophages and the reference, THBS1+ macrophages
+    de <- FindMarkers(obj, ident.1 = "SPP1+ macrophages", ident.2 = "THBS1+ macrophages", min.pct = 0.1, logfc.threshold = 0.25)
+    targets <- intersect(rownames(de)[de$p_val_adj < 0.05], rownames(ligand_target))
+    background <- intersect(in_receiver, rownames(ligand_target))
+    targets <- intersect(targets, background)
+
+    pairs <- lr[lr$from %in% in_sender & lr$to %in% in_receiver & lr$from %in% colnames(ligand_target), ]
+    ligands <- unique(pairs$from)
+
+    # Ligand activity: how well the regulatory potential of a ligand separates target genes from the background
+    activity <- sort(apply(ligand_target[background, ligands], 2, cor, y = as.numeric(background %in% targets)), decreasing = TRUE)
+    c(targets = length(targets), background = length(background), ligands = length(ligands))
+    print(round(head(activity, 40), 3))
+    write.csv(data.frame(ligand = names(activity), activity = activity), "ligand_activity.csv", row.names = FALSE)
+  caution: 比較の相手は、原著と同じ THBS1+ マクロファージ。相手を変えると順位も変わる。
+- title: 図に出す組を選び、発現をそろえる
+  description: 上位 100 のリガンドのうち、原著の図にある遺伝子を選ぶ。平均発現は、遺伝子ごとに細胞種の間で標準化する。
+  code: |-
+    # Genes in the original figure. For other data, use the top of the ranking: show <- names(head(activity, 30))
+    show <- c(
+      "COL1A1", "LIF", "IL11", "LAMA1", "IL1B", "INHBA", "CCL20", "CCL3", "TNFSF4", "RARRES2", "TNFSF9", "TGFB1",
+      "WNT5A", "CCL4", "PVR", "TGFB3", "VEGFB", "BMP7", "VEGFA", "TNFSF14", "CCL2", "EFNA5", "BMP2", "VEGFC",
+      "PGF", "SEMA3A", "BMP4", "FGF2", "IL7", "CXCL12", "IL15", "GAS6", "PROS1"
+    )
+    show_receptors <- c(
+      "ITGB1", "ACVR1", "ACVRL1", "ACVR1B", "IL15RA", "BMPR2", "CCR5", "PLXNA1", "NRP1", "FZD2", "CCR1", "EPHB2",
+      "CMKLR1", "IL2RG", "LTBR", "FLT1", "FGFR1", "PLXNA2", "TNFRSF14", "TGFBR1", "MERTK", "NRP2", "TNFRSF9", "DAG1",
+      "IL1RAP", "TGFBR2", "IL6ST", "IL7R", "IL1R1", "TNFRSF4", "CD226", "IL1R2", "AXL", "CCR6", "CXCR4"
+    )
+    top100 <- names(head(activity, 100))
+    pairs <- pairs[pairs$from %in% intersect(show, top100) & pairs$to %in% show_receptors, ]
+    setdiff(show, pairs$from) # not among our candidates
+    setdiff(show_receptors, pairs$to)
+    weights <- as.data.frame(readRDS("NicheNet/weighted_networks.rds")$lr_sig)
+    pairs <- merge(pairs, weights, by = c("from", "to"))
+
+    z <- function(genes, clusters) {
+      avg <- AverageExpression(obj, features = genes, assays = "RNA")$RNA[genes, clusters, drop = FALSE]
+      t(scale(t(as.matrix(avg))))
+    }
+    ligand_z <- z(unique(pairs$from), unname(senders))
+    receptor_z <- z(unique(pairs$to), unname(receivers))
+    ligand_z <- ligand_z[order(-ligand_z[, "FAP+ fibroblasts"]), ]
+    receptor_z <- receptor_z[order(-receptor_z[, "SPP1+ macrophages"]), ]
+
+    score <- matrix(NA_real_, nrow(ligand_z), nrow(receptor_z), dimnames = list(rownames(ligand_z), rownames(receptor_z)))
+    score[cbind(pairs$from, pairs$to)] <- pairs$weight
+    dim(score)
+  caution: ほかのデータでは、順位の上位をそのまま使う。コードの最初の注釈に書き方がある。
+- title: 図を描く
+  description: 左にリガンドの発現、中央にリガンドと受容体の組、下に受容体の発現を並べる。
+  code: |-
+    long <- function(m) {
+      data.frame(row = factor(rownames(m)[row(m)], rev(rownames(m))), col = factor(colnames(m)[col(m)], colnames(m)), value = as.vector(m))
+    }
+    base_theme <- theme_minimal(base_size = 9) + theme(
+      panel.grid = element_blank(), axis.title = element_text(face = "bold"),
+      axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5), plot.margin = margin(2, 2, 2, 2)
+    )
+    expr_scale <- scale_fill_gradient2("Relative\nexpression", low = "#3b3b98", high = "#cc2222", limits = c(-2.5, 2.5), oob = scales::squish)
+    gene_axis <- element_text(face = "italic", angle = 90, hjust = 0, vjust = 0.5)
+
+    left <- ggplot(long(ligand_z), aes(col, row, fill = value)) + geom_tile(colour = "grey60") + expr_scale +
+      labs(x = NULL, y = "Ligands in fibroblasts") + base_theme + theme(axis.text.y = element_text(face = "italic"))
+    middle <- ggplot(long(score), aes(col, row, fill = value)) + geom_tile(colour = "grey85") +
+      scale_fill_gradient("Score", low = "#f3e3ee", high = "#8e2a78", na.value = "white", limits = c(0, NA)) +
+      scale_x_discrete(position = "top") + labs(x = "Receptors in myeloid cells", y = NULL) +
+      base_theme + theme(axis.text.y = element_blank(), axis.text.x.top = gene_axis)
+    bottom <- ggplot(long(t(receptor_z)), aes(col, row, fill = value)) + geom_tile(colour = "grey60") + expr_scale +
+      scale_y_discrete(position = "right") + labs(x = NULL, y = NULL) + base_theme +
+      theme(axis.text.x = element_text(face = "italic")) + guides(fill = "none")
+
+    p <- left + middle + plot_spacer() + bottom + plot_layout(
+      widths = c(ncol(ligand_z), ncol(score)), heights = c(nrow(score), ncol(receptor_z)), guides = "collect"
+    )
+    ggsave("ligand_receptor.png", p, width = 3.6 + 0.17 * (ncol(ligand_z) + ncol(score)), height = 1.8 + 0.17 * (nrow(score) + ncol(receptor_z)), dpi = 200)
+    write.csv(pairs, "ligand_receptor_pairs.csv", row.names = FALSE)
+    writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、ggplot2 3.5.1）、renv.lock などの固定した環境はまだ提供していない。
+review:
+  state: pending

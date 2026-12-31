@@ -1,0 +1,34 @@
+figure: qi-2022-colorectal-fig-7a
+workflow: qi-2022-fibroblast-macrophage-ligands
+dataset: qi-2022-supplementary-data
+intro: 公開された発現行列と NicheNet の公開行列から、FAP+ 線維芽細胞のリガンドと SPP1+ マクロファージの受容体を選び、発現と組み合わせをヒートマップに描く。
+differences:
+- 図に出す遺伝子は、原著の図と同じものを指定している。候補からどう選んだかが、論文に書かれていないため。
+- リガンドの CCL20 と、受容体の CCR6、PLXNA2 は含まない。受容体の 2 つは、発現する細胞が条件の 10% に届かない。
+- リガンドの順位は、nichenetr のパッケージを使わず、公開行列との相関を直接計算して求めている。
+image:
+  src: /made/qi-2022-colorectal-fig-7a.webp
+  alt: 公開データから描いた 3 つのヒートマップ。左は 8 種類の線維芽細胞などでのリガンド 32 個の発現、中央はリガンドと受容体の組のスコア、下は 7 種類の骨髄系細胞での受容体 33 個の発現。
+run:
+  date: '2026-12-31'
+  seed: なし（乱数を使わない）
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: Seurat
+    version: 4.3.0
+  - name: SeuratObject
+    version: 5.0.2
+  - name: ggplot2
+    version: 3.5.1
+  - name: patchwork
+    version: 1.3.0
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 発現量は細胞種の間で標準化しているので、遺伝子どうしの発現量の大小は読み取れない。
+  origin: ai
+- text: スコアは、データベースにもとづく組の確からしさで、このデータで測った結合の強さではない。候補を絞ったあとは、実験や空間データで確かめる。
+  origin: ai
+review:
+  state: pending

@@ -9,3 +9,5 @@ GSE149689 の PBMC 48,583 細胞の UMAP。CD14+ 単球、T 細胞、NK 細胞�
 6 種類の主要な細胞種の間のリガンド・受容体の相互作用の強さを、原発腫瘍と非腫瘍肝で比べた有向ネットワーク。: Directed network comparing the strength of ligand-receptor interactions among six major cell types between primary tumor and non-tumor liver.
 大腸の正常粘膜と腫瘍の UMAP: UMAP of normal colorectal mucosa and tumor
 大腸がん患者 5 人の正常粘膜 29,481 細胞と腫瘍 24,622 細胞の UMAP。Harmony でバッチの影響を補正している。: UMAP of 29,481 normal mucosa cells and 24,622 tumor cells from five patients with colorectal cancer. Batch effects are corrected with Harmony.
+FAP+ 線維芽細胞から SPP1+ マクロファージへのリガンド: Ligands from FAP+ fibroblasts to SPP1+ macrophages
+NicheNet で予測した上位のリガンドと受容体の発現、およびその組み合わせを示すヒートマップ。: Heatmaps of the top ligands predicted by NicheNet, the expression of their receptors, and their pairings.
