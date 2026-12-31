@@ -21,6 +21,7 @@ limitations:
 - 一緒に発現が動く遺伝子が多いセットでは、p 値が小さく出やすい
 tools:
 - fgsea
+- clusterprofiler
 related: []
 origin: ai
 review:

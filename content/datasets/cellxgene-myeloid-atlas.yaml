@@ -1,0 +1,14 @@
+accession: 3f7c572c-cd73-4b51-a313-207c7f20f188
+repository: CELLxGENE
+title: A multi-tissue single-cell tumor microenvironment atlas
+url: https://cellxgene.cziscience.com/collections/3f7c572c-cd73-4b51-a313-207c7f20f188
+dataType: scRNA-seq
+organisms:
+- Homo sapiens
+tissue: 腫瘍と正常組織
+design: 13 の研究のデータをまとめた約 39 万細胞。著者の細胞分類がついている。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

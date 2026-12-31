@@ -1,0 +1,8 @@
+name: clusterProfiler
+language:
+- R
+repository: https://github.com/YuLab-SMU/clusterProfiler
+license: Artistic-2.0
+description: 遺伝子の一覧が、どの経路や機能に偏っているかを調べて図にする R パッケージ。
+review:
+  state: pending

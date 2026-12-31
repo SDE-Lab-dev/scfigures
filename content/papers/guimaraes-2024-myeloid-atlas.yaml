@@ -1,0 +1,53 @@
+title: Single-cell resolution characterization of myeloid-derived cell states with implication in cancer outcome
+doi: 10.1038/s41467-024-49916-4
+pmcid: PMC11228020
+pmid: '38972873'
+authors:
+- Guimarães GR
+- Maklouf GR
+- Teixeira CE
+- de Oliveira Santos L
+- Tessarollo NG
+- de Toledo NE
+- Serain AF
+- de Lanna CA
+- Pretti MA
+- da Cruz JGV
+- Falchetti M
+- Dimas MM
+- Filgueiras IS
+- Cabral-Marques O
+- Ramos RN
+- de Macedo FC
+- Rodrigues FR
+- Bastos NC
+- da Silva JL
+- Lummertz da Rocha E
+- Chaves CBP
+- de Melo AC
+- Moraes-Vieira PMM
+- Mori MA
+- Boroni M
+journal: Nature communications
+publishedAt: '2024-07-07'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: がんの骨髄系細胞の状態
+summary: 複数のがんと正常組織の公開データを 1 つにまとめ、マクロファージ、単球、樹状細胞の状態を細かく分けて、がんの経過との関係を調べた。
+topics:
+- 腫瘍の骨髄系細胞
+- マクロファージ
+organisms:
+- Homo sapiens
+tissue: 腫瘍と正常組織
+datasets:
+- cellxgene-myeloid-atlas
+code:
+  state: open
+  url: https://github.com/bioinformatics-inca/MyeloidDerivedCells_in_TME
+data:
+  state: open
+  url: https://cellxgene.cziscience.com/collections/3f7c572c-cd73-4b51-a313-207c7f20f188
+review:
+  state: pending

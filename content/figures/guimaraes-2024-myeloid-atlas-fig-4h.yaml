@@ -1,0 +1,18 @@
+paper: guimaraes-2024-myeloid-atlas
+label: Fig. 4h
+heading: マクロファージの集団ごとの経路
+plotType: dotplot
+description: マクロファージの集団（列）ごとに、発現の高い遺伝子が多く含まれる経路（行）を示した図。点が大きいほど遺伝子が多く、赤いほど p 値が小さい。
+datasets:
+- cellxgene-myeloid-atlas
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41467-024-49916-4/figures/4
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-024-49916-4/MediaObjects/41467_2024_49916_Fig4_HTML.png
+  panel:
+  - 31.1
+  - 40.3
+  - 77.2
+  - 70.4
+review:
+  state: pending

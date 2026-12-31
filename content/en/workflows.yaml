@@ -538,3 +538,22 @@ GEO から、FFPE の 2 切片のカウント行列と点の座標を取得す�
 Visium の切片に遺伝子の発現を重ねる: Overlaying gene expression on Visium sections
 マウスの脾臓の 2 切片で、点ごとの遺伝子のカウントを座標の上に描く。: Draw gene counts of each spot at its coordinates in two sections of mouse spleen.
 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、pandas 3.0.6、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scanpy 1.10.4, pandas 3.0.6, matplotlib 3.9.4), but a pinned environment is not yet provided.
+CELLxGENE から、著者の細胞分類がついたデータを取得する。: Download the data with cell types assigned by the authors from CELLxGENE.
+ファイルは約 2.6 GB ある。: The file is about 2.6 GB.
+マクロファージだけを読み込む: Read macrophages only
+2 万細胞ずつ読み、マクロファージの集団の細胞だけを残す。値は対数にした発現量が入っている。: Read 20,000 cells at a time and keep only cells in macrophage groups. The values are log-transformed expression.
+一度に全部を読むと、多くのメモリが必要になる。: Reading everything at once needs a lot of memory.
+集団ごとに発現の高い遺伝子を選ぶ: Select highly expressed genes in each group
+各集団をほかのマクロファージと比べ、増えた倍率の大きい順に 100 遺伝子まで選ぶ。: Compare each group with the other macrophages, and select up to 100 genes with the largest fold changes.
+ほかの細胞の種類と比べると、マクロファージに共通する遺伝子ばかりが選ばれる。比べる相手を目的に合わせる。: Comparing with other cell types would mostly select genes shared by all macrophages. Choose the comparison to fit the question.
+Reactome の経路への偏りを調べる: Test enrichment in Reactome pathways
+遺伝子名を Entrez ID に変え、集団ごとに経路への偏りを検定する。: Convert gene names to Entrez IDs, and test pathway enrichment for each group.
+p 値は、経路の数に合わせて補正した値を使う。: Use p-values adjusted for the number of pathways.
+原著の図にある経路のうち、この計算でも見つかった 19 の経路を描く。すべての結果は pathways.csv に保存される。: Draw the 19 pathways of the original figure that were also found in this calculation. All results are saved in pathways.csv.
+経路を選んで描くときは、選んだ基準と、全体の結果を合わせて示す。: When showing selected pathways, also give the selection criteria and the full results.
+集団ごとの経路をドットプロットで比べる: Comparing pathways between groups with a dot plot
+がんの公開データのマクロファージで、集団ごとに発現の高い遺伝子がどの経路に多いかを調べる。: Examine which pathways contain highly expressed genes of each macrophage group in public cancer data.
+約 39 万細胞の発現量と細胞分類: Expression and cell types of about 390,000 cells
+約 2.6 GB: About 2.6 GB
+? 実行した版は記録したが（R 4.4.3、rhdf5 2.50.2、Seurat 4.3.0、SeuratObject 5.0.2、clusterProfiler 4.14.4、ReactomePA 1.50.0、reactome.db 1.89.0、org.Hs.eg.db 3.20.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+: The versions used are recorded (R 4.4.3, rhdf5 2.50.2, Seurat 4.3.0, SeuratObject 5.0.2, clusterProfiler 4.14.4, ReactomePA 1.50.0, reactome.db 1.89.0, org.Hs.eg.db 3.20.0, ggplot2 3.5.1), but a pinned environment is not yet provided.
