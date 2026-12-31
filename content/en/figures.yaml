@@ -61,3 +61,5 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 マクロファージの集団（列）ごとに、発現の高い遺伝子が多く含まれる経路（行）を示した図。点が大きいほど遺伝子が多く、赤いほど p 値が小さい。: Pathways (rows) that contain many of the highly expressed genes in each group of macrophages (columns). Larger dots mean more genes, and red means smaller p-values.
 一緒に変化する遺伝子のモジュール: Modules of genes that change together
 近位尿細管の細胞で、発現が一緒に変化する遺伝子を木でつなぎ、まとまりごとに下の帯の色を分けた図。: Genes whose expression changes together in proximal tubule cells are joined in a tree, and each module has its own color in the bar below.
+細胞の種類ごとに開いているクロマチン領域: Open chromatin regions of each cell type
+マウスの腎臓の scATAC-seq で、1 つの細胞の種類だけで開いている領域を並べたヒートマップ（Fig. 2a の左）。黄色は開いている領域。: Heatmap of regions open in only one cell type, from scATAC-seq of mouse kidney (left of Fig. 2a). Yellow means open.

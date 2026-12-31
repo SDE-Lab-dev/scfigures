@@ -1,0 +1,17 @@
+paper: miao-2021-developing-kidney
+method: chromatin-accessibility
+tools: []
+purpose: 腎臓の細胞の種類ごとに、特徴的に開いている領域を見つけるため。
+procedure: 細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。
+parameters:
+- name: BH adjusted p
+  value: '0.05'
+figures:
+- miao-2021-developing-kidney-fig-2a-peaks
+evidence:
+- section: Methods
+  quote: in all pairwise tests were defined as cell type-specific peaks
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

@@ -573,3 +573,20 @@ WGCNA で遺伝子をモジュールに分ける: Grouping genes into modules wi
 色の名前は、大きいモジュールから順につくだけで、意味はない。: Color names are assigned in order of module size and have no meaning.
 腎臓の近位尿細管の細胞をメタセルにまとめ、発現が一緒に変化する遺伝子のモジュールを探す。: Combine proximal tubule cells of the kidney into metacells, and find modules of genes whose expression changes together.
 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、SeuratObject 5.0.2、FNN 1.1.4.1、WGCNA 1.73）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0, SeuratObject 5.0.2, FNN 1.1.4.1, WGCNA 1.73), but a pinned environment is not yet provided.
+ピークの行列と細胞の情報を取得する: Download the peak matrix and cell information
+GEO から、細胞とピークの行列と、細胞ごとの分類を取得する。: Download the cell-by-peak matrix and the cell types from GEO.
+行列は約 448 MB ある。: The matrix is about 448 MB.
+細胞の種類ごとに、開いている細胞を数える: Count open cells for each cell type
+ピークごとに、断片が 1 つでもある細胞の数を細胞の種類別に数える。: For each peak, count cells with at least one fragment in each cell type.
+約 1.7 億の値を読むため、メモリを多く使う。余裕のある PC で動かす。: About 170 million values are read, which uses a lot of memory. Run it on a computer with enough memory.
+1 つの種類だけで開いているピークを選ぶ: Select peaks open in only one cell type
+細胞の種類のすべての組で Fisher の正確検定をし、ほかのどの種類よりも有意に多く開いているピークを残す。: Run Fisher exact tests between all pairs of cell types, and keep peaks open significantly more often than in every other type.
+比べる細胞の種類を 1 つ足すだけで、選ばれるピークの数は大きく変わる。: Adding one cell type to the comparison can greatly change the number of selected peaks.
+細胞の種類ごとの読まれた量をそろえ、ピークごとに z スコアにして並べる。: Adjust for the total amount read in each cell type, convert each peak to z-scores, and arrange them.
+ピークは選んだ種類の順に並べているので、対角線の形は必ず出る。帯の幅と、対角線の外の色を見る。: Peaks are arranged by the type they were selected for, so a diagonal always appears. Look at the width of each band and the colors outside the diagonal.
+scATAC-seq から細胞の種類に特異的なピークを探す: Finding cell type-specific peaks from scATAC-seq
+マウスの腎臓のピークの行列から、1 つの細胞の種類だけで開いている領域を選び、ヒートマップに描く。: Select regions open in only one cell type from the peak matrix of mouse kidney, and draw a heatmap.
+細胞とピークの行列（28,316 細胞、300,755 ピーク）: Cell-by-peak matrix (28,316 cells, 300,755 peaks)
+約 448 MB: About 448 MB
+細胞ごとの検体と分類: Sample and cell type of each cell
+実行した版は記録したが（R 4.4.3、data.table 1.16.4）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, data.table 1.16.4), but a pinned environment is not yet provided.

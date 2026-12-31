@@ -28,6 +28,7 @@ plot: barcode rank	bbf7d0	Barcode rank plot
 method: quality control	ddd6fe	Quality control
 method: gene expression	ddd6fe	Gene expression visualization
 method: differential expression	ddd6fe	Differential expression
+method: chromatin	ddd6fe	Chromatin accessibility (scATAC-seq)
 method: spatial	ddd6fe	Spatial transcriptomics
 method: integration	ddd6fe	Batch correction
 method: clustering	ddd6fe	Clustering and visualization

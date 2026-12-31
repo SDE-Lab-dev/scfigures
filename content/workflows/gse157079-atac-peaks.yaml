@@ -1,0 +1,93 @@
+title: scATAC-seq から細胞の種類に特異的なピークを探す
+summary: マウスの腎臓のピークの行列から、1 つの細胞の種類だけで開いている領域を選び、ヒートマップに描く。
+language: r
+methods:
+- chromatin-accessibility
+dataset: gse157079
+tools: []
+inputs:
+- file: GSE157079_snATAC_cell_by_peak_matrix.txt.gz
+  contents: 細胞とピークの行列（28,316 細胞、300,755 ピーク）
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_snATAC_cell_by_peak_matrix.txt.gz
+  size: 約 448 MB
+- file: GSE157079_snATAC_metadata.csv.gz
+  contents: 細胞ごとの検体と分類
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_snATAC_metadata.csv.gz
+  size: 約 0.2 MB
+setup: Rscript -e 'install.packages("data.table")'
+run: Rscript gse157079-atac-peaks.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: ピークの行列と細胞の情報を取得する
+  description: GEO から、細胞とピークの行列と、細胞ごとの分類を取得する。
+  code: |-
+    options(timeout = 3600)
+    base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/"
+    files <- c("GSE157079_snATAC_cell_by_peak_matrix.txt.gz", "GSE157079_snATAC_metadata.csv.gz")
+    for (file in files) if (!file.exists(file)) download.file(paste0(base, file), file, mode = "wb")
+  caution: 行列は約 448 MB ある。
+- title: 細胞の種類ごとに、開いている細胞を数える
+  description: ピークごとに、断片が 1 つでもある細胞の数を細胞の種類別に数える。
+  code: |-
+    library(data.table)
+
+    cells <- fread(cmd = "gzip -dc GSE157079_snATAC_metadata.csv.gz", header = TRUE)
+    types <- c(
+      NP = "NP", Podo = "Podo", PCT = "PT", PST = "PT2", LOH = "LOH", DCT = "DCT", CNT = "CNT", PC = "PC",
+      IC = "IC", Endo = "Endo", Immune = "immune", "Stroma 1" = "stroma1", "Stroma 2" = "stroma2",
+      NP_LOH = "NP_LOH", PT_out = "PT_out"
+    )
+    cluster <- match(cells$clusters, types)
+    size <- tabulate(cluster, length(types))
+
+    entries <- fread(cmd = "gzip -dc GSE157079_snATAC_cell_by_peak_matrix.txt.gz", skip = 1, header = FALSE, select = 1:2)
+    peaks <- entries$V2[1]
+    entries <- entries[-1]
+    index <- (entries$V2 - 1) * length(types) + cluster[entries$V1]
+    open <- matrix(tabulate(index, peaks * length(types)), nrow = length(types), dimnames = list(names(types), NULL))
+    rm(entries, index)
+  caution: 約 1.7 億の値を読むため、メモリを多く使う。余裕のある PC で動かす。
+- title: 1 つの種類だけで開いているピークを選ぶ
+  description: 細胞の種類のすべての組で Fisher の正確検定をし、ほかのどの種類よりも有意に多く開いているピークを残す。
+  code: |-
+    specific <- sapply(seq_along(types), function(a) {
+      passed <- rep(TRUE, peaks)
+      for (b in setdiff(seq_along(types), a)) {
+        total <- open[a, ] + open[b, ]
+        p <- phyper(open[a, ] - 1, total, size[a] + size[b] - total, size[a], lower.tail = FALSE)
+        passed <- passed & p.adjust(pmin(1, 2 * p), "BH") < 0.05
+      }
+      passed
+    })
+    colnames(specific) <- names(types)
+    print(colSums(specific))
+    print(sum(specific))
+  caution: 比べる細胞の種類を 1 つ足すだけで、選ばれるピークの数は大きく変わる。
+- title: ヒートマップを描く
+  description: 細胞の種類ごとの読まれた量をそろえ、ピークごとに z スコアにして並べる。
+  code: |-
+    shown <- setdiff(names(types), c("CNT", "NP_LOH", "PT_out"))
+    order <- unlist(lapply(shown, function(type) which(specific[, type])))
+    signal <- open[shown, order] / rowSums(open)[shown]
+    signal <- pmin(pmax(scale(signal), 0), 3)
+
+    png("peaks.png", width = 1700, height = 1300, res = 200)
+    layout(matrix(1:2, 1), widths = c(9, 1.6))
+    colors <- colorRampPalette(c("#004060", "#5f7a3c", "#e0b000"))(100)
+    par(mar = c(1, 6, 3, 1))
+    image(t(signal[rev(shown), ]), col = colors, zlim = c(0, 3), axes = FALSE, useRaster = TRUE,
+          main = paste(format(ncol(signal), big.mark = ","), "cell type-specific peaks"))
+    axis(2, seq(0, 1, length.out = length(shown)), rev(shown), las = 1, tick = FALSE)
+    par(mar = c(16, 1, 3, 3))
+    image(1, seq(0, 3, length.out = 100), t(seq(0, 3, length.out = 100)), col = colors, axes = FALSE, xlab = "", ylab = "", main = "z-score", cex.main = 0.9)
+    axis(4, 0:3, las = 1)
+    dev.off()
+  caution: ピークは選んだ種類の順に並べているので、対角線の形は必ず出る。帯の幅と、対角線の外の色を見る。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、data.table 1.16.4）、固定した環境はまだ提供していない。
+review:
+  state: pending
