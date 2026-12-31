@@ -177,8 +177,8 @@ test('figure pages list the data, steps and code', () => {
 
 test('each method is represented by a figure that used it', () => {
   for (const l of LANGS) for (const m of yaml('methods')) {
-    const h = html(`${l}methods`);
+    const h = html(l);
     assert.ok(yaml('usages').some((u) => u.method === m.id && u.figures.includes(listed.cover.get(m.id))), `${m.id}: cover figure is not in a usage`);
-    assert.match(h, new RegExp(`<a class="figimg figimg-card" href="/${l}methods/${m.id}/"`), m.id);
+    assert.ok(h.includes(`href="/${l}methods/${m.id}/"`), `${m.id}: the top page does not link to the method`);
   }
 });

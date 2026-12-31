@@ -21,3 +21,14 @@ const { name, label, all, total, options, unit } = Astro.props;
     <label><input type="radio" name={name} value={o.name} form="filters" /><MethodIcon id={o.id} /><span>{o.name}</span><span class="n">{unit(o.count)}</span></label>
   ))}
 </fieldset>
+<script>
+  // Shows the introduction of the selected method above the figures
+  const radios = [...document.querySelectorAll<HTMLInputElement>('.toc input')];
+  const intros = [...document.querySelectorAll<HTMLElement>('[data-intro]')];
+  const show = (name: string) => {
+    const known = intros.some((el) => el.dataset.intro === name);
+    for (const el of intros) el.hidden = el.dataset.intro !== (known ? name : '');
+  };
+  for (const r of radios) r.addEventListener('input', () => show(r.value));
+  show(new URLSearchParams(location.search).get('method') ?? '');
+</script>
