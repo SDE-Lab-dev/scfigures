@@ -82,27 +82,34 @@ a.tag:hover { background: #d3dffd; }
 .filters .q input { width: 100%; }
 .filters button { font: inherit; font-size: 0.9rem; color: var(--blue); background: none; border: 0; padding: 0.55rem 0.2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
 /* Table of contents of the methods, on the left like in a book. On narrow screens it is a row above the figures */
-.book { display: grid; grid-template-columns: 18.5rem minmax(0, 1fr); gap: 2.25rem; }
+.book { display: grid; grid-template-columns: 18.5rem minmax(0, 1fr); gap: 1.75rem; }
 .book > aside { border-right: 1px solid var(--line); }
 .book + .site-foot { margin-top: 0; }
 .book > main { padding-bottom: 5rem; }
-.book .figgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
-.toc { position: sticky; top: 3.75rem; max-height: calc(100dvh - 3.75rem); overflow-y: auto; margin: 0 0 0 -0.85rem; padding: 2rem 0.25rem 2rem 0; border: 0; min-width: 0; }
-.toc legend { float: left; width: 100%; padding: 0 0.85rem 0.7rem; font-weight: 600; }
-.toc label { clear: both; display: flex; align-items: baseline; gap: 0.55rem; padding: 0.5rem 0.6rem 0.5rem 0.725rem; border: 2px solid transparent; border-radius: 8px; font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); cursor: pointer; }
+/* Three columns of figures on a desktop. The page uses the width of the window to keep them large */
+body:has(.book) .wrap { width: min(112rem, 100% - 2.5rem); }
+.book .figgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+@media (max-width: 68rem) { .book .figgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 44rem) { .book .figgrid { grid-template-columns: minmax(0, 1fr); } }
+.toc { position: sticky; top: 3.75rem; max-height: calc(100dvh - 3.75rem); overflow-y: auto; scrollbar-width: thin; margin: 0; padding: 1.75rem 0.75rem 1.75rem 0; border: 0; min-width: 0; }
+.toc legend { float: left; width: 100%; padding: 0 0 0.75rem 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
+.toc label { clear: both; display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.25rem; padding: 0.5rem; border-radius: 12px; cursor: pointer; transition: background 0.15s; }
 .toc input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.toc .no { font-weight: 600; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-.toc .n { margin-left: 0.35rem; padding: 0.1rem 0.4rem; border-radius: 99px; background: var(--line-soft); font-size: 0.75rem; font-weight: 400; white-space: nowrap; }
-.toc label:hover { color: var(--blue); }
-.toc label:has(:checked) { color: var(--ink); font-weight: 600; border-color: #7d9bff; }
-.toc label:has(:checked) .no { color: var(--blue); }
-.toc label:has(:focus-visible) { border-color: var(--blue); }
+.toc .pic { flex: none; display: grid; place-items: center; width: 3.25rem; height: 2.5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink-2); overflow: hidden; }
+.toc .pic img { width: 100%; height: 100%; object-fit: cover; }
+.toc .name { min-width: 0; font-size: 0.88rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.toc .n { display: block; font-size: 0.78rem; font-weight: 400; color: var(--ink-2); }
+.toc label:hover { background: var(--wash); }
+.toc label:has(:checked) { background: #e9efff; }
+.toc label:has(:checked) :is(.name, .pic) { color: var(--blue); }
+.toc label:has(:checked) .pic { border-color: var(--blue); }
+.toc label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: -2px; }
 @media (max-width: 60rem) {
   .book { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .book > aside { border-right: 0; border-bottom: 1px solid var(--line); }
-  .toc { position: static; display: flex; gap: 0.2rem; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0.6rem 0; }
+  .book > aside { border-right: 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .toc { position: static; display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; padding: 0.6rem 0; }
   .toc legend { position: absolute; left: -99rem; }
-  .toc label { flex: none; gap: 0.4rem; padding: 0.35rem 0.7rem; }
+  .toc label { flex: none; margin: 0; gap: 0.6rem; }
 }
 .count { font-size: 0.9rem; color: var(--ink-2); padding: 0.8rem 0 0.2rem; }
 .list { list-style: none; margin: 0; padding: 0; }
