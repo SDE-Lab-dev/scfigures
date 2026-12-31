@@ -1,0 +1,21 @@
+paper: zhang-2023-mouse-brain
+method: cell-cell-communication
+tools: []
+purpose: 近くにいることで影響し合う細胞の種類の組を、脳の領域ごとに推定するため。
+procedure: 細胞の中心が決めた距離より近い組を数え、細胞の位置を 100 µm 以内でランダムに動かしたときの数と比べた。近い組が多かった種類の組について、リガンドと受容体の発現も調べた。
+parameters:
+- name: Rproximal
+  value: 15 µm, 30 µm
+- name: 位置を動かした回数
+  value: 1,000
+- name: 補正後 P 値
+  value: < 0.05
+figures:
+- zhang-2023-mouse-brain-fig-6c
+evidence:
+- section: Methods
+  quote: we shifted the spatial location of each cell to a random position within 100 μm from its original location
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending

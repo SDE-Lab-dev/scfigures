@@ -1,0 +1,154 @@
+title: 近くにいる細胞の種類の組を探す
+summary: MERFISH で測ったマウスの大脳皮質で、偶然より多く近くにいる細胞の種類の組を求め、弧で結んで描く。
+language: python
+methods:
+- cell-cell-communication
+- spatial-transcriptomics
+dataset: zhuang-abca-1
+tools: []
+inputs:
+- file: cell_metadata_with_cluster_annotation.csv
+  contents: 約 285 万細胞の座標と分類
+  url: https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zhuang-ABCA-1/20241115/views/cell_metadata_with_cluster_annotation.csv
+  size: 約 871 MB
+- file: ccf_coordinates.csv
+  contents: 細胞ごとの脳の領域の番号
+  url: https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zhuang-ABCA-1-CCF/20230830/ccf_coordinates.csv
+  size: 約 221 MB
+- file: parcellation_to_parcellation_term_membership_acronym.csv
+  contents: 脳の領域の番号と名前の対応
+  url: https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Allen-CCF-2020/20230630/views/parcellation_to_parcellation_term_membership_acronym.csv
+  size: 約 22 KB
+setup: pip install pandas scipy matplotlib
+run: python cortex-cell-proximity.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 細胞の座標と脳の領域の表を取得する
+  description: Allen Brain Cell Atlas から、細胞の座標と分類、細胞がある領域の番号、領域の名前の 3 つの CSV を取得する。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    base = "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/"
+    files = {
+        "cell_metadata_with_cluster_annotation.csv": "Zhuang-ABCA-1/20241115/views/",
+        "ccf_coordinates.csv": "Zhuang-ABCA-1-CCF/20230830/",
+        "parcellation_to_parcellation_term_membership_acronym.csv": "Allen-CCF-2020/20230630/views/",
+    }
+    for file, folder in files.items():
+        if not Path(file).exists():
+            urlretrieve(base + folder + file, file)
+  caution: 合わせて約 1.1 GB ある。
+- title: 大脳皮質の細胞を取り出す
+  description: 領域が Isocortex の細胞だけを残す。神経細胞は、その種類の 10% 以上が大脳皮質にあるものに限る。
+  code: |-
+    import pandas as pd
+
+    cell_file, region_file, name_file = files
+    names = pd.read_csv(name_file)
+    cortex = names.loc[names["division"] == "Isocortex", "parcellation_index"]
+    regions = pd.read_csv(region_file, usecols=["cell_label", "parcellation_index"], dtype={"cell_label": str})
+    in_cortex = regions.loc[regions["parcellation_index"].isin(cortex), "cell_label"]
+    columns = ["cell_label", "brain_section_label", "x", "y", "subclass"]
+    cells = pd.read_csv(cell_file, usecols=columns, dtype={"cell_label": str})
+    whole = cells["subclass"].value_counts()
+    cells = cells[cells["cell_label"].isin(in_cortex)]
+    share = (cells["subclass"].value_counts() / whole).dropna()
+    kept = share.index[(share >= 0.1) | share.index.str.endswith("NN")]
+    cells = cells[cells["subclass"].isin(kept)].reset_index(drop=True)
+    print(len(cells), "cells,", cells["brain_section_label"].nunique(), "sections")
+  caution: 領域の境目は少しずれるため、隣の領域の神経細胞が混ざる。残すと、境目に集まる細胞どうしが上位に出る。
+- title: 30 µm 以内にいる細胞の組を数える
+  description: 切片ごとに細胞の中心どうしの距離を調べ、30 µm 以内の組を、細胞の種類の組み合わせごとに数える。
+  code: |-
+    import numpy as np
+    from scipy.spatial import cKDTree
+
+    section = pd.factorize(cells["brain_section_label"])[0]
+    position = cells[["x", "y"]].to_numpy(copy=True)
+    position[:, 0] += section * 100
+    kind, kinds = pd.factorize(cells["subclass"], sort=True)
+
+    def count_pairs(points):
+        pairs = cKDTree(points).query_pairs(0.03, output_type="ndarray")
+        first, second = np.sort(kind[pairs], axis=1).T
+        return np.bincount(first * len(kinds) + second, minlength=len(kinds) ** 2)
+
+    observed = count_pairs(position)
+  caution: 座標の単位は mm。切片どうしが混ざらないよう、x 座標を切片ごとに 100 mm ずつ離している。
+- title: 位置をランダムに動かして数え直す
+  description: すべての細胞を元の位置から 100 µm 以内に動かし、同じ数え方を 200 回くり返して、平均と標準偏差を求める。
+  code: |-
+    rounds = 200
+    random = np.random.default_rng(0)
+    total = np.zeros(len(observed))
+    squares = np.zeros(len(observed))
+    for _ in range(rounds):
+        radius = 0.1 * np.sqrt(random.random(len(cells)))
+        angle = 2 * np.pi * random.random(len(cells))
+        shift = np.column_stack([radius * np.cos(angle), radius * np.sin(angle)])
+        count = count_pairs(position + shift)
+        total += count
+        squares += count.astype(float) ** 2
+    mean = total / rounds
+    sd = np.sqrt((squares - rounds * mean**2) / (rounds - 1))
+  caution: 動かす距離が長すぎると、大脳皮質の層の構造まで壊れ、同じ層にいるだけの細胞の組も多く見える。
+- title: 偶然より多い組を選ぶ
+  description: 正規分布を使って P 値を求め、Benjamini–Hochberg 法で補正する。補正後 P 値が 0.05 未満で、50 組以上あるものを残す。
+  code: |-
+    from scipy.stats import false_discovery_control, norm
+
+    first, second = np.divmod(np.arange(len(observed)), len(kinds))
+    pairs = pd.DataFrame({"first": kinds[first], "second": kinds[second], "observed": observed, "mean": mean, "sd": sd})
+    pairs = pairs[(first < second) & (sd > 0)].copy()
+    pairs["fold"] = pairs["observed"] / pairs["mean"]
+    pairs["p"] = norm.sf((pairs["observed"] - pairs["mean"]) / pairs["sd"])
+    pairs["adjusted"] = false_discovery_control(pairs["p"])
+    close = pairs[(pairs["adjusted"] < 0.05) & (pairs["observed"] >= 50)]
+    close = close.sort_values("fold", ascending=False)
+    close.to_csv("close_pairs.csv", index=False)
+    print(len(close), "pairs")
+    print(close.head(20).to_string(index=False))
+  caution: 細胞が多い種類では、わずかな差でも P 値が小さくなる。偶然に対する倍率（fold）も一緒に見る。
+- title: 細胞の種類の組を弧で結ぶ
+  description: 細胞の種類を横に並べ、選んだ組を弧で結ぶ。色は偶然に対する倍率、太さは補正後 P 値を表す。
+  code: |-
+    import matplotlib.pyplot as plt
+    from matplotlib.collections import LineCollection
+    from matplotlib.colors import LinearSegmentedColormap
+
+    shown = sorted(set(close["first"]) | set(close["second"]), key=lambda k: (k.split()[-1], k[4:]))
+    place = {k: i for i, k in enumerate(shown)}
+    colors = LinearSegmentedColormap.from_list("fold", ["#dfff70", "#ffe000", "#ffb000", "#ff7f00"])
+    angle = np.linspace(0, np.pi, 100)
+    arcs, widths = [], []
+    order = close.sort_values("fold")
+    for a, b, p in zip(order["first"], order["second"], order["adjusted"]):
+        left, right = sorted([place[a], place[b]])
+        half = (right - left) / 2
+        arcs.append(np.column_stack([left + half - half * np.cos(angle), half * np.sin(angle)]))
+        widths.append(0.8 + 0.27 * min(-np.log10(max(p, 1e-10)), 10))
+    figure, axis = plt.subplots(figsize=(13, 5.5))
+    lines = LineCollection(arcs, linewidths=widths, cmap=colors, clim=(1, 1.5), array=order["fold"])
+    axis.add_collection(lines)
+    axis.set_xlim(-0.5, len(shown) - 0.5)
+    axis.set_ylim(0, max(a[:, 1].max() for a in arcs) * 1.05)
+    axis.set_xticks(range(len(shown)), [k[4:] for k in shown], rotation=90)
+    axis.set_yticks([])
+    axis.set_ylabel("Isocortex")
+    axis.spines[["top", "right"]].set_visible(False)
+    figure.colorbar(lines, ax=axis, label="Fold change", shrink=0.6, extend="max")
+    for p in (2, 5, 10):
+        axis.plot([], [], color="black", linewidth=0.8 + 0.27 * p, label=f"$10^{{-{p}}}$")
+    axis.legend(title="Adjusted $P$ value", frameon=False, loc="upper left")
+    figure.tight_layout()
+    figure.savefig("proximity.png", dpi=160)
+  caution: 弧の高さは並び順で決まり、結びつきの強さではない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

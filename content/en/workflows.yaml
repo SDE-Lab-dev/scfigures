@@ -611,3 +611,29 @@ MERFISH で測ったマウスの脳の 5 切片で、近くにある細胞の種
 約 871 MB: About 871 MB
 ? 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scikit-learn 1.5.2、scanpy 1.10.4、igraph 1.0.0、matplotlib 3.9.4）、固定した環境はまだ提供していない。
 : The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, scikit-learn 1.5.2, scanpy 1.10.4, igraph 1.0.0, matplotlib 3.9.4), but a pinned environment is not yet provided.
+細胞の座標と脳の領域の表を取得する: Download cell coordinates and brain regions
+Allen Brain Cell Atlas から、細胞の座標と分類、細胞がある領域の番号、領域の名前の 3 つの CSV を取得する。: 'Download three CSV files from the Allen Brain Cell Atlas: cell coordinates and types, the region number of each cell, and region names.'
+合わせて約 1.1 GB ある。: The files are about 1.1 GB in total.
+大脳皮質の細胞を取り出す: Select cells in the cortex
+領域が Isocortex の細胞だけを残す。神経細胞は、その種類の 10% 以上が大脳皮質にあるものに限る。: Keep cells in the Isocortex. Neuron types are kept only when at least 10% of their cells are in the cortex.
+領域の境目は少しずれるため、隣の領域の神経細胞が混ざる。残すと、境目に集まる細胞どうしが上位に出る。: Region borders are slightly off, so neurons from adjacent regions are included. If kept, cells gathered at the borders appear among the top pairs.
+30 µm 以内にいる細胞の組を数える: Count cell pairs within 30 µm
+切片ごとに細胞の中心どうしの距離を調べ、30 µm 以内の組を、細胞の種類の組み合わせごとに数える。: Within each section, find pairs of cells with centers within 30 µm and count them by combination of cell types.
+座標の単位は mm。切片どうしが混ざらないよう、x 座標を切片ごとに 100 mm ずつ離している。: Coordinates are in mm. Sections are placed 100 mm apart along x so that cells from different sections do not mix.
+位置をランダムに動かして数え直す: Count again after random shifts
+すべての細胞を元の位置から 100 µm 以内に動かし、同じ数え方を 200 回くり返して、平均と標準偏差を求める。: Move every cell within 100 µm of its original position, repeat the count 200 times, and calculate the mean and standard deviation.
+動かす距離が長すぎると、大脳皮質の層の構造まで壊れ、同じ層にいるだけの細胞の組も多く見える。: If the shift is too large, cortical layers are lost as well, and cell types that merely share a layer look enriched.
+偶然より多い組を選ぶ: Select pairs more frequent than by chance
+正規分布を使って P 値を求め、Benjamini–Hochberg 法で補正する。補正後 P 値が 0.05 未満で、50 組以上あるものを残す。: Calculate P values with a normal distribution and correct them with the Benjamini–Hochberg method. Keep pairs with adjusted P below 0.05 and at least 50 counts.
+細胞が多い種類では、わずかな差でも P 値が小さくなる。偶然に対する倍率（fold）も一緒に見る。: For abundant cell types, small differences give small P values. Check the fold change over chance as well.
+細胞の種類の組を弧で結ぶ: Connect cell type pairs with arcs
+細胞の種類を横に並べ、選んだ組を弧で結ぶ。色は偶然に対する倍率、太さは補正後 P 値を表す。: Place cell types in a row and connect the selected pairs with arcs. Color shows the fold change over chance, and width shows the adjusted P value.
+弧の高さは並び順で決まり、結びつきの強さではない。: Arc height depends only on the order of cell types, not on the strength of the association.
+近くにいる細胞の種類の組を探す: Finding cell types located near each other
+MERFISH で測ったマウスの大脳皮質で、偶然より多く近くにいる細胞の種類の組を求め、弧で結んで描く。: Find pairs of cell types that are near each other more often than by chance in mouse cortex measured with MERFISH, and draw them as arcs.
+細胞ごとの脳の領域の番号: Brain region number of each cell
+約 221 MB: About 221 MB
+脳の領域の番号と名前の対応: Names for the brain region numbers
+約 22 KB: About 22 KB
+2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: On 2027-01-01, the code shown was run as is from start to finish. The figure on the page was made in this run, using files already downloaded.
+実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, scipy 1.13.1, matplotlib 3.9.4), but a pinned environment is not yet provided.
