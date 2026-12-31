@@ -27,3 +27,5 @@ UMAP の上の細胞の密度を、対照、短い虚血、長い虚血に分け
 細胞種に特徴的なモチーフをもつ転写因子の発現を、細胞種ごとの z スコアで示したヒートマップ（Fig. 2a の右）。: Heatmap of expression z-scores by cell type for transcription factors with cell type-specific motifs (right panel of Fig. 2a).
 酵母の条件ごとに発現が高い遺伝子: Yeast genes with high expression in each condition
 4 つの条件で発現に差がある遺伝子を、844 細胞の 1 つずつについて示したヒートマップ。: Heatmap of differentially expressed genes in four conditions, showing each of the 844 cells.
+擬似時間に沿った遺伝子発現の増減: Changes in gene expression along pseudotime
+8 つ以上の時系列の実験で変化した遺伝子について、擬似時間に対する増減の大きさを 12 の実験で比べたヒートマップ。: Heatmap comparing the size of change along pseudotime in 12 experiments for genes that changed in at least eight time course experiments.

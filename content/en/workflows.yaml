@@ -257,3 +257,37 @@ D は溶媒のみ、G はグアニン、M はミコフェノール酸、MG は�
 約 43 KB: About 43 KB
 酵母の遺伝子の番号と名前の対応表（SGD）: Table of yeast gene IDs and names (SGD)
 実行した版は記録したが（R 4.4.3、Seurat 4.3.0）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0), but a pinned environment is not yet provided.
+GEO から、12 の実験のカウント行列と、細胞ごとの擬似時間が入った表を取得する。: Download count matrices of 12 experiments and tables with the pseudotime of each cell from GEO.
+合わせて約 190 MB。回線が遅いときのために、待ち時間の上限を 1 時間に延ばしている。: The files total about 190 MB. The time limit is extended to one hour for slow connections.
+図に載せる遺伝子を並べる: List the genes in the figure
+原著の図と同じ遺伝子を、減る遺伝子と増える遺伝子に分けて並べる。: List the same genes as in the original figure, divided into genes that decrease and genes that increase.
+遺伝子の一覧は原著の図から読み取ったもので、8 つ以上の実験で変化した遺伝子を選ぶ計算は含まない。: The list was read from the original figure. The calculation that selects genes changing in at least eight experiments is not included.
+擬似時間に対する増減を計算する: Calculate changes along pseudotime
+発現量を正規化して対数に変換し、遺伝子ごとに擬似時間と測定の回を説明変数にした直線の回帰を行う。擬似時間の係数を取り出す。: Normalize expression and take the logarithm, then fit a linear regression for each gene with pseudotime and measurement batch as explanatory variables. Extract the pseudotime coefficient.
+擬似時間は 0 から 1 の値なので、係数は始めから終わりまでの発現の変化の大きさを表す。: Pseudotime ranges from 0 to 1, so the coefficient shows the change in expression from start to end.
+増える遺伝子を赤、減る遺伝子を青で描き、細胞株ごとに 3 つの因子を並べる。: Draw increasing genes in red and decreasing genes in blue, with the three factors arranged by cell line.
+データにない遺伝子は白で描く。ここでは MCF7 の BCL2A1 があたる。: Genes missing from the data are drawn in white. This applies to BCL2A1 in MCF7.
+A549 に TGFB1 を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of A549 treated with TGFB1. Pseudotime is read from the metadata file with the same name
+約 11 MB: About 11 MB
+A549 に EGF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of A549 treated with EGF. Pseudotime is read from the metadata file with the same name
+約 37 MB: About 37 MB
+A549 に TNF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of A549 treated with TNF. Pseudotime is read from the metadata file with the same name
+DU145 に TGFB1 を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of DU145 treated with TGFB1. Pseudotime is read from the metadata file with the same name
+約 10 MB: About 10 MB
+DU145 に EGF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of DU145 treated with EGF. Pseudotime is read from the metadata file with the same name
+約 16 MB: About 16 MB
+DU145 に TNF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of DU145 treated with TNF. Pseudotime is read from the metadata file with the same name
+約 15 MB: About 15 MB
+MCF7 に TGFB1 を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of MCF7 treated with TGFB1. Pseudotime is read from the metadata file with the same name
+約 7 MB: About 7 MB
+MCF7 に EGF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of MCF7 treated with EGF. Pseudotime is read from the metadata file with the same name
+MCF7 に TNF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of MCF7 treated with TNF. Pseudotime is read from the metadata file with the same name
+約 8 MB: About 8 MB
+OVCA420 に TGFB1 を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of OVCA420 treated with TGFB1. Pseudotime is read from the metadata file with the same name
+約 2 MB: About 2 MB
+OVCA420 に EGF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of OVCA420 treated with EGF. Pseudotime is read from the metadata file with the same name
+約 6 MB: About 6 MB
+OVCA420 に TNF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む: Count matrix of OVCA420 treated with TNF. Pseudotime is read from the metadata file with the same name
+擬似時間に沿った遺伝子の増減を計算し、ヒートマップに描く: Calculating gene changes along pseudotime and drawing a heatmap
+GEO にあるカウント行列と擬似時間を使い、12 の実験で遺伝子ごとの増減を回帰で求め、ヒートマップで比べる。: Use count matrices and pseudotime in GEO to estimate changes of each gene by regression in 12 experiments and compare them in a heatmap.
+実行した版は記録したが（R 4.4.3、data.table 1.16.4、ggplot2 3.5.1）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, data.table 1.16.4, ggplot2 3.5.1), but a pinned environment is not yet provided.

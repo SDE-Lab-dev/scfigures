@@ -1,0 +1,30 @@
+title: Context specificity of the EMT transcriptional response
+doi: 10.1038/s41467-020-16066-2
+pmcid: PMC7195456
+pmid: '32358524'
+authors:
+- Cook DP
+- Vanderhyden BC
+journal: Nature communications
+publishedAt: '2020-05-01'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: がん細胞株の上皮間葉転換の時間変化
+summary: 4 つのがん細胞株に TGFB1、EGF、TNF を加え、上皮間葉転換の過程をシングルセル RNA-seq で調べた。変化する遺伝子は、細胞株と加えた因子の組み合わせで大きく違うと報告している。
+topics:
+- 上皮間葉転換
+- がん細胞株
+organisms:
+- Homo sapiens
+tissue: がん細胞株
+datasets:
+- gse147405
+code:
+  state: open
+  url: https://github.com/dpcook/emt_dynamics
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE147405
+review:
+  state: pending

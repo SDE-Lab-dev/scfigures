@@ -57,3 +57,7 @@
 酵母: Yeast
 薬剤応答: Drug response
 培養した酵母: Cultured yeast
+がん細胞株の上皮間葉転換の時間変化: Time course of epithelial-mesenchymal transition in cancer cell lines
+4 つのがん細胞株に TGFB1、EGF、TNF を加え、上皮間葉転換の過程をシングルセル RNA-seq で調べた。変化する遺伝子は、細胞株と加えた因子の組み合わせで大きく違うと報告している。: Four cancer cell lines were treated with TGFB1, EGF or TNF, and the epithelial-mesenchymal transition was studied by single-cell RNA-seq. The paper reports that the genes that change differ greatly between combinations of cell line and factor.
+上皮間葉転換: Epithelial-mesenchymal transition
+がん細胞株: Cancer cell lines

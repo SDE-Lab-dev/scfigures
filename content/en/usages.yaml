@@ -70,3 +70,5 @@ Harmony の次元: Harmony dimensions
 検出された細胞の割合: Percentage of cells with detection
 50% 以上: At least 50%
 発現の差（対数）: Difference in expression (log)
+上皮間葉転換の進み具合を細胞ごとに求め、遺伝子の変化を実験の間で比べるため。: To estimate the progress of epithelial-mesenchymal transition in each cell and compare gene changes between experiments.
+採取した時点の順番を使って psupertime で擬似時間のモデルを作り、遺伝子ごとに発現と擬似時間の関係を回帰で調べた。: Pseudotime models were built with psupertime using the order of collection times, and the relationship between expression and pseudotime was examined by regression for each gene.

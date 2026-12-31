@@ -1,0 +1,28 @@
+name: Trajectory inference
+heading: 軌跡推定・擬似時間解析
+aliases:
+- pseudotime
+- 擬似時間
+- トラジェクトリー解析
+- Trajectory analysis
+category: 状態変化の推定
+order: 2
+tagline: 連続的に変化する細胞を並べ、分化や応答の道筋を推定する。
+figure: cook-2020-emt-fig-2f
+principle: 発現の似た細胞どうしをつないだ構造や、採取した時点の順番を手がかりに、変化の進み具合を擬似時間として各細胞に割り当てる。枝分かれを推定する手法では、細胞がどの終末状態へ向かうかも調べられる。
+questions:
+- 分化の途中で順番に変化する遺伝子を知りたい
+- 細胞の運命がどこで分かれるかを調べたい
+requirements:
+- 変化の途中にある細胞が採取されていること
+- 起点となる細胞や時点の順番を、マーカーや実験の条件で説明できること
+limitations:
+- 擬似時間は実際の時間ではない
+- 連続的な変化がないデータでも、軌跡は計算できてしまう
+- 起点の選び方と次元削減の設定に左右される
+tools:
+- psupertime
+related: []
+origin: ai
+review:
+  state: pending
