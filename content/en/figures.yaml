@@ -75,3 +75,5 @@ scATAC-seq から推定した腎臓の細胞の分化: Kidney cell differentiati
 ネフロン前駆細胞から、足細胞、近位尿細管、ヘンレループなどへ分かれる道筋を、クロマチンの開き具合から推定した UMAP。: UMAP of paths from nephron progenitors to podocytes, proximal tubule, loop of Henle and others, inferred from chromatin accessibility.
 分化に沿った転写因子の活性の変化: Transcription factor activity along differentiation
 転写因子のモチーフをもつ領域の開き具合を chromVAR で求め、分化の 3 つの道筋に沿って描いた図（Fig. 3c の左の列）。: Accessibility of regions with transcription factor motifs, calculated with chromVAR and drawn along three differentiation paths (left column of Fig. 3c).
+遺伝子の発現と近くのピークの開き具合: Gene expression and accessibility of nearby peaks
+TAL1、MPO、IRF8 の発現と、一番よく相関するピークの開き具合を、メタセル（上）と 1 細胞（下）で比べた散布図。: Scatter plots of TAL1, MPO and IRF8 expression against the accessibility of the most correlated peak, for metacells (top) and single cells (bottom).

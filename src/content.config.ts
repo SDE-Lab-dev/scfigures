@@ -127,7 +127,7 @@ const figures = defineCollection({
       paper: reference('papers'),
       label: z.string(),
       heading: z.string(),
-      plotType: z.enum(['embedding', 'heatmap', 'dotplot', 'trajectory', 'velocity', 'network', 'dendrogram', 'alluvial', 'barplot', 'enrichment', 'barcoderank', 'volcano', 'spatial']),
+      plotType: z.enum(['embedding', 'heatmap', 'dotplot', 'trajectory', 'velocity', 'network', 'dendrogram', 'alluvial', 'barplot', 'enrichment', 'barcoderank', 'volcano', 'spatial', 'scatter']),
       description: z.string(),
       datasets: z.array(reference('datasets')).default([]),
       license: z.string(),

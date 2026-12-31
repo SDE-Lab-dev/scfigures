@@ -1,0 +1,14 @@
+accession: GSE200046
+repository: GEO
+title: 'SEACells: Inference of transcriptional and epigenomic cellular states from single-cell genomics data'
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200046
+dataType: scRNA-seq + snATAC-seq
+organisms:
+- Homo sapiens
+tissue: 骨髄
+design: 健常者の骨髄の CD34 陽性細胞と、T 細胞を除いた骨髄の細胞。同じ細胞の遺伝子発現とオープンクロマチンを測っている。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2027-01-01'
+review:
+  state: pending

@@ -707,3 +707,22 @@ scATAC-seq から分化の道筋と転写因子の活性を求める: Inferring 
 生後 0 日のマウスの腎臓で、前駆細胞からの分化の道筋を推定し、chromVAR で求めた転写因子の活性を道筋に沿って描く。: Infer differentiation paths from progenitors in the day 0 mouse kidney, and draw transcription factor activity from chromVAR along the paths.
 ? 実行した版は記録したが（R 4.4.3、data.table 1.16.4、Matrix 1.7.2、irlba 2.3.5.1、uwot 0.2.2、slingshot 2.14.0、rtracklayer 1.66.0、Biostrings 2.74.1、TFBSTools 1.44.0、motifmatchr 1.28.0、chromVAR 1.28.0、SummarizedExperiment 1.36.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
 : The versions used are recorded (R 4.4.3, data.table 1.16.4, Matrix 1.7.2, irlba 2.3.5.1, uwot 0.2.2, slingshot 2.14.0, rtracklayer 1.66.0, Biostrings 2.74.1, TFBSTools 1.44.0, motifmatchr 1.28.0, chromVAR 1.28.0, SummarizedExperiment 1.36.0, ggplot2 3.5.1), but a pinned environment is not yet provided.
+遺伝子発現と ATAC のデータを取得する: Download the expression and ATAC data
+GEO から、CD34 陽性細胞の遺伝子発現とピークの h5ad ファイルを取得して展開する。: Download the h5ad files of gene expression and peaks for CD34+ cells from GEO and decompress them.
+展開すると、2 つで約 2.1 GB になる。: The two files take about 2.1 GB after decompression.
+細胞をメタセルにまとめる: Group cells into metacells
+ファイルに入っているメタセルの番号を使い、同じメタセルの細胞のカウントを足して、合計が 100 万になるようにそろえる。: Use the metacell labels in the file to add up the counts of cells in the same metacell, and scale the total to one million.
+足し合わせるのは、正規化の前のカウント。正規化した値を足すと、細胞ごとの読まれた数の違いを正しく扱えない。: Add the counts before normalization. Adding normalized values does not handle differences in sequencing depth between cells correctly.
+一番よく相関するピークを探す: Find the most correlated peak
+遺伝子の前後 100 kb にあるピークごとに、発現との順位相関（Spearman）をメタセルで計算し、一番高いピークを選ぶ。: For each peak within 100 kb of the gene, calculate the Spearman correlation with expression across metacells, and select the highest.
+選ばれるピークは、その遺伝子の中や近くにあるとは限らない。TAL1 では、遺伝子の端から約 35 kb 離れたピークが選ばれた。: The selected peak is not always in or next to the gene. For TAL1, the peak is about 35 kb from the end of the gene.
+メタセルと 1 細胞の散布図を描く: Draw scatter plots for metacells and single cells
+選んだピークについて、上の段にメタセル、下の段に 1 細胞の値を描き、細胞の種類で色を分ける。: For the selected peaks, draw metacells in the top row and single cells in the bottom row, colored by cell type.
+1 細胞では、開いている領域でも 0 になることが多い。相関が低いことは、関係がないことを意味しない。: In single cells, open regions often have a value of 0. A low correlation does not mean there is no relationship.
+発現と一緒に開くピークをメタセルで探す: Finding peaks that open with gene expression using metacells
+骨髄の CD34 陽性細胞で、遺伝子の発現と近くのピークの開き具合の相関を、メタセルと 1 細胞で比べる。: Compare the correlation between gene expression and nearby peak accessibility in metacells and single cells, using CD34+ bone marrow cells.
+6,881 細胞の遺伝子発現と細胞の種類: Gene expression and cell types for 6,881 cells
+約 400 MB: About 400 MB
+同じ細胞の 246,113 ピークのカウントとメタセルの番号: Counts in 246,113 peaks and metacell labels for the same cells
+約 487 MB: About 487 MB
+実行した版は記録したが（Python 3.11.8、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, anndata 0.10.9, pandas 3.0.6, numpy 1.26.4, scipy 1.13.1, matplotlib 3.9.4), but a pinned environment is not yet provided.
