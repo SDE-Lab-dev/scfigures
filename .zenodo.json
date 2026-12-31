@@ -1,8 +1,8 @@
 {
   "title": "scFigures: figures similar to those in single-cell RNA-seq papers, from public data and code",
   "upload_type": "software",
-  "version": "0.1.0",
-  "creators": [{ "name": "Koreeda, Tatsuya", "affiliation": "SDE Lab" }],
+  "version": "0.2.0",
+  "creators": [{ "name": "Koreeda, Tatsuya", "affiliation": "Independent Researcher", "orcid": "0009-0002-8271-2003" }],
   "description": "<p>scFigures shows how to make figures similar to those in published single-cell RNA-seq papers, from public data, with the code and data sources for each figure. It includes the website and a Model Context Protocol server that returns the analysis code.</p><p>Code is available under the MIT License. Text and figures made for this project are available under CC BY 4.0. Panels from original papers are reproduced under the open license of each paper (CC BY or CC0); sources, authors and changes are listed in NOTICE.md. Data are not included.</p><p>Much of the code and text was written with AI, and most of it has not been reviewed by a person.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",

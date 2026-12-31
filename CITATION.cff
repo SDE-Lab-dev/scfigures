@@ -5,10 +5,11 @@ type: software
 authors:
   - family-names: Koreeda
     given-names: Tatsuya
-    affiliation: SDE Lab
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-8271-2003"
 doi: 10.5281/zenodo.25824198
-version: 0.1.0
-date-released: "2026-12-31"
+version: 0.2.0
+date-released: "2027-01-01"
 url: https://scfigures.sde-lab.com/
 repository-code: https://github.com/SDE-Lab-dev/scfigures
 license:
