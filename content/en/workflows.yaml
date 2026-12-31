@@ -778,3 +778,19 @@ GEO から CD34 陽性細胞の発現とピークのファイルを、UCSC か�
 遺伝子の位置（hg38）: Gene positions (hg38)
 ? 実行した版は記録したが（Python 3.11.8、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
 : The versions used are recorded (Python 3.11.8, anndata 0.10.9, pandas 3.0.6, numpy 1.26.4, scipy 1.13.1, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.
+ニッチと細胞の量だけを読み込む: Load only niches and cell abundance
+Zenodo にある h5ad ファイルから、スポットごとのニッチの名前と、cell2location で推定された 37 種類の細胞の量だけを読む。: From the h5ad file on Zenodo, read only the niche label of each spot and the abundance of 37 cell types estimated with cell2location.
+ファイル全体は約 5.7 GB ある。必要な部分だけを通信で読むため、全体は取得しない。: The whole file is about 5.7 GB. Only the required parts are read over the network.
+ニッチごとの割合にする: Convert to percentages across niches
+ニッチごとにスポットの平均の量を求め、細胞の種類ごとに合計が 100% になるようにそろえる。: Take the mean abundance of the spots in each niche, and scale each cell type so that the niches add up to 100%.
+平均ではなく合計を使うと、スポットの多い肺胞（Alveolar）のニッチがどの細胞でも大きくなる。: If sums are used in place of means, the alveolar niche, which has the most spots, becomes large for every cell type.
+細胞の種類を並べ替える: Order the cell types
+細胞の種類を、割合が一番高いニッチごとにまとめ、その中で高い順に並べる。: Group cell types by the niche with the highest percentage, and sort them from high to low within each group.
+割合が全体に低い細胞は、どのニッチにも偏っていない。並び順だけで特徴的な細胞と判断しない。: Cell types with low percentages everywhere are not concentrated in any niche. Do not judge a cell type as characteristic from its position alone.
+割合を色で塗り、マスの中に数字を書く。: Color each cell by percentage and write the number inside.
+割合は縦に足すと 100% になる。横に比べても、ニッチの中でどの細胞が多いかはわからない。: Percentages add up to 100% down each column. Comparing along a row does not show which cell type is most abundant in a niche.
+ニッチごとの細胞の構成をヒートマップで描く: Drawing the cell composition of niches as a heatmap
+Visium で測った肺の 11 切片で、細胞の種類ごとの量がどのニッチに偏るかを割合で示す。: For 11 lung sections measured with Visium, show as percentages which niches each cell type is concentrated in.
+57,787 スポットのニッチの名前と細胞の量の推定値など: Niche labels, estimated cell abundance and other data for 57,787 spots
+? 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、h5py 3.16.0、fsspec 2026.9.0、aiohttp 3.14.5、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+: The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, h5py 3.16.0, fsspec 2026.9.0, aiohttp 3.14.5, matplotlib 3.9.4), but a pinned environment is not yet provided.

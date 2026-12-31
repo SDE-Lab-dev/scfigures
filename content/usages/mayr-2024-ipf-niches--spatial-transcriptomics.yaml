@@ -8,6 +8,7 @@ parameters:
   value: '9'
 figures:
 - mayr-2024-ipf-niches-fig-2c
+- mayr-2024-ipf-niches-fig-2a
 evidence:
 - section: Methods
   quote: We calculated 2 to 30 factors and found 9 factors to best represent cellular niches.

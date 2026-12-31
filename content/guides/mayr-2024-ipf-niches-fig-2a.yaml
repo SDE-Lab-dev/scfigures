@@ -1,0 +1,36 @@
+figure: mayr-2024-ipf-niches-fig-2a
+workflow: lung-niche-composition
+dataset: zenodo-10012934
+intro: Zenodo にある肺の Visium データから、著者が付けたニッチの名前と細胞の量を読み、細胞の種類ごとの割合をヒートマップで描く。
+differences:
+- ニッチの名前は、著者が公開ファイルに付けたものを使った。NMF の計算からはやり直していない。
+- 割合の求め方は論文に詳しく書かれていない。ニッチごとの平均を細胞の種類ごとに 100% にそろえると、原著の図の数字と合った。
+- 原著の図にない 4 種類（Basophil/Mast、Ionocyte、Monocyte、NK）も入れ、37 種類すべてを描いた。並び順も違い、右側の樹形図はない。
+image:
+  src: /made/mayr-2024-ipf-niches-fig-2a.webp
+  alt: 公開データから描いたヒートマップ。行が 8 つのニッチ、列が 37 種類の細胞。Ciliated は Airway に 87%、Macrophage CHI3L1+ は Airway macrophage に 87%、Myofibroblast は Fibrotic に 61% が入る。
+run:
+  date: '2027-01-01'
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: h5py
+    version: 3.16.0
+  - name: fsspec
+    version: 2026.9.0
+  - name: aiohttp
+    version: 3.14.5
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: ニッチは細胞の量をもとに決めたものなので、特定の細胞がニッチに偏るのは当然の結果になる。この図は、ニッチの特徴を読むために使う。
+  origin: ai
+review:
+  state: pending
