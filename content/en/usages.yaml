@@ -112,3 +112,6 @@ Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallma
 細胞の中心が決めた距離より近い組を数え、細胞の位置を 100 µm 以内でランダムに動かしたときの数と比べた。近い組が多かった種類の組について、リガンドと受容体の発現も調べた。: Pairs of cells with centers closer than a set distance were counted and compared with counts after randomly shifting cells within 100 µm. Ligand and receptor expression was then examined in the enriched pairs.
 位置を動かした回数: Number of randomizations
 HOMER の配列の長さ: Sequence length for HOMER
+肺の組織の中で一緒にいる細胞の集まりを見つけ、IPF と対照を比べるため。: To find groups of cells found together in lung tissue and compare IPF with controls.
+cell2location で、スポットごとに細胞の種類の量を推定した。その表を非負値行列因子分解（NMF）で 9 つの因子に分け、2 つをまとめて 8 つのニッチにした。: The amount of each cell type in each spot was estimated with cell2location. The table was split into nine factors with non-negative matrix factorization (NMF), and two were merged to give eight niches.
+NMF の因子の数: Number of NMF factors

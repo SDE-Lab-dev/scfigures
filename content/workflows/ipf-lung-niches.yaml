@@ -1,0 +1,113 @@
+title: 組織の中で一緒にいる細胞の集まりを探す
+summary: Visium で測った肺の 11 切片で、スポットごとの細胞の量を NMF で分け、ニッチを切片の上に描く。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: zenodo-10012934
+tools: []
+inputs:
+- file: adata_vis_human_spatial_paper.h5ad
+  contents: 57,787 スポットの発現量、座標、細胞の量の推定値など
+  url: https://zenodo.org/records/10012934/files/adata_vis_human_spatial_paper.h5ad
+  size: 約 5.7 GB（一部だけを読む）
+setup: pip install pandas scikit-learn h5py fsspec aiohttp matplotlib
+run: python ipf-lung-niches.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをデータの読み込みからそのまま最後まで実行した。ページの図は、この実行で作ったもの。
+codeLicense: MIT
+steps:
+- title: 座標と細胞の量だけを読み込む
+  description: Zenodo にある h5ad ファイルから、スポットの座標、切片、cell2location で推定された 37 種類の細胞の量だけを読み、CSV に保存する。
+  code: |-
+    from pathlib import Path
+
+    import fsspec
+    import h5py
+    import pandas as pd
+
+    url = "https://zenodo.org/records/10012934/files/adata_vis_human_spatial_paper.h5ad"
+    prefix = "q05cell_abundance_w_sf_"
+
+    def column(node):
+        if isinstance(node, h5py.Group):
+            return node["categories"].asstr()[:][node["codes"][:]]
+        return node[:]
+
+    if not Path("spots.csv").exists():
+        with fsspec.open(url, block_size=2**20, cache_type="blockcache").open() as remote:
+            with h5py.File(remote, "r") as h5:
+                spots = pd.DataFrame({name: column(h5["obs"][name]) for name in ("sampleID", "treatment")})
+                spots[["x", "y"]] = h5["obsm/spatial"][:]
+                cells = {}
+                h5["obsm/q05_cell_abundance_w_sf"].visititems(
+                    lambda name, node: cells.update({name: node[:]}) if isinstance(node, h5py.Dataset) else None
+                )
+        for name, values in cells.items():
+            if name.startswith(prefix):
+                spots[name.removeprefix(prefix)] = values
+        spots.to_csv("spots.csv", index=False)
+    spots = pd.read_csv("spots.csv")
+    print(len(spots), "spots,", spots["sampleID"].nunique(), "sections,", spots.shape[1] - 4, "cell types")
+  caution: ファイル全体は約 5.7 GB あるが、必要な部分だけを通信で読むため、全体は取得しない。実行した環境では約 2 分かかった。
+- title: 細胞の量を 9 つの因子に分ける
+  description: スポットと細胞の種類の表を NMF にかける。スポットごとに、細胞の量を一番多く説明する因子を選ぶ。
+  code: |-
+    from sklearn.decomposition import NMF
+
+    abundance = spots.drop(columns=["sampleID", "treatment", "x", "y"])
+    model = NMF(n_components=9, init="nndsvda", random_state=0, max_iter=1000)
+    weights = model.fit_transform(abundance.to_numpy())
+    cells_per_factor = weights * model.components_.sum(axis=1)
+    spots["factor"] = cells_per_factor.argmax(axis=1)
+  caution: 因子の数は自分で決める。少ないと気道のような構造が見えず、多いと 1 種類の細胞だけの因子が増える。
+- title: 因子ごとに多い細胞の種類を見る
+  description: 細胞の種類ごとに、どの因子に何 % が入っているかを求める。
+  code: |-
+    composition = pd.DataFrame(model.components_ * weights.sum(axis=0)[:, None], columns=abundance.columns)
+    composition = composition / composition.sum()
+    for factor, row in composition.iterrows():
+        print(factor, ", ".join(f"{name} {value:.0%}" for name, value in row.nlargest(5).items()))
+  caution: 割合は細胞の種類ごとに合計 100% になる。因子の中での多さとは違う。
+- title: 因子に名前をつける
+  description: 一番多く入っている細胞の種類を目印にして、原著のニッチの名前をつける。AT1 と AT2 の因子は、どちらも Alveolar（肺胞）にまとめる。
+  code: |-
+    niches = {
+        "Ciliated": "Airway", "AT1": "Alveolar", "AT2": "Alveolar", "Alveolar fibroblast": "Fibroblast",
+        "Myofibroblast": "Fibrotic", "B/Plasma": "Immune", "Macrophage FABP4+": "Alveolar macrophage",
+        "Macrophage CHI3L1+/CD9 hi": "Airway macrophage", "Smooth Muscle": "SMCs_Adv_Meso",
+    }
+    spots["niche"] = spots["factor"].map(composition.idxmax(axis=1).map(niches))
+    print(pd.crosstab(spots["niche"], spots["treatment"], normalize="columns").round(3).to_string())
+  caution: 因子の番号は、データや設定が変わると入れ替わる。番号ではなく、目印の細胞で名前をつける。
+- title: 切片の上にニッチを描く
+  description: スポットの座標に、ニッチの色で点を打つ。上の段が対照、下の段が IPF。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    colors = {
+        "Airway": "#4a7ebb", "Alveolar": "#ff7f0e", "Fibroblast": "#3fa66b", "Fibrotic": "#d62728",
+        "Immune": "#a335d6", "Alveolar macrophage": "#8c564b", "Airway macrophage": "#e377c2", "SMCs_Adv_Meso": "#b5b35c",
+    }
+    figure, axes = plt.subplots(2, 6, figsize=(16, 6))
+    for row, treatment in zip(axes, ["Healthy", "IPF"]):
+        sections = spots[spots["treatment"] == treatment].groupby("sampleID")
+        for axis in row:
+            axis.axis("off")
+        for axis, (name, section) in zip(row, sections):
+            extent = max(section["x"].max() - section["x"].min(), section["y"].max() - section["y"].min())
+            spacing = (len(section) / (extent**2)) ** -0.5
+            axis.scatter(section["x"], section["y"], s=(120 * spacing / extent) ** 2, c=section["niche"].map(colors), linewidths=0)
+            axis.set_aspect("equal")
+            axis.invert_yaxis()
+        row[0].text(-0.08, 0.5, treatment.replace("Healthy", "Control"), rotation=90, va="center", transform=row[0].transAxes, fontsize=14)
+    handles = [plt.Line2D([], [], marker="o", linestyle="", color=c, label=n) for n, c in colors.items()]
+    axes[1, 5].legend(handles=handles, loc="center left", frameon=False, fontsize=12)
+    figure.tight_layout()
+    figure.savefig("niches.png", dpi=150)
+  caution: 画像の座標は下に向かって大きくなる。上下を反転しないと、組織の画像と向きが合わない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scikit-learn 1.5.2、h5py 3.16.0、fsspec 2026.9.0、aiohttp 3.14.5、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

@@ -1,0 +1,46 @@
+title: Spatial transcriptomic characterization of pathologic niches in IPF
+doi: 10.1126/sciadv.adl5473
+pmcid: PMC11313858
+pmid: '39121212'
+authors:
+- Mayr CH
+- Santacruz D
+- Jarosch S
+- Bleck M
+- Dalton J
+- McNabola A
+- Lempp C
+- Neubert L
+- Rath B
+- Kamp JC
+- Jonigk D
+- Kühnel M
+- Schlüter H
+- Klimowicz A
+- Doerr J
+- Dick A
+- Ramirez F
+- Thomas MJ
+journal: Science Advances
+publishedAt: '2024-08-09'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: 肺線維症の組織にできる細胞の集まり
+summary: 特発性肺線維症（IPF）と対照の肺を Visium で測定し、scRNA-seq のデータと組み合わせて、組織の中で一緒にいる細胞の集まり（ニッチ）を調べた。
+topics:
+- 空間トランスクリプトーム
+- 肺線維症
+organisms:
+- Homo sapiens
+tissue: 肺
+datasets:
+- zenodo-10012934
+code:
+  state: open
+  url: https://github.com/christophhmayr/2023_Mayr
+data:
+  state: open
+  url: https://doi.org/10.5281/zenodo.10012934
+review:
+  state: pending

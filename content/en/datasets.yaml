@@ -41,3 +41,5 @@ Nature Communications（補足データ）: Nature Communications (supplementary
 13 の研究のデータをまとめた約 39 万細胞。著者の細胞分類がついている。: About 390,000 cells combined from 13 studies, with cell types assigned by the authors.
 脳: Brain
 成体のメスのマウス 1 匹の脳を前後方向に切った 147 切片の MERFISH。: MERFISH data of 147 coronal sections from the brain of one adult female mouse.
+肺: Lung
+IPF の患者 3 人と対照 4 人の肺、合わせて 11 切片の Visium。: Visium data of 11 lung sections from three patients with IPF and four controls.

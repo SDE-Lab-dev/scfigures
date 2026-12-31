@@ -97,3 +97,6 @@ T 細胞受容体: T cell receptor
 マウスの脳全体の細胞の位置と種類: Positions and types of cells in the whole mouse brain
 マウスの脳全体の約 1,000 万個の細胞で 1,100 を超える遺伝子を MERFISH で測定し、細胞の種類の位置と、近くにある細胞どうしの関係を調べた。: More than 1,100 genes were measured with MERFISH in about 10 million cells across the whole mouse brain, to examine where cell types are located and how neighboring cells relate.
 脳: Brain
+肺線維症の組織にできる細胞の集まり: Cell communities in lungs with pulmonary fibrosis
+特発性肺線維症（IPF）と対照の肺を Visium で測定し、scRNA-seq のデータと組み合わせて、組織の中で一緒にいる細胞の集まり（ニッチ）を調べた。: Lungs with idiopathic pulmonary fibrosis (IPF) and control lungs were measured with Visium and combined with scRNA-seq data to examine groups of cells found together in the tissue (niches).
+肺線維症: Pulmonary fibrosis

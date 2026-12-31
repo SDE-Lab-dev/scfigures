@@ -1,0 +1,18 @@
+paper: mayr-2024-ipf-niches
+label: Fig. 2C
+heading: 肺線維症と対照の肺にある細胞の集まり
+plotType: spatial
+description: 一緒にいる細胞の種類から組織を 8 つのニッチに分け、対照と IPF の肺の切片を塗り分けた図。
+datasets:
+- zenodo-10012934
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11313858/
+image:
+  source: https://cdn.ncbi.nlm.nih.gov/pmc/blobs/ed98/11313858/45a2cff05f14/sciadv.adl5473-f2.jpg
+  panel:
+  - 0
+  - 26.4
+  - 100
+  - 56.6
+review:
+  state: pending

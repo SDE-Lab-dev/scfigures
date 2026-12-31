@@ -1,0 +1,17 @@
+paper: mayr-2024-ipf-niches
+method: spatial-transcriptomics
+tools: []
+purpose: 肺の組織の中で一緒にいる細胞の集まりを見つけ、IPF と対照を比べるため。
+procedure: cell2location で、スポットごとに細胞の種類の量を推定した。その表を非負値行列因子分解（NMF）で 9 つの因子に分け、2 つをまとめて 8 つのニッチにした。
+parameters:
+- name: NMF の因子の数
+  value: '9'
+figures:
+- mayr-2024-ipf-niches-fig-2c
+evidence:
+- section: Methods
+  quote: We calculated 2 to 30 factors and found 9 factors to best represent cellular niches.
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending

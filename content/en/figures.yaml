@@ -69,3 +69,5 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 マウスの大脳皮質で、偶然より多く近くに並んでいた細胞の種類どうしを弧で結んだ図。: Arcs connect pairs of cell types that are near each other more often than by chance in the mouse cortex.
 細胞の種類ごとの転写因子モチーフ: Transcription factor motifs by cell type
 マウスの腎臓の scATAC-seq で、細胞の種類ごとに開いている領域に多い転写因子の結合モチーフをまとめた表（Fig. 2a の中央）。: Table of transcription factor binding motifs enriched in open regions of each cell type, from mouse kidney scATAC-seq (Fig. 2a, middle).
+肺線維症と対照の肺にある細胞の集まり: Cell niches in fibrotic and control lungs
+一緒にいる細胞の種類から組織を 8 つのニッチに分け、対照と IPF の肺の切片を塗り分けた図。: Sections of control and IPF lungs colored by eight niches, defined from cell types found together.
