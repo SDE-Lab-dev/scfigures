@@ -17,7 +17,7 @@ interface Props {
 const { title, description, jsonLd, noindex = false } = Astro.props;
 const side = Astro.slots.has('side');
 const { lang, t, L, bare, paths } = i18n(Astro.url);
-const full = title ? `${title} | scFigures` : t('scFigures | Single-cell RNA-seq analyses by the methods used in papers', 'scFigures | シングルセルRNA-seq解析を論文の手法から探す');
+const full = title ? `${title} | scFigures` : t('scFigures | Make figures like those in single-cell RNA-seq papers', 'scFigures | シングルセルRNA-seq論文のような図を、自分で作る');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const nav = [
   ['/', t('Figures', 'Figure')],
