@@ -1,0 +1,27 @@
+figure: liu-2026-liver-cancer-villages-fig-1c
+workflow: liver-cancer-cosmx-section
+dataset: zenodo-13773977
+intro: Zenodo にある CosMx のデータから、肝内胆管がんの検体 1CT の細胞を、種類で色分けして切片の座標に描く。
+differences:
+- 細胞の区切りと種類の判定はやり直していない。著者が公開している表の値を使った。
+- 点の大きさと描く順番は原著に書かれていないため、細胞が重なる場所では見える色が少し違う。
+image:
+  src: /made/liu-2026-liver-cancer-villages-fig-1c.webp
+  alt: 公開データから描いた肝がんの切片。緑色の上皮細胞がかたまりを作り、そのあいだを青い線維芽細胞とピンクの骨髄系の細胞が埋めている。左上の結合組織には、赤紫の T 細胞とオレンジの B 細胞が集まる。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: pandas
+    version: 3.0.6
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: CosMx や Xenium では、隣の細胞の RNA が混ざって種類を誤ることがある。細胞が密な場所では、マーカー遺伝子やタンパク質の染色でも確かめるとよい。
+  origin: ai
+review:
+  state: pending

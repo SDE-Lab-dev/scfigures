@@ -1,0 +1,67 @@
+title: 組織の切片に細胞の種類を 1 細胞ずつ描く
+summary: CosMx で測った肝がんの切片で、約 23 万 5 千の細胞を種類で色分けして描く。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: zenodo-13773977
+tools: []
+inputs:
+- file: 1CT_MetaTable.csv
+  contents: 235,181 細胞の座標、細胞の種類、タンパク質の染色の強さなど
+  url: https://zenodo.org/records/13773977/files/1CT_MetaTable.csv
+  size: 約 32 MB
+setup: pip install pandas matplotlib
+run: python liver-cancer-cosmx-section.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 細胞の表を取得する
+  description: Zenodo から、検体 1CT の細胞ごとの座標と種類が入った表を取得する。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    table = "1CT_MetaTable.csv"
+    if not Path(table).exists():
+        urlretrieve(f"https://zenodo.org/records/13773977/files/{table}?download=1", table)
+  caution: カウントは別のファイル（.qs）にある。この図には表だけで足りる。
+- title: 座標と細胞の種類を確かめる
+  description: 細胞の数、種類ごとの数、座標の範囲を表示する。
+  code: |-
+    import pandas as pd
+
+    cells = pd.read_csv(table, index_col=0, low_memory=False)
+    cells = cells.rename(columns={"x_slide_mm": "x", "y_slide_mm": "y", "CellType_assigned_v3_new": "type"})
+    print(len(cells), "cells")
+    print(cells["type"].value_counts().to_string())
+    print(cells[["x", "y"]].agg(["min", "max"]).round(2).to_string())
+  caution: 種類の名前は図の凡例と少し違う（T-cell など）。名前がずれると、その細胞は色がつかずに図から消える。
+- title: 切片の上に細胞を描く
+  description: 細胞ごとに、座標の位置へ種類の色で点を打つ。描く順番は無作為に並べ替える。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    colors = {
+        "Epithelial": "#1f8f7f", "Endothelial": "#c8202c", "Fibroblast": "#1414f0",
+        "Myeloid": "#f7b6c2", "T-cell": "#f414e6", "B-cell": "#f79a10",
+    }
+    assert set(cells["type"]) == set(colors)
+    shown = cells.sample(frac=1, random_state=0)
+    figure, axis = plt.subplots(figsize=(12, 6.8))
+    axis.scatter(shown["x"], shown["y"], c=shown["type"].map(colors), s=1.1, linewidths=0)
+    axis.set_aspect("equal")
+    axis.set_xlabel("x (mm)", fontsize=13)
+    axis.set_ylabel("y (mm)", fontsize=13)
+    axis.spines[["top", "right"]].set_visible(False)
+    handles = [plt.Line2D([], [], marker="o", linestyle="", color=c, label=t) for t, c in colors.items()]
+    axis.legend(handles=handles, loc="center left", bbox_to_anchor=(1, 0.5), frameon=False, fontsize=13)
+    figure.tight_layout()
+    figure.savefig("section.png", dpi=170)
+  caution: 種類ごとに順番に描くと、後から描いた種類が上に重なって多く見える。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

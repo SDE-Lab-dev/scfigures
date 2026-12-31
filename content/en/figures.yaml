@@ -77,3 +77,5 @@ scATAC-seq から推定した腎臓の細胞の分化: Kidney cell differentiati
 転写因子のモチーフをもつ領域の開き具合を chromVAR で求め、分化の 3 つの道筋に沿って描いた図（Fig. 3c の左の列）。: Accessibility of regions with transcription factor motifs, calculated with chromVAR and drawn along three differentiation paths (left column of Fig. 3c).
 遺伝子の発現と近くのピークの開き具合: Gene expression and accessibility of nearby peaks
 TAL1、MPO、IRF8 の発現と、一番よく相関するピークの開き具合を、メタセル（上）と 1 細胞（下）で比べた散布図。: Scatter plots of TAL1, MPO and IRF8 expression against the accessibility of the most correlated peak, for metacells (top) and single cells (bottom).
+肝がんの切片にいる細胞の種類: Cell types in a liver cancer section
+CosMx で測った肝内胆管がんの切片で、細胞を 1 つずつ種類の色で示した図。: Section of intrahepatic cholangiocarcinoma measured with CosMx, with each cell colored by its type.

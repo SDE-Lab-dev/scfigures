@@ -1,0 +1,18 @@
+paper: liu-2026-liver-cancer-villages
+label: Fig. 1C
+heading: 肝がんの切片にいる細胞の種類
+plotType: spatial
+description: CosMx で測った肝内胆管がんの切片で、細胞を 1 つずつ種類の色で示した図。
+datasets:
+- zenodo-13773977
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12932787/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-026-69797-z/MediaObjects/41467_2026_69797_Fig1_HTML.png
+  panel:
+  - 1.75
+  - 27.4
+  - 62.6
+  - 56.3
+review:
+  state: pending
