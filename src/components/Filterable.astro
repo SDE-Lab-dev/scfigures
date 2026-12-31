@@ -6,25 +6,14 @@ interface Props {
   unit: string;
   /** Shows a keyword field when set. */
   placeholder?: string;
-  /** A filter shown as a list on the left, like a table of contents. */
-  side?: { key: string; label: string; options: { name: string; count: number }[] };
   /** Number of items shown first. The rest appear with "Show more". */
   limit?: number;
 }
 const { t } = i18n(Astro.url);
-const { filters, unit, placeholder, side, limit = 48 } = Astro.props;
+const { filters, unit, placeholder, limit = 48 } = Astro.props;
 ---
-<div class:list={{ sided: side }} data-filterable data-unit={unit} data-limit={limit} data-total={t('of {n}', '（全 {n}）')} data-left={t('Show more ({n} left)', 'さらに表示（残り {n}）')}>
-  {side && (
-    <fieldset class="side">
-      <legend>{side.label}</legend>
-      {[{ name: '', count: 0 }, ...side.options].map((o) => (
-        <label><input type="radio" name={side.key} value={o.name} form="filters" checked={!o.name} /><span>{o.name || t('All', 'すべて')}</span>{o.count > 0 && <span class="num">{o.count}</span>}</label>
-      ))}
-    </fieldset>
-  )}
-  <div class="main">
-  <form class="filters" id="filters" role="search" onsubmit="return false">
+<div data-filterable data-unit={unit} data-limit={limit} data-total={t('of {n}', '（全 {n}）')} data-left={t('Show more ({n} left)', 'さらに表示（残り {n}）')}>
+  <form class="filters" id="filters" role="search" hidden={!placeholder && !filters.length} onsubmit="return false">
     {placeholder && <label class="q">{t('Filter', '絞り込み')}<input type="search" name="q" placeholder={placeholder} autocomplete="off" /></label>}
     {filters.map((f) => (
       <label>{f.label}
@@ -37,7 +26,6 @@ const { filters, unit, placeholder, side, limit = 48 } = Astro.props;
   <slot />
   <button type="button" class="more" data-more hidden>{t('Show more', 'さらに表示')}</button>
   <p class="muted" data-empty hidden>{t('Nothing matches. Try removing some conditions.', '条件に合うものがありません。条件を減らしてください。')}</p>
-  </div>
 </div>
 <script>
   import { normalize } from '../lib/normalize.mjs';
@@ -73,7 +61,7 @@ const { filters, unit, placeholder, side, limit = 48 } = Astro.props;
       history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash);
     };
     const restart = () => { limit = step; apply(); };
-    root.addEventListener('input', restart); // the list on the left is outside the form
+    for (const el of form.elements) el.addEventListener('input', restart); // includes fields outside the form, such as the list of methods
     form.addEventListener('reset', () => setTimeout(restart));
     more.addEventListener('click', () => { limit += step; apply(); });
     apply();

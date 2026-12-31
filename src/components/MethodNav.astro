@@ -1,0 +1,44 @@
+---
+import { i18n } from '../lib/i18n';
+// Table of contents of the methods. The radio buttons belong to the form in Filterable, which shows and hides the figures.
+interface Props {
+  name: string;
+  label: string;
+  total: number;
+  options: { name: string; count: number }[];
+}
+const { t } = i18n(Astro.url);
+const { name, label, total, options } = Astro.props;
+const COLORS = ['#ffc24b', '#6fe3c1', '#8fb4ff', '#ff8fa8', '#c7a3ff', '#ff9d66', '#7fdcf5', '#c5e26d'];
+const items = [{ name: '', count: total }, ...options];
+const color = (i: number) => (i === 0 ? '#ffffff' : COLORS[(i - 1) % COLORS.length]);
+
+// Decoration, not data: one group of dots per method. The seed is fixed, so every build gives the same picture.
+let seed = 7;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const normal = () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random());
+const groups = options.map((_, i) => {
+  const at = (i / options.length) * 2 * Math.PI + 0.5;
+  const turn = random() * Math.PI;
+  return Array.from({ length: 70 }, () => {
+    const [u, v] = [normal() * 17, normal() * 8];
+    return [140 + 78 * Math.cos(at) + u * Math.cos(turn) - v * Math.sin(turn), 90 + 46 * Math.sin(at) + u * Math.sin(turn) + v * Math.cos(turn)].map((x) => x.toFixed(1));
+  });
+});
+const rules = options.map((_, i) => ['checked', 'hover'].map((s) => `.toc:has(${s === 'hover' ? `label:hover [data-i="${i + 1}"]` : `[data-i="${i + 1}"]:checked`}) .dots .g${i + 1}{opacity:1}`).join('')).join('');
+---
+<div class="toc">
+  <fieldset>
+    <legend>{label}</legend>
+    {items.map((o, i) => (
+      <label style={`--c:${color(i)}`}>
+        <input type="radio" name={name} value={o.name} form="filters" data-i={i} checked={i === 0} />
+        <span class="no">{String(i).padStart(2, '0')}</span><span class="name">{o.name || t('All', 'すべて')}</span><span class="n">{o.count}</span>
+      </label>
+    ))}
+  </fieldset>
+  <svg class="dots" viewBox="0 0 280 180" aria-hidden="true">
+    {groups.map((dots, i) => <g class={`g${i + 1}`} fill={color(i + 1)}>{dots.map(([x, y]) => <circle cx={x} cy={y} r="1.9" />)}</g>)}
+  </svg>
+  <style is:inline set:html={rules} />
+</div>
