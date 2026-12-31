@@ -41,3 +41,5 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 全遺伝子を使った場合と、転写の速さが途中で変わる遺伝子を除いた場合の、RNA velocity の矢印。図の下の段には潜在時間がある。: RNA velocity arrows with all genes and after removing genes whose transcription rate changes partway. The lower row of the original shows latent time.
 染色体に沿ったコピー数の推定: Inferred copy number along the chromosomes
 上皮細胞を行、遺伝子を染色体上の順に列に並べ、発現から推定したコピー数の増加を赤、減少を青で示したヒートマップ。: Heatmap with epithelial cells in rows and genes in chromosomal order in columns. Copy number gains inferred from expression are red and losses are blue.
+上皮間葉転換の遺伝子セットの GSEA: GSEA of the EMT gene set
+4 つの細胞株と 3 種類の刺激の組み合わせごとに、上皮間葉転換の遺伝子が、ばらつきの大きい遺伝子に偏っているかを示した曲線。: Curves for each combination of four cell lines and three stimuli, showing whether epithelial-mesenchymal transition genes are concentrated among highly variable genes.

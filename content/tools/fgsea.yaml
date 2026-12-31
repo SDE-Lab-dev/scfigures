@@ -1,0 +1,8 @@
+name: fgsea
+language:
+- R
+repository: https://github.com/alserglab/fgsea
+license: MIT
+description: 順位づけした遺伝子のリストに対して、GSEA を速く計算する R パッケージ。
+review:
+  state: pending

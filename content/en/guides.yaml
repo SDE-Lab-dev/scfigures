@@ -162,3 +162,8 @@ GEO のカウント行列から上皮細胞を取り出し、遺伝子を染色�
 がん細胞を分けるしきい値の決め方が違い、Non-malignant の細胞が原著の図より多い。患者 4 などの Non-malignant には、弱い増減が残っている。: The threshold for malignant cells was set differently, and there are more nonmalignant cells than in the paper. Weak gains and losses remain in nonmalignant cells of some patients, such as Patient 4.
 公開データから描いたヒートマップ。Malignant の細胞では患者ごとに染色体の増減が違い、患者 2 では 1 番の一部が増え、3 番の一部が減っている。Non-malignant の細胞では増減が弱い。: Heatmap drawn from public data. Malignant cells show gains and losses that differ between patients. In Patient 2, part of chromosome 1 is gained and part of chromosome 3 is lost. Changes are weak in nonmalignant cells.
 基準の細胞を変えても同じ増減が見えるかを確かめると、細胞の種類の違いによる見かけの変化を見分けやすい。: Checking whether the same gains and losses appear with different reference cells helps to spot apparent changes caused by differences between cell types.
+GEO のカウント行列から、条件ごとに遺伝子をばらつきの順に並べ、上皮間葉転換の遺伝子がその上位に集まるかを調べる。: From count matrices in GEO, rank genes by variance in each condition and examine whether epithelial-mesenchymal transition genes are concentrated near the top.
+原著は Seurat 3.0.2、こちらは 4.3.0 で分散を計算した。: Variance was calculated with Seurat 3.0.2 in the paper and 4.3.0 here.
+原著の図には縦軸の目盛りの数値がないため、曲線の形だけを見比べた。: The original figure has no numbers on the vertical axis, so only the shapes of the curves were compared.
+公開データから描いた 12 枚の曲線。どの条件でも、上皮間葉転換の遺伝子は順位の上位に集まり、曲線は左側で最大になる。: Twelve curves drawn from public data. In every condition, EMT genes are concentrated near the top of the ranking and the curve peaks on the left.
+条件の間の差を調べるときは、分散ではなく、発現の変化の大きさと向きで順位づけする。増えた経路と減った経路を分けて見られる。: To compare conditions, rank genes by size and direction of expression change and not by variance. This separates pathways that go up from those that go down.

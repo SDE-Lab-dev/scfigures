@@ -1,0 +1,21 @@
+paper: cook-2020-emt
+method: gene-set-enrichment
+tools:
+- fgsea
+- seurat
+purpose: それぞれの条件で大きく変わる遺伝子に、上皮間葉転換の遺伝子が多いかを確かめるため。
+procedure: Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallmark の遺伝子セットを使って fgsea で解析した。
+parameters:
+- name: MSigDB
+  value: '6.2'
+- name: Seurat
+  value: 3.0.2
+figures:
+- cook-2020-emt-fig-1f
+evidence:
+- section: Methods
+  quote: GSEA was performed using the R package fgsea
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

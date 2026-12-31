@@ -1,0 +1,33 @@
+figure: cook-2020-emt-fig-1f
+workflow: gse147405-emt-gsea
+dataset: gse147405
+intro: GEO のカウント行列から、条件ごとに遺伝子をばらつきの順に並べ、上皮間葉転換の遺伝子がその上位に集まるかを調べる。
+differences:
+- 原著は Seurat 3.0.2、こちらは 4.3.0 で分散を計算した。
+- 原著の図には縦軸の目盛りの数値がないため、曲線の形だけを見比べた。
+image:
+  src: /made/cook-2020-emt-fig-1f.webp
+  alt: 公開データから描いた 12 枚の曲線。どの条件でも、上皮間葉転換の遺伝子は順位の上位に集まり、曲線は左側で最大になる。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: Seurat
+    version: 4.3.0
+  - name: fgsea
+    version: 1.32.2
+  - name: data.table
+    version: 1.16.4
+  - name: Matrix
+    version: 1.7.2
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 条件の間の差を調べるときは、分散ではなく、発現の変化の大きさと向きで順位づけする。増えた経路と減った経路を分けて見られる。
+  origin: ai
+review:
+  state: pending

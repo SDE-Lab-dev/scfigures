@@ -101,3 +101,15 @@ RNA 速度: RNA velocity
 小さな領域の増減や、点変異は見つけられない: Small gains and losses and point mutations cannot be found
 免疫にはたらく遺伝子のように、近くに並んで一緒に発現する遺伝子は、増減と見誤ることがある: Neighboring genes that are expressed together, such as immune genes, can be mistaken for gains or losses
 染色体の変化が少ないがんでは、正常な細胞と区別できない: Cancers with few chromosomal changes cannot be distinguished from normal cells
+遺伝子セット解析: Gene set enrichment analysis
+エンリッチメント解析: Enrichment analysis
+パスウェイ解析: Pathway analysis
+経路や機能ごとにまとめた遺伝子が、変化した遺伝子に偏って含まれるかを調べる。: Tests whether genes grouped by pathway or function are concentrated among genes that change.
+GSEA では、すべての遺伝子を変化の大きさなどで順位づけし、上から順に見ていく。遺伝子セットに含まれる遺伝子があれば点を足し、なければ引く。点の最大値が大きいほど、その遺伝子セットは順位の上位に集まっている。: GSEA ranks all genes, for example by size of change, and goes down the list from the top. The score rises at genes in the gene set and falls at the others. A larger maximum means that the gene set is concentrated near the top of the ranking.
+変化した遺伝子が、どの経路や機能に関わるかを知りたい: You want to know which pathways or functions the changed genes are involved in
+1 つずつでは小さな変化が、経路全体でそろっているかを調べたい: You want to know whether changes that are small for each gene are consistent across a pathway
+調べたい生物種と遺伝子名の付け方に合った遺伝子セットがあること: A gene set matching the species and gene naming is available
+遺伝子の順位づけに使う値を、目的に合わせて決めていること: The value used to rank genes has been chosen to suit the purpose
+結果は、使う遺伝子セットとその版によって変わる: Results depend on the gene sets used and their version
+分散で順位づけすると、増えたのか減ったのかはわからない: Ranking by variance does not show whether genes increased or decreased
+一緒に発現が動く遺伝子が多いセットでは、p 値が小さく出やすい: p values tend to be small for sets with many genes whose expression moves together
