@@ -1,0 +1,49 @@
+figure: miao-2021-developing-kidney-fig-3c
+workflow: gse157079-atac-tf-activity
+dataset: gse157079
+intro: GEO にある生後 0 日の腎臓の scATAC-seq から、5 つの転写因子の活性を chromVAR で求め、分化の道筋に沿って描く。
+differences:
+- Sox11 の動きが違う。原著では 3 つの道筋すべてで下がるが、ここでは近位尿細管（PT）でほとんど変わらず、ヘンレループ（LOH）では一度上がってから下がる。
+- 原著は Cicero（Monocle3）で道筋を推定している。ここでは Slingshot を使うため、擬似時間の値と線の形が違う。
+- モチーフは JASPAR 2024 から選んだ。原著が使ったモチーフ集は確認できていない。縦軸の値の大きさも原著と違う。
+- 原著の図にある遺伝子の発現の列は描いていない。
+image:
+  src: /made/miao-2021-developing-kidney-fig-3c.webp
+  alt: 公開データから描いた 5 つの折れ線の図。Wt1 は足細胞だけで高いまま保たれ、Hnf4a は近位尿細管、Pou3f3 はヘンレループ、Hnf1b は近位尿細管とヘンレループで上がる。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: data.table
+    version: 1.16.4
+  - name: Matrix
+    version: 1.7.2
+  - name: irlba
+    version: 2.3.5.1
+  - name: uwot
+    version: 0.2.2
+  - name: slingshot
+    version: 2.14.0
+  - name: rtracklayer
+    version: 1.66.0
+  - name: Biostrings
+    version: 2.74.1
+  - name: TFBSTools
+    version: 1.44.0
+  - name: motifmatchr
+    version: 1.28.0
+  - name: chromVAR
+    version: 1.28.0
+  - name: SummarizedExperiment
+    version: 1.36.0
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 活性が上がったのに、その転写因子が発現していないときは、似たモチーフに結合する別の転写因子の働きを考える。同じ細胞の種類の scRNA-seq で発現を確かめる。
+  origin: ai
+review:
+  state: pending

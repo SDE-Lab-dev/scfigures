@@ -71,3 +71,7 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 マウスの腎臓の scATAC-seq で、細胞の種類ごとに開いている領域に多い転写因子の結合モチーフをまとめた表（Fig. 2a の中央）。: Table of transcription factor binding motifs enriched in open regions of each cell type, from mouse kidney scATAC-seq (Fig. 2a, middle).
 肺線維症と対照の肺にある細胞の集まり: Cell niches in fibrotic and control lungs
 一緒にいる細胞の種類から組織を 8 つのニッチに分け、対照と IPF の肺の切片を塗り分けた図。: Sections of control and IPF lungs colored by eight niches, defined from cell types found together.
+scATAC-seq から推定した腎臓の細胞の分化: Kidney cell differentiation inferred from scATAC-seq
+ネフロン前駆細胞から、足細胞、近位尿細管、ヘンレループなどへ分かれる道筋を、クロマチンの開き具合から推定した UMAP。: UMAP of paths from nephron progenitors to podocytes, proximal tubule, loop of Henle and others, inferred from chromatin accessibility.
+分化に沿った転写因子の活性の変化: Transcription factor activity along differentiation
+転写因子のモチーフをもつ領域の開き具合を chromVAR で求め、分化の 3 つの道筋に沿って描いた図（Fig. 3c の左の列）。: Accessibility of regions with transcription factor motifs, calculated with chromVAR and drawn along three differentiation paths (left column of Fig. 3c).

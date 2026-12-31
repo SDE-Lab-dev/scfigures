@@ -1,0 +1,18 @@
+paper: miao-2021-developing-kidney
+label: Fig. 3c
+heading: 分化に沿った転写因子の活性の変化
+plotType: trajectory
+description: 転写因子のモチーフをもつ領域の開き具合を chromVAR で求め、分化の 3 つの道筋に沿って描いた図（Fig. 3c の左の列）。
+datasets:
+- gse157079
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41467-021-22266-1/figures/3
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-22266-1/MediaObjects/41467_2021_22266_Fig3_HTML.png
+  panel:
+  - 0
+  - 34.7
+  - 26.9
+  - 98.6
+review:
+  state: pending

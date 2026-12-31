@@ -1,0 +1,192 @@
+title: scATAC-seq から分化の道筋と転写因子の活性を求める
+summary: 生後 0 日のマウスの腎臓で、前駆細胞からの分化の道筋を推定し、chromVAR で求めた転写因子の活性を道筋に沿って描く。
+language: r
+methods:
+- chromatin-accessibility
+- trajectory-inference
+dataset: gse157079
+tools:
+- chromvar
+- motifmatchr
+- slingshot
+inputs:
+- file: GSE157079_snATAC_cell_by_peak_matrix.txt.gz
+  contents: 細胞とピークの行列（28,316 細胞、300,755 ピーク）
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_snATAC_cell_by_peak_matrix.txt.gz
+  size: 約 448 MB
+- file: GSE157079_snATAC_metadata.csv.gz
+  contents: 細胞ごとの検体と分類
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_snATAC_metadata.csv.gz
+  size: 約 0.2 MB
+- file: GSE157079_snATAC_peak_list.csv.gz
+  contents: ピークの座標（mm10）
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_snATAC_peak_list.csv.gz
+  size: 約 5 MB
+- file: mm10.2bit
+  contents: マウスのゲノム配列
+  url: https://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/mm10.2bit
+  size: 約 715 MB
+- file: JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt
+  contents: 転写因子のモチーフ（JASPAR 2024、CC BY 4.0）
+  url: https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt
+  size: 約 0.3 MB
+setup: |-
+  Rscript -e 'install.packages(c("data.table", "irlba", "uwot", "ggplot2", "BiocManager"))'
+  Rscript -e 'install.packages("https://cran.r-project.org/src/contrib/Archive/TFMPvalue/TFMPvalue_0.0.9.tar.gz", repos = NULL, type = "source")'
+  Rscript -e 'BiocManager::install(c("chromVAR", "motifmatchr", "TFBSTools", "rtracklayer", "slingshot"))'
+run: Rscript gse157079-atac-tf-activity.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: ピーク、ゲノム、モチーフのデータを取得する
+  description: GEO からピークの行列と一覧、UCSC からマウスのゲノム配列、JASPAR から転写因子のモチーフを取得する。
+  code: |-
+    options(timeout = 7200)
+    geo <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/"
+    urls <- c(
+      "GSE157079_snATAC_cell_by_peak_matrix.txt.gz" = geo,
+      "GSE157079_snATAC_metadata.csv.gz" = geo,
+      "GSE157079_snATAC_peak_list.csv.gz" = geo,
+      "mm10.2bit" = "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/",
+      "JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt" = "https://jaspar.elixir.no/download/data/2024/CORE/"
+    )
+    for (file in names(urls)) if (!file.exists(file)) download.file(paste0(urls[file], file), file, mode = "wb")
+  caution: 合わせて約 1.1 GB。ピークの座標とゲノムの版（ここでは mm10）を必ずそろえる。
+- title: 生後 0 日のネフロンの細胞を取り出す
+  description: 生後 0 日の 2 検体から、ネフロン前駆細胞と、足細胞や尿細管の細胞を選ぶ。1% 以上の細胞で開いているピークだけを使う。
+  code: |-
+    suppressPackageStartupMessages({
+      library(data.table)
+      library(Matrix)
+      library(rtracklayer)
+    })
+
+    cells <- fread(cmd = "gzip -dc GSE157079_snATAC_metadata.csv.gz", header = TRUE)
+    nephron <- c("NP", "NP_LOH", "Podo", "PT", "PT2", "PT_out", "LOH", "DCT")
+    used <- which(cells$clusters %in% nephron & startsWith(cells$samples, "P0"))
+    entries <- fread(cmd = "gzip -dc GSE157079_snATAC_cell_by_peak_matrix.txt.gz", skip = 1, header = FALSE, select = 1:2)
+    peaks <- entries$V2[1]
+    entries <- entries[-1][V1 %in% used]
+    counts <- sparseMatrix(i = entries$V2, j = match(entries$V1, used), x = 1, dims = c(peaks, length(used)))
+    rm(entries)
+
+    ranges <- as(fread(cmd = "gzip -dc GSE157079_snATAC_peak_list.csv.gz", header = TRUE)[, 2:4], "GRanges")
+    common <- rowSums(counts) >= 0.01 * ncol(counts) & as.character(seqnames(ranges)) %in% paste0("chr", c(1:19, "X", "Y"))
+    counts <- counts[common, ]
+    ranges <- resize(ranges[common], 500, fix = "center")
+    print(dim(counts))
+  caution: 分化の途中の細胞は、生後 0 日に多い。成体の細胞を混ぜると、道筋が日齢の違いを反映しやすい。
+- title: LSI と UMAP で次元を減らす
+  description: ピークの行列を TF-IDF で重みづけして特異値分解（LSI）にかけ、UMAP の座標を求める。
+  code: |-
+    library(irlba)
+    library(uwot)
+
+    depth <- colSums(counts)
+    tfidf <- t(t(counts) / depth) * log(1 + ncol(counts) / rowSums(counts))
+    tfidf@x <- log1p(tfidf@x * 1e4)
+    set.seed(0)
+    decomposition <- irlba(tfidf, nv = 30)
+    lsi <- decomposition$v %*% diag(decomposition$d)
+    umap <- umap(lsi[, 2:30], metric = "cosine", n_neighbors = 30, min_dist = 0.3, seed = 0)
+  caution: LSI の 1 番目の成分は断片の数を反映することが多い。このデータでも相関が 0.98 だったので除く。
+- title: 分化の道筋と擬似時間を推定する
+  description: UMAP の上で細胞を 8 つに分け、前駆細胞（NP）の多い群を始点にして、Slingshot で枝分かれを推定する。
+  code: |-
+    suppressPackageStartupMessages(library(slingshot))
+
+    type <- cells$clusters[used]
+    set.seed(0)
+    group <- kmeans(umap, 8, nstart = 20)$cluster
+    start <- names(which.max(tapply(type == "NP", group, sum)))
+    curves <- slingshot(umap, group, start.clus = start)
+    pseudotime <- slingPseudotime(curves)
+    print(slingLineages(curves))
+    ends <- sapply(slingLineages(curves), function(path) names(which.max(table(type[group == tail(path, 1)]))))
+    colnames(pseudotime) <- ends
+    print(ends)
+  caution: 始点は知識から決める。擬似時間だけでは、分化の向きは分からない。
+- title: 道筋を UMAP に描く
+  description: 細胞を擬似時間で色分けし、推定した道筋を線で重ねる。
+  code: |-
+    library(ggplot2)
+
+    points <- data.frame(umap, pseudotime = rowMeans(pseudotime, na.rm = TRUE))
+    lines <- do.call(rbind, lapply(seq_along(slingCurves(curves)), function(i) {
+      curve <- slingCurves(curves)[[i]]
+      data.frame(curve$s[curve$ord, ], lineage = i)
+    }))
+    colnames(lines)[1:2] <- c("X1", "X2")
+    labels <- aggregate(points[, 1:2], list(type = type), median)
+    labels <- labels[labels$type %in% c("NP", "Podo", "PT", "LOH", "DCT"), ]
+    plot <- ggplot(points, aes(X1, X2)) +
+      geom_point(aes(color = pseudotime), size = 0.5) +
+      geom_path(data = lines, aes(group = lineage), linewidth = 0.8) +
+      geom_label(data = labels, aes(label = type), size = 5) +
+      scale_color_viridis_c(option = "plasma", name = "Pseudotime") +
+      labs(x = "UMAP 1", y = "UMAP 2", title = "snATAC-seq") +
+      coord_equal() +
+      theme_classic(base_size = 14) +
+      theme(axis.text = element_blank(), axis.ticks = element_blank())
+    ggsave("trajectory.png", plot, width = 9, height = 6, dpi = 180)
+  caution: 複数の道筋に入る細胞は、擬似時間の平均で色をつけている。
+- title: ピークの中のモチーフを探す
+  description: ピークの中央 500 bp で、5 つの転写因子のモチーフがあるかを調べる。
+  code: |-
+    suppressPackageStartupMessages({
+      library(Biostrings)
+      library(TFBSTools)
+      library(motifmatchr)
+    })
+
+    chosen <- c(Sox11 = "MA0869.3", Wt1 = "MA1627.2", Hnf4a = "MA0114.5", Pou3f3 = "MA0788.1", Hnf1b = "MA0153.2")
+    motifs <- readJASPARMatrix("JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt", matrixClass = "PFM")
+    motifs <- motifs[match(chosen, sub("[ \t].*", "", ID(motifs)))]
+    sequence <- import(TwoBitFile("mm10.2bit"), which = ranges)
+    found <- motifMatches(matchMotifs(motifs, sequence, genome = NULL, bg = "subject", p.cutoff = 5e-5))
+    colnames(found) <- names(chosen)
+    print(colSums(found))
+  caution: 同じファミリーの転写因子はモチーフが似ている。結果は、その 1 つだけの働きとは限らない。
+- title: chromVAR で転写因子の活性を求める
+  description: モチーフをもつピークが、期待より多く開いているかを細胞ごとに求める。GC 含量と開きやすさの似たピークで補正する。
+  code: |-
+    suppressPackageStartupMessages({
+      library(chromVAR)
+      library(SummarizedExperiment)
+    })
+
+    BiocParallel::register(BiocParallel::SerialParam())
+    experiment <- SummarizedExperiment(list(counts = counts), rowRanges = ranges)
+    rowData(experiment)$bias <- letterFrequency(sequence, "GC", as.prob = TRUE)[, 1]
+    set.seed(0)
+    activity <- deviations(computeDeviations(experiment, annotations = found))
+    print(round(t(apply(activity, 1, function(value) tapply(value, type, mean))), 3))
+  caution: 求まるのはクロマチンの開き具合で、転写因子の量や結合そのものではない。
+- title: 擬似時間に沿った変化を描く
+  description: 道筋ごとに、転写因子の活性を擬似時間に沿ってなめらかな曲線にする。
+  code: |-
+    lineages <- c(PT = "PT", Podo = "Podo", LOH = "LOH")
+    data <- do.call(rbind, lapply(names(lineages), function(lineage) {
+      on <- which(!is.na(pseudotime[, lineage]))
+      do.call(rbind, lapply(names(chosen), function(tf) {
+        data.frame(lineage = lineage, tf = tf, pseudotime = pseudotime[on, lineage], activity = activity[tf, on])
+      }))
+    }))
+    data$tf <- factor(data$tf, names(chosen))
+    data$lineage <- factor(data$lineage, names(lineages))
+    plot <- ggplot(data, aes(pseudotime, activity, color = lineage)) +
+      geom_smooth(method = "loess", formula = y ~ x, span = 0.6, linewidth = 0.9) +
+      facet_wrap(~tf, ncol = 1, scales = "free_y") +
+      scale_color_manual(values = c(PT = "#f8766d", Podo = "#39b54a", LOH = "#619cff"), name = "Lineage") +
+      labs(x = "Pseudotime", y = "chromVAR deviation") +
+      theme_gray(base_size = 13) +
+      theme(strip.text = element_text(face = "italic", size = 13))
+    ggsave("activity.png", plot, width = 5.2, height = 10, dpi = 170)
+  caution: 擬似時間の長さは道筋ごとに違う。同じ値でも、同じ発生段階とは限らない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、data.table 1.16.4、Matrix 1.7.2、irlba 2.3.5.1、uwot 0.2.2、slingshot 2.14.0、rtracklayer 1.66.0、Biostrings 2.74.1、TFBSTools 1.44.0、motifmatchr 1.28.0、chromVAR 1.28.0、SummarizedExperiment 1.36.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending
