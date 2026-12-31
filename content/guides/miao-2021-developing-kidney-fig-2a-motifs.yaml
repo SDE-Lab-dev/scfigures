@@ -1,0 +1,37 @@
+figure: miao-2021-developing-kidney-fig-2a-motifs
+workflow: gse157079-atac-motifs
+dataset: gse157079
+intro: GEO にある腎臓の scATAC-seq の行列から細胞の種類に特異的なピークを選び、その配列に多い転写因子のモチーフを調べる。
+differences:
+- 原著は、細胞の種類ごとに選んだモチーフを表で示している。ここでは同じ 18 の転写因子を、12 の細胞の種類すべてで調べ、ドットプロットにした。
+- 原著は HOMER とそのモチーフ集を使っている。ここでは JASPAR 2024 のモチーフと motifmatchr を使い、比較の対象も別に選んだため、割合と P 値は一致しない。
+- 原著で LOH（ヘンレループ）の例に挙がる Foxa1 は、ここでは IC（介在細胞）で多く、LOH では多くない。LOH の特異的なピークは 67 個しかなく、この種類の結果は不安定。
+- 原著で DCT（遠位尿細管）の例に挙がる Vdr と、間質の例に挙がる Nr2f2 も、ここではその細胞の種類で多くならない。
+image:
+  src: /made/miao-2021-developing-kidney-fig-2a-motifs.webp
+  alt: 公開データから描いたドットプロット。NP の Six2、PST の Hnf4a、Endo の Erg と Sox17、Immune の Spi1 などが濃い色の点で示されている。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: data.table
+    version: 1.16.4
+  - name: rtracklayer
+    version: 1.66.0
+  - name: Biostrings
+    version: 2.74.1
+  - name: TFBSTools
+    version: 1.44.0
+  - name: motifmatchr
+    version: 1.28.0
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 似た配列に結合する転写因子は、モチーフだけでは区別できない。Elf5、Erg、Spi1 は同じ ETS ファミリーで、Endo と Immune の両方で多く見える。どれが働いているかは、その細胞での発現も見て判断する。
+  origin: ai
+review:
+  state: pending

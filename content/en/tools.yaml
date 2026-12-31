@@ -22,3 +22,4 @@ RNA velocity を確率モデル・動的モデルで推定する Python パッ�
 参照データとの相関から、細胞やクラスターに細胞型を割り当てる R パッケージ。: R package that assigns cell types to cells or clusters from correlations with reference data.
 遺伝子の一覧が、どの経路や機能に偏っているかを調べて図にする R パッケージ。: R package that tests and plots which pathways or functions are enriched in lists of genes.
 発現の相関から遺伝子をモジュールに分け、中心の遺伝子を探す R パッケージ。: R package that groups genes into modules from expression correlations and finds central genes.
+DNA 配列の中から、転写因子の結合モチーフを探す R パッケージ。: An R package that finds transcription factor binding motifs in DNA sequences.

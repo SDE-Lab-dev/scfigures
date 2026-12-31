@@ -637,3 +637,26 @@ MERFISH で測ったマウスの大脳皮質で、偶然より多く近くにい
 約 22 KB: About 22 KB
 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: On 2027-01-01, the code shown was run as is from start to finish. The figure on the page was made in this run, using files already downloaded.
 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, scipy 1.13.1, matplotlib 3.9.4), but a pinned environment is not yet provided.
+ピーク、ゲノム、モチーフのデータを取得する: Download peaks, the genome and motifs
+GEO からピークの行列と一覧、UCSC からマウスのゲノム配列、JASPAR から転写因子のモチーフを取得する。: Download the peak matrix and list from GEO, the mouse genome sequence from UCSC, and transcription factor motifs from JASPAR.
+合わせて約 1.1 GB。ピークの座標とゲノムの版（ここでは mm10）を必ずそろえる。: About 1.1 GB in total. The genome version must match the peak coordinates (mm10 here).
+ピークの配列を取り出す: Extract peak sequences
+ピークの中央 300 bp の配列を取り出す。どの種類にも特異的でないピークを 60,000 個選び、比較の対象にする。: Extract the central 300 bp of each peak. As a comparison set, choose 60,000 peaks that are not specific to any type.
+長さをそろえないと、長いピークほどモチーフが見つかりやすくなる。: Without equal lengths, longer peaks are more likely to contain a motif.
+配列の中のモチーフを探す: Search for motifs in the sequences
+原著の表にある 18 の転写因子のモチーフを JASPAR から選び、配列ごとに、あるかないかを調べる。: Take motifs from JASPAR for the 18 transcription factors in the original table, and check whether each sequence contains them.
+Ppara は、RXRA と組んだときの長いモチーフを使う。単独の Ppara のモチーフは Nr2f2 とほぼ同じで、区別できない。: For Ppara, the longer motif of the PPARA–RXRA pair is used. The motif of Ppara alone is almost the same as that of Nr2f2 and cannot be distinguished.
+比較の対象より多いモチーフを調べる: Test which motifs are enriched
+細胞の種類ごとに、モチーフをもつピークの割合を、GC 含量をそろえた比較の対象と二項検定で比べる。: For each cell type, compare the percentage of peaks with the motif against the comparison set, adjusted for GC content, with a binomial test.
+GC 含量をそろえないと、GC の多いモチーフが、関係のない細胞の種類でも多く見えることがある。: Without the GC adjustment, GC-rich motifs can look enriched in unrelated cell types.
+点の大きさでモチーフをもつピークの割合、色で P 値を表す。: Dot size shows the percentage of peaks with the motif, and color shows the P value.
+ピークの多い細胞の種類ほど、P 値は小さくなりやすい。割合も一緒に見る。: P values tend to be smaller for cell types with more peaks. Check the percentage as well.
+scATAC-seq のピークから転写因子のモチーフを探す: Finding transcription factor motifs in scATAC-seq peaks
+マウスの腎臓で、細胞の種類ごとに開いている領域に多い転写因子のモチーフを調べ、ドットプロットに描く。: Find transcription factor motifs enriched in open regions of each cell type in mouse kidney, and draw them as a dot plot.
+ピークの座標（mm10）: Peak coordinates (mm10)
+約 5 MB: About 5 MB
+マウスのゲノム配列: Mouse genome sequence
+約 715 MB: About 715 MB
+転写因子のモチーフ（JASPAR 2024、CC BY 4.0）: Transcription factor motifs (JASPAR 2024, CC BY 4.0)
+? 実行した版は記録したが（R 4.4.3、data.table 1.16.4、rtracklayer 1.66.0、Biostrings 2.74.1、TFBSTools 1.44.0、motifmatchr 1.28.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+: The versions used are recorded (R 4.4.3, data.table 1.16.4, rtracklayer 1.66.0, Biostrings 2.74.1, TFBSTools 1.44.0, motifmatchr 1.28.0, ggplot2 3.5.1), but a pinned environment is not yet provided.

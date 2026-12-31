@@ -2,15 +2,20 @@ paper: miao-2021-developing-kidney
 method: chromatin-accessibility
 tools: []
 purpose: 腎臓の細胞の種類ごとに、特徴的に開いている領域を見つけるため。
-procedure: 細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。
+procedure: 細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。選んだピークに多いモチーフは、HOMER で調べた。
 parameters:
 - name: BH adjusted p
   value: '0.05'
+- name: HOMER の配列の長さ
+  value: 300 bp
 figures:
 - miao-2021-developing-kidney-fig-2a-peaks
+- miao-2021-developing-kidney-fig-2a-motifs
 evidence:
 - section: Methods
   quote: in all pairwise tests were defined as cell type-specific peaks
+- section: Methods
+  quote: Motif enrichment analysis was conducted using DAPs by HOMER
 extractedBy: ai
 extractedAt: '2026-12-31'
 review:
