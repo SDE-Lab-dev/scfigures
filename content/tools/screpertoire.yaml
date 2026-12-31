@@ -1,0 +1,8 @@
+name: scRepertoire
+language:
+- R
+repository: https://github.com/BorchLab/scRepertoire
+license: MIT
+description: シングルセルの T 細胞・B 細胞受容体の配列をまとめ、クローンの割合や重なりを調べる R パッケージ。
+review:
+  state: pending

@@ -1,0 +1,19 @@
+paper: borcherding-2021-kidney-cancer
+method: immune-repertoire
+tools:
+- screpertoire
+purpose: 腫瘍の T 細胞が特定のクローンに偏っているか、血液の T 細胞と共通するかを調べるため。
+procedure: TCR の α 鎖と β 鎖の遺伝子の組み合わせと塩基配列が同じ細胞を 1 つのクローンとし、scRepertoire でクローンの割合と重なりを計算した。
+parameters:
+- name: scRepertoire
+  value: 0.99.3
+figures:
+- borcherding-2021-kidney-cancer-fig-2c
+- borcherding-2021-kidney-cancer-fig-2d
+evidence:
+- section: Methods
+  quote: clonotype being defined as the combination of the gene components of the VDJ and the nucleotide sequence for both TCRA and TCRB chains
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

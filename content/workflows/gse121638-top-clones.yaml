@@ -1,0 +1,151 @@
+title: 多い T 細胞クローンの割合を、帯でつないで描く
+summary: T 細胞受容体の配列からクローンを決め、CD8 T 細胞の多いクローンが血液と腫瘍で占める割合を比べる。
+language: python
+methods:
+- immune-repertoire
+dataset: gse121638
+tools: []
+inputs:
+- file: GSE121638_RAW.tar
+  contents: 患者 3 人の腫瘍と血液のカウント行列と、T 細胞受容体の配列の表
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE121nnn/GSE121638/suppl/GSE121638_RAW.tar
+  size: 約 139 MB
+setup: pip install scanpy harmonypy igraph seaborn
+run: python gse121638-top-clones.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: GEO から、患者 3 人の腫瘍と血液のカウント行列と、T 細胞受容体の配列の表を取得する。
+  code: |-
+    import tarfile
+    import urllib.request
+    from pathlib import Path
+
+    base = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE121nnn/GSE121638/suppl/"
+    folder = Path("GSE121638")
+    folder.mkdir(exist_ok=True)
+    archive = folder / "GSE121638_RAW.tar"
+    if not archive.exists():
+        urllib.request.urlretrieve(base + "GSE121638_RAW.tar", archive)
+    with tarfile.open(archive) as tar:
+        tar.extractall(folder, filter="data")
+
+    # (name in the figure, name in the files). P is peripheral blood, T is tumor
+    patients = [("Patient 1", "GU0700"), ("Patient 2", "GU0744"), ("Patient 3", "GU0715")]
+    tissues = [("PB", "P"), ("T", "T")]
+  caution: Patient 1 から 3 とファイル名の対応は論文に書かれていないため、クローンの割合が原著の図 2b と合うものを選んだ。
+- title: 受容体の配列からクローンを決める
+  description: 細胞ごとに α 鎖と β 鎖を 1 本ずつ選び、遺伝子の組み合わせと塩基配列が両方とも同じ細胞を、1 つのクローンとする。
+  code: |-
+    import gzip
+
+    import anndata as ad
+    import pandas as pd
+    import scipy.io
+
+
+    def find(sample, name):
+        return next(folder.glob(f"GSM*_{sample}_{name}"))
+
+
+    def read_counts(sample):
+        cells = pd.read_csv(find(sample, "barcodes.tsv.gz"), header=None)[0]
+        genes = pd.read_csv(find(sample, "genes.tsv.gz"), header=None, sep="\t")[1]
+        with gzip.open(find(sample, "matrix.mtx.gz")) as file:
+            counts = scipy.io.mmread(file).T.tocsr().astype("float32")
+        data = ad.AnnData(counts)
+        data.obs_names = sample + "_" + cells.to_numpy()
+        data.var_names = genes.to_numpy()
+        data.var_names_make_unique()
+        return data
+
+
+    def read_clones(sample):
+        chains = pd.read_csv(find(sample, "filtered_contig_annotations.csv.gz"))
+        chains = chains[(chains["productive"].astype(str) == "True") & chains["chain"].isin(["TRA", "TRB"])]
+        chains = chains.sort_values("umis", ascending=False).drop_duplicates(["barcode", "chain"])
+        chains["text"] = chains["v_gene"].astype(str) + "." + chains["j_gene"].astype(str) + "_" + chains["cdr3_nt"]
+        wide = chains.pivot(index="barcode", columns="chain", values="text").fillna("NA")
+        clones = wide["TRA"] + "|" + wide["TRB"]
+        clones.index = sample + "_" + clones.index
+        return clones
+
+
+    tables, clones = [], []
+    for patient, code in patients:
+        for tissue, letter in tissues:
+            sample = f"{code}_{letter}"
+            data = read_counts(sample)
+            data.obs["sample"] = f"{patient} {tissue}"
+            tables.append(data)
+            clones.append(read_clones(sample))
+    cells = ad.concat(tables)
+    cells.obs["clone"] = pd.concat(clones).reindex(cells.obs_names)
+    cells = cells[cells.obs["clone"].notna()].copy()
+    print(cells.n_obs, "cells with a T cell receptor")
+  caution: 片方の鎖しか読めていない細胞も、読めた鎖だけで数えている。
+- title: CD8 と CD4 に分ける
+  description: 遺伝子発現で細胞を集団に分け、CD8A・CD8B と CD4 の平均を比べて、集団ごとに CD8 か CD4 かを決める。
+  code: |-
+    import harmonypy
+    import scanpy as sc
+
+    sc.pp.normalize_total(cells, target_sum=10000)
+    sc.pp.log1p(cells)
+    sc.pp.highly_variable_genes(cells, n_top_genes=2000, batch_key="sample")
+    skip = cells.var_names.str.match("TR[AB]V|IG|MT-|RP[SL]")
+    selected = cells[:, cells.var["highly_variable"] & ~skip].copy()
+    sc.pp.scale(selected, max_value=10)
+    sc.tl.pca(selected, n_comps=20, random_state=0)
+    corrected = harmonypy.run_harmony(selected.obsm["X_pca"], selected.obs, "sample", random_state=0).Z_corr
+    selected.obsm["X_harmony"] = corrected if corrected.shape[0] == selected.n_obs else corrected.T
+    sc.pp.neighbors(selected, use_rep="X_harmony", random_state=0)
+    sc.tl.leiden(selected, resolution=1.5, flavor="igraph", n_iterations=2, random_state=0)
+
+    cluster = selected.obs["leiden"]
+    markers = cells[:, ["CD8A", "CD8B", "CD4"]].to_df().groupby(cluster, observed=True).mean()
+    is_cd8 = (markers["CD8A"] + markers["CD8B"]) / 2 > markers["CD4"]
+    cells.obs["type"] = cluster.map(is_cd8).astype(bool).map({True: "CD8", False: "CD4"})
+    print(pd.crosstab(cells.obs["sample"], cells.obs["type"]))
+  caution: CD4 の発現は細胞ごとには検出されにくいので、細胞ではなく集団で決めている。
+- title: 多いクローンの割合を帯でつなぐ
+  description: 患者ごとに、血液と腫瘍を合わせて割合の大きい 10 件を選び、そのクローンの割合を積み上げて、同じクローンを帯でつなぐ。
+  code: |-
+    import matplotlib.pyplot as plt
+    import seaborn as sns
+
+    figure, axes = plt.subplots(1, 3, figsize=(8, 4.2))
+    steps = [i / 50 for i in range(51)]
+    curve = [3 * s**2 - 2 * s**3 for s in steps]
+    for ax, (patient, _) in zip(axes, patients):
+        is_patient = cells.obs["sample"].str.startswith(patient) & (cells.obs["type"] == "CD8")
+        group = cells.obs[is_patient]
+        shares = pd.crosstab(group["clone"], group["sample"].str.split().str[-1], normalize="columns")[["PB", "T"]]
+        top = shares.stack().nlargest(10).index.get_level_values(0).unique()
+        shares = shares.loc[sorted(top, reverse=True)]
+        bottoms = shares.cumsum() - shares
+        for color, clone in zip(sns.husl_palette(len(shares), l=0.65, s=0.95)[::-1], shares.index):
+            heights, starts = shares.loc[clone], bottoms.loc[clone]
+            shown = heights > 0
+            ax.bar([x for x in (0, 1) if shown.iloc[x]], heights[shown], width=0.3, bottom=starts[shown], color=color, edgecolor="black", linewidth=0.8)
+            if shown.all():
+                low = [starts["PB"] + (starts["T"] - starts["PB"]) * c for c in curve]
+                size = [heights["PB"] + (heights["T"] - heights["PB"]) * c for c in curve]
+                ax.fill_between([0.15 + 0.7 * s for s in steps], low, [a + b for a, b in zip(low, size)], color=color, alpha=0.45, linewidth=0)
+        print(patient, len(shares), "clones", shares.sum().round(3).to_dict(), (shares > 0).sum().to_dict())
+        ax.set_xticks([0, 1], ["PB", "T"])
+        ax.set_title(patient)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("Proportion", fontsize=12)
+    figure.suptitle("Top 10 Unique CD8$^+$ Clonotypes")
+    figure.tight_layout()
+    figure.savefig("top_clones.png", dpi=200)
+  caution: 同じクローンが血液と腫瘍の両方で選ばれることがあるため、クローンの数は 9 か 10 になる。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、harmonypy 2.1.0）、固定した環境はまだ提供していない。
+review:
+  state: pending

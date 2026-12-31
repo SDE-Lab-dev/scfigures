@@ -1,0 +1,18 @@
+paper: borcherding-2021-kidney-cancer
+label: Fig. 2d
+heading: 多い T 細胞クローンの割合
+plotType: alluvial
+description: CD8 T 細胞の多いクローンについて、血液と腫瘍での割合を患者ごとに積み上げ、同じクローンを帯でつないだ図。
+datasets:
+- gse121638
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7840906/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-020-01625-6/MediaObjects/42003_2020_1625_Fig2_HTML.png
+  panel:
+  - 64.5
+  - 0
+  - 100
+  - 50
+review:
+  state: pending

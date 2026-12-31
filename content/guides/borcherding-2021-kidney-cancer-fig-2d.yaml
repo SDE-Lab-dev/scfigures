@@ -1,0 +1,41 @@
+figure: borcherding-2021-kidney-cancer-fig-2d
+workflow: gse121638-top-clones
+dataset: gse121638
+intro: GEO にある T 細胞受容体の配列を使い、CD8 T 細胞の多いクローンが、血液と腫瘍でどれだけの割合を占めるかを患者ごとに比べる。
+differences:
+- CD8 と CD4 は、受容体が読めた細胞だけを使い、こちらで集団に分けて決めた。原著は健常者と腎臓の細胞も加えた 22 の集団で決めているため、細胞の数と割合が少し違う。
+- クローンの選び方は原著に書かれていない。血液と腫瘍を合わせて割合の大きい 10 件を選ぶと、原著の図と近い形になる。
+image:
+  src: /made/borcherding-2021-kidney-cancer-fig-2d.webp
+  alt: 公開データから描いた帯でつないだ積み上げ棒グラフ。患者 1 と 2 では多いクローンの割合が血液より腫瘍で小さく、患者 3 では腫瘍のほうが大きい。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: scipy
+    version: 1.13.1
+  - name: harmonypy
+    version: 2.1.0
+  - name: igraph
+    version: 1.0.0
+  - name: matplotlib
+    version: 3.9.4
+  - name: seaborn
+    version: 0.13.2
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 帯は同じクローンをつなぐだけで、血液から腫瘍へ移ったことを示すものではない。
+  origin: ai
+review:
+  state: pending

@@ -19,6 +19,7 @@ plot: trajectory	bbf7d0	Trajectory
 plot: velocity	bbf7d0	RNA velocity
 plot: network	bbf7d0	Network
 plot: dendrogram	bbf7d0	Dendrogram
+plot: alluvial	bbf7d0	Alluvial plot
 method: integration	ddd6fe	Batch correction and integration
 method: clustering	ddd6fe	Clustering and visualization
 method: annotation	ddd6fe	Cell type annotation
@@ -41,3 +42,4 @@ good first issue	7057ff	Good for newcomers
 help wanted	008672	Contributions are especially welcome
 duplicate	cfd3d7	Already reported
 wontfix	ffffff	Will not be worked on
+method: immune repertoire	ddd6fe	T and B cell receptor analysis

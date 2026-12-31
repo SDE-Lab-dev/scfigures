@@ -72,3 +72,5 @@ Harmony の次元: Harmony dimensions
 発現の差（対数）: Difference in expression (log)
 上皮間葉転換の進み具合を細胞ごとに求め、遺伝子の変化を実験の間で比べるため。: To estimate the progress of epithelial-mesenchymal transition in each cell and compare gene changes between experiments.
 採取した時点の順番を使って psupertime で擬似時間のモデルを作り、遺伝子ごとに発現と擬似時間の関係を回帰で調べた。: Pseudotime models were built with psupertime using the order of collection times, and the relationship between expression and pseudotime was examined by regression for each gene.
+腫瘍の T 細胞が特定のクローンに偏っているか、血液の T 細胞と共通するかを調べるため。: To examine whether T cells in the tumor are dominated by certain clones and whether they are shared with T cells in blood.
+TCR の α 鎖と β 鎖の遺伝子の組み合わせと塩基配列が同じ細胞を 1 つのクローンとし、scRepertoire でクローンの割合と重なりを計算した。: Cells with the same gene combination and nucleotide sequence in the TCR alpha and beta chains were treated as one clone, and scRepertoire was used to calculate clone proportions and overlap.
