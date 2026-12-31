@@ -1,0 +1,39 @@
+figure: mayr-2024-ipf-niches-fig-2c
+workflow: ipf-lung-niches
+dataset: zenodo-10012934
+intro: Zenodo にある肺の Visium のデータから、スポットごとの細胞の量を 9 つの因子に分け、一緒にいる細胞の集まりを切片の上に描く。
+differences:
+- 細胞の量の推定（cell2location）はやり直していない。著者が公開している推定値を使い、そのあとのニッチに分ける段階から行う。
+- NMF は scikit-learn で行う。原著は cell2location に入っている機能を使っているため、スポットの一部は違うニッチになる。
+- 因子のまとめ方が違う。原著は動脈の因子を平滑筋の因子に足して 8 つにした。ここでは動脈だけの因子はできず、AT1 と AT2 の因子を Alveolar にまとめて 8 つにした。
+- 組織の画像は重ねていない。切片の並び順も原著とは違う。
+image:
+  src: /made/mayr-2024-ipf-niches-fig-2c.webp
+  alt: 公開データから描いた肺の 11 切片。上の段の対照 6 切片はほとんどがオレンジ色の Alveolar で、下の段の IPF 5 切片は赤、紫、緑などの多くの色が混ざっている。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: scikit-learn
+    version: 1.5.2
+  - name: h5py
+    version: 3.16.0
+  - name: fsspec
+    version: 2026.9.0
+  - name: aiohttp
+    version: 3.14.5
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: Visium の 1 スポットには複数の細胞が入る。ここでのニッチは、同じスポットに入りやすい細胞の組み合わせで、細胞どうしが触れ合っていることまでは示さない。
+  origin: ai
+review:
+  state: pending

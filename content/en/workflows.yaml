@@ -660,3 +660,25 @@ scATAC-seq のピークから転写因子のモチーフを探す: Finding trans
 転写因子のモチーフ（JASPAR 2024、CC BY 4.0）: Transcription factor motifs (JASPAR 2024, CC BY 4.0)
 ? 実行した版は記録したが（R 4.4.3、data.table 1.16.4、rtracklayer 1.66.0、Biostrings 2.74.1、TFBSTools 1.44.0、motifmatchr 1.28.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
 : The versions used are recorded (R 4.4.3, data.table 1.16.4, rtracklayer 1.66.0, Biostrings 2.74.1, TFBSTools 1.44.0, motifmatchr 1.28.0, ggplot2 3.5.1), but a pinned environment is not yet provided.
+座標と細胞の量だけを読み込む: Read only positions and cell amounts
+Zenodo にある h5ad ファイルから、スポットの座標、切片、cell2location で推定された 37 種類の細胞の量だけを読み、CSV に保存する。: From the h5ad file on Zenodo, read only spot positions, sections and the amounts of 37 cell types estimated with cell2location, and save them as a CSV file.
+ファイル全体は約 5.7 GB あるが、必要な部分だけを通信で読むため、全体は取得しない。実行した環境では約 2 分かかった。: The whole file is about 5.7 GB, but only the needed parts are read over the network. This took about two minutes in the run shown here.
+細胞の量を 9 つの因子に分ける: Split cell amounts into nine factors
+スポットと細胞の種類の表を NMF にかける。スポットごとに、細胞の量を一番多く説明する因子を選ぶ。: Apply NMF to the table of spots and cell types. For each spot, choose the factor that explains the largest amount of cells.
+因子の数は自分で決める。少ないと気道のような構造が見えず、多いと 1 種類の細胞だけの因子が増える。: The number of factors must be chosen. With too few, structures such as airways are not visible. With too many, factors made of one cell type increase.
+因子ごとに多い細胞の種類を見る: Check the main cell types of each factor
+細胞の種類ごとに、どの因子に何 % が入っているかを求める。: For each cell type, calculate the percentage assigned to each factor.
+割合は細胞の種類ごとに合計 100% になる。因子の中での多さとは違う。: Percentages add up to 100% for each cell type. They do not show which type is most abundant within a factor.
+因子に名前をつける: Name the factors
+一番多く入っている細胞の種類を目印にして、原著のニッチの名前をつける。AT1 と AT2 の因子は、どちらも Alveolar（肺胞）にまとめる。: Name each factor after a niche in the paper, using the cell type with the highest percentage as a guide. The AT1 and AT2 factors are both named Alveolar.
+因子の番号は、データや設定が変わると入れ替わる。番号ではなく、目印の細胞で名前をつける。: Factor numbers change with the data and settings. Assign names by the guide cell types, not by number.
+切片の上にニッチを描く: Draw the niches on the sections
+スポットの座標に、ニッチの色で点を打つ。上の段が対照、下の段が IPF。: Draw a point at each spot in the color of its niche. The top row is control, and the bottom row is IPF.
+画像の座標は下に向かって大きくなる。上下を反転しないと、組織の画像と向きが合わない。: Image coordinates increase downward. Without flipping the vertical axis, the plot does not match the tissue image.
+組織の中で一緒にいる細胞の集まりを探す: Finding groups of cells found together in tissue
+Visium で測った肺の 11 切片で、スポットごとの細胞の量を NMF で分け、ニッチを切片の上に描く。: Split the cell amounts of each spot with NMF in 11 lung sections measured with Visium, and draw the niches on the sections.
+57,787 スポットの発現量、座標、細胞の量の推定値など: Expression, positions, estimated cell amounts and more for 57,787 spots
+約 5.7 GB（一部だけを読む）: About 5.7 GB (only part of it is read)
+2027-01-01 に、掲載コードをデータの読み込みからそのまま最後まで実行した。ページの図は、この実行で作ったもの。: On 2027-01-01, the code shown was run as is from start to finish, including reading the data. The figure on the page was made in this run.
+? 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scikit-learn 1.5.2、h5py 3.16.0、fsspec 2026.9.0、aiohttp 3.14.5、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+: The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, scikit-learn 1.5.2, h5py 3.16.0, fsspec 2026.9.0, aiohttp 3.14.5, matplotlib 3.9.4), but a pinned environment is not yet provided.

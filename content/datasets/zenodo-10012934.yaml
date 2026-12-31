@@ -1,0 +1,14 @@
+accession: 10.5281/zenodo.10012934
+repository: Zenodo
+title: Spatial transcriptomics identifies pathological cell type niches in IPF
+url: https://doi.org/10.5281/zenodo.10012934
+dataType: spatial transcriptomics
+organisms:
+- Homo sapiens
+tissue: 肺
+design: IPF の患者 3 人と対照 4 人の肺、合わせて 11 切片の Visium。
+access: open
+terms: CC BY 4.0
+retrievedAt: '2027-01-01'
+review:
+  state: pending
