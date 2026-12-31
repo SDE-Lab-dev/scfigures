@@ -1,0 +1,20 @@
+paper: miao-2021-developing-kidney
+method: clustering-visualization
+tools:
+- harmony
+purpose: 腎臓の細胞を分類し、細胞種ごとに遺伝子の発現を比べるため。
+procedure: 発現量を正規化して対数に変換し、Harmony で検体の違いを補正してからクラスタリングした。目印の遺伝子を使って細胞種を決めた。
+parameters:
+- name: 変動の大きい遺伝子
+  value: '3000'
+- name: Harmony の次元
+  value: '20'
+figures:
+- miao-2021-developing-kidney-fig-2a
+evidence:
+- section: Methods
+  quote: The top 20 dimensions of Harmony embeddings were used for downstream uniform manifold approximation and projection (UMAP) visualization and clustering
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

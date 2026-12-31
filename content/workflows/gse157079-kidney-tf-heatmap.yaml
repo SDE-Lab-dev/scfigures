@@ -1,0 +1,100 @@
+title: 細胞種ごとの転写因子の発現を、ヒートマップに描く
+summary: GEO にあるカウント行列と細胞種を使い、18 の転写因子の発現を細胞種ごとに平均し、z スコアのヒートマップに描く。
+language: r
+methods:
+- clustering-visualization
+dataset: gse157079
+tools: []
+inputs:
+- file: GSE157079_P0_adult_counts.rds.gz
+  contents: 43,636 細胞、31,053 遺伝子のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_P0_adult_counts.rds.gz
+  size: 約 123 MB
+- file: GSE157079_P0_adult_clusters.txt.gz
+  contents: 細胞ごとの細胞種
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_P0_adult_clusters.txt.gz
+  size: 約 0.3 MB
+setup: Rscript -e 'install.packages("ggplot2")'
+run: Rscript gse157079-kidney-tf-heatmap.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: GEO から、カウント行列と、細胞ごとの細胞種の表を取得する。
+  code: |-
+    base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/"
+    folder <- "GSE157079"
+    files <- c(counts = "GSE157079_P0_adult_counts.rds.gz", clusters = "GSE157079_P0_adult_clusters.txt.gz")
+    dir.create(folder, showWarnings = FALSE)
+    options(timeout = 3600)
+    for (file in files) {
+      path <- file.path(folder, file)
+      if (!file.exists(path)) download.file(paste0(base, file), path, mode = "wb")
+    }
+  caution: カウント行列は約 123 MB。回線が遅いときのために、待ち時間の上限を 1 時間に延ばしている。
+- title: カウント行列と細胞種を読み込む
+  description: カウント行列の列を、細胞種の表と同じ順に並べる。
+  code: |-
+    library(Matrix)
+
+    counts <- readRDS(gzcon(gzfile(file.path(folder, files["counts"]), "rb")))
+    clusters <- read.delim(file.path(folder, files["clusters"]), row.names = 1)
+    stopifnot(setequal(colnames(counts), clusters$barcodes))
+    counts <- counts[, clusters$barcodes]
+    cat(ncol(counts), "cells,", nrow(counts), "genes\n")
+  caution: このファイルは 2 回圧縮されているので、gzfile と gzcon を重ねて読み込む。
+- title: 細胞種を 10 にまとめる
+  description: 近位尿細管の 3 つ、免疫細胞の 2 つ、間質の 2 つをそれぞれ 1 つにまとめ、原著の図と同じ 10 の分類にする。
+  code: |-
+    groups <- list(
+      NP = "NP", Podo = "Podo", PT = c("Early PT", "PCT", "PST"), LOH = "LOH", DCT = "DCT",
+      PC = "PC", IC = "IC", Endo = "Endo", Immune = c("Macro", "Neutro"), Stroma = c("Stroma 1", "Stroma 2")
+    )
+    stopifnot(all(unlist(groups) %in% clusters$clusters))
+    cells <- lapply(groups, function(names) which(clusters$clusters %in% names))
+    print(lengths(cells))
+    cat("Not used:", setdiff(clusters$clusters, unlist(groups)), sep = "\n  ")
+  caution: まとめ方は原著に書かれていないため、細胞種の名前から決めている。増殖中の細胞と名前のない細胞は使わない。
+- title: 細胞種ごとの平均から z スコアを計算する
+  description: 細胞ごとに総カウントで割って対数に変換し、細胞種ごとに平均する。その平均を、遺伝子ごとに z スコアにする。
+  code: |-
+    genes <- c("Six2", "Hoxc9", "Wt1", "Mafb", "Hnf4a", "Ppara", "Bhlhe41", "Esrrb", "Foxa1", "Vdr",
+               "Elf5", "Tfcp2l1", "Erg", "Sox17", "Spi1", "Batf", "Twist1", "Nr2f2")
+    stopifnot(genes %in% rownames(counts))
+    normalized <- log1p(t(t(counts[genes, ]) / colSums(counts)) * 10000)
+    average <- sapply(cells, function(i) rowMeans(normalized[, i]))
+    z <- t(scale(t(average)))
+    write.csv(round(z, 3), "tf_zscore.csv")
+  caution: 総カウントは、図に使う遺伝子だけでなく、すべての遺伝子から計算する。
+- title: ヒートマップを描く
+  description: z スコアを、黒、紺、黄の色で描く。遺伝子と細胞種は原著の図と同じ順に並べる。
+  code: |-
+    library(ggplot2)
+
+    table <- data.frame(
+      gene = factor(rep(genes, ncol(z)), levels = rev(genes)),
+      group = factor(rep(colnames(z), each = nrow(z)), levels = colnames(z)),
+      z = as.vector(z)
+    )
+    plot <- ggplot(table, aes(group, gene, fill = z)) +
+      geom_tile(color = "white", linewidth = 0.8) +
+      scale_fill_gradientn(
+        colors = colorRampPalette(c("black", "#00008b", "#f0e08a"))(101), limits = c(-1.5, 1.5), breaks = c(-1.5, 0, 1.5),
+        oob = function(x, range) pmin(pmax(x, range[1]), range[2]), name = "Normalized\ngene expression"
+      ) +
+      scale_y_discrete(position = "right") +
+      coord_fixed() +
+      labs(title = "Cell type-specific TF expression", x = NULL, y = NULL) +
+      theme_minimal(base_size = 12) +
+      theme(panel.grid = element_blank(), axis.text.y = element_text(face = "italic", color = "black"),
+            axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, color = "black"),
+            plot.title = element_text(face = "bold", hjust = 0.5))
+    ggsave("tf_heatmap.png", plot, width = 6, height = 7.5, dpi = 200, bg = "white")
+  caution: -1.5 より小さい値と 1.5 より大きい値は、両端の色で描く。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending

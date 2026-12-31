@@ -62,3 +62,6 @@ Leiden の解像度: Leiden resolution
 若い人の検体を Seurat で統合してクラスタリングし、細胞種を決めた。高齢者の細胞には、その結果を学習した分類器で細胞種をつけた。: Samples from young donors were integrated and clustered with Seurat to define cell types. Cells from elderly donors were labeled with a classifier trained on those results.
 変動の大きい遺伝子: Highly variable genes
 UMAP に使った主成分: Principal components for UMAP
+腎臓の細胞を分類し、細胞種ごとに遺伝子の発現を比べるため。: To classify kidney cells and compare gene expression between cell types.
+発現量を正規化して対数に変換し、Harmony で検体の違いを補正してからクラスタリングした。目印の遺伝子を使って細胞種を決めた。: Expression was normalized and log-transformed, and differences between samples were corrected with Harmony before clustering. Cell types were assigned using marker genes.
+Harmony の次元: Harmony dimensions

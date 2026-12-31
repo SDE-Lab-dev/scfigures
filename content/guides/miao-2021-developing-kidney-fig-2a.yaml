@@ -1,0 +1,30 @@
+figure: miao-2021-developing-kidney-fig-2a
+workflow: gse157079-kidney-tf-heatmap
+dataset: gse157079
+intro: GEO にあるカウント行列と細胞種を使い、18 の転写因子がどの細胞種で高く発現しているかを、ヒートマップに描く。
+differences:
+- 細胞種は著者が公開した分類を使う。10 の分類へのまとめ方と、平均と z スコアの計算の細かい条件は、原著の図について書かれていないため、こちらで決めた。
+- 高く発現している細胞種の並びは近いが、中くらいの値には違いがある。たとえば Batf の間質、Twist1 の血管内皮、Bhlhe41 のポドサイトは、原著より高く出ている。
+- Fig. 2a の左のクロマチンのヒートマップと、中央のモチーフの表は含まない。
+image:
+  src: /made/miao-2021-developing-kidney-fig-2a.webp
+  alt: 公開データから描いたヒートマップ。腎臓の 10 の細胞種について、18 の転写因子の発現の z スコアを黒、紺、黄の色で示している。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: Matrix
+    version: 1.7.2
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: z スコアは遺伝子ごとに計算するので、ほとんど発現していない遺伝子でも濃淡がはっきり出る。もとの平均発現も合わせて見る。
+  origin: ai
+- text: z スコアは、並べる細胞種の組み合わせで変わる。細胞種を足したり除いたりしたら、計算し直す。
+  origin: ai
+review:
+  state: pending
