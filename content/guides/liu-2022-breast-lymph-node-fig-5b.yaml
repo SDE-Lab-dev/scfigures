@@ -1,0 +1,35 @@
+figure: liu-2022-breast-lymph-node-fig-5b
+workflow: gse167036-myeloid-markers
+dataset: gse167036
+intro: GEO のカウント行列と細胞の注釈を使い、骨髄系細胞の 11 の集団を見分ける遺伝子を調べて、ドットプロットに描く。
+differences:
+- 細胞の分類と描く遺伝子は、原著のものをそのまま使った。
+- 色のそろえ方は原著に書かれていない。こちらは遺伝子ごとに最小から最大までを同じ幅にした。原著より色が濃い点がある。
+image:
+  src: /made/liu-2022-breast-lymph-node-fig-5b.webp
+  alt: 公開データから描いたドットプロット。11 の集団それぞれで、4 個ずつのマーカー遺伝子の多くが最も高く発現している。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: scipy
+    version: 1.13.1
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 遺伝子を集団の順に並べると、対角線上に点が並び、特有の遺伝子かどうかを見分けやすい。
+  origin: ai
+review:
+  state: pending

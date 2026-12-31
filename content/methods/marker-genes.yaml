@@ -1,0 +1,29 @@
+name: Marker gene identification
+heading: マーカー遺伝子の特定
+aliases:
+- マーカー遺伝子
+- FindAllMarkers
+- rank_genes_groups
+category: 細胞集団の同定
+order: 30
+tagline: 集団ごとに特徴的に発現する遺伝子を探し、細胞の種類を決める手がかりにする。
+figure: liu-2022-breast-lymph-node-fig-5b
+principle: 1 つの集団とほかのすべての細胞で発現を比べ、その集団で高い遺伝子を選ぶ。発現量だけでなく、発現している細胞の割合も見ると、その集団に特有の遺伝子かどうかがわかる。知られている遺伝子と照らし合わせて、細胞の種類を決める。
+questions:
+- クラスターが、どの種類の細胞にあたるかを決めたい
+- ある細胞の種類を見分ける、新しい遺伝子を探したい
+requirements:
+- 細胞がすでに集団に分けられていること
+- 組織と生物種に合った、既知のマーカー遺伝子の情報があること
+limitations:
+- 同じデータで分けた集団を同じデータで比べるので、p 値は実際より小さく出る
+- よく似た集団どうしの違いは、ほかの全細胞との比較では見えにくい
+- 検出されにくい遺伝子は、実際に発現していても割合が低く出る
+tools:
+- scanpy
+- seurat
+related:
+- clustering-visualization
+origin: ai
+review:
+  state: pending

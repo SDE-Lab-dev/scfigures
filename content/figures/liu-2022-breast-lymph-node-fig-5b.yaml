@@ -1,0 +1,18 @@
+paper: liu-2022-breast-lymph-node
+label: Fig. 5b
+heading: 骨髄系細胞のマーカー遺伝子
+plotType: dotplot
+description: 11 種類の骨髄系細胞について、44 個のマーカー遺伝子の発現量を色、発現している細胞の割合を点の大きさで示したドットプロット。
+datasets:
+- gse167036
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9649678/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-34581-2/MediaObjects/41467_2022_34581_Fig5_HTML.png
+  panel:
+  - 36.8
+  - 0
+  - 100
+  - 22.8
+review:
+  state: pending

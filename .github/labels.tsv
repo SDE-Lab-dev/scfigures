@@ -22,7 +22,7 @@ plot: dendrogram	bbf7d0	Dendrogram
 plot: alluvial	bbf7d0	Alluvial plot
 plot: bar plot	bbf7d0	Bar plot
 plot: enrichment	bbf7d0	GSEA enrichment plot
-method: integration	ddd6fe	Batch correction and integration
+method: integration	ddd6fe	Batch correction
 method: clustering	ddd6fe	Clustering and visualization
 method: annotation	ddd6fe	Cell type annotation
 method: trajectory	ddd6fe	Trajectory inference and RNA velocity
@@ -32,6 +32,7 @@ method: metacell	ddd6fe	Metacell analysis
 method: composition	ddd6fe	Cell composition analysis
 method: copy number	ddd6fe	Copy number inference
 method: gene set	ddd6fe	Gene set enrichment analysis
+method: marker genes	ddd6fe	Marker gene identification
 language: R	fde68a	Uses R
 language: Python	fde68a	Uses Python
 status: triage	fef3c7	Not looked at yet

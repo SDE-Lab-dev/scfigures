@@ -86,3 +86,5 @@ Seurat で 8 個のライブラリーを統合して細胞を分類し、条件�
 相対発現の範囲: Range of relative expression
 それぞれの条件で大きく変わる遺伝子に、上皮間葉転換の遺伝子が多いかを確かめるため。: To check whether genes that vary strongly in each condition include many epithelial-mesenchymal transition genes.
 Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallmark の遺伝子セットを使って fgsea で解析した。: Genes were ranked by variance from the vst method in Seurat and analyzed with fgsea using the hallmark gene set of MSigDB.
+骨髄系細胞を細かく分けた 11 の集団に、名前をつける根拠を示すため。: To show the basis for naming the 11 clusters of myeloid cells.
+集団ごとに特徴的に発現する遺伝子を選び、発現量と、発現している細胞の割合をドットプロットで示した。: Genes characteristic of each cluster were selected, and expression and the percentage of expressing cells were shown in a dot plot.

@@ -402,3 +402,18 @@ MSigDB 6.2 版の hallmark の遺伝子セット: Hallmark gene sets of MSigDB v
 分散で順位づけした遺伝子で GSEA を行い、曲線を描く: Running GSEA on genes ranked by variance and drawing the curves
 上皮間葉転換を起こした 12 条件で、関連する遺伝子がばらつきの大きい遺伝子に集まっているかを調べる。: Examine whether related genes are concentrated among highly variable genes in 12 conditions that induce epithelial-mesenchymal transition.
 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、fgsea 1.32.2）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0, fgsea 1.32.2), but a pinned environment is not yet provided.
+GEO から、カウント行列、遺伝子名、細胞の注釈を取得する。: Download the count matrix, gene names and cell annotations from GEO.
+骨髄系の細胞だけを読み込む: Read only myeloid cells
+樹状細胞、マクロファージ、マスト細胞の 5,992 個を取り出し、原著と同じ 11 の集団の名前をつける。: Take 5,992 dendritic cells, macrophages and mast cells, and attach the names of the 11 clusters used in the paper.
+集団ごとにマーカー遺伝子を探す: Find marker genes of each cluster
+1 つの集団とほかの細胞を Wilcoxon 検定で比べ、上位の遺伝子を表示する。: Compare each cluster with the other cells by the Wilcoxon test and print the top genes.
+上位には HLA 遺伝子のように、似た集団でも高い遺伝子が入る。ドットプロットで、ほかの集団での発現も確かめる。: The top genes include some, such as HLA genes, that are also high in similar clusters. Check expression in other clusters with the dot plot.
+描く遺伝子の発現量と割合を計算する: Calculate expression and percentages of the genes to draw
+原著の図にある 44 個の遺伝子について、集団ごとの平均発現量と、発現している細胞の割合を求める。: For the 44 genes in the figure of the paper, calculate mean expression and the percentage of expressing cells in each cluster.
+色は、遺伝子ごとに最小を 0、最大を 1 にそろえている。遺伝子どうしの発現量は比べられない。: Colors are scaled from 0 to 1 for each gene. Expression cannot be compared between genes.
+ドットプロットを描く: Draw the dot plot
+集団を縦、遺伝子を横に並べ、発現量を色、割合を点の大きさで示す。: Place clusters in rows and genes in columns, with expression as color and percentage as dot size.
+左の丸の色は、原著で集団につけられた色に合わせている。: The colors of the circles on the left follow those given to the clusters in the paper.
+細胞の種類と集団の名前: Cell types and cluster names
+マーカー遺伝子を探し、ドットプロットに描く: Finding marker genes and drawing a dot plot
+乳がんの骨髄系細胞で、集団ごとに特徴的な遺伝子を探し、発現量と割合を比べる。: Find genes characteristic of each cluster of myeloid cells in breast cancer, and compare expression and percentages.

@@ -1,0 +1,17 @@
+paper: liu-2022-breast-lymph-node
+method: marker-genes
+tools:
+- scanpy
+- seurat
+purpose: 骨髄系細胞を細かく分けた 11 の集団に、名前をつける根拠を示すため。
+procedure: 集団ごとに特徴的に発現する遺伝子を選び、発現量と、発現している細胞の割合をドットプロットで示した。
+parameters: []
+figures:
+- liu-2022-breast-lymph-node-fig-5b
+evidence:
+- section: Fig. 5 legend
+  quote: A dot plot showing marker genes across myeloid clusters
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending
