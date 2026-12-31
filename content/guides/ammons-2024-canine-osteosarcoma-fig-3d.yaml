@@ -1,0 +1,31 @@
+figure: ammons-2024-canine-osteosarcoma-fig-3d
+workflow: canine-os-treg-pseudobulk
+dataset: gse252470
+intro: 著者が公開している T 細胞の発現量を犬ごとに合計し、制御性 T 細胞と活性化した CD4 T 細胞で発現が違う遺伝子を調べる。
+differences:
+- 補正後の P 値が、原著の図と少しだけ違う。名前のついた遺伝子と、その並びはほぼ同じになる。
+- T 細胞の数は、論文では 5,778 個、公開データでは 5,466 個と書かれている。原著の図がどちらを使ったかはわからない。
+image:
+  src: /made/ammons-2024-canine-osteosarcoma-fig-3d.webp
+  alt: 公開データから描いた火山図。右側に TNFRSF4 と CTLA4、左側に CD52 と SELL が、差の大きい遺伝子として並ぶ。
+run:
+  date: '2026-12-31'
+  seed: '1'
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: DESeq2
+    version: 1.46.0
+  - name: data.table
+    version: 1.16.4
+  - name: ggplot2
+    version: 3.5.1
+  - name: ggrepel
+    version: 0.9.6
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 細胞の種類は遺伝子の発現で分けている。その分類に使った遺伝子は差が出て当然なので、新しい発見としては扱わない。
+  origin: ai
+review:
+  state: pending

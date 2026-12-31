@@ -143,3 +143,15 @@ UMAP や t-SNE の座標が計算されていること: UMAP or t-SNE coordinate
 点が重なるので、描く順番で印象が変わる: Points overlap, so the impression depends on the drawing order
 混入 RNA によって、本来は発現しない細胞にも弱い色がつくことがある: Ambient RNA can add faint color to cells that do not express the gene
 量の比較には、ドットプロットのように数値をまとめた図のほうが向いている: Plots that summarize values, such as dot plots, are better for comparing amounts
+発現変動解析（疑似バルク）: Differential expression (pseudobulk)
+火山図: Volcano plot
+細胞を検体ごとに合計し、検体のばらつきを考えて、発現が違う遺伝子を調べる。: Sums cells for each sample and finds genes with different expression, taking variation between samples into account.
+? 同じ検体から採った細胞は互いに似ていて、独立した測定とはいえない。細胞を 1 つずつ数えて検定すると、差のある遺伝子が多く出すぎる。細胞の種類ごとにカウントを検体単位で合計し、バルク RNA-seq 用の統計モデルで比べると、検体の間のばらつきを考えに入れられる。
+: Cells from the same sample resemble each other and are not independent measurements. Testing them one by one reports too many genes. Summing counts by sample for each cell type, and comparing them with a statistical model for bulk RNA-seq, takes variation between samples into account.
+疾患と対照で、発現が違う遺伝子を細胞の種類ごとに調べたい: You want to find genes that differ between disease and control in each cell type
+似た 2 つの細胞集団を分ける遺伝子を、検体のばらつきも考えて調べたい: You want to find genes that separate two similar cell populations while considering variation between samples
+比べる群ごとに、複数の検体があること: Each group has more than one sample
+補正や正規化をする前のカウントがあること: Counts before correction and normalization are available
+検体の数が少ないと、差があっても検出しにくい: Differences are hard to detect with few samples
+細胞の少ない検体は合計が不安定になるので、除くことが多い: Sums are unstable for samples with few cells, which are often excluded
+検体の中での細胞ごとのばらつきは見えなくなる: Variation between cells within a sample is no longer visible

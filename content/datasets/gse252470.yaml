@@ -1,0 +1,14 @@
+accession: GSE252470
+repository: GEO
+title: Single-cell RNA sequencing reveals the cellular and molecular heterogeneity of treatment-naïve primary osteosarcoma in dogs
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252470
+dataType: scRNA-seq
+organisms:
+- Canis lupus familiaris
+tissue: 骨の腫瘍
+design: 治療前の骨肉腫の犬 6 頭の腫瘍。著者の細胞分類がついたデータは UCSC Cell Browser で公開されている。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

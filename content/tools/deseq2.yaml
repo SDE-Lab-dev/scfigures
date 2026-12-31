@@ -1,0 +1,8 @@
+name: DESeq2
+language:
+- R
+repository: https://github.com/thelovelab/DESeq2
+license: LGPL-3
+description: カウントデータから、条件の間で発現が違う遺伝子を調べる R パッケージ。バルク RNA-seq のほか、疑似バルクにも使う。
+review:
+  state: pending

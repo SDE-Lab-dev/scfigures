@@ -33,3 +33,5 @@ Nature Communications（補足データ）: Nature Communications (supplementary
 マウス胚: Mouse embryo
 マウスの原腸形成期の胚から、赤血球の系列の 9,815 細胞を取り出したもの。スプライス前と後のカウントが分かれている。元のリードは E-MTAB-6967。: 9,815 cells of the erythroid lineage taken from mouse embryos during gastrulation, with separate unspliced and spliced counts. The original reads are in E-MTAB-6967.
 3 系統のマウスの腎臓を混ぜた、細胞 3 検体と細胞核 2 検体。空の液滴を含むカウント行列もある。: Three cell samples and two nucleus samples of kidneys mixed from three mouse strains. Count matrices including empty droplets are also available.
+骨の腫瘍: Bone tumor
+治療前の骨肉腫の犬 6 頭の腫瘍。著者の細胞分類がついたデータは UCSC Cell Browser で公開されている。: Tumors of six dogs with untreated osteosarcoma. Data with cell types assigned by the authors are available in the UCSC Cell Browser.

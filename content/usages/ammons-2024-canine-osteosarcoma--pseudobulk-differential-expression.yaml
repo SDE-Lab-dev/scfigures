@@ -1,0 +1,20 @@
+paper: ammons-2024-canine-osteosarcoma
+method: pseudobulk-differential-expression
+tools:
+- deseq2
+purpose: 腫瘍の中の制御性 T 細胞を特徴づける遺伝子を調べるため。
+procedure: カウントを犬と細胞の種類ごとに合計し、同じ犬の中で対にして DESeq2 で比べた。
+parameters:
+- name: adjusted P value
+  value: < 0.05
+- name: log2(fold change)
+  value: '> 0.58'
+figures:
+- ammons-2024-canine-osteosarcoma-fig-3d
+evidence:
+- section: Methods
+  quote: Differential gene expression (DGE) analysis was completed using pseudobulk conversion followed by a DESeq2 pipeline
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

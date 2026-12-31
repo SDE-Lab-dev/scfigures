@@ -1,0 +1,29 @@
+name: Pseudobulk differential expression
+heading: 発現変動解析（疑似バルク）
+aliases:
+- DEG
+- pseudobulk
+- 火山図
+category: 群間比較
+order: 75
+tagline: 細胞を検体ごとに合計し、検体のばらつきを考えて、発現が違う遺伝子を調べる。
+figure: ammons-2024-canine-osteosarcoma-fig-3d
+principle: 同じ検体から採った細胞は互いに似ていて、独立した測定とはいえない。細胞を 1 つずつ数えて検定すると、差のある遺伝子が多く出すぎる。細胞の種類ごとにカウントを検体単位で合計し、バルク RNA-seq 用の統計モデルで比べると、検体の間のばらつきを考えに入れられる。
+questions:
+- 疾患と対照で、発現が違う遺伝子を細胞の種類ごとに調べたい
+- 似た 2 つの細胞集団を分ける遺伝子を、検体のばらつきも考えて調べたい
+requirements:
+- 比べる群ごとに、複数の検体があること
+- 補正や正規化をする前のカウントがあること
+limitations:
+- 検体の数が少ないと、差があっても検出しにくい
+- 細胞の少ない検体は合計が不安定になるので、除くことが多い
+- 検体の中での細胞ごとのばらつきは見えなくなる
+tools:
+- deseq2
+related:
+- marker-genes
+- gene-set-enrichment
+origin: ai
+review:
+  state: pending
