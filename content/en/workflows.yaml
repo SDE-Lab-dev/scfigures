@@ -235,3 +235,25 @@ GEO にあるカウント行列と細胞種を使い、18 の転写因子の発�
 43,636 細胞、31,053 遺伝子のカウント行列: Count matrix of 43,636 cells and 31,053 genes
 約 123 MB: About 123 MB
 実行した版は記録したが（R 4.4.3、ggplot2 3.5.1）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, ggplot2 3.5.1), but a pinned environment is not yet provided.
+GEO から酵母のカウント行列と細胞の情報を、SGD（酵母のゲノムデータベース）から遺伝子名の対応表を取得する。: Download the yeast count matrix and cell information from GEO, and a table of gene names from SGD, the yeast genome database.
+5 つで約 5 MB。遺伝子名の対応表は更新されるので、原著と名前が変わっている遺伝子がある。: The five files total about 5 MB. The table of gene names is updated, so some genes have different names from the paper.
+カウント行列を読み込み、条件をつける: Load the count matrix and add conditions
+細胞に培養の条件をつけ、原著と同じ記号（D、G、M、MG）で表す。: Add culture conditions to the cells, using the same symbols as the paper (D, G, M and MG).
+D は溶媒のみ、G はグアニン、M はミコフェノール酸、MG はその両方。: D is solvent only, G is guanine, M is mycophenolic acid and MG is both.
+条件ごとに発現が高い遺伝子を探す: Find genes with high expression in each condition
+各条件をほかの細胞と比べ、半分以上の細胞で検出され、発現の差が大きい遺伝子を選ぶ。: Compare each condition with the other cells and select genes detected in at least half of the cells with a large difference in expression.
+原著が使った Seurat 3 は差を自然対数で、Seurat 4 以降は底が 2 の対数で計算する。原著の 0.5 に合わせるため、0.5 / log(2) としている。: Seurat 3, used in the paper, calculates differences with the natural logarithm, while Seurat 4 and later use base 2. The threshold is set to 0.5 / log(2) to match 0.5 in the paper.
+選んだ遺伝子の発現をそろえ、細胞を条件ごとに並べて描く。行の名前は、対応表を使って一般的な遺伝子名にする。: Scale the expression of the selected genes and draw cells arranged by condition. Row names are changed to common gene names using the table.
+一般的な名前がない遺伝子は、もとの番号のまま表示する。: Genes without a common name are shown with their original IDs.
+条件ごとに発現が高い遺伝子を探し、細胞ごとのヒートマップに描く: Finding genes with high expression in each condition and drawing a heatmap of single cells
+カウント行列から、4 つの条件それぞれで発現が高い遺伝子を選び、844 細胞の発現をヒートマップに描く。: Select genes with high expression in each of four conditions from the count matrix and draw a heatmap of expression in 844 cells.
+844 細胞、4,777 遺伝子のカウント行列: Count matrix of 844 cells and 4,777 genes
+約 1.2 MB: About 1.2 MB
+遺伝子の番号: Gene IDs
+約 24 KB: About 24 KB
+細胞の ID: Cell IDs
+約 6 KB: About 6 KB
+細胞ごとの培養の条件: Culture condition of each cell
+約 43 KB: About 43 KB
+酵母の遺伝子の番号と名前の対応表（SGD）: Table of yeast gene IDs and names (SGD)
+実行した版は記録したが（R 4.4.3、Seurat 4.3.0）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0), but a pinned environment is not yet provided.

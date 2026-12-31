@@ -1,0 +1,34 @@
+title: A yeast-optimized single-cell transcriptomics platform elucidates how mycophenolic acid and guanine alter global mRNA levels
+doi: 10.1038/s42003-021-02320-w
+pmcid: PMC8245502
+pmid: '34193958'
+authors:
+- Urbonaite G
+- Lee JTH
+- Liu P
+- Parada GE
+- Hemberg M
+- Acar M
+journal: Communications biology
+publishedAt: '2021-06-30'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 薬剤とグアニンに対する酵母の応答
+summary: 酵母に合わせて改良したシングルセル RNA-seq の方法を作り、ミコフェノール酸とグアニンを加えた酵母の遺伝子発現を比べた。条件ごとに発現が変わる遺伝子を示している。
+topics:
+- 酵母
+- 薬剤応答
+organisms:
+- Saccharomyces cerevisiae
+tissue: 培養した酵母
+datasets:
+- gse165686
+code:
+  state: open
+  url: https://github.com/hemberg-lab/yeastDrop-Seq
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165686
+review:
+  state: pending

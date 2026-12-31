@@ -1,0 +1,18 @@
+paper: urbonaite-2021-yeast
+label: Fig. 2b
+heading: 酵母の条件ごとに発現が高い遺伝子
+plotType: heatmap
+description: 4 つの条件で発現に差がある遺伝子を、844 細胞の 1 つずつについて示したヒートマップ。
+datasets:
+- gse165686
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8245502/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-021-02320-w/MediaObjects/42003_2021_2320_Fig2_HTML.png
+  panel:
+  - 42.2
+  - 0
+  - 100
+  - 65.4
+review:
+  state: pending

@@ -1,0 +1,14 @@
+accession: GSE165686
+repository: GEO
+title: A yeast-optimized single-cell transcriptomics platform elucidates how mycophenolic acid and guanine alter global mRNA levels
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165686
+dataType: scRNA-seq
+organisms:
+- Saccharomyces cerevisiae
+tissue: 培養した酵母
+design: 溶媒のみ、グアニン、ミコフェノール酸、その両方の 4 条件で培養した酵母、合わせて 844 細胞。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

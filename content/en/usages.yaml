@@ -65,3 +65,8 @@ UMAP に使った主成分: Principal components for UMAP
 腎臓の細胞を分類し、細胞種ごとに遺伝子の発現を比べるため。: To classify kidney cells and compare gene expression between cell types.
 発現量を正規化して対数に変換し、Harmony で検体の違いを補正してからクラスタリングした。目印の遺伝子を使って細胞種を決めた。: Expression was normalized and log-transformed, and differences between samples were corrected with Harmony before clustering. Cell types were assigned using marker genes.
 Harmony の次元: Harmony dimensions
+薬剤の条件ごとに、発現が高い遺伝子を見つけるため。: To find genes with high expression in each treatment condition.
+4 つの条件の細胞をまとめて正規化し、条件ごとにほかの細胞と比べる Wilcoxon 検定を行った。検出された細胞の割合と発現の差で遺伝子を絞り込んだ。: Cells from four conditions were combined and normalized, and each condition was compared with the other cells by the Wilcoxon test. Genes were filtered by the percentage of cells with detection and the difference in expression.
+検出された細胞の割合: Percentage of cells with detection
+50% 以上: At least 50%
+発現の差（対数）: Difference in expression (log)

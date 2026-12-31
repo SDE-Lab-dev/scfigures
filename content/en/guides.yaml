@@ -118,3 +118,10 @@ Fig. 2a の左のクロマチンのヒートマップと、中央のモチーフ
 公開データから描いたヒートマップ。腎臓の 10 の細胞種について、18 の転写因子の発現の z スコアを黒、紺、黄の色で示している。: Heatmap drawn from public data, showing expression z-scores of 18 transcription factors in ten kidney cell types in black, dark blue and yellow.
 z スコアは遺伝子ごとに計算するので、ほとんど発現していない遺伝子でも濃淡がはっきり出る。もとの平均発現も合わせて見る。: Z-scores are calculated for each gene, so even genes with almost no expression can show strong contrast. Look at the original mean expression as well.
 z スコアは、並べる細胞種の組み合わせで変わる。細胞種を足したり除いたりしたら、計算し直す。: Z-scores depend on which cell types are included. Recalculate them when you add or remove cell types.
+GEO にあるカウント行列から、4 つの条件それぞれで発現が高い遺伝子を計算で選び、844 細胞の発現をヒートマップに描く。: From the count matrix in GEO, select genes with high expression in each of four conditions by calculation and draw a heatmap of expression in 844 cells.
+この条件で選ばれる遺伝子は 108 個で、原著の図は 113 個。原著にある STT4、ESF1、YGR069W、MFA1、PRE6 は選ばれない。: This procedure selects 108 genes, while the original figure has 113. STT4, ESF1, YGR069W, MFA1 and PRE6 in the original are not selected.
+原著の YCR016W は、いまの名前の RBP95 で表示される。: YCR016W in the original is shown with its current name, RBP95.
+原著は Seurat 3.2.0、ここでは Seurat 4.3.0 を使っている。: The original used Seurat 3.2.0. Seurat 4.3.0 is used here.
+公開データから描いたヒートマップ。4 つの条件の酵母 844 細胞を横に並べ、108 の遺伝子の発現を紫、黒、黄の色で示している。: Heatmap drawn from public data. 844 yeast cells from four conditions are arranged horizontally, with expression of 108 genes in purple, black and yellow.
+論文のしきい値を使うときは、対数の底を確かめる。同じ 0.5 でも、自然対数と底が 2 の対数では選ばれる遺伝子の数が変わる。: When you use a threshold from a paper, check the base of the logarithm. The same 0.5 selects a different number of genes with the natural logarithm and with base 2.
+細胞ごとのヒートマップは、細胞が多いと色がつぶれて見えにくい。数万細胞のデータでは、条件ごとに同じ数の細胞を選んで描く。: Heatmaps of single cells become hard to read with many cells. For data with tens of thousands of cells, draw the same number of cells from each condition.

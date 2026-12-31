@@ -25,3 +25,5 @@ UMAP の上の細胞の密度を、対照、短い虚血、長い虚血に分け
 若い健常者と高齢の健常者の CD34 陽性細胞を同じ UMAP の座標に配置し、細胞種で色分けしたもの。: CD34-positive cells from young and elderly healthy donors placed on the same UMAP coordinates and colored by cell type.
 腎臓の細胞種ごとの転写因子の発現: Transcription factor expression by kidney cell type
 細胞種に特徴的なモチーフをもつ転写因子の発現を、細胞種ごとの z スコアで示したヒートマップ（Fig. 2a の右）。: Heatmap of expression z-scores by cell type for transcription factors with cell type-specific motifs (right panel of Fig. 2a).
+酵母の条件ごとに発現が高い遺伝子: Yeast genes with high expression in each condition
+4 つの条件で発現に差がある遺伝子を、844 細胞の 1 つずつについて示したヒートマップ。: Heatmap of differentially expressed genes in four conditions, showing each of the 844 cells.

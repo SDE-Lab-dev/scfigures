@@ -1,0 +1,34 @@
+figure: urbonaite-2021-yeast-fig-2b
+workflow: gse165686-yeast-marker-heatmap
+dataset: gse165686
+intro: GEO にあるカウント行列から、4 つの条件それぞれで発現が高い遺伝子を計算で選び、844 細胞の発現をヒートマップに描く。
+differences:
+- この条件で選ばれる遺伝子は 108 個で、原著の図は 113 個。原著にある STT4、ESF1、YGR069W、MFA1、PRE6 は選ばれない。
+- 原著の YCR016W は、いまの名前の RBP95 で表示される。
+- 原著は Seurat 3.2.0、ここでは Seurat 4.3.0 を使っている。
+image:
+  src: /made/urbonaite-2021-yeast-fig-2b.webp
+  alt: 公開データから描いたヒートマップ。4 つの条件の酵母 844 細胞を横に並べ、108 の遺伝子の発現を紫、黒、黄の色で示している。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: Seurat
+    version: 4.3.0
+  - name: SeuratObject
+    version: 5.0.2
+  - name: Matrix
+    version: 1.7.2
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 論文のしきい値を使うときは、対数の底を確かめる。同じ 0.5 でも、自然対数と底が 2 の対数では選ばれる遺伝子の数が変わる。
+  origin: ai
+- text: 細胞ごとのヒートマップは、細胞が多いと色がつぶれて見えにくい。数万細胞のデータでは、条件ごとに同じ数の細胞を選んで描く。
+  origin: ai
+review:
+  state: pending

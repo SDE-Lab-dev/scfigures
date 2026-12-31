@@ -52,3 +52,8 @@
 発生期と成体の腎臓の遺伝子発現制御: Gene regulation in the developing and adult kidney
 生まれた日のマウスと成体のマウスの腎臓を、シングル核 ATAC-seq とシングルセル RNA-seq で調べた。細胞種ごとに開いているクロマチン領域と、そこに結合する転写因子の候補を示している。: Kidneys from newborn and adult mice were studied by single-nucleus ATAC-seq and single-cell RNA-seq. The paper shows open chromatin regions in each cell type and candidate transcription factors that bind to them.
 転写因子: Transcription factors
+薬剤とグアニンに対する酵母の応答: Yeast response to a drug and guanine
+酵母に合わせて改良したシングルセル RNA-seq の方法を作り、ミコフェノール酸とグアニンを加えた酵母の遺伝子発現を比べた。条件ごとに発現が変わる遺伝子を示している。: A single-cell RNA-seq method adapted for yeast was developed and used to compare gene expression in yeast treated with mycophenolic acid and guanine. The paper shows genes whose expression changes in each condition.
+酵母: Yeast
+薬剤応答: Drug response
+培養した酵母: Cultured yeast
