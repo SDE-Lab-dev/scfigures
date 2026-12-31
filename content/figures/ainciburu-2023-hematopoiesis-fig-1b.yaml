@@ -1,0 +1,18 @@
+paper: ainciburu-2023-hematopoiesis
+label: Figure 1B
+heading: 若い人と高齢者の造血細胞の UMAP
+plotType: embedding
+description: 若い健常者と高齢の健常者の CD34 陽性細胞を同じ UMAP の座標に配置し、細胞種で色分けしたもの。
+datasets:
+- gse180298
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9904760/
+image:
+  source: https://iiif.elifesciences.org/lax:79363%2Felife-79363-fig1-v2.tif/full/2000,/0/default.jpg
+  panel:
+  - 0
+  - 18.2
+  - 48.4
+  - 38
+review:
+  state: pending

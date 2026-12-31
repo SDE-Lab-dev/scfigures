@@ -1,0 +1,14 @@
+accession: GSE180298
+repository: GEO
+title: Uncovering perturbations in human hematopoiesis associated with healthy aging and myeloid malignancies at single cell resolution
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE180298
+dataType: scRNA-seq
+organisms:
+- Homo sapiens
+tissue: 骨髄
+design: 若い健常者 5 人、高齢の健常者 3 人、骨髄異形成症候群の患者の骨髄から集めた CD34 陽性細胞。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

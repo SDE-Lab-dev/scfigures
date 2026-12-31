@@ -1,0 +1,20 @@
+paper: ainciburu-2023-hematopoiesis
+method: clustering-visualization
+tools:
+- seurat
+purpose: 若い人の細胞を分類し、高齢者の細胞と同じ座標で比べるため。
+procedure: 若い人の検体を Seurat で統合してクラスタリングし、細胞種を決めた。高齢者の細胞には、その結果を学習した分類器で細胞種をつけた。
+parameters:
+- name: 変動の大きい遺伝子
+  value: '2000'
+- name: UMAP に使った主成分
+  value: '30'
+figures:
+- ainciburu-2023-hematopoiesis-fig-1b
+evidence:
+- section: Methods > Data integration, clustering, and visualization
+  quote: Using the first 30 principal components, we calculated the UMAP coordinates
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

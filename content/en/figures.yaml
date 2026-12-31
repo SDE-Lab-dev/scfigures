@@ -21,3 +21,5 @@ CellPhoneDB の予測から人手で選んだ、気道のニッチでのリガ�
 対照と虚血後の腎臓の 113,579 細胞を UMAP に配置し、18 のクラスターで色分けしたもの。: UMAP of 113,579 cells from control and post-ischemic kidneys, colored by 18 clusters.
 条件ごとの細胞の密度: Cell density by condition
 UMAP の上の細胞の密度を、対照、短い虚血、長い虚血に分けて示したもの。: Density of cells on the UMAP, shown separately for control, short ischemia and long ischemia.
+若い人と高齢者の造血細胞の UMAP: UMAP of hematopoietic cells from young and elderly donors
+若い健常者と高齢の健常者の CD34 陽性細胞を同じ UMAP の座標に配置し、細胞種で色分けしたもの。: CD34-positive cells from young and elderly healthy donors placed on the same UMAP coordinates and colored by cell type.

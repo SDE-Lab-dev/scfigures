@@ -203,3 +203,16 @@ smoothing はなめらかさの設定。原著に記載がないため、原著�
 3 つの条件を並べ、密度を色で、0.001 ごとの値を等高線で示す。: Place the three conditions side by side, showing density with colors and contour lines every 0.001.
 色は条件ごとに最大の密度でそろえている。条件の間で値を比べるときは、等高線の数字を見る。: Colors are scaled to the highest density in each condition. To compare values between conditions, read the numbers on the contour lines.
 2026-12-31 に、空のフォルダーから、データの取得も含めて掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの。: The code on this page was run as is to the end on 2026-12-31, starting from an empty folder and including the data download. The figure on the page was made in this run.
+GEO から、若い人と高齢者の細胞の UMAP の座標と細胞種が入った表を取得する。: Download tables from GEO with UMAP coordinates and cell types of cells from young and elderly donors.
+2 つで約 2 MB。カウント行列（約 450 MB）は、この図には使わない。: The two files total about 2 MB. The count matrices (about 450 MB) are not used for this figure.
+細胞と提供者の数を確かめる: Check the number of cells and donors
+若い人と高齢者のそれぞれで、細胞、提供者、細胞種ごとの細胞の数を数える。: Count cells, donors and cells of each type for young and elderly donors.
+提供者は、細胞の ID の末尾（young1、elderly1 など）から読み取る。: Donors are read from the end of the cell ID, such as young1 and elderly1.
+若い人と高齢者の UMAP を並べて描く: Draw the UMAPs of young and elderly donors side by side
+2 つの図で座標の範囲と細胞種の色をそろえ、下に凡例を置く。: Use the same axis ranges and cell type colors in both plots, and place the legend below.
+座標の範囲をそろえないと、同じ細胞種が違う位置に見える。: Without the same axis ranges, the same cell type appears at different positions.
+公開されている座標から、若い人と高齢者の造血細胞の UMAP を並べて描く: Drawing UMAPs of hematopoietic cells from young and elderly donors side by side from published coordinates
+GEO にある細胞ごとの UMAP の座標と細胞種を使い、若い人と高齢者の細胞を同じ座標、同じ色で並べて描く。: Use the UMAP coordinates and cell types of each cell in GEO to draw cells from young and elderly donors side by side on the same coordinates with the same colors.
+若い人の 34,590 細胞の UMAP の座標と細胞種: UMAP coordinates and cell types of 34,590 cells from young donors
+高齢者の 40,641 細胞の UMAP の座標と細胞種: UMAP coordinates and cell types of 40,641 cells from elderly donors
+約 1 MB: About 1 MB
