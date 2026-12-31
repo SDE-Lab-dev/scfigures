@@ -163,3 +163,18 @@ GEO のカウント行列からドパミン神経の核を選び、領域と条�
 ヒト胎児肺の 71,752 細胞の発現量（対数変換済み）と細胞種の注釈: Expression (log-transformed) and cell type annotation of 71,752 human fetal lung cells
 約 1.7 GB: About 1.7 GB
 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scanpy 1.10.4), but a pinned environment is not yet provided.
+細胞の注釈を取得する: Download the cell annotation
+GEO から、細胞ごとの UMAP の座標とクラスター名が入った表を取得する。: Download the table with UMAP coordinates and cluster names of each cell from GEO.
+ファイルは約 4 MB。カウント行列（約 555 MB）は、この図には使わない。: The file is about 4 MB. The count matrix (about 555 MB) is not used for this figure.
+細胞と検体の数を確かめる: Check the number of cells and samples
+細胞、患者、検体の数を数え、原著の 118,845 細胞、8 人、16 検体と見比べる。: Count cells, patients and samples, and compare them with the 118,845 cells, 8 patients and 16 samples in the paper.
+クラスターの順番、名前、色を決める: Set the order, names and colors of clusters
+原著の凡例と同じ順に 40 のクラスターを並べ、色を対応させる。: List the 40 clusters in the same order as in the original legend and assign colors.
+公開データの CAF-C4-ACTA2 と CAF-C5-MYH11 は、図では PVL-C1-RGS5 と PVL-C2-MYH11 にあたると判断し、名前を変えている。: CAF-C4-ACTA2 and CAF-C5-MYH11 in the public data were judged to correspond to PVL-C1-RGS5 and PVL-C2-MYH11 in the figure, and are renamed.
+細胞をクラスターの色で描き、各クラスターの中央に番号を置く。右に凡例を並べる。: Draw cells in cluster colors, place a number at the center of each cluster and add the legend on the right.
+細胞を描く順番を混ぜている。順番に描くと、あとのクラスターが前のクラスターを隠す。: The drawing order of cells is shuffled. If clusters are drawn one after another, later ones hide earlier ones.
+公開されている座標から、乳がんの細胞の UMAP を描く: Drawing a UMAP of breast cancer cells from published coordinates
+GEO にある細胞ごとの UMAP の座標とクラスター名を使い、40 のクラスターを番号と色で示した UMAP を描く。: Use the UMAP coordinates and cluster names of each cell in GEO to draw a UMAP showing 40 clusters with numbers and colors.
+118,845 細胞の UMAP の座標、クラスター名、患者、組織: UMAP coordinates, cluster names, patients and tissues of 118,845 cells
+約 4 MB: About 4 MB
+実行した版は記録したが（Python 3.11.8、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, matplotlib 3.9.4), but a pinned environment is not yet provided.

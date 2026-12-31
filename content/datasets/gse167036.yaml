@@ -1,0 +1,14 @@
+accession: GSE167036
+repository: GEO
+title: Single cell profiling of primary and paired metastatic lymph node tumors in breast cancer patients(10x RNA and TCR)
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167036
+dataType: scRNA-seq
+organisms:
+- Homo sapiens
+tissue: 乳房・リンパ節
+design: 乳がん患者 8 人の原発巣と、対になるリンパ節転移。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

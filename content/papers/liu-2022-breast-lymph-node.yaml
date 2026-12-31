@@ -1,0 +1,38 @@
+title: Single cell profiling of primary and paired metastatic lymph node tumors in breast cancer patients
+doi: 10.1038/s41467-022-34581-2
+pmcid: PMC9649678
+pmid: '36357424'
+authors:
+- Liu T
+- Liu C
+- Yan M
+- Zhang L
+- Zhang J
+- Xiao M
+- Li Z
+- Wei X
+- Zhang H
+journal: Nature communications
+publishedAt: '2022-11-10'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 乳がんの原発巣とリンパ節転移の腫瘍微小環境
+summary: 乳がん患者 8 人の原発巣と、対になるリンパ節転移をシングルセル RNA-seq で比べた。リンパ節転移では T 細胞の活性化と増殖、がん細胞の抗原提示が低下していると報告している。
+topics:
+- 乳がん
+- リンパ節転移
+- 腫瘍微小環境
+organisms:
+- Homo sapiens
+tissue: 乳房・リンパ節
+datasets:
+- gse167036
+code:
+  state: open
+  url: https://github.com/bio-liucheng/brca-singlecell
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167036
+review:
+  state: pending

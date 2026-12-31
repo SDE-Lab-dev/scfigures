@@ -1,0 +1,32 @@
+figure: liu-2022-breast-lymph-node-fig-1b
+workflow: gse167036-breast-umap
+dataset: gse167036
+intro: GEO にある細胞ごとの UMAP の座標とクラスター名を使い、118,845 細胞を 40 のクラスターで色分けして描く。
+differences:
+- 座標とクラスターは著者が公開した値をそのまま使う。カウント行列からの補正、クラスタリング、UMAP の計算は含まない。
+- 2 つのクラスターは公開データと図で名前が違うため、図の中の位置と名前から対応させ、図の名前に変えている。
+- 色は原著の凡例に近い色を選んでいる。番号の位置と、細胞の重なり方は少し違う。
+image:
+  src: /made/liu-2022-breast-lymph-node-fig-1b.webp
+  alt: 公開されている座標から描いた UMAP。乳がんの原発巣とリンパ節転移の細胞を 40 のクラスターで色分けし、番号と凡例をつけている。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: クラスターが多く色だけで見分けにくいときは、番号を図の中に置き、凡例にも同じ番号をつけると読みやすい。
+  origin: ai
+- text: 論文のデータを使うときは、先に注釈の表を見る。座標と細胞種があれば、カウント行列を計算し直さずに図を描ける。
+  origin: ai
+review:
+  state: pending

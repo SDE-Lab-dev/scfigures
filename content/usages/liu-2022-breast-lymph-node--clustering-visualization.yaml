@@ -1,0 +1,22 @@
+paper: liu-2022-breast-lymph-node
+method: clustering-visualization
+tools:
+- scanpy
+purpose: 原発巣とリンパ節転移に含まれる細胞を分類するため。
+procedure: BBKNN で患者の違いを補正した近傍グラフを作り、Leiden 法で分けた。大きな分類ごとに再びクラスタリングし、細かい細胞種を決めた。
+parameters:
+- name: Scanpy
+  value: 1.4.1
+- name: 主成分
+  value: '35'
+- name: Leiden の解像度
+  value: 0.6〜2 で比較
+figures:
+- liu-2022-breast-lymph-node-fig-1b
+evidence:
+- section: Methods > Dimension reduction and annotation of single-cell RNA-seq data
+  quote: A batch-corrected neighbor graph was used to find clusters using the Leiden community detection algorithm.
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending
