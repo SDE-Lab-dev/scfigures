@@ -1,0 +1,189 @@
+title: ドパミン神経の核をメタセルにまとめ、UMAP に描く
+summary: GEO のカウント行列からドパミン神経の核を選び、領域と条件の組ごとにメタセルを作って、UMAP に領域ごとの色で描く。
+language: python
+methods:
+- metacell-analysis
+dataset: gse233866
+tools:
+- scanpy
+- harmony
+inputs:
+- file: GSE233866_lesion_intact_counts.csv.gz
+  contents: 病変側と非病変側の核のカウント行列（70,464 核、27,828 遺伝子）
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE233nnn/GSE233866/suppl/GSE233866_lesion_intact_counts.csv.gz
+  size: 約 283 MB
+setup: pip install "numpy<2" scanpy==1.10.4 harmonypy leidenalg matplotlib
+run: python gse233866-dopamine-metacell-umap.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: GEO から、病変側と非病変側の核のカウント行列を取得する。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    folder = Path("GSE233866")
+    folder.mkdir(exist_ok=True)
+    name = "GSE233866_lesion_intact_counts.csv.gz"
+    url = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE233nnn/GSE233866/suppl/" + name
+    if not (folder / name).exists():
+        urlretrieve(url, folder / "part")
+        (folder / "part").rename(folder / name)
+  caution: ファイルは約 283 MB。本サイトでは配布していないので、GEO から直接取得する。
+- title: ドパミン神経の核を取り出す
+  description: カウントを 1 遺伝子ずつ読み、Th か Slc6a3 が検出された核だけを残す。
+  code: |-
+    import gzip
+
+    import numpy as np
+    import pandas as pd
+    import scipy.sparse as sp
+
+    # One gene per line. Reading line by line keeps only the non-zero counts in memory.
+    genes, index, values, start = [], [], [], [0]
+    with gzip.open(folder / name, "rb") as f:
+        cells = np.array(f.readline().decode().rstrip("\n").replace('"', "").split(","))
+        for line in f:
+            gene, counts = line.split(b",", 1)
+            counts = np.fromstring(counts, dtype=np.int32, sep=",")
+            nonzero = np.flatnonzero(counts)
+            genes.append(gene.decode().strip('"'))
+            index.append(nonzero.astype(np.int32))
+            values.append(counts[nonzero].astype(np.float32))
+            start.append(start[-1] + nonzero.size)
+    counts = sp.csr_matrix((np.concatenate(values), np.concatenate(index), start), shape=(len(genes), len(cells)))
+    del index, values
+
+    # Dopamine neurons: nuclei with Th or Slc6a3
+    row = {g: i for i, g in enumerate(genes)}
+    keep = (counts[row["Th"]].toarray().ravel() > 0) | (counts[row["Slc6a3"]].toarray().ravel() > 0)
+    counts = counts[:, np.flatnonzero(keep)].T.tocsr()
+    cells = cells[keep]
+    print("nuclei:", keep.size, "Th or Slc6a3:", keep.sum())
+  caution: ファイル全体を一度に表として読むと、メモリが足りなくなりやすい。
+- title: 検体の差を補正して、クラスターに分ける
+  description: 高変動遺伝子 1,000 個の主成分を検体ごとに Harmony で補正し、Leiden 法で細かく分ける。
+  code: |-
+    import harmonypy
+    import scanpy as sc
+
+    adata = sc.AnnData(counts, obs=pd.DataFrame(index=cells), var=pd.DataFrame(index=genes))
+    adata.obs["sample"] = adata.obs_names.str.split("_").str[0]
+    adata.obs["condition"] = np.where(adata.obs["sample"].str[0] == "L", "lesion", "intact")
+    adata.layers["counts"] = adata.X.copy()
+    sc.pp.normalize_total(adata, target_sum=1e4)
+    sc.pp.log1p(adata)
+    sc.pp.highly_variable_genes(adata, n_top_genes=1000, batch_key="sample")
+
+    hvg = adata[:, adata.var.highly_variable].copy()
+    sc.pp.scale(hvg, max_value=10)
+    sc.tl.pca(hvg, n_comps=30, random_state=0)
+    pcs = np.asarray(harmonypy.run_harmony(hvg.obsm["X_pca"], hvg.obs, "sample", max_iter_harmony=20, random_state=0).Z_corr)
+    adata.obsm["X_harmony"] = pcs if pcs.shape[0] == adata.n_obs else pcs.T # the orientation depends on the version
+    del hvg
+
+    sc.pp.neighbors(adata, use_rep="X_harmony", n_neighbors=20, random_state=0)
+    sc.tl.leiden(adata, resolution=2, random_state=0)
+- title: クラスターに領域の名前をつける
+  description: 原著で領域の名前になっている 7 つの遺伝子のうち、相対的にもっとも高いものを、クラスターの名前にする。病変側の核が 8 割を超えるクラスターは ML とする。
+  code: |-
+    territories = ["Sox6", "Pcsk6", "Pdia5", "Otx2", "Fbn2", "Ebf1", "Gad2"]
+    markers = territories + ["Slc18a2", "Ddc"]
+    cluster = adata.obs["leiden"].astype(str)
+    mean = pd.DataFrame(adata[:, markers].X.toarray(), columns=markers).groupby(cluster.values).mean()
+
+    # Clusters with low Slc18a2 and Ddc are not typical dopamine neurons
+    dopamine = mean[["Slc18a2", "Ddc"]].mean(axis=1) > 1
+    z = (mean[territories] - mean.loc[dopamine, territories].mean()) / mean.loc[dopamine, territories].std()
+    label = z.idxmax(axis=1).where(dopamine, "Other")
+
+    # ML: a cluster that comes almost only from the lesioned side
+    lesion = pd.crosstab(cluster, adata.obs["condition"], normalize="index")["lesion"].reindex(label.index)
+    label[dopamine & (lesion > 0.8)] = "ML"
+    adata.obs["territory"] = label.reindex(cluster).values
+    print(pd.crosstab(adata.obs["territory"], adata.obs["condition"]))
+  caution: 原著の核ごとの注釈は公開データに見つからないため、簡単な規則で決めている。境界に近い核は、原著と違う領域に入ることがある。
+- title: メタセルを作る
+  description: 領域と条件の組ごとに、近い 25 個の核の平均を 1 つのメタセルにする。2 つのメタセルが共有する核は 10 個まで、メタセルは組ごとに 1,000 個までとする。
+  code: |-
+    from sklearn.neighbors import NearestNeighbors
+
+
+    def build_metacells(x, k=25, max_shared=10, max_metacells=1000, seed=0):
+        """Pick nuclei at random and group each with its neighbors, limiting the nuclei two groups share."""
+        neighbors = NearestNeighbors(n_neighbors=k).fit(x).kneighbors(x, return_distance=False)
+        used_in = [[] for _ in range(len(x))]
+        chosen = []
+        for center in np.random.default_rng(seed).permutation(len(x)):
+            shared = np.array([m for i in neighbors[center] for m in used_in[i]], dtype=int)
+            if shared.size and np.bincount(shared).max() > max_shared:
+                continue
+            for i in neighbors[center]:
+                used_in[i].append(len(chosen))
+            chosen.append(center)
+            if len(chosen) == max_metacells:
+                break
+        return neighbors[chosen]
+
+
+    raw = adata.layers["counts"].tocsr()
+    parts, groups = [], []
+    for group, rows in adata.obs.groupby(["territory", "condition"]).indices.items():
+        if len(rows) < 100:
+            continue
+        members = rows[build_metacells(adata.obsm["X_harmony"][rows])]
+        n, k = members.shape
+        average = sp.csr_matrix((np.full(n * k, 1 / k), (np.repeat(np.arange(n), k), members.ravel())), shape=(n, adata.n_obs))
+        parts.append((average @ raw).tocsr().astype(np.float32))
+        groups += [group] * n
+    obs = pd.DataFrame(groups, columns=["territory", "condition"], index=[f"metacell{i}" for i in range(len(groups))])
+    meta = sc.AnnData(sp.vstack(parts).tocsr(), obs=obs, var=pd.DataFrame(index=genes))
+    print("metacells:", meta.n_obs)
+    print(pd.crosstab(meta.obs["territory"], meta.obs["condition"]))
+  caution: 核が 100 個に満たない組は使わない。
+- title: UMAP を描く
+  description: メタセルの発現から主成分を計算し、UMAP に配置して、領域ごとに色分けする。
+  code: |-
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    sc.pp.normalize_total(meta, target_sum=1e4)
+    sc.pp.log1p(meta)
+    sc.pp.highly_variable_genes(meta, n_top_genes=2000)
+    hvg = meta[:, meta.var.highly_variable].copy()
+    sc.pp.scale(hvg, max_value=10)
+    sc.tl.pca(hvg, n_comps=20, random_state=0)
+    sc.pp.neighbors(hvg, n_neighbors=30, metric="cosine", random_state=0)
+    sc.tl.umap(hvg, min_dist=0.3, random_state=0)
+
+    colors = {
+        "Other": "#9e9e9e", "Sox6": "#1f77b4", "Pcsk6": "#e41a1c", "Pdia5": "#fdbf57", "Otx2": "#76cfd1",
+        "Fbn2": "#6a51a3", "Ebf1": "#7f1734", "Gad2": "#238b45", "ML": "#1f2a6b",
+    }
+    xy = hvg.obsm["X_umap"]
+    fig, ax = plt.subplots(figsize=(6, 6))
+    for name, color in colors.items():
+        points = xy[(meta.obs["territory"] == name).values]
+        ax.scatter(*points.T, s=4, c=color, lw=0)
+        if name != "Other" and len(points):
+            ax.annotate(name, np.median(points, axis=0), xytext=(14, 10), textcoords="offset points", weight="bold", fontsize=11)
+    ax.set_title("UMAP of metacells", weight="bold")
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.savefig("metacell_umap.png", dpi=200, bbox_inches="tight")
+    meta.obs.assign(UMAP1=xy[:, 0], UMAP2=xy[:, 1]).to_csv("metacell_umap.csv")
+
+    from importlib.metadata import version
+
+    for package in ["numpy", "pandas", "scipy", "scikit-learn", "anndata", "scanpy", "harmonypy", "leidenalg", "umap-learn", "matplotlib"]:
+        print(package, version(package))
+environment:
+  state: not_pinned
+  note: '実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、harmonypy 2.1.0）、固定した環境はまだ提供していない。'
+review:
+  state: pending

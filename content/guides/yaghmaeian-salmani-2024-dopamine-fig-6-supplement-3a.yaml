@@ -1,0 +1,47 @@
+figure: yaghmaeian-salmani-2024-dopamine-fig-6-supplement-3a
+workflow: gse233866-dopamine-metacell-umap
+dataset: gse233866
+intro: GEO のカウント行列からドパミン神経の核を選び、近い核 25 個ずつをメタセルにまとめて、UMAP に描く。色は、領域の名前になっている遺伝子で決めた 8 つの集団を表す。
+differences:
+- メタセルは 6,175 個で、原著の約 4,800 個より多い。
+- 原著の核ごとの注釈は公開データに見つからないため、領域は、名前になっている遺伝子の発現からクラスターごとに決めている。
+- 原著は hdWGCNA（R）を使っている。このコードは、同じ条件（近い 25 核、共有は 10 核まで）のメタセルの計算を Python で書いたもの。
+- Sox6 と Gad2 の一部が、本体から離れた位置にある。集団の位置や向きも、原著と同じにはならない。
+image:
+  src: /made/yaghmaeian-salmani-2024-dopamine-fig-6-supplement-3a.webp
+  alt: 公開データから描いたメタセルの UMAP。Sox6、Pcsk6、Pdia5、Otx2、Fbn2、Ebf1、Gad2、ML の 8 つの集団を色分けし、それ以外を灰色で示している。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: scipy
+    version: 1.13.1
+  - name: scikit-learn
+    version: 1.5.2
+  - name: anndata
+    version: 0.10.9
+  - name: scanpy
+    version: 1.10.4
+  - name: harmonypy
+    version: 2.1.0
+  - name: leidenalg
+    version: 0.12.0
+  - name: umap-learn
+    version: 0.5.7
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 領域の遺伝子の一覧（territories）は、データに合わせて書き換える。先にクラスターごとの平均発現を見て、どの遺伝子で分かれるかを確かめる。
+  origin: ai
+- text: 近いメタセルは同じ核を共有しているので、メタセルの数を検定の標本数として数えない。
+  origin: ai
+review:
+  state: pending

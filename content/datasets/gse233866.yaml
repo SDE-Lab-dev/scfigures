@@ -1,0 +1,14 @@
+accession: GSE233866
+repository: GEO
+title: Transcriptomic atlas of midbrain dopamine neurons uncovers differential vulnerability in a Parkinsonism lesion model
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233866
+dataType: snRNA-seq
+organisms:
+  - Mus musculus
+tissue: 中脳
+design: 未処置、非病変側、6-OHDA による部分病変側の単一核 RNA-seq。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: 2026-12-30
+review:
+  state: pending

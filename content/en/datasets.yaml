@@ -13,3 +13,4 @@ Nature Communications（補足データ）: Nature Communications (supplementary
 大腸（腫瘍と隣接する正常粘膜）: Colon and rectum (tumor and adjacent normal mucosa)
 大腸がん患者 5 人の腫瘍と隣接正常粘膜。54,103 細胞の発現行列と、患者・組織・細胞種の注釈。: Tumor and adjacent normal mucosa from five patients with colorectal cancer. Expression matrix of 54,103 cells with patient, tissue and cell type annotations.
 データ本体は再配布しない。原著の利用条件（CC BY 4.0）に従う。: The data are not redistributed here. Follow the terms of the original paper (CC BY 4.0).
+未処置、非病変側、6-OHDA による部分病変側の単一核 RNA-seq。: Single-nucleus RNA-seq of untreated, unlesioned-side and 6-OHDA partially lesioned-side tissue.
