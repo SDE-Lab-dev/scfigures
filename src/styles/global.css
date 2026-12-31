@@ -96,7 +96,7 @@ body:has(.book) .wrap { width: min(112rem, 100% - 2.5rem); }
 .toc { position: sticky; top: 3.75rem; max-height: calc(100dvh - 3.75rem); overflow-y: auto; scrollbar-width: thin; margin: 0 0 0 -0.7rem; padding: 1.25rem 0.45rem 1.25rem 0; border: 0; min-width: 0; }
 .toc .sr { position: absolute; left: -99rem; }
 .toc .group { margin: 1.4rem 0 0.35rem; padding-inline: 0.7rem; font-size: 0.8rem; color: var(--ink-2); }
-.toc label { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 1px; padding: 0.5rem 0.55rem 0.5rem 0.7rem; border-radius: 10px; font-size: 0.875rem; line-height: 1.4; color: var(--ink); cursor: pointer; }
+.toc label { position: relative; display: flex; align-items: center; gap: 0.55rem; margin-bottom: 1px; padding: 0.5rem 0.55rem 0.5rem 0.7rem; border-radius: 10px; font-size: 0.875rem; line-height: 1.4; color: var(--ink); cursor: pointer; }
 .toc label svg { flex: none; }
 .toc input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .toc .n { flex: none; margin-left: -0.15rem; padding: 0.05rem 0.45rem; border-radius: 99px; background: #0a1b3d0f; font-size: 0.72rem; color: var(--ink-2); white-space: nowrap; }
