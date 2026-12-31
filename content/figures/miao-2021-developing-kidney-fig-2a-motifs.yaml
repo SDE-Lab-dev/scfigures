@@ -1,0 +1,18 @@
+paper: miao-2021-developing-kidney
+label: Fig. 2a
+heading: 細胞の種類ごとの転写因子モチーフ
+plotType: dotplot
+description: マウスの腎臓の scATAC-seq で、細胞の種類ごとに開いている領域に多い転写因子の結合モチーフをまとめた表（Fig. 2a の中央）。
+datasets:
+- gse157079
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41467-021-22266-1/figures/2
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-22266-1/MediaObjects/41467_2021_22266_Fig2_HTML.png
+  panel:
+  - 38
+  - 0
+  - 60.1
+  - 31.6
+review:
+  state: pending

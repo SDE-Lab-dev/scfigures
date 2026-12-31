@@ -105,9 +105,10 @@ Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallma
 虚血の長さと時期ごとに働く遺伝子のまとまりと、その中心の遺伝子を見つけるため。: To find groups of genes active at each ischemia length and time point, and their central genes.
 同じ条件の近位尿細管の細胞をまとめてメタセルを作り、WGCNA で遺伝子をモジュールに分けた。: Proximal tubule cells of the same condition were combined into metacells, and genes were grouped into modules with WGCNA.
 腎臓の細胞の種類ごとに、特徴的に開いている領域を見つけるため。: To find regions characteristically open in each kidney cell type.
-細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。: Fisher exact tests were run for each peak between all pairs of cell types. Peaks significant in all pairs were defined as specific to the cell type.
+細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。選んだピークに多いモチーフは、HOMER で調べた。: Fisher exact tests were run for each peak between all pairs of cell types. Peaks significant in all pairs were defined as specific to the cell type. HOMER was used to find motifs enriched in the selected peaks.
 細胞の種類の並び方から、脳の領域を決めるため。: To define brain regions from the arrangement of cell types.
 細胞ごとに、近くの 50 細胞の種類を距離で重みづけして数え、その構成が似た細胞を Leiden 法でまとめた。境界のはっきりしないクラスターは、手作業でまとめた。: For each cell, the types of the 50 nearest cells were counted with distance weights, and cells with similar compositions were grouped with the Leiden method. Clusters without clear boundaries were merged by hand.
 近くにいることで影響し合う細胞の種類の組を、脳の領域ごとに推定するため。: To infer pairs of cell types that may interact through proximity in each brain region.
 細胞の中心が決めた距離より近い組を数え、細胞の位置を 100 µm 以内でランダムに動かしたときの数と比べた。近い組が多かった種類の組について、リガンドと受容体の発現も調べた。: Pairs of cells with centers closer than a set distance were counted and compared with counts after randomly shifting cells within 100 µm. Ligand and receptor expression was then examined in the enriched pairs.
 位置を動かした回数: Number of randomizations
+HOMER の配列の長さ: Sequence length for HOMER

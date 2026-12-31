@@ -1,0 +1,166 @@
+title: scATAC-seq のピークから転写因子のモチーフを探す
+summary: マウスの腎臓で、細胞の種類ごとに開いている領域に多い転写因子のモチーフを調べ、ドットプロットに描く。
+language: r
+methods:
+- chromatin-accessibility
+dataset: gse157079
+tools:
+- motifmatchr
+inputs:
+- file: GSE157079_snATAC_cell_by_peak_matrix.txt.gz
+  contents: 細胞とピークの行列（28,316 細胞、300,755 ピーク）
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_snATAC_cell_by_peak_matrix.txt.gz
+  size: 約 448 MB
+- file: GSE157079_snATAC_metadata.csv.gz
+  contents: 細胞ごとの検体と分類
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_snATAC_metadata.csv.gz
+  size: 約 0.2 MB
+- file: GSE157079_snATAC_peak_list.csv.gz
+  contents: ピークの座標（mm10）
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/GSE157079_snATAC_peak_list.csv.gz
+  size: 約 5 MB
+- file: mm10.2bit
+  contents: マウスのゲノム配列
+  url: https://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/mm10.2bit
+  size: 約 715 MB
+- file: JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt
+  contents: 転写因子のモチーフ（JASPAR 2024、CC BY 4.0）
+  url: https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt
+  size: 約 0.3 MB
+setup: |-
+  Rscript -e 'install.packages(c("data.table", "ggplot2", "BiocManager"))'
+  Rscript -e 'install.packages("https://cran.r-project.org/src/contrib/Archive/TFMPvalue/TFMPvalue_0.0.9.tar.gz", repos = NULL, type = "source")'
+  Rscript -e 'BiocManager::install(c("motifmatchr", "TFBSTools", "rtracklayer"))'
+run: Rscript gse157079-atac-motifs.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: ピーク、ゲノム、モチーフのデータを取得する
+  description: GEO からピークの行列と一覧、UCSC からマウスのゲノム配列、JASPAR から転写因子のモチーフを取得する。
+  code: |-
+    options(timeout = 7200)
+    geo <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157079/suppl/"
+    urls <- c(
+      "GSE157079_snATAC_cell_by_peak_matrix.txt.gz" = geo,
+      "GSE157079_snATAC_metadata.csv.gz" = geo,
+      "GSE157079_snATAC_peak_list.csv.gz" = geo,
+      "mm10.2bit" = "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/",
+      "JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt" = "https://jaspar.elixir.no/download/data/2024/CORE/"
+    )
+    for (file in names(urls)) if (!file.exists(file)) download.file(paste0(urls[file], file), file, mode = "wb")
+  caution: 合わせて約 1.1 GB。ピークの座標とゲノムの版（ここでは mm10）を必ずそろえる。
+- title: 細胞の種類ごとに、開いている細胞を数える
+  description: ピークごとに、断片が 1 つでもある細胞の数を細胞の種類別に数える。
+  code: |-
+    library(data.table)
+
+    cells <- fread(cmd = "gzip -dc GSE157079_snATAC_metadata.csv.gz", header = TRUE)
+    types <- c(
+      NP = "NP", Podo = "Podo", PCT = "PT", PST = "PT2", LOH = "LOH", DCT = "DCT", CNT = "CNT", PC = "PC",
+      IC = "IC", Endo = "Endo", Immune = "immune", "Stroma 1" = "stroma1", "Stroma 2" = "stroma2",
+      NP_LOH = "NP_LOH", PT_out = "PT_out"
+    )
+    cluster <- match(cells$clusters, types)
+    size <- tabulate(cluster, length(types))
+
+    entries <- fread(cmd = "gzip -dc GSE157079_snATAC_cell_by_peak_matrix.txt.gz", skip = 1, header = FALSE, select = 1:2)
+    peaks <- entries$V2[1]
+    entries <- entries[-1]
+    index <- (entries$V2 - 1) * length(types) + cluster[entries$V1]
+    open <- matrix(tabulate(index, peaks * length(types)), nrow = length(types), dimnames = list(names(types), NULL))
+    rm(entries, index)
+  caution: 約 1.7 億の値を読むため、メモリを多く使う。余裕のある PC で動かす。
+- title: 1 つの種類だけで開いているピークを選ぶ
+  description: 細胞の種類のすべての組で Fisher の正確検定をし、ほかのどの種類よりも有意に多く開いているピークを残す。
+  code: |-
+    specific <- sapply(seq_along(types), function(a) {
+      passed <- rep(TRUE, peaks)
+      for (b in setdiff(seq_along(types), a)) {
+        total <- open[a, ] + open[b, ]
+        p <- phyper(open[a, ] - 1, total, size[a] + size[b] - total, size[a], lower.tail = FALSE)
+        passed <- passed & p.adjust(pmin(1, 2 * p), "BH") < 0.05
+      }
+      passed
+    })
+    colnames(specific) <- names(types)
+    print(colSums(specific))
+    print(sum(specific))
+  caution: 比べる細胞の種類を 1 つ足すだけで、選ばれるピークの数は大きく変わる。
+- title: ピークの配列を取り出す
+  description: ピークの中央 300 bp の配列を取り出す。どの種類にも特異的でないピークを 60,000 個選び、比較の対象にする。
+  code: |-
+    suppressPackageStartupMessages({
+      library(rtracklayer)
+      library(Biostrings)
+    })
+
+    ranges <- as(fread(cmd = "gzip -dc GSE157079_snATAC_peak_list.csv.gz", header = TRUE)[, 2:4], "GRanges")
+    ranges <- resize(ranges, 300, fix = "center")
+    set.seed(0)
+    other <- sample(which(rowSums(specific) == 0), 60000)
+    used <- c(which(rowSums(specific) > 0), other)
+    sequence <- import(TwoBitFile("mm10.2bit"), which = ranges[used])
+    gc <- letterFrequency(sequence, "GC", as.prob = TRUE)[, 1]
+    bin <- cut(gc, c(-Inf, seq(0.3, 0.75, 0.05), Inf))
+  caution: 長さをそろえないと、長いピークほどモチーフが見つかりやすくなる。
+- title: 配列の中のモチーフを探す
+  description: 原著の表にある 18 の転写因子のモチーフを JASPAR から選び、配列ごとに、あるかないかを調べる。
+  code: |-
+    suppressPackageStartupMessages({
+      library(TFBSTools)
+      library(motifmatchr)
+    })
+
+    chosen <- c(
+      Six2 = "MA1119.2", Hoxc9 = "MA0485.3", Wt1 = "MA1627.2", Mafb = "MA0117.3", Hnf4a = "MA0114.5",
+      Ppara = "MA1148.2", Bhlhe41 = "MA0636.1", Esrrb = "MA0141.4", Foxa1 = "MA0148.5", Vdr = "MA0693.4",
+      Elf5 = "MA0136.4", Tfcp2l1 = "MA0145.2", Erg = "MA0474.4", Sox17 = "MA0078.3", Spi1 = "MA0080.7",
+      Batf = "MA1634.2", Twist1 = "MA1123.3", Nr2f2 = "MA1111.2"
+    )
+    motifs <- readJASPARMatrix("JASPAR2024_CORE_vertebrates_non-redundant_pfms_jaspar.txt", matrixClass = "PFM")
+    motifs <- motifs[match(chosen, sub("[ \t].*", "", ID(motifs)))]
+    found <- as.matrix(motifMatches(matchMotifs(motifs, sequence, genome = NULL, bg = "subject", p.cutoff = 1e-4)))
+    colnames(found) <- names(chosen)
+  caution: Ppara は、RXRA と組んだときの長いモチーフを使う。単独の Ppara のモチーフは Nr2f2 とほぼ同じで、区別できない。
+- title: 比較の対象より多いモチーフを調べる
+  description: 細胞の種類ごとに、モチーフをもつピークの割合を、GC 含量をそろえた比較の対象と二項検定で比べる。
+  code: |-
+    shown <- setdiff(names(types), c("CNT", "NP_LOH", "PT_out"))
+    background <- seq_along(used) > length(used) - length(other)
+    expected_by_gc <- apply(found[background, ], 2, function(hit) tapply(hit, bin[background], mean))
+    result <- do.call(rbind, lapply(shown, function(type) {
+      target <- which(specific[used, type])
+      hits <- colSums(found[target, ])
+      expected <- colMeans(expected_by_gc[as.integer(bin[target]), ])
+      data.frame(
+        type = type, motif = names(chosen), percent = 100 * hits / length(target), expected = 100 * expected,
+        p = pbinom(hits - 1, length(target), expected, lower.tail = FALSE, log.p = TRUE) / log(10)
+      )
+    }))
+    result$fold <- result$percent / result$expected
+    write.csv(result, "motifs.csv", row.names = FALSE)
+    print(round(xtabs(fold ~ motif + type, result)[names(chosen), shown], 2))
+  caution: GC 含量をそろえないと、GC の多いモチーフが、関係のない細胞の種類でも多く見えることがある。
+- title: ドットプロットを描く
+  description: 点の大きさでモチーフをもつピークの割合、色で P 値を表す。
+  code: |-
+    library(ggplot2)
+
+    result$type <- factor(result$type, rev(shown))
+    result$motif <- factor(result$motif, names(chosen))
+    plot <- ggplot(result, aes(motif, type, size = percent, color = pmin(-p, 100))) +
+      geom_point() +
+      scale_size_area(max_size = 9, name = "% of peaks", breaks = c(5, 10, 20, 40)) +
+      scale_color_gradient(low = "#d9dde8", high = "#1a237e", name = "-log10(P)", labels = c("0", "25", "50", "75", ">=100")) +
+      labs(x = NULL, y = NULL, title = "Motifs in cell type-specific peaks") +
+      theme_classic(base_size = 13) +
+      theme(axis.text.x = element_text(angle = 45, hjust = 1, face = "italic"))
+    ggsave("motifs.png", plot, width = 10, height = 5.5, dpi = 200)
+  caution: ピークの多い細胞の種類ほど、P 値は小さくなりやすい。割合も一緒に見る。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、data.table 1.16.4、rtracklayer 1.66.0、Biostrings 2.74.1、TFBSTools 1.44.0、motifmatchr 1.28.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending

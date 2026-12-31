@@ -1,0 +1,8 @@
+name: motifmatchr
+language:
+- R
+repository: https://github.com/GreenleafLab/motifmatchr
+license: GPL-3.0
+description: DNA 配列の中から、転写因子の結合モチーフを探す R パッケージ。
+review:
+  state: pending
