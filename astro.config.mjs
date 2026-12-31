@@ -42,7 +42,7 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'http://localhost:4321',
   // The dev server would require a trailing slash even for .json and .R files, so relax it in development
   trailingSlash: process.argv.includes('dev') ? 'ignore' : 'always',
-  redirects: { '/figures': '/', '/papers': '/', '/search': '/', '/ja/search': '/ja/' }, // The top page is the only list
+  redirects: { '/figures': '/', '/papers': '/', '/search': '/', '/ja/search': '/ja/', '/methods': '/', '/ja/methods': '/ja/' }, // The top page is the only list
   integrations: [sitemap(), pruneImages, packMcp],
   devToolbar: { enabled: false },
 });

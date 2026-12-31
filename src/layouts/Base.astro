@@ -21,7 +21,6 @@ const full = title ? `${title} | scFigures` : t('scFigures | Make figures like t
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const nav = [
   ['/', t('Figures', 'Figure')],
-  ['/methods/', t('Methods', '解析手法')],
   ['/about/', t('About', '概要')],
 ];
 // There is one 404 page for all languages
@@ -29,7 +28,6 @@ const page = bare.startsWith('/404') ? { en: '/', ja: '/ja/' } : paths;
 const foot: [string, [string, string][]][] = [
   [t('Browse', '探す'), [
     [L('/'), t('Figures', 'Figure')],
-    [L('/methods/'), t('Methods', '解析手法')],
     [L('/datasets/'), t('Datasets', 'データセット')],
     [L('/tools/'), t('Tools', 'ツール')],
   ]],

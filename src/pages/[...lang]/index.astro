@@ -8,14 +8,14 @@ import { i18n, langPaths } from '../../lib/i18n';
 export function getStaticPaths() {
   return langPaths();
 }
-const { lang, t } = i18n(Astro.url);
+const { lang, t, L } = i18n(Astro.url);
 const g = await graph(lang);
 const rows = g.figures
   .map((f) => ({ f, facets: {
     method: g.usages.filter((u) => u.data.figures.some((x) => x.id === f.id)).map((u) => g.method(u.data.method.id).data.heading),
   } }));
 const methods = g.methods
-  .map((m) => ({ id: m.id, name: m.data.heading, count: rows.filter((r) => r.facets.method.includes(m.data.heading)).length }))
+  .map((m) => ({ id: m.id, tagline: m.data.tagline, name: m.data.heading, count: rows.filter((r) => r.facets.method.includes(m.data.heading)).length }))
   .filter((m) => m.count > 0);
 ---
 <Base
@@ -23,7 +23,13 @@ const methods = g.methods
   jsonLd={{ '@type': 'WebSite', name: 'scFigures', url: Astro.site?.href, inLanguage: lang }}
 >
   <MethodNav slot="side" name="method" label={t('Methods', '解析手法')} all={t('All figures', 'すべての図')} total={rows.length} options={methods} unit={(n) => t(n === 1 ? '1 figure' : `${n} figures`, `${n}件`)} />
-  <header class="page-head" style="border:0;padding-block:1.75rem 1rem;gap:.35rem"><h1 style="font-size:1.6rem">{lang === 'ja' ? <>シングルセル<span style="white-space:nowrap">RNA-seq</span>論文のような図を、自分で作る</> : 'Make figures like those in single-cell RNA-seq papers'}</h1><p class="muted">{t('Select a figure to get the public data, code and steps for making a similar one.', '図を選ぶと、似た図を作るための公開データ、コード、手順を見られます。')}</p></header>
+  <header class="page-head" data-intro="" style="border:0;padding-block:1.75rem 1rem;gap:.35rem"><h1 style="font-size:1.6rem">{lang === 'ja' ? <>シングルセル<span style="white-space:nowrap">RNA-seq</span>論文のような図を、自分で作る</> : 'Make figures like those in single-cell RNA-seq papers'}</h1><p class="muted">{t('Select a figure to get the public data, code and steps for making a similar one.', '図を選ぶと、似た図を作るための公開データ、コード、手順を見られます。')}</p></header>
+  {methods.map((m) => (
+    <header class="page-head" data-intro={m.name} hidden style="border:0;padding-block:1.75rem 1rem;gap:.35rem">
+      <h2 style="font-size:1.6rem">{m.name}</h2>
+      <p class="muted">{m.tagline} <a href={L(`/methods/${m.id}/`)}>{t('What it shows, limits, and papers that used it', '何がわかるか・注意点・使った論文')}</a></p>
+    </header>
+  ))}
   <Filterable unit={t('figures', '件')} filters={[]}>
     <ul class="figgrid">
       {rows.map(({ f, facets }) => <li class="figcard" data-f={JSON.stringify(facets)}><FigureCard figure={f} /></li>)}
