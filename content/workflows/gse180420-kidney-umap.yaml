@@ -1,0 +1,91 @@
+title: 公開されている座標から、腎臓の細胞の UMAP を描く
+summary: GEO にある細胞ごとの UMAP の座標と細胞種を使い、18 の細胞種を色と名前で示した UMAP を描く。
+language: python
+methods:
+- clustering-visualization
+dataset: gse180420
+tools: []
+inputs:
+- file: GSE180420_EXPORT_umap.txt.gz
+  contents: 細胞ごとの UMAP の座標
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_umap.txt.gz
+  size: 約 2.7 MB
+- file: GSE180420_EXPORT_clusters.txt.gz
+  contents: 細胞ごとの細胞種
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_clusters.txt.gz
+  size: 約 0.9 MB
+- file: GSE180420_EXPORT_pheno.txt.gz
+  contents: 細胞ごとの実験条件
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_pheno.txt.gz
+  size: 約 0.8 MB
+setup: pip install pandas matplotlib
+run: python gse180420-kidney-umap.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、空のフォルダーから、データの取得も含めて掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの。
+codeLicense: MIT
+steps:
+- title: 細胞ごとの表を取得する
+  description: GEO から、UMAP の座標、細胞種、実験条件の 3 つの表を取得する。
+  code: |-
+    import os
+    import urllib.request
+
+    base = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/"
+    folder = "GSE180420"
+    os.makedirs(folder, exist_ok=True)
+    files = {
+        "umap": "GSE180420_EXPORT_umap.txt.gz",
+        "clusters": "GSE180420_EXPORT_clusters.txt.gz",
+        "pheno": "GSE180420_EXPORT_pheno.txt.gz",
+    }
+    for file in files.values():
+        path = os.path.join(folder, file)
+        if not os.path.exists(path):
+            urllib.request.urlretrieve(base + file, path)
+  caution: 3 つで約 4 MB。カウント行列（約 295 MB）は、この図には使わない。
+- title: 3 つの表を細胞の ID でつなぐ
+  description: 細胞の ID を使って、座標、細胞種、条件を 1 つの表にまとめる。
+  code: |-
+    import pandas as pd
+
+    def read(name):
+        return pd.read_csv(os.path.join(folder, files[name]), sep="\t", index_col=0)
+
+    cells = read("umap")
+    cells["cluster"] = read("clusters").set_index("barcodes")["clusters"]
+    cells["group"] = read("pheno").set_index("barcodes")["pheno"]
+    assert cells.notna().all().all()
+    print(len(cells), "cells,", cells["cluster"].nunique(), "clusters")
+    print(cells["group"].value_counts().to_string())
+  caution: 細胞種と条件の表は、1 列目が行番号、2 列目が細胞の ID になっている。
+- title: UMAP を描く
+  description: 細胞を細胞種の色で描き、各細胞種の中央に名前を置く。
+  code: |-
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    colors = {
+        "GEC": "#f8766d", "Endo": "#f4a582", "Myofib": "#e31a1c", "Podo": "#a50f15",
+        "PT S1": "#238b45", "PT S3": "#41ab5d", "LOH": "#0b8a6f", "DCT": "#1f6070",
+        "PC": "#08384f", "IC": "#08105c", "Granul_1": "#6b4c52", "Granul_2": "#8d6e63",
+        "Mono_1": "#b08463", "Mono_2": "#c99a6b", "Macro": "#e8b160",
+        "T cell_1": "#f2cc0c", "T cell_2": "#f6b22a", "B cell": "#8b4513",
+    }
+    assert set(colors) == set(cells["cluster"])
+    order = cells.sample(frac=1, random_state=0)
+    centers = cells.groupby("cluster")[["UMAP_1", "UMAP_2"]].median()
+    fig, ax = plt.subplots(figsize=(7, 8), layout="constrained")
+    ax.scatter(order["UMAP_1"], order["UMAP_2"], s=2, c=order["cluster"].map(colors), linewidths=0)
+    for name, (x, y) in centers.iterrows():
+        ax.text(x, y, name, ha="center", va="center", fontsize=12, color="white" if name in ("PC", "IC") else "black")
+    ax.set_title(f"n={len(cells):,} kidney cells", fontsize=15)
+    ax.axis("off")
+    fig.savefig("umap.png", dpi=150)
+  caution: 細胞を描く順番を混ぜている。順番に描くと、あとの細胞種が前の細胞種を隠す。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

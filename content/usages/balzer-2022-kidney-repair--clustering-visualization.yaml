@@ -1,0 +1,21 @@
+paper: balzer-2022-kidney-repair
+method: clustering-visualization
+tools:
+- seurat
+purpose: 腎臓の細胞を分類し、虚血の条件で構成がどう変わるかを見るため。
+procedure: 18 検体を LIGER で統合し、共通の因子を使ってクラスタリングと UMAP の計算を行った。
+parameters:
+- name: LIGER
+  value: kappa = 20, lambda = 5
+- name: クラスタリングの解像度
+  value: '0.25'
+figures:
+- balzer-2022-kidney-repair-fig-1g
+- balzer-2022-kidney-repair-fig-1k
+evidence:
+- section: Methods > Batch integration
+  quote: joint clustering with louvainCluster with a resolution of 0.25
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

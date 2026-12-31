@@ -178,3 +178,28 @@ GEO にある細胞ごとの UMAP の座標とクラスター名を使い、40 �
 118,845 細胞の UMAP の座標、クラスター名、患者、組織: UMAP coordinates, cluster names, patients and tissues of 118,845 cells
 約 4 MB: About 4 MB
 実行した版は記録したが（Python 3.11.8、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, matplotlib 3.9.4), but a pinned environment is not yet provided.
+細胞ごとの表を取得する: Download the tables for each cell
+GEO から、UMAP の座標、細胞種、実験条件の 3 つの表を取得する。: 'Download three tables from GEO: UMAP coordinates, cell types and experimental conditions.'
+3 つで約 4 MB。カウント行列（約 295 MB）は、この図には使わない。: The three files total about 4 MB. The count matrix (about 295 MB) is not used for this figure.
+3 つの表を細胞の ID でつなぐ: Join the three tables by cell ID
+細胞の ID を使って、座標、細胞種、条件を 1 つの表にまとめる。: Use cell IDs to combine coordinates, cell types and conditions into one table.
+細胞種と条件の表は、1 列目が行番号、2 列目が細胞の ID になっている。: In the cell type and condition tables, the first column is a row number and the second is the cell ID.
+公開されている座標から、腎臓の細胞の UMAP を描く: Drawing a UMAP of kidney cells from published coordinates
+GEO にある細胞ごとの UMAP の座標と細胞種を使い、18 の細胞種を色と名前で示した UMAP を描く。: Use the UMAP coordinates and cell types of each cell in GEO to draw a UMAP showing 18 cell types with colors and names.
+細胞を細胞種の色で描き、各細胞種の中央に名前を置く。: Draw cells in cell type colors and place a name at the center of each cell type.
+細胞を描く順番を混ぜている。順番に描くと、あとの細胞種が前の細胞種を隠す。: The drawing order of cells is shuffled. If cell types are drawn one after another, later ones hide earlier ones.
+細胞ごとの UMAP の座標: UMAP coordinates of each cell
+約 2.7 MB: About 2.7 MB
+細胞ごとの細胞種: Cell type of each cell
+約 0.9 MB: About 0.9 MB
+細胞ごとの実験条件: Experimental condition of each cell
+約 0.8 MB: About 0.8 MB
+条件ごとの細胞の密度を、UMAP の上に描く: Drawing cell density by condition on a UMAP
+GEO にある UMAP の座標と実験条件を使い、対照、短い虚血、長い虚血の細胞の密度を、色と等高線で描く。: Use the UMAP coordinates and experimental conditions in GEO to draw the density of cells from control, short ischemia and long ischemia with colors and contour lines.
+条件ごとに密度を計算する: Calculate density for each condition
+採取した日をまとめて 3 つの条件に分け、カーネル密度推定で UMAP の上の細胞の密度を計算する。: Combine collection days into three conditions and calculate the density of cells on the UMAP by kernel density estimation.
+smoothing はなめらかさの設定。原著に記載がないため、原著の図に近くなる 1.5 を選んだ。: smoothing sets how smooth the density is. The paper does not state it, so 1.5 was chosen to look close to the original figure.
+密度を色と等高線で描く: Draw density with colors and contour lines
+3 つの条件を並べ、密度を色で、0.001 ごとの値を等高線で示す。: Place the three conditions side by side, showing density with colors and contour lines every 0.001.
+色は条件ごとに最大の密度でそろえている。条件の間で値を比べるときは、等高線の数字を見る。: Colors are scaled to the highest density in each condition. To compare values between conditions, read the numbers on the contour lines.
+2026-12-31 に、空のフォルダーから、データの取得も含めて掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの。: The code on this page was run as is to the end on 2026-12-31, starting from an empty folder and including the data download. The figure on the page was made in this run.

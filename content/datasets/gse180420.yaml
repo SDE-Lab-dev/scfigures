@@ -1,0 +1,14 @@
+accession: GSE180420
+repository: GEO
+title: Single-cell analysis highlights differences in druggable pathways underlying adaptive or fibrotic kidney regeneration
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE180420
+dataType: scRNA-seq
+organisms:
+- Mus musculus
+tissue: 腎臓
+design: 対照、短い虚血、長い虚血のマウスの腎臓。虚血のあとは 1、3、14 日目に採取した。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

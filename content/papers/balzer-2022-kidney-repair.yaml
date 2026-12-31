@@ -1,0 +1,41 @@
+title: Single-cell analysis highlights differences in druggable pathways underlying adaptive or fibrotic kidney regeneration
+doi: 10.1038/s41467-022-31772-9
+pmcid: PMC9276703
+pmid: '35821371'
+authors:
+- Balzer MS
+- Doke T
+- Yang YW
+- Aldridge DL
+- Hu H
+- Mai H
+- Mukhi D
+- Ma Z
+- Shrestha R
+- Palmer MB
+- Hunter CA
+- Susztak K
+journal: Nature communications
+publishedAt: '2022-07-11'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 虚血のあとの腎臓の修復と線維化
+summary: マウスの腎臓に短い虚血と長い虚血を与え、修復の過程をシングルセル RNA-seq で比べた。長い虚血のあとに、炎症と線維化に関わる遺伝子を発現する近位尿細管の細胞が現れると報告している。
+topics:
+- 腎臓
+- 虚血再灌流障害
+- 線維化
+organisms:
+- Mus musculus
+tissue: 腎臓
+datasets:
+- gse180420
+code:
+  state: open
+  url: https://github.com/ms-balzer/IRI_adaptive_maladaptive_kidney_regeneration
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE180420
+review:
+  state: pending

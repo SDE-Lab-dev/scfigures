@@ -1,0 +1,32 @@
+figure: balzer-2022-kidney-repair-fig-1k
+workflow: gse180420-kidney-density
+dataset: gse180420
+intro: GEO にある UMAP の座標と実験条件を使い、条件ごとに細胞がどこに多いかを、色と等高線で描く。
+differences:
+- 座標と条件は著者が公開した値をそのまま使う。統合と UMAP の計算は含まない。
+- 密度のなめらかさと計算の細かさは原著に記載がなく、こちらで決めた。等高線の形と数値は少し違う。
+- 左下の軸の矢印は描いていない。
+image:
+  src: /made/balzer-2022-kidney-repair-fig-1k.webp
+  alt: 公開されている座標から描いた細胞の密度。対照、短い虚血、長い虚血の 3 つを並べ、密度の高いところを黄色で示している。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 密度は条件ごとに細胞の総数で割った値なので、細胞が増えたか減ったかはわからない。どこに偏っているかを見る図として使う。
+  origin: ai
+- text: なめらかさを強くすると、離れた集団がつながって見える。値を変えて、読み取りたい形が変わらないかを見る。
+  origin: ai
+review:
+  state: pending
