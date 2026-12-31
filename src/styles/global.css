@@ -82,17 +82,17 @@ a.tag:hover { background: #d3dffd; }
 .filters .q input { width: 100%; }
 .filters button { font: inherit; font-size: 0.9rem; color: var(--blue); background: none; border: 0; padding: 0.55rem 0.2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
 /* Table of contents of the methods, on the left like in a book. On narrow screens it is a row above the figures */
-.book { display: grid; grid-template-columns: 20.25rem minmax(0, 1fr); gap: 2.25rem; }
+.book { display: grid; grid-template-columns: 18.5rem minmax(0, 1fr); gap: 2.25rem; }
 .book > aside { border-right: 1px solid var(--line); }
 .book + .site-foot { margin-top: 0; }
 .book > main { padding-bottom: 5rem; }
-.book .figgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
-.toc { position: sticky; top: 3.75rem; max-height: calc(100dvh - 3.75rem); overflow-y: auto; margin: 0 0 0 -0.85rem; padding: 2rem 1rem 2rem 0; border: 0; min-width: 0; }
+.book .figgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+.toc { position: sticky; top: 3.75rem; max-height: calc(100dvh - 3.75rem); overflow-y: auto; margin: 0 0 0 -0.85rem; padding: 2rem 0.25rem 2rem 0; border: 0; min-width: 0; }
 .toc legend { float: left; width: 100%; padding: 0 0.85rem 0.7rem; font-weight: 600; }
-.toc label { clear: both; display: flex; align-items: baseline; gap: 0.75rem; padding: 0.5rem 0.725rem; border: 2px solid transparent; border-radius: 8px; font-size: 0.92rem; line-height: 1.5; color: var(--ink-2); cursor: pointer; }
+.toc label { clear: both; display: flex; align-items: baseline; gap: 0.55rem; padding: 0.5rem 0.6rem 0.5rem 0.725rem; border: 2px solid transparent; border-radius: 8px; font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); cursor: pointer; }
 .toc input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .toc .no { font-weight: 600; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-.toc .n { margin-left: 0.5rem; padding: 0.1rem 0.45rem; border-radius: 99px; background: var(--line-soft); font-size: 0.75rem; font-weight: 400; white-space: nowrap; }
+.toc .n { margin-left: 0.35rem; padding: 0.1rem 0.4rem; border-radius: 99px; background: var(--line-soft); font-size: 0.75rem; font-weight: 400; white-space: nowrap; }
 .toc label:hover { color: var(--blue); }
 .toc label:has(:checked) { color: var(--ink); font-weight: 600; border-color: #7d9bff; }
 .toc label:has(:checked) .no { color: var(--blue); }
