@@ -1,0 +1,8 @@
+name: DropletUtils
+language:
+- R
+repository: https://github.com/MarioniLab/DropletUtils
+license: GPL-3
+description: 液滴を使う測定のデータから、細胞の入った液滴を見分ける R パッケージ。
+review:
+  state: pending

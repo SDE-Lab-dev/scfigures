@@ -1,0 +1,26 @@
+figure: janssen-2023-background-noise-fig-3a
+workflow: gse218853-barcode-rank
+dataset: gse218853
+intro: GEO にある、空の液滴も含むカウント行列から、液滴ごとの UMI 数を多い順に並べ、細胞の入った液滴と空の液滴の範囲を見る。
+differences:
+- 細胞の決め方は、本文では「変曲点より上」と「Cell Ranger の判定」のどちらかを満たすもの、著者のコードでは両方を満たすものになっている。こちらはコードに合わせた。細胞の数は 17,085 個で、著者が公開している数と同じになる。
+image:
+  src: /made/janssen-2023-background-noise-fig-3a.webp
+  alt: 公開データから描いた曲線。1 万 7 千番目あたりまでの、UMI 数の多い液滴が細胞、4 万番目から 7 万 5 千番目の平らな部分が空の液滴として色分けされている。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: DropletUtils
+    version: 1.26.0
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 平らな部分の UMI 数が多いほど、混入 RNA も多い。この検体では空の液滴でも中央値が 907 UMI ある。混入 RNA を差し引くツールを使うかどうかを決める目安になる。
+  origin: ai
+review:
+  state: pending

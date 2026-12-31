@@ -16,3 +16,4 @@ AnnData を中心にシングルセル解析の一連の処理を行う Python �
 RNA velocity を確率モデル・動的モデルで推定する Python パッケージ。: Python package that infers RNA velocity with stochastic and dynamical models.
 シングルセル RNA-seq の発現から、染色体の大きな増減を推定する R パッケージ。: R package that infers large chromosomal gains and losses from single-cell RNA-seq expression.
 順位づけした遺伝子のリストに対して、GSEA を速く計算する R パッケージ。: R package for fast GSEA on ranked gene lists.
+液滴を使う測定のデータから、細胞の入った液滴を見分ける R パッケージ。: R package for identifying droplets with cells in droplet-based data.

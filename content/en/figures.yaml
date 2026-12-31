@@ -45,3 +45,7 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 4 つの細胞株と 3 種類の刺激の組み合わせごとに、上皮間葉転換の遺伝子が、ばらつきの大きい遺伝子に偏っているかを示した曲線。: Curves for each combination of four cell lines and three stimuli, showing whether epithelial-mesenchymal transition genes are concentrated among highly variable genes.
 骨髄系細胞のマーカー遺伝子: Marker genes of myeloid cells
 11 種類の骨髄系細胞について、44 個のマーカー遺伝子の発現量を色、発現している細胞の割合を点の大きさで示したドットプロット。: Dot plot of 44 marker genes in 11 myeloid cell clusters. Color shows expression and dot size shows the percentage of expressing cells.
+細胞の入った液滴と空の液滴: Droplets with cells and empty droplets
+液滴を UMI 数の多い順に並べた曲線。UMI 数の多い左側が細胞の入った液滴、平らな部分が空の液滴にあたる。: Curve of droplets ordered by UMI count. The left side with high counts corresponds to droplets with cells, and the flat part to empty droplets.
+近位尿細管の遺伝子の発現: Expression of a proximal tubule gene
+近位尿細管の細胞で働く Slc34a1 の発現量を、UMAP の上に色の濃さで示した図。ほかの種類の細胞にも弱く検出される。: Expression of Slc34a1, a gene of proximal tubule cells, shown by color on a UMAP. It is also weakly detected in other cell types.

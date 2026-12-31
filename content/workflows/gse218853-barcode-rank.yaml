@@ -1,0 +1,78 @@
+title: 液滴を UMI 数の順に並べ、細胞と空の液滴を分ける
+summary: 空の液滴を含むカウント行列から曲線を描き、細胞として扱う範囲を決める。
+language: r
+methods:
+- quality-control
+dataset: gse218853
+tools:
+- dropletutils
+inputs:
+- file: GSM6757772_rep2_raw_feature_bc_matrix.h5
+  contents: 空の液滴を含む、すべての液滴のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6757nnn/GSM6757772/suppl/GSM6757772_rep2_raw_feature_bc_matrix.h5
+  size: 約 226 MB
+- file: GSM6757772_rep2_filtered_feature_bc_matrix.h5
+  contents: Cell Ranger が細胞と判定した液滴のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6757nnn/GSM6757772/suppl/GSM6757772_rep2_filtered_feature_bc_matrix.h5
+  size: 約 63 MB
+setup: Rscript -e 'install.packages(c("BiocManager", "ggplot2")); BiocManager::install("DropletUtils")'
+run: Rscript gse218853-barcode-rank.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: カウント行列を取得する
+  description: GEO から、すべての液滴の行列と、Cell Ranger が細胞と判定した液滴の行列を取得する。
+  code: |-
+    options(timeout = 3600)
+    base <- "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6757nnn/GSM6757772/suppl/"
+    files <- c("GSM6757772_rep2_raw_feature_bc_matrix.h5", "GSM6757772_rep2_filtered_feature_bc_matrix.h5")
+    for (file in files) {
+      if (!file.exists(file)) download.file(paste0(base, file), file, mode = "wb")
+    }
+  caution: 合わせて約 290 MB ある。
+- title: カウント行列を読み込む
+  description: すべての液滴の行列を読み込み、細胞と判定された液滴のバーコードを取り出す。
+  code: |-
+    library(DropletUtils)
+
+    raw <- read10xCounts(files[1], type = "HDF5", col.names = TRUE)
+    called <- colnames(read10xCounts(files[2], type = "HDF5", col.names = TRUE))
+    cat(ncol(raw), "barcodes,", length(called), "called by Cell Ranger\n")
+  caution: すべての液滴の行列には、UMI が 1 つもないバーコードも含まれる。
+- title: 変曲点を求め、細胞を決める
+  description: UMI 数の曲線の変曲点を求め、それより多く、Cell Ranger でも細胞と判定された液滴を細胞とする。
+  code: |-
+    ranks <- barcodeRanks(counts(raw), lower = 700)
+    inflection <- metadata(ranks)$inflection
+    droplets <- data.frame(barcode = colnames(raw), total = ranks$total)
+    droplets <- head(droplets[order(-droplets$total), ], 100000)
+    droplets$rank <- seq_len(nrow(droplets))
+    droplets$cell <- droplets$barcode %in% called & droplets$total > inflection
+    last_cell <- max(droplets$rank[droplets$cell])
+    empty <- droplets$rank >= 40000 & droplets$rank <= 75000
+    cat("inflection", inflection, "UMIs;", sum(droplets$cell), "cells; last cell at rank", last_cell, "\n")
+    cat("median UMIs: cells", median(droplets$total[droplets$cell]), "empty droplets", median(droplets$total[empty]), "\n")
+  caution: lower は、変曲点を探す UMI 数の下限。著者のコードと同じ 700 にしている。検体に合わせて変える。
+- title: 曲線を描く
+  description: 液滴の順位を横軸、UMI 数を縦軸に描き、細胞と空の液滴の範囲に色をつける。
+  code: |-
+    library(ggplot2)
+
+    plot <- ggplot(droplets, aes(rank, total)) +
+      annotate("rect", xmin = 0, xmax = last_cell, ymin = 0, ymax = Inf, fill = "red", alpha = 0.1) +
+      annotate("rect", xmin = 40000, xmax = 75000, ymin = 0, ymax = Inf, fill = "blue", alpha = 0.1) +
+      annotate("text", x = c(last_cell / 2, 57500), y = 180000, label = c("cells", "empty droplets")) +
+      geom_point(size = 0.3) +
+      scale_x_continuous(limits = c(0, 103000)) +
+      scale_y_log10(breaks = 10^(1:5), limits = c(10, 200000)) +
+      labs(x = "Droplet rank", y = "Total UMI counts") +
+      theme_bw()
+    ggsave("barcode_rank.png", plot, width = 6.4, height = 4, dpi = 250)
+  caution: 空の液滴の範囲（40,000〜75,000 番目）は、著者が曲線を見て決めたもの。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、DropletUtils 1.26.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending

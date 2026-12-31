@@ -1,0 +1,30 @@
+figure: janssen-2023-background-noise-fig-4a
+workflow: gse218853-expression-umap
+dataset: gse218853
+intro: GEO のカウント行列と、著者が公開している細胞の種類を使い、マウスの腎臓の細胞に Slc34a1 の発現量を重ねる。
+differences:
+- UMAP の左右の向きと、小さな集団の位置が違う。まとまり方と発現の範囲は近い。
+image:
+  src: /made/janssen-2023-background-noise-fig-4a.webp
+  alt: 公開データから描いた UMAP。左側の近位尿細管の細胞の大きな集団が濃い赤で、ほかの集団にも薄い赤の細胞が混じる。
+run:
+  date: '2026-12-31'
+  seed: '42'
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: Seurat
+    version: 4.3.0
+  - name: DropletUtils
+    version: 1.26.0
+  - name: uwot
+    version: 0.2.2
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: ほかの細胞でも 62% で Slc34a1 が検出される。弱い色だけで細胞の種類を決めず、検出された割合と量の両方を見る。
+  origin: ai
+review:
+  state: pending

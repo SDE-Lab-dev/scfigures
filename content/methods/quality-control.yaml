@@ -1,0 +1,27 @@
+name: Quality control
+heading: 品質管理
+aliases:
+- QC
+- 空の液滴
+- 混入 RNA
+category: 前処理・統合
+order: 5
+tagline: 細胞の入っていない液滴や状態の悪い細胞を見分け、解析から除く。
+figure: janssen-2023-background-noise-fig-3a
+principle: 液滴を使う測定では、細胞の入っていない液滴からも、液中に漏れた RNA が少しずつ検出される。UMI 数、検出された遺伝子の数、ミトコンドリア遺伝子の割合などを見て、解析に使う細胞を決める。
+questions:
+- どこまでを細胞として扱うかを決めたい
+- 検体の状態がよいかを、解析の前に確かめたい
+requirements:
+- 空の液滴を調べるには、除く前のすべての液滴を含むカウント行列があること
+limitations:
+- RNA の少ない種類の細胞は、空の液滴とまちがえて除かれることがある
+- 適したしきい値は組織と測定法によって変わる
+- 細胞の入った液滴にも混入 RNA はあり、液滴を選ぶだけでは除けない
+tools:
+- dropletutils
+related:
+- batch-integration
+origin: ai
+review:
+  state: pending

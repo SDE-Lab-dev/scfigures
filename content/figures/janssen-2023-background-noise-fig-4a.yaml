@@ -1,0 +1,18 @@
+paper: janssen-2023-background-noise
+label: Fig. 4a
+heading: 近位尿細管の遺伝子の発現
+plotType: embedding
+description: 近位尿細管の細胞で働く Slc34a1 の発現量を、UMAP の上に色の濃さで示した図。ほかの種類の細胞にも弱く検出される。
+datasets:
+- gse218853
+license: CC BY 4.0
+url: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-02978-x/figures/4
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13059-023-02978-x/MediaObjects/13059_2023_2978_Fig4_HTML.png
+  panel:
+  - 0
+  - 0
+  - 32
+  - 100
+review:
+  state: pending

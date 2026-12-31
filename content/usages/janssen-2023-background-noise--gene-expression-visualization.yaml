@@ -1,0 +1,16 @@
+paper: janssen-2023-background-noise
+method: gene-expression-visualization
+tools:
+- seurat
+purpose: マーカー遺伝子が、本来は発現しない細胞でも検出されるかを見るため。
+procedure: 1 つの系統の細胞だけで UMAP を計算し、Slc34a1 の UMI 数の対数を色で示した。
+parameters: []
+figures:
+- janssen-2023-background-noise-fig-4a
+evidence:
+- section: Fig. 4 legend
+  quote: UMAP representation of replicate 2 colored by the expression of Slc34a1
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending
