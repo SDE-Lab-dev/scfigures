@@ -23,6 +23,7 @@ plot: alluvial	bbf7d0	Alluvial plot
 plot: bar plot	bbf7d0	Bar plot
 plot: enrichment	bbf7d0	GSEA enrichment plot
 plot: spatial	bbf7d0	Expression or clusters on a tissue section
+plot: density	bbf7d0	Density curve of a distribution
 plot: scatter	bbf7d0	Scatter plot of two measurements
 plot: volcano	bbf7d0	Volcano plot
 plot: barcode rank	bbf7d0	Barcode rank plot

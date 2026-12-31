@@ -1,0 +1,38 @@
+figure: persad-2023-seacells-fig-5d
+workflow: cd34-gene-accessibility
+dataset: gse200046
+intro: GEO にある骨髄の CD34 陽性細胞のデータから、遺伝子と結びつくピークの開いている割合を求め、造血幹細胞から赤血球系へ進むにつれて分布がどう変わるかを描く。
+differences:
+- SEACells のパッケージは使わず、公開されているコードの手順を書き直した。比較するピークは、GC 含量と読まれた数の組ごとに 100 個を選んで使い回している。
+- メタセルの番号は公開ファイルのものを使った。ファイルには 100 個分あり、論文に書かれた 85 個とは違う。
+- 擬似時間は、公開ファイルにある細胞ごとの値をメタセルで平均した。原著はメタセルから計算し直している。
+- 対象の遺伝子は、結びつくピークが 10 個以上ある 2,250 個。原著の数と基準は論文に書かれていないため、著者の公開ノートブックの基準を使った。
+- 造血幹細胞の山は 0.4 付近で、原著の 0.5 付近より低い。
+image:
+  src: /made/persad-2023-seacells-fig-5d.webp
+  alt: 公開データから描いた密度曲線。ピンクの HSC は 0.4 付近に 1 つの高い山をもつ。緑の Ery は山が低く左に寄り、0.8 付近まで裾が広がる。右の図では、擬似時間が進むほどこの形に近づく。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: anndata
+    version: 0.10.9
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: scipy
+    version: 1.13.1
+  - name: scikit-learn
+    version: 1.5.2
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: ピークは、発現と正の相関をもつものだけを選んでいる。そのため、発現の上がる遺伝子で開いた割合が増えるのは、選び方からもある程度予想される結果になる。
+  origin: ai
+review:
+  state: pending
