@@ -5,13 +5,15 @@ interface Props {
   name: string;
   label: string;
   options: { name: string; count: number }[];
+  /** Writes the count with its unit, so it does not look like a page number. */
+  unit: (count: number) => string;
 }
-const { name, label, options } = Astro.props;
+const { name, label, options, unit } = Astro.props;
 ---
 <fieldset class="toc">
   <legend>{label}</legend>
   {options.map((o, i) => (
-    <label><input type="radio" name={name} value={o.name} form="filters" /><span class="no">{String(i + 1).padStart(2, '0')}</span><span>{o.name}</span><span class="n">{o.count}</span></label>
+    <label><input type="radio" name={name} value={o.name} form="filters" /><span class="no">{String(i + 1).padStart(2, '0')}</span><span>{o.name}<span class="n">{unit(o.count)}</span></span></label>
   ))}
 </fieldset>
 <script>

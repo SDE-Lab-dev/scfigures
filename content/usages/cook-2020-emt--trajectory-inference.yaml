@@ -1,0 +1,20 @@
+paper: cook-2020-emt
+method: trajectory-inference
+tools:
+- psupertime
+purpose: 上皮間葉転換の進み具合を細胞ごとに求め、遺伝子の変化を実験の間で比べるため。
+procedure: 採取した時点の順番を使って psupertime で擬似時間のモデルを作り、遺伝子ごとに発現と擬似時間の関係を回帰で調べた。
+parameters:
+- name: psupertime
+  value: 0.2.1
+- name: 変動の大きい遺伝子
+  value: '3000'
+figures:
+- cook-2020-emt-fig-2f
+evidence:
+- section: Methods > Pseudotemporal ordering of cells
+  quote: Psupertime is based on ordinal logistic regression, taking scRNA-seq data with sequential labels and identifying a linear combination of genes that places the cells in the specified label order.
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

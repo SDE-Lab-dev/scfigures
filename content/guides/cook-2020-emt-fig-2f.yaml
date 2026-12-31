@@ -1,0 +1,34 @@
+figure: cook-2020-emt-fig-2f
+workflow: gse147405-emt-pseudotime-heatmap
+dataset: gse147405
+intro: GEO にあるカウント行列と擬似時間を使い、103 の遺伝子が上皮間葉転換の進みに沿って増えるか減るかを、12 の実験で比べる。
+differences:
+- 擬似時間は著者が公開した値をそのまま使う。psupertime で擬似時間を求める計算は含まない。
+- 遺伝子の一覧と並び順は、原著の図から読み取ったもの。遺伝子を選ぶ計算は含まない。
+- 原著の図で KR17、STK11A、GOS2、BelZA' と読める名前は、データにある KRT7、STK17A、G0S2、BCL2A1 と判断した。これらの遺伝子の増減は、原著の図の色と合う。
+image:
+  src: /made/cook-2020-emt-fig-2f.webp
+  alt: 公開データから描いたヒートマップ。4 つのがん細胞株に 3 つの因子を加えた 12 の実験で、103 の遺伝子が擬似時間に沿って増えるものを赤、減るものを青で示している。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: data.table
+    version: 1.16.4
+  - name: R.utils
+    version: 2.12.3
+  - name: ggplot2
+    version: 3.5.1
+  - name: RColorBrewer
+    version: 1.1.3
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 直線の回帰では、途中で増えてから減る遺伝子の係数が 0 に近くなる。そうした遺伝子を探すときは、曲線を使う回帰に変える。
+  origin: ai
+- text: 測定の回を説明変数に入れると、回ごとの発現の違いを変化と取り違えにくくなる。時点と測定の回が重なっている実験では、分けられない。
+  origin: ai
+review:
+  state: pending

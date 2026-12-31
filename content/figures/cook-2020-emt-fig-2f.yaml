@@ -1,0 +1,18 @@
+paper: cook-2020-emt
+label: Fig. 2f
+heading: 擬似時間に沿った遺伝子発現の増減
+plotType: heatmap
+description: 8 つ以上の時系列の実験で変化した遺伝子について、擬似時間に対する増減の大きさを 12 の実験で比べたヒートマップ。
+datasets:
+- gse147405
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7195456/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-16066-2/MediaObjects/41467_2020_16066_Fig2_HTML.png
+  panel:
+  - 21.6
+  - 51
+  - 100
+  - 100
+review:
+  state: pending

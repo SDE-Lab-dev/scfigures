@@ -44,3 +44,15 @@ UMAP 上の距離や面積に定量的な意味はない: Distances and areas on
 まとめる細胞数の選び方で結果が変わる: Results depend on the number of cells per metacell
 異なる状態の細胞が混ざると、実在しない中間状態に見える: Mixing cells of different states can look like an intermediate state that does not exist
 メタセルは独立した標本ではないため、検定の標本数として数えられない: Metacells are not independent samples and cannot be counted as the sample size of a test
+発現の似た細胞どうしをつないだ構造や、採取した時点の順番を手がかりに、変化の進み具合を擬似時間として各細胞に割り当てる。枝分かれを推定する手法では、細胞がどの終末状態へ向かうかも調べられる。: Each cell is assigned a pseudotime that shows how far a change has progressed, based on a structure connecting cells with similar expression or on the order of collection times. Methods that infer branches can also show which terminal state a cell is heading to.
+起点となる細胞や時点の順番を、マーカーや実験の条件で説明できること: The starting cells or the order of time points can be justified by markers or experimental conditions
+擬似時間: Pseudotime
+トラジェクトリー解析: Trajectory analysis
+状態変化の推定: Inferring state changes
+連続的に変化する細胞を並べ、分化や応答の道筋を推定する。: Orders cells that change continuously and infers paths of differentiation or response.
+分化の途中で順番に変化する遺伝子を知りたい: You want to know which genes change in sequence during differentiation
+細胞の運命がどこで分かれるかを調べたい: You want to find where cell fates diverge
+変化の途中にある細胞が採取されていること: Cells in the middle of the change have been sampled
+擬似時間は実際の時間ではない: Pseudotime is not real time
+連続的な変化がないデータでも、軌跡は計算できてしまう: A trajectory can be computed even when the data contain no continuous change
+起点の選び方と次元削減の設定に左右される: Results depend on the choice of starting point and the dimensionality reduction settings

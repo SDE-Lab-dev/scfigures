@@ -1,0 +1,8 @@
+name: psupertime
+language:
+- R
+repository: https://github.com/wmacnair/psupertime
+license: GPL-3.0
+description: 採取した時点など、順番のある情報を使って擬似時間を求める R パッケージ。
+review:
+  state: pending

@@ -1,0 +1,167 @@
+title: 擬似時間に沿った遺伝子の増減を計算し、ヒートマップに描く
+summary: GEO にあるカウント行列と擬似時間を使い、12 の実験で遺伝子ごとの増減を回帰で求め、ヒートマップで比べる。
+language: r
+methods:
+- trajectory-inference
+dataset: gse147405
+tools: []
+inputs:
+- file: GSE147405_A549_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  contents: A549 に TGFB1 を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_A549_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  size: 約 11 MB
+- file: GSE147405_A549_EGF_TimeCourse_UMI_matrix.csv.gz
+  contents: A549 に EGF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_A549_EGF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 37 MB
+- file: GSE147405_A549_TNF_TimeCourse_UMI_matrix.csv.gz
+  contents: A549 に TNF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_A549_TNF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 38 MB
+- file: GSE147405_DU145_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  contents: DU145 に TGFB1 を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_DU145_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  size: 約 10 MB
+- file: GSE147405_DU145_EGF_TimeCourse_UMI_matrix.csv.gz
+  contents: DU145 に EGF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_DU145_EGF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 16 MB
+- file: GSE147405_DU145_TNF_TimeCourse_UMI_matrix.csv.gz
+  contents: DU145 に TNF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_DU145_TNF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 15 MB
+- file: GSE147405_MCF7_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  contents: MCF7 に TGFB1 を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_MCF7_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  size: 約 7 MB
+- file: GSE147405_MCF7_EGF_TimeCourse_UMI_matrix.csv.gz
+  contents: MCF7 に EGF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_MCF7_EGF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 11 MB
+- file: GSE147405_MCF7_TNF_TimeCourse_UMI_matrix.csv.gz
+  contents: MCF7 に TNF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_MCF7_TNF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 8 MB
+- file: GSE147405_OVCA420_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  contents: OVCA420 に TGFB1 を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_OVCA420_TGFB1_TimeCourse_UMI_matrix.csv.gz
+  size: 約 2 MB
+- file: GSE147405_OVCA420_EGF_TimeCourse_UMI_matrix.csv.gz
+  contents: OVCA420 に EGF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_OVCA420_EGF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 6 MB
+- file: GSE147405_OVCA420_TNF_TimeCourse_UMI_matrix.csv.gz
+  contents: OVCA420 に TNF を加えた実験のカウント行列。擬似時間は同じ名前の metadata から読む
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/GSE147405_OVCA420_TNF_TimeCourse_UMI_matrix.csv.gz
+  size: 約 8 MB
+setup: Rscript -e 'install.packages(c("data.table", "R.utils", "ggplot2", "RColorBrewer"))'
+run: Rscript gse147405-emt-pseudotime-heatmap.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: GEO から、12 の実験のカウント行列と、細胞ごとの擬似時間が入った表を取得する。
+  code: |-
+    base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147405/suppl/"
+    folder <- "GSE147405"
+    counts_files <- c(
+      "GSE147405_A549_TGFB1_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_A549_EGF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_A549_TNF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_DU145_TGFB1_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_DU145_EGF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_DU145_TNF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_MCF7_TGFB1_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_MCF7_EGF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_MCF7_TNF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_OVCA420_TGFB1_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_OVCA420_EGF_TimeCourse_UMI_matrix.csv.gz",
+      "GSE147405_OVCA420_TNF_TimeCourse_UMI_matrix.csv.gz"
+    )
+    cell_files <- sub("UMI_matrix", "metadata", counts_files)
+    dir.create(folder, showWarnings = FALSE)
+    options(timeout = 3600)
+    for (file in c(counts_files, cell_files)) {
+      path <- file.path(folder, file)
+      if (!file.exists(path)) download.file(paste0(base, file), path, mode = "wb")
+    }
+  caution: 合わせて約 190 MB。回線が遅いときのために、待ち時間の上限を 1 時間に延ばしている。
+- title: 図に載せる遺伝子を並べる
+  description: 原著の図と同じ遺伝子を、減る遺伝子と増える遺伝子に分けて並べる。
+  code: |-
+    split_names <- function(x) strsplit(gsub("\\s+", " ", trimws(x)), " ")[[1]]
+    genes <- list(
+      down = split_names("
+        ATP1B1 FTL ELF3 EPHX1 KRT18 KRT8 FOS KRT19 PLA2G16 HCFC1R1 DHCR24 CDKN3 GINS2 ACAT2 HIST1H4C
+        KIAA0101 AGR2"),
+      up = split_names("
+        TMSB10 TGM2 ANXA2 PHLDA1 AREG B4GALT1 RPL22L1 TUBA1C KRT7 TPM1 HLA-C LAMC2 IL32 ACTB GADD45A
+        OPTN MAP1B TUBA4A CD44 KLF6 LAMB3 CALM2 ITGA2 SH3BGRL3 CTNNB1 FHL2 CDKN1A RP11-783K16.5 ITGAV
+        PMEPA1 TGFBI ARF4 SPHK1 FBXO32 MT2A IER3 S100A13 B2M LGALS1 MYL12B CD63 SDCBP CD59 MYL12A
+        S100A11 HLA-A OCIAD2 HSPA5 HSP90B1 PDIA3 PLEK2 PLAUR PLAU SMOX DHRS7 NT5E TIMP1 ANGPTL4 STK17A
+        HMGA2 G0S2 EIF4A1 STEAP1 IL11 BCL2A1 SMTN P4HA2 SERPINE2 TP53I3 PTHLH DLC1 GLIPR1 TUBA1A UBC
+        SAT1 GAL FABP5 HN1 TFPI2 DUSP4 ASNS GARS CTSL TRIB3 KYNU PLK2")
+    )
+    all_genes <- unlist(genes, use.names = FALSE)
+  caution: 遺伝子の一覧は原著の図から読み取ったもので、8 つ以上の実験で変化した遺伝子を選ぶ計算は含まない。
+- title: 擬似時間に対する増減を計算する
+  description: 発現量を正規化して対数に変換し、遺伝子ごとに擬似時間と測定の回を説明変数にした直線の回帰を行う。擬似時間の係数を取り出す。
+  code: |-
+    library(data.table)
+
+    slope <- function(counts_file, cell_file) {
+      counts <- fread(file.path(folder, counts_file), data.table = FALSE)
+      cells <- read.csv(file.path(folder, cell_file), row.names = 1)
+      rownames(counts) <- counts[[1]]
+      counts <- as.matrix(counts[, -1])[, rownames(cells)]
+      found <- intersect(all_genes, rownames(counts))
+      expression <- log1p(t(counts[found, ]) / colSums(counts) * 10000)
+      design <- model.matrix(~ Pseudotime + Mix, cells)
+      result <- setNames(rep(NA_real_, length(all_genes)), all_genes)
+      result[found] <- lm.fit(design, expression)$coefficients["Pseudotime", ]
+      cat(counts_file, nrow(cells), "cells\n")
+      result
+    }
+    coefficients <- mapply(slope, counts_files, cell_files)
+    colnames(coefficients) <- sub("GSE147405_(.*)_TimeCourse.*", "\\1", counts_files)
+    write.csv(round(coefficients, 4), "pseudotime_coefficients.csv")
+  caution: 擬似時間は 0 から 1 の値なので、係数は始めから終わりまでの発現の変化の大きさを表す。
+- title: ヒートマップを描く
+  description: 増える遺伝子を赤、減る遺伝子を青で描き、細胞株ごとに 3 つの因子を並べる。
+  code: |-
+    library(ggplot2)
+
+    table <- data.frame(
+      gene = factor(rep(all_genes, ncol(coefficients)), levels = all_genes),
+      direction = factor(rep(rep(names(genes), lengths(genes)), ncol(coefficients)), levels = names(genes)),
+      line = rep(sub("_.*", "", colnames(coefficients)), each = length(all_genes)),
+      factor = factor(rep(sub(".*_", "", colnames(coefficients)), each = length(all_genes)), levels = c("TNF", "EGF", "TGFB1")),
+      value = as.vector(coefficients)
+    )
+    plot <- ggplot(table, aes(gene, factor, fill = value)) +
+      geom_tile(color = "black", linewidth = 0.2) +
+      facet_grid(line ~ direction, scales = "free_x", space = "free_x", switch = "y") +
+      scale_fill_gradientn(
+        colors = rev(RColorBrewer::brewer.pal(9, "RdBu")), limits = c(-0.25, 0.25), breaks = c(-0.25, 0, 0.25),
+        labels = c("< -0.25", "0", "> 0.25"), oob = function(x, range) pmin(pmax(x, range[1]), range[2]),
+        na.value = "white", name = "Pseudotime coefficient"
+      ) +
+      scale_x_discrete(expand = c(0, 0)) +
+      scale_y_discrete(expand = c(0, 0)) +
+      labs(title = "Conserved EMT-associated genes", x = NULL, y = NULL) +
+      theme_minimal(base_size = 12) +
+      theme(
+        axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 7, color = "black"),
+        axis.text.y = element_text(color = "black"), panel.grid = element_blank(),
+        panel.spacing.y = unit(0, "pt"), panel.spacing.x = unit(4, "pt"), strip.placement = "outside",
+        strip.text.x = element_blank(), plot.title = element_text(hjust = 0.5), legend.position = "top"
+      )
+    ggsave("heatmap.png", plot, width = 16, height = 5, dpi = 150, bg = "white")
+  caution: データにない遺伝子は白で描く。ここでは MCF7 の BCL2A1 があたる。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、data.table 1.16.4、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending

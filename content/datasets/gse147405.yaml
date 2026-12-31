@@ -1,0 +1,14 @@
+accession: GSE147405
+repository: GEO
+title: Context specificity of the EMT transcriptional response
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE147405
+dataType: scRNA-seq
+organisms:
+- Homo sapiens
+tissue: がん細胞株
+design: 4 つのがん細胞株に 3 つの因子を加えた 12 の時系列の実験。キナーゼ阻害剤を加えた実験も含む。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending
