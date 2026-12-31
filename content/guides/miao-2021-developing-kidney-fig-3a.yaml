@@ -1,0 +1,48 @@
+figure: miao-2021-developing-kidney-fig-3a
+workflow: gse157079-atac-tf-activity
+dataset: gse157079
+intro: GEO にある生後 0 日の腎臓の scATAC-seq から、前駆細胞が足細胞や尿細管へ分かれる道筋を推定し、UMAP に描く。
+differences:
+- 原著は Cicero（Monocle3）で道筋を推定している。ここでは Slingshot を使うため、擬似時間の値と線の形が違う。
+- DCT（遠位尿細管）は独立した枝にならず、LOH（ヘンレループ）の道筋の先に続く。原著でも DCT は LOH の先にある。
+- UMAP の向きと形は計算ごとに変わるため、原著とは配置が違う。
+image:
+  src: /made/miao-2021-developing-kidney-fig-3a.webp
+  alt: 公開データから描いた UMAP。右上の前駆細胞（NP）から、右下の足細胞（Podo）、左の近位尿細管（PT）、下のヘンレループ（LOH）と遠位尿細管（DCT）へ線が分かれている。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: data.table
+    version: 1.16.4
+  - name: Matrix
+    version: 1.7.2
+  - name: irlba
+    version: 2.3.5.1
+  - name: uwot
+    version: 0.2.2
+  - name: slingshot
+    version: 2.14.0
+  - name: rtracklayer
+    version: 1.66.0
+  - name: Biostrings
+    version: 2.74.1
+  - name: TFBSTools
+    version: 1.44.0
+  - name: motifmatchr
+    version: 1.28.0
+  - name: chromVAR
+    version: 1.28.0
+  - name: SummarizedExperiment
+    version: 1.36.0
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: UMAP の上で推定した道筋は、UMAP の形に左右される。近くに見える群を線がつなぐだけのこともあるので、途中の細胞が実際にあるかを確かめる。
+  origin: ai
+review:
+  state: pending

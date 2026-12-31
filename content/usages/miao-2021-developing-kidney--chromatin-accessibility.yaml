@@ -1,8 +1,9 @@
 paper: miao-2021-developing-kidney
 method: chromatin-accessibility
-tools: []
+tools:
+- chromvar
 purpose: 腎臓の細胞の種類ごとに、特徴的に開いている領域を見つけるため。
-procedure: 細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。選んだピークに多いモチーフは、HOMER で調べた。
+procedure: 細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。選んだピークに多いモチーフは、HOMER で調べた。転写因子ごとの開き具合の変化は、chromVAR で細胞ごとに求めた。
 parameters:
 - name: BH adjusted p
   value: '0.05'
@@ -11,11 +12,14 @@ parameters:
 figures:
 - miao-2021-developing-kidney-fig-2a-peaks
 - miao-2021-developing-kidney-fig-2a-motifs
+- miao-2021-developing-kidney-fig-3c
 evidence:
 - section: Methods
   quote: in all pairwise tests were defined as cell type-specific peaks
 - section: Methods
   quote: Motif enrichment analysis was conducted using DAPs by HOMER
+- section: Results
+  quote: we first determined variation in chromatin accessibility along the three differentiation trajectories using ChromVAR
 extractedBy: ai
 extractedAt: '2026-12-31'
 review:

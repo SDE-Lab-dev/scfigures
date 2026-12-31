@@ -1,0 +1,8 @@
+name: chromVAR
+language:
+- R
+repository: https://github.com/GreenleafLab/chromVAR
+license: MIT
+description: モチーフをもつ領域の開き具合の違いを、細胞ごとに求める R パッケージ。
+review:
+  state: pending

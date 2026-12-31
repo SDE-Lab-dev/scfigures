@@ -1,0 +1,18 @@
+paper: miao-2021-developing-kidney
+label: Fig. 3a
+heading: scATAC-seq から推定した腎臓の細胞の分化
+plotType: trajectory
+description: ネフロン前駆細胞から、足細胞、近位尿細管、ヘンレループなどへ分かれる道筋を、クロマチンの開き具合から推定した UMAP。
+datasets:
+- gse157079
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41467-021-22266-1/figures/3
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-22266-1/MediaObjects/41467_2021_22266_Fig3_HTML.png
+  panel:
+  - 0
+  - 0
+  - 54.2
+  - 34.4
+review:
+  state: pending

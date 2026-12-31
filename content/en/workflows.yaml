@@ -682,3 +682,28 @@ Visium で測った肺の 11 切片で、スポットごとの細胞の量を NM
 2027-01-01 に、掲載コードをデータの読み込みからそのまま最後まで実行した。ページの図は、この実行で作ったもの。: On 2027-01-01, the code shown was run as is from start to finish, including reading the data. The figure on the page was made in this run.
 ? 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scikit-learn 1.5.2、h5py 3.16.0、fsspec 2026.9.0、aiohttp 3.14.5、matplotlib 3.9.4）、固定した環境はまだ提供していない。
 : The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, scikit-learn 1.5.2, h5py 3.16.0, fsspec 2026.9.0, aiohttp 3.14.5, matplotlib 3.9.4), but a pinned environment is not yet provided.
+生後 0 日のネフロンの細胞を取り出す: Select nephron cells from day 0
+生後 0 日の 2 検体から、ネフロン前駆細胞と、足細胞や尿細管の細胞を選ぶ。1% 以上の細胞で開いているピークだけを使う。: From two samples of postnatal day 0, select nephron progenitors, podocytes and tubule cells. Use only peaks open in at least 1% of cells.
+分化の途中の細胞は、生後 0 日に多い。成体の細胞を混ぜると、道筋が日齢の違いを反映しやすい。: Cells in the middle of differentiation are common at day 0. Mixing in adult cells makes the paths reflect age differences.
+LSI と UMAP で次元を減らす: Reduce dimensions with LSI and UMAP
+ピークの行列を TF-IDF で重みづけして特異値分解（LSI）にかけ、UMAP の座標を求める。: Weight the peak matrix with TF-IDF, apply singular value decomposition (LSI), and calculate UMAP coordinates.
+LSI の 1 番目の成分は断片の数を反映することが多い。このデータでも相関が 0.98 だったので除く。: The first LSI component often reflects the number of fragments. The correlation was 0.98 in this dataset, so it is removed.
+分化の道筋と擬似時間を推定する: Infer differentiation paths and pseudotime
+UMAP の上で細胞を 8 つに分け、前駆細胞（NP）の多い群を始点にして、Slingshot で枝分かれを推定する。: Divide cells into eight groups on the UMAP, start from the group with the most progenitors (NP), and infer branches with Slingshot.
+始点は知識から決める。擬似時間だけでは、分化の向きは分からない。: The start is chosen from prior knowledge. Pseudotime alone does not tell the direction of differentiation.
+道筋を UMAP に描く: Draw the paths on the UMAP
+細胞を擬似時間で色分けし、推定した道筋を線で重ねる。: Color cells by pseudotime and overlay the inferred paths.
+複数の道筋に入る細胞は、擬似時間の平均で色をつけている。: Cells on more than one path are colored by their mean pseudotime.
+ピークの中のモチーフを探す: Search for motifs in the peaks
+ピークの中央 500 bp で、5 つの転写因子のモチーフがあるかを調べる。: Check the central 500 bp of each peak for motifs of five transcription factors.
+同じファミリーの転写因子はモチーフが似ている。結果は、その 1 つだけの働きとは限らない。: Transcription factors of the same family have similar motifs, so the result may not reflect only the named factor.
+chromVAR で転写因子の活性を求める: Calculate transcription factor activity with chromVAR
+モチーフをもつピークが、期待より多く開いているかを細胞ごとに求める。GC 含量と開きやすさの似たピークで補正する。: For each cell, calculate whether peaks with a motif are more open than expected, corrected with peaks of similar GC content and accessibility.
+求まるのはクロマチンの開き具合で、転写因子の量や結合そのものではない。: The result shows chromatin accessibility, not the amount or binding of the transcription factor itself.
+擬似時間に沿った変化を描く: Draw changes along pseudotime
+道筋ごとに、転写因子の活性を擬似時間に沿ってなめらかな曲線にする。: For each path, fit a smooth curve of transcription factor activity along pseudotime.
+擬似時間の長さは道筋ごとに違う。同じ値でも、同じ発生段階とは限らない。: Pseudotime length differs among paths. The same value does not always mean the same developmental stage.
+scATAC-seq から分化の道筋と転写因子の活性を求める: Inferring differentiation paths and transcription factor activity from scATAC-seq
+生後 0 日のマウスの腎臓で、前駆細胞からの分化の道筋を推定し、chromVAR で求めた転写因子の活性を道筋に沿って描く。: Infer differentiation paths from progenitors in the day 0 mouse kidney, and draw transcription factor activity from chromVAR along the paths.
+? 実行した版は記録したが（R 4.4.3、data.table 1.16.4、Matrix 1.7.2、irlba 2.3.5.1、uwot 0.2.2、slingshot 2.14.0、rtracklayer 1.66.0、Biostrings 2.74.1、TFBSTools 1.44.0、motifmatchr 1.28.0、chromVAR 1.28.0、SummarizedExperiment 1.36.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+: The versions used are recorded (R 4.4.3, data.table 1.16.4, Matrix 1.7.2, irlba 2.3.5.1, uwot 0.2.2, slingshot 2.14.0, rtracklayer 1.66.0, Biostrings 2.74.1, TFBSTools 1.44.0, motifmatchr 1.28.0, chromVAR 1.28.0, SummarizedExperiment 1.36.0, ggplot2 3.5.1), but a pinned environment is not yet provided.

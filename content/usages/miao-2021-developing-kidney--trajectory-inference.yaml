@@ -1,0 +1,15 @@
+paper: miao-2021-developing-kidney
+method: trajectory-inference
+tools: []
+purpose: ネフロン前駆細胞が、どの順に別の細胞へ分かれるかを推定するため。
+procedure: 生後 0 日の scATAC-seq の細胞を LSI で次元削減し、Cicero（Monocle3 を拡張したもの）で道筋と擬似時間を推定した。
+parameters: []
+figures:
+- miao-2021-developing-kidney-fig-3a
+evidence:
+- section: Methods
+  quote: snATAC-seq trajectory was conducted using Cicero, which extended Monocle3 to the snATAC-seq analysis.
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending
