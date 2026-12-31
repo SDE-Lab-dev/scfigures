@@ -61,7 +61,7 @@ const alike = g.figures.filter((x) => x.id !== figure.id && x.data.plotType === 
     <p class="row small" style="margin-top:.6rem">{f.image && <Origin kind="paper" />}<a href={f.url}>{t(`See ${f.label} in the paper`, `原著で ${f.label} を見る`)}</a></p>
     <dl class="facts" style="margin-top:1.5rem">
       <dt>{t('Paper', '論文')}</dt><dd><a href={L(`/papers/${paper.id}/`)}>{paper.data.heading}</a></dd>
-      <dt>{t('Plot type', '図の種類')}</dt><dd><a href={L(`/?plot=${encodeURIComponent(PLOT[f.plotType][lang])}`)}>{PLOT[f.plotType][lang]}</a></dd>
+      <dt>{t('Plot type', '図の種類')}</dt><dd>{PLOT[f.plotType][lang]}</dd>
       {f.datasets.length > 0 && <><dt>{t('Data', 'データ')}</dt><dd>{f.datasets.map((d) => <a href={L(`/datasets/${d.id}/`)}>{g.dataset(d.id).data.accession}</a>)}</dd></>}
     </dl>
   </section>
