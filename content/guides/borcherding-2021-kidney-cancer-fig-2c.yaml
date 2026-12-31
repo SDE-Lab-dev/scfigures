@@ -1,0 +1,41 @@
+figure: borcherding-2021-kidney-cancer-fig-2c
+workflow: gse121638-clone-overlap
+dataset: gse121638
+intro: GEO にある T 細胞受容体の配列を使い、血液と腫瘍、患者と患者の間で、同じクローンがどれだけ共通するかを調べる。
+differences:
+- CD8 と CD4 は、受容体が読めた細胞だけを使い、こちらで集団に分けて決めた。原著は健常者と腎臓の細胞も加えた 22 の集団で決めているため、細胞の数と割合が少し違う。
+- 違う患者どうしの値は、原著では 0.001 から 0.003、こちらでは 0 になる。原著は scRepertoire で計算していて、扱いの違いによると考えられる。
+image:
+  src: /made/borcherding-2021-kidney-cancer-fig-2c.webp
+  alt: 公開データから描いたヒートマップ。同じ患者の血液と腫瘍の間でだけクローンが共通し、CD8 T 細胞のほうが CD4 T 細胞より値が大きい。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: scipy
+    version: 1.13.1
+  - name: harmonypy
+    version: 2.1.0
+  - name: igraph
+    version: 1.0.0
+  - name: matplotlib
+    version: 3.9.4
+  - name: seaborn
+    version: 0.13.2
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 重なりの値は、読まれた細胞の数に左右される。細胞数の違う組織を比べるときは、同じ数にそろえてから計算する方法もある。
+  origin: ai
+review:
+  state: pending

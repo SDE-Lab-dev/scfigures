@@ -1,0 +1,18 @@
+paper: borcherding-2021-kidney-cancer
+label: Fig. 2c
+heading: 血液と腫瘍に共通する T 細胞のクローン
+plotType: heatmap
+description: 患者と組織の組み合わせごとに、共通する T 細胞クローンの割合を CD8 と CD4 に分けて示したヒートマップ。
+datasets:
+- gse121638
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7840906/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-020-01625-6/MediaObjects/42003_2020_1625_Fig2_HTML.png
+  panel:
+  - 33.0
+  - 54.6
+  - 66.2
+  - 100
+review:
+  state: pending

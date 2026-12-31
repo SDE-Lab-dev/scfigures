@@ -10,4 +10,5 @@ const { type } = Astro.props as { type: string };
   {type === 'velocity' && <g stroke="var(--blue)"><path d="M6 30l8-6M10 24h4v4M17 21l8-6M21 15h4v4M27 12l7-6M30 6h4v4M20 33l9-5M25 28h4v4"/></g>}
   {type === 'network' && <g stroke="var(--blue)"><path d="M10 11l12 9 9-10M22 20l-9 11M22 20l10 9"/><g fill="#fff"><circle cx="10" cy="11" r="3.200"/><circle cx="31" cy="10" r="3.200"/><circle cx="13" cy="31" r="3.200"/><circle cx="32" cy="29" r="3.200"/></g><circle cx="22" cy="20" r="4" fill="var(--blue)"/></g>}
   {type === 'dendrogram' && <g stroke="var(--blue)"><path d="M20 5v6M10 11h20M10 11v9M30 11v5M5 20h10M5 20v14M15 20v14M24 16h12M24 16v18M36 16v18"/></g>}
+  {type === 'alluvial' && <g stroke="var(--blue)"><path d="M6 6h6v28H6zM28 12h6v18h-6zM6 16h6M6 26h6M28 18h6M28 24h6M12 16c8 0 8 2 16 2M12 26c8 0 8-2 16-2"/></g>}
 </svg>

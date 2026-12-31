@@ -29,3 +29,7 @@ UMAP の上の細胞の密度を、対照、短い虚血、長い虚血に分け
 4 つの条件で発現に差がある遺伝子を、844 細胞の 1 つずつについて示したヒートマップ。: Heatmap of differentially expressed genes in four conditions, showing each of the 844 cells.
 擬似時間に沿った遺伝子発現の増減: Changes in gene expression along pseudotime
 8 つ以上の時系列の実験で変化した遺伝子について、擬似時間に対する増減の大きさを 12 の実験で比べたヒートマップ。: Heatmap comparing the size of change along pseudotime in 12 experiments for genes that changed in at least eight time course experiments.
+血液と腫瘍に共通する T 細胞のクローン: T cell clones shared between blood and tumor
+患者と組織の組み合わせごとに、共通する T 細胞クローンの割合を CD8 と CD4 に分けて示したヒートマップ。: Heatmap of the share of T cell clones in common between combinations of patient and tissue, for CD8 and CD4 cells.
+多い T 細胞クローンの割合: Proportion of the largest T cell clones
+CD8 T 細胞の多いクローンについて、血液と腫瘍での割合を患者ごとに積み上げ、同じクローンを帯でつないだ図。: For the largest CD8 T cell clones, proportions in blood and tumor are stacked for each patient, and the same clones are connected by bands.

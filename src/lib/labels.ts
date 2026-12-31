@@ -13,6 +13,7 @@ export const PLOT = {
   velocity: { en: 'RNA velocity', ja: 'RNA velocity' },
   network: { en: 'Network', ja: 'ネットワーク' },
   dendrogram: { en: 'Dendrogram', ja: '樹形図' },
+  alluvial: { en: 'Alluvial plot', ja: '帯でつないだ積み上げ棒グラフ' },
 } as const;
 
 export const AVAILABILITY = { open: { en: 'Public', ja: '公開' }, restricted: { en: 'Restricted', ja: '制限あり' }, not_stated: { en: 'No statement found', ja: '記載を確認できず' } } as const;

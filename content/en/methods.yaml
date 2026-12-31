@@ -56,3 +56,15 @@ UMAP 上の距離や面積に定量的な意味はない: Distances and areas on
 擬似時間は実際の時間ではない: Pseudotime is not real time
 連続的な変化がないデータでも、軌跡は計算できてしまう: A trajectory can be computed even when the data contain no continuous change
 起点の選び方と次元削減の設定に左右される: Results depend on the choice of starting point and the dimensionality reduction settings
+免疫受容体のレパートリー解析: Immune repertoire analysis
+クロノタイプ: Clonotype
+T 細胞や B 細胞の受容体の配列から、同じ細胞に由来する集団（クローン）を調べる。: Uses receptor sequences of T and B cells to examine groups descended from the same cell (clones).
+? T 細胞と B 細胞は、受容体の配列が細胞ごとに違い、増えると同じ配列が受け継がれる。配列が同じ細胞を 1 つのクローンとして数えると、どのクローンが増えているか、組織や時点の間で共通するかがわかる。遺伝子発現と合わせると、増えたクローンの状態も調べられる。
+: Receptor sequences differ between T cells and between B cells, and the same sequence is passed on when a cell multiplies. Counting cells with the same sequence as one clone shows which clones have expanded and whether they are shared between tissues or time points. Combined with gene expression, the state of expanded clones can also be examined.
+腫瘍や感染の場で、特定の T 細胞が増えているかを知りたい: You want to know whether certain T cells have expanded in a tumor or at a site of infection
+血液と組織に、同じクローンがいるかを調べたい: You want to find whether the same clones are present in blood and tissue
+受容体の配列を読む専用のライブラリーを作っていること: A dedicated library for receptor sequences has been prepared
+受容体の配列と遺伝子発現を、同じ細胞のバーコードで対応づけられること: Receptor sequences and gene expression can be matched by cell barcode
+読まれた細胞が少ないと、まれなクローンや共通するクローンを見落とす: Rare clones and shared clones are missed when few cells are sequenced
+片方の鎖しか読めない細胞があり、クローンの決め方で数が変わる: Some cells have only one chain, and the counts depend on how clones are defined
+配列だけでは、何を認識する受容体かはわからない: The sequence alone does not show what the receptor recognizes

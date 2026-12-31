@@ -1,0 +1,38 @@
+title: Mapping the immune environment in clear cell renal carcinoma by single-cell genomics
+doi: 10.1038/s42003-020-01625-6
+pmcid: PMC7840906
+pmid: '33504936'
+authors:
+- Borcherding N
+- Vishwakarma A
+- Voigt AP
+- Bellizzi A
+- Kaplan J
+- Nepple K
+- Salem AK
+- Jenkins RW
+- Zakharia Y
+- Zhang W
+journal: Communications biology
+publishedAt: '2021-01-27'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 腎細胞がんの免疫細胞と T 細胞受容体
+summary: 淡明細胞型腎細胞がんの患者 3 人から、腫瘍と血液の免疫細胞を採り、遺伝子発現と T 細胞受容体の配列を同時に調べた。
+topics:
+- 淡明細胞型腎細胞がん
+- T 細胞受容体
+organisms:
+- Homo sapiens
+tissue: 腎臓の腫瘍と末梢血
+datasets:
+- gse121638
+code:
+  state: open
+  url: https://github.com/ncborcherding/ccRCC
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121638
+review:
+  state: pending

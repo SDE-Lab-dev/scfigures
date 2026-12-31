@@ -1,0 +1,14 @@
+accession: GSE121638
+repository: GEO
+title: Single-cell sequencing of peripheral blood and tumor-infiltrating immune cells in renal clear cell carcinoma
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121638
+dataType: scRNA-seq
+organisms:
+- Homo sapiens
+tissue: 腎臓の腫瘍と末梢血
+design: 患者 3 人の腫瘍と血液。同じ細胞の遺伝子発現と T 細胞受容体の配列がある。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

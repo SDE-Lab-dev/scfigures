@@ -12,3 +12,4 @@ AnnData を中心にシングルセル解析の一連の処理を行う Python �
 細胞状態の密度の偏りを考慮してメタセルを求める Python パッケージ。: A Python package that finds metacells while accounting for uneven density of cell states.
 シングルセル解析の一連の処理（正規化、次元削減、クラスタリング、統合、可視化）をまとめた R パッケージ。: An R package for the full single-cell analysis workflow (normalization, dimensionality reduction, clustering, integration and visualization).
 採取した時点など、順番のある情報を使って擬似時間を求める R パッケージ。: R package that estimates pseudotime using ordered labels such as collection times.
+シングルセルの T 細胞・B 細胞受容体の配列をまとめ、クローンの割合や重なりを調べる R パッケージ。: R package that summarizes single-cell T and B cell receptor sequences and examines clone proportions and overlap.
