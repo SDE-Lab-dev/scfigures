@@ -35,3 +35,5 @@ Nature Communications（補足データ）: Nature Communications (supplementary
 3 系統のマウスの腎臓を混ぜた、細胞 3 検体と細胞核 2 検体。空の液滴を含むカウント行列もある。: Three cell samples and two nucleus samples of kidneys mixed from three mouse strains. Count matrices including empty droplets are also available.
 骨の腫瘍: Bone tumor
 治療前の骨肉腫の犬 6 頭の腫瘍。著者の細胞分類がついたデータは UCSC Cell Browser で公開されている。: Tumors of six dogs with untreated osteosarcoma. Data with cell types assigned by the authors are available in the UCSC Cell Browser.
+脾臓: Spleen
+マラリアに感染したマウスの脾臓 13 検体の Visium と、対応する scRNA-seq。: Visium data of 13 spleen samples from mice infected with malaria, with matched scRNA-seq.

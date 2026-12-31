@@ -197,3 +197,9 @@ GEO のカウント行列と著者のクラスターの表を使い、各クラ�
 原著は SingleR 1.0.1 を使っている。ここでは新しい版を使うので、比較に使う遺伝子の選び方が違う。: The paper used SingleR 1.0.1. A newer version is used here, so the genes for comparison are selected differently.
 公開データから描いたヒートマップ。列はクラスター、行は細胞型。左の列は単球と樹状細胞、中央は B 細胞、右は T 細胞と NK 細胞の行が赤い。: Heatmap drawn from public data. Columns are clusters and rows are cell types. Monocyte and dendritic cell rows are red on the left, B cell rows in the middle, and T cell and NK cell rows on the right.
 最も近い細胞型だけを見て決めない。この図でも T 細胞と NK 細胞の値は近い。CD3E や NKG7 などのマーカー遺伝子の発現も合わせて確かめる。: Do not decide only from the closest cell type. Values for T cells and NK cells are also close in this figure. Check marker genes such as CD3E and NKG7 as well.
+GEO にある脾臓の 2 切片（709 と 713）のデータから、Car2、Tmcc2、Gpx1 の発現を切片の上に描く。: Draw expression of Car2, Tmcc2 and Gpx1 on two spleen sections (709 and 713) from data in GEO.
+遺伝子は原著の図と同じものを指定している。変動の大きい遺伝子を選ぶ計算はしていない。: The genes are taken from the original figure. The calculation to select variable genes is not performed.
+原著は上下 2 段に Car2 を繰り返して示している。ここでは 1 回だけ描く。: The original figure shows Car2 twice, in the top and bottom rows. It is drawn once here.
+質の低い点を外す基準の細かい値は論文に書かれていないため、中央値から大きく外れた点を外した。外れる点の数は少し違う可能性がある。: The paper does not give the exact thresholds for removing low-quality spots, so spots far below the median are removed. The number removed may differ slightly.
+公開データから描いた 6 枚の切片の図。3 つの遺伝子とも、切片の縁と網目状の部分で赤く、その間の丸い部分は灰色。: Six section plots drawn from public data. All three genes are red along the edge and in a mesh-like area, while round areas between them are gray.
+発現の多い点が、RNA の総量も多い点なのかを確かめる。総量も同じ形に分布していれば、遺伝子の違いではなく、測れた RNA の量の違いを見ている可能性がある。: Check whether spots with high expression also have high total RNA. If the total shows the same pattern, you may be seeing differences in captured RNA rather than in the gene.

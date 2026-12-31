@@ -1,0 +1,44 @@
+title: Benchmarking spatial transcriptomics technologies with the multi-sample SpatialBenchVisium dataset
+doi: 10.1186/s13059-025-03543-4
+pmcid: PMC11954323
+pmid: '40156041'
+authors:
+- Du MRM
+- Wang C
+- Law CW
+- Amann-Zalcenstein D
+- Anttila CJA
+- Ling L
+- Hickey PF
+- Sargeant CJ
+- Chen Y
+- Ioannidis LJ
+- Rajasekhar P
+- Yip RKH
+- Rogers KL
+- Hansen DS
+- Bowden R
+- Ritchie ME
+journal: Genome biology
+publishedAt: '2025-03-28'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 空間トランスクリプトームの測り方の比較
+summary: マラリアに感染したマウスの脾臓 13 検体を、組織の固定や試料の作り方を変えて Visium で測定し、データの質と解析の結果を比べた。
+topics:
+- 空間トランスクリプトーム
+- 測定方法の比較
+organisms:
+- Mus musculus
+tissue: 脾臓
+datasets:
+- gse254652
+code:
+  state: open
+  url: https://github.com/mritchielab/SpatialBenchVisium
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254652
+review:
+  state: pending

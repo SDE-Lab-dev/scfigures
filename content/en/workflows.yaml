@@ -514,3 +514,27 @@ SingleR で参照データと比べる: Compare with reference data using Single
 細胞ごとの検体とクラスター: Sample and cluster of each cell
 約 2.5 MB: About 2.5 MB
 実行した版は記録したが（R 4.4.3、SingleR 2.8.0、celldex 1.16.0、Matrix 1.7.2、pheatmap 1.0.13）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, SingleR 2.8.0, celldex 1.16.0, Matrix 1.7.2, pheatmap 1.0.13), but a pinned environment is not yet provided.
+2 切片のデータを取得する: Download data of two sections
+GEO から、FFPE の 2 切片のカウント行列と点の座標を取得する。: Download count matrices and spot coordinates of two FFPE sections from GEO.
+全検体をまとめたファイルは約 866 MB ある。ここでは必要な検体だけを取得する。: The archive of all samples is about 866 MB. Only the required samples are downloaded here.
+座標と合わせ、質の低い点を外す: Add coordinates and remove low-quality spots
+組織に覆われた点だけを残し、RNA の量か遺伝子の数が極端に少ない点を外す。: Keep only spots covered by tissue, and remove spots with extremely low RNA or gene counts.
+空間データでは、RNA の少ない場所が組織の構造を表すこともある。外した点の位置も確かめる。: In spatial data, places with little RNA can reflect tissue structure. Check where the removed spots are.
+切片の上に発現量を描く: Draw expression on the sections
+点の座標に 3 つの遺伝子のカウントを色で重ね、2 切片で同じ色の範囲を使う。: Overlay counts of three genes as colors at spot coordinates, using the same color range for both sections.
+切片ごとに色の範囲を変えると、切片どうしの量を比べられなくなる。: If the color range differs between sections, their amounts cannot be compared.
+切片 709 のカウント行列: 'Section 709: count matrix'
+約 49 MB: About 49 MB
+切片 709 の遺伝子の一覧: 'Section 709: gene list'
+切片 709 の点のバーコード: 'Section 709: spot barcodes'
+約 10 KB: About 10 KB
+切片 709 の点の座標: 'Section 709: spot coordinates'
+約 60 KB: About 60 KB
+切片 713 のカウント行列: 'Section 713: count matrix'
+約 28 MB: About 28 MB
+切片 713 の遺伝子の一覧: 'Section 713: gene list'
+切片 713 の点のバーコード: 'Section 713: spot barcodes'
+切片 713 の点の座標: 'Section 713: spot coordinates'
+Visium の切片に遺伝子の発現を重ねる: Overlaying gene expression on Visium sections
+マウスの脾臓の 2 切片で、点ごとの遺伝子のカウントを座標の上に描く。: Draw gene counts of each spot at its coordinates in two sections of mouse spleen.
+実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、pandas 3.0.6、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scanpy 1.10.4, pandas 3.0.6, matplotlib 3.9.4), but a pinned environment is not yet provided.

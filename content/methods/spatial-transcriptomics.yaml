@@ -1,0 +1,25 @@
+name: Spatial transcriptomics
+heading: 空間トランスクリプトーム解析
+aliases:
+- Visium
+- 空間解析
+category: 細胞集団の同定
+order: 120
+tagline: 組織切片のどこで、どの遺伝子が発現しているかを調べる。
+figure: du-2025-spatialbenchvisium-fig-3a
+principle: 位置のわかる点を並べたスライドに組織切片を載せ、点ごとに RNA を測る。点の座標に発現量を重ねると、組織の構造と遺伝子の関係を見られる。
+questions:
+- 遺伝子が組織のどこで発現しているかを知りたい
+- 組織の領域ごとに細胞の種類の違いを調べたい
+requirements:
+- 点ごとのカウント行列と座標があること
+limitations:
+- Visium の 1 点は直径 55 µm で、複数の細胞の RNA が混ざる
+- 点ごとの RNA の量は、組織の厚みや細胞の密度でも変わる
+tools:
+- scanpy
+related:
+- gene-expression-visualization
+origin: ai
+review:
+  state: pending

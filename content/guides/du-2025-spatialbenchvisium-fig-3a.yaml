@@ -1,0 +1,30 @@
+figure: du-2025-spatialbenchvisium-fig-3a
+workflow: gse254652-spatial-expression
+dataset: gse254652
+intro: GEO にある脾臓の 2 切片（709 と 713）のデータから、Car2、Tmcc2、Gpx1 の発現を切片の上に描く。
+differences:
+- 遺伝子は原著の図と同じものを指定している。変動の大きい遺伝子を選ぶ計算はしていない。
+- 原著は上下 2 段に Car2 を繰り返して示している。ここでは 1 回だけ描く。
+- 質の低い点を外す基準の細かい値は論文に書かれていないため、中央値から大きく外れた点を外した。外れる点の数は少し違う可能性がある。
+image:
+  src: /made/du-2025-spatialbenchvisium-fig-3a.webp
+  alt: 公開データから描いた 6 枚の切片の図。3 つの遺伝子とも、切片の縁と網目状の部分で赤く、その間の丸い部分は灰色。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: pandas
+    version: 3.0.6
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 発現の多い点が、RNA の総量も多い点なのかを確かめる。総量も同じ形に分布していれば、遺伝子の違いではなく、測れた RNA の量の違いを見ている可能性がある。
+  origin: ai
+review:
+  state: pending
