@@ -1,4 +1,9 @@
-# scFigures
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+    <img src=".github/assets/logo-light.svg" alt="scFigures" height="64">
+  </picture>
+</h1>
 
 シングルセル RNA-seq の論文と似た図を、公開データとコードで作るためのサイトです。
 

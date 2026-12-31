@@ -1,4 +1,9 @@
-# scFigures
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+    <img src=".github/assets/logo-light.svg" alt="scFigures" height="64">
+  </picture>
+</h1>
 
 Make figures similar to those in single-cell RNA-seq papers, from public data and code.
 
