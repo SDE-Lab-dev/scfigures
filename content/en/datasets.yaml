@@ -37,3 +37,5 @@ Nature Communications（補足データ）: Nature Communications (supplementary
 治療前の骨肉腫の犬 6 頭の腫瘍。著者の細胞分類がついたデータは UCSC Cell Browser で公開されている。: Tumors of six dogs with untreated osteosarcoma. Data with cell types assigned by the authors are available in the UCSC Cell Browser.
 脾臓: Spleen
 マラリアに感染したマウスの脾臓 13 検体の Visium と、対応する scRNA-seq。: Visium data of 13 spleen samples from mice infected with malaria, with matched scRNA-seq.
+腫瘍と正常組織: Tumors and normal tissues
+13 の研究のデータをまとめた約 39 万細胞。著者の細胞分類がついている。: About 390,000 cells combined from 13 studies, with cell types assigned by the authors.

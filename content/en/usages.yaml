@@ -100,3 +100,5 @@ Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallma
 純粋な細胞集団の発現プロファイルとの相関を SingleR で計算し、マーカー遺伝子と T 細胞受容体の配列も合わせて判断した。: Correlations with expression profiles of pure cell populations were calculated with SingleR, and combined with marker genes and T cell receptor sequences.
 脾臓の中で、場所によって発現が違う遺伝子を見つけるため。: To find genes whose expression differs by location in the spleen.
 組織に覆われた点だけを残し、質の低い点を外した。変動の大きい遺伝子を scran で、場所によって変わる遺伝子を nnSVG で選んだ。: Only spots covered by tissue were kept and low-quality spots were removed. Highly variable genes were selected with scran and spatially variable genes with nnSVG.
+マクロファージの各集団が、どのような働きをしているかを調べるため。: To examine the functions of each group of macrophages.
+集団ごとに発現の高い上位 100 遺伝子を選び、Reactome の経路に偏って含まれるかを clusterProfiler で検定した。図の経路は著者が選んだ。: The top 100 highly expressed genes of each group were selected and tested for enrichment in Reactome pathways with clusterProfiler. The authors chose the pathways in the figure.

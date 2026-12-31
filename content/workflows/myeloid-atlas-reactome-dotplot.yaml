@@ -1,0 +1,113 @@
+title: 集団ごとの経路をドットプロットで比べる
+summary: がんの公開データのマクロファージで、集団ごとに発現の高い遺伝子がどの経路に多いかを調べる。
+language: r
+methods:
+- gene-set-enrichment
+dataset: cellxgene-myeloid-atlas
+tools:
+- clusterprofiler
+- seurat
+inputs:
+- file: 11613625-9bee-41ed-8f8d-c4ef2b64f56f.h5ad
+  contents: 約 39 万細胞の発現量と細胞分類
+  url: https://datasets.cellxgene.cziscience.com/11613625-9bee-41ed-8f8d-c4ef2b64f56f.h5ad
+  size: 約 2.6 GB
+setup: Rscript -e 'install.packages(c("BiocManager", "Seurat", "ggplot2")); BiocManager::install(c("rhdf5", "clusterProfiler", "ReactomePA", "org.Hs.eg.db"))'
+run: Rscript myeloid-atlas-reactome-dotplot.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: CELLxGENE から、著者の細胞分類がついたデータを取得する。
+  code: |-
+    options(timeout = 7200)
+    file <- "11613625-9bee-41ed-8f8d-c4ef2b64f56f.h5ad"
+    if (!file.exists(file)) download.file(paste0("https://datasets.cellxgene.cziscience.com/", file), file, mode = "wb")
+  caution: ファイルは約 2.6 GB ある。
+- title: マクロファージだけを読み込む
+  description: 2 万細胞ずつ読み、マクロファージの集団の細胞だけを残す。値は対数にした発現量が入っている。
+  code: |-
+    library(rhdf5)
+    library(Seurat)
+
+    read_factor <- function(name) {
+      codes <- h5read(file, paste0(name, "/codes"))
+      as.vector(h5read(file, paste0(name, "/categories")))[codes + 1]
+    }
+    types <- read_factor("obs/author_cell_type")
+    genes <- make.unique(read_factor("var/feature_name"))
+    cells <- which(grepl("^(Mac|RTM)", types))
+
+    offsets <- as.numeric(h5read(file, "X/indptr", bit64conversion = "double"))
+    read_block <- function(rows) {
+      first <- offsets[rows[1]]
+      ends <- offsets[c(rows, tail(rows, 1) + 1)] - first
+      part <- function(name) as.vector(h5read(file, name, start = first + 1, count = tail(ends, 1)))
+      block <- Matrix::sparseMatrix(
+        i = part("X/indices"), p = ends, x = part("X/data"),
+        dims = c(length(genes), length(rows)), index1 = FALSE
+      )
+      block[, rows %in% cells, drop = FALSE]
+    }
+    blocks <- split(seq_along(types), ceiling(seq_along(types) / 20000))
+    values <- do.call(cbind, lapply(unname(blocks), read_block))
+    dimnames(values) <- list(genes, paste0("cell", cells))
+
+    macrophages <- CreateSeuratObject(values)
+    Idents(macrophages) <- factor(types[cells])
+    print(table(Idents(macrophages)))
+  caution: 一度に全部を読むと、多くのメモリが必要になる。
+- title: 集団ごとに発現の高い遺伝子を選ぶ
+  description: 各集団をほかのマクロファージと比べ、増えた倍率の大きい順に 100 遺伝子まで選ぶ。
+  code: |-
+    markers <- FindAllMarkers(macrophages, only.pos = TRUE, min.pct = 0.1, logfc.threshold = 0.25, verbose = FALSE)
+    top <- do.call(rbind, lapply(split(markers, markers$cluster), function(x) head(x[order(-x$avg_log2FC), ], 100)))
+    print(table(top$cluster))
+  caution: ほかの細胞の種類と比べると、マクロファージに共通する遺伝子ばかりが選ばれる。比べる相手を目的に合わせる。
+- title: Reactome の経路への偏りを調べる
+  description: 遺伝子名を Entrez ID に変え、集団ごとに経路への偏りを検定する。
+  code: |-
+    library(clusterProfiler)
+
+    ids <- bitr(unique(top$gene), fromType = "SYMBOL", toType = "ENTREZID", OrgDb = "org.Hs.eg.db")
+    sets <- lapply(split(top$gene, top$cluster), function(symbols) unique(ids$ENTREZID[ids$SYMBOL %in% symbols]))
+    result <- compareCluster(sets, fun = ReactomePA::enrichPathway, pvalueCutoff = 0.05)
+    write.csv(as.data.frame(result), "pathways.csv", row.names = FALSE)
+  caution: p 値は、経路の数に合わせて補正した値を使う。
+- title: ドットプロットを描く
+  description: 原著の図にある経路のうち、この計算でも見つかった 19 の経路を描く。すべての結果は pathways.csv に保存される。
+  code: |-
+    library(ggplot2)
+
+    pathways <- c(
+      "Interferon alpha/beta signaling", "Interleukin-10 signaling", "Interleukin-4 and Interleukin-13 signaling",
+      "Degradation of the extracellular matrix", "MHC class II antigen presentation", "Interferon Signaling",
+      "TCR signaling", "Costimulation by the CD28 family", "MyD88 dependent cascade initiated on endosome", "PD-1 signaling",
+      "Metabolism of carbohydrates", "Extracellular matrix organization", "Glycolysis", "Gluconeogenesis",
+      "Activation of Matrix Metalloproteinases", "Complement cascade", "Toll-like Receptor Cascades",
+      "Glycosphingolipid metabolism", "Collagen formation"
+    )
+    groups <- c(
+      Mac_Rec = "Mac_ES", RTM_IFN = "RTM_IFN", Mac_AgPres = "Mac_AgPres", Mac_IFN = "Mac_IFN", Mac_Hypo = "Mac_Hypo",
+      RTM_IM = "RTM_Int", Mac_Angio = "Mac_Angio", "RTM-like_MT" = "RTM-like_MT", RTM_LA = "RTM_LA", Mac_LA = "Mac_LA"
+    )
+    shown <- subset(as.data.frame(result), Description %in% pathways & Cluster %in% names(groups))
+    shown$Description <- factor(shown$Description, rev(pathways))
+    shown$Cluster <- factor(groups[as.character(shown$Cluster)], groups)
+
+    plot <- ggplot(shown, aes(Cluster, Description, size = Count, color = p.adjust)) +
+      geom_point() +
+      scale_color_gradient(low = "red", high = "blue") +
+      scale_size(range = c(2, 7)) +
+      labs(x = NULL, y = NULL) +
+      theme_classic(base_size = 13) +
+      theme(axis.text = element_text(color = "black"), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
+    ggsave("pathways.png", plot, width = 8, height = 7, dpi = 200)
+  caution: 経路を選んで描くときは、選んだ基準と、全体の結果を合わせて示す。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、rhdf5 2.50.2、Seurat 4.3.0、SeuratObject 5.0.2、clusterProfiler 4.14.4、ReactomePA 1.50.0、reactome.db 1.89.0、org.Hs.eg.db 3.20.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending

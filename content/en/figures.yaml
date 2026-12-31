@@ -57,3 +57,5 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 免疫細胞の各クラスター（列）が、どの細胞型（行）の発現に近いかを示した図。赤いほど近い。: Shows how close each cluster of immune cells (columns) is to the expression of each cell type (rows). Red means closer.
 脾臓の切片に重ねた遺伝子の発現: Gene expression on spleen sections
 マウスの脾臓の 2 切片で、場所によって発現が違う遺伝子を示した図。赤いほど発現が多い。: Genes whose expression differs by location in two sections of mouse spleen. Red means higher expression.
+マクロファージの集団ごとの経路: Pathways in groups of macrophages
+マクロファージの集団（列）ごとに、発現の高い遺伝子が多く含まれる経路（行）を示した図。点が大きいほど遺伝子が多く、赤いほど p 値が小さい。: Pathways (rows) that contain many of the highly expressed genes in each group of macrophages (columns). Larger dots mean more genes, and red means smaller p-values.

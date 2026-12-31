@@ -1,0 +1,41 @@
+figure: guimaraes-2024-myeloid-atlas-fig-4h
+workflow: myeloid-atlas-reactome-dotplot
+dataset: cellxgene-myeloid-atlas
+intro: CELLxGENE にある著者のデータからマクロファージを取り出し、集団ごとに働いている経路を clusterProfiler で比べる。
+differences:
+- 増殖している集団（Mac_Prolif）は公開データに入っていないため、図にない。細胞周期など、主にこの集団で見られた経路も描いていない。
+- 公開データでは 2 つの集団の名前が違う。細胞数がほぼ同じことから、Mac_Rec を Mac_ES、RTM_IM を RTM_Int とした。
+- 原著は遺伝子の検定に MAST を使っている。ここでは計算の短い Wilcoxon の順位和検定を使う。Reactome の版も新しい。
+- 点の位置は一部違う。Mac_ES のアミノ酸代謝は見つからず、Toll 様受容体の経路は RTM_LA ではなく RTM-like_MT に出る。
+image:
+  src: /made/guimaraes-2024-myeloid-atlas-fig-4h.webp
+  alt: 公開データから描いたドットプロット。Mac_IFN はインターフェロン、Mac_Hypo は解糖系と細胞外マトリックス、Mac_AgPres は抗原提示と T 細胞に関わる経路に赤い点がある。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: rhdf5
+    version: 2.50.2
+  - name: Seurat
+    version: 4.3.0
+  - name: SeuratObject
+    version: 5.0.2
+  - name: clusterProfiler
+    version: 4.14.4
+  - name: ReactomePA
+    version: 1.50.0
+  - name: reactome.db
+    version: 1.89.0
+  - name: org.Hs.eg.db
+    version: 3.20.0
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 経路の名前だけで判断しない。この図の Mac_AgPres で PD-1 signaling に当たった 5 遺伝子は、すべて抗原提示に関わる HLA 遺伝子だった。どの遺伝子が当たったかを pathways.csv の geneID で確かめる。
+  origin: ai
+review:
+  state: pending

@@ -1,0 +1,18 @@
+paper: guimaraes-2024-myeloid-atlas
+method: gene-set-enrichment
+tools:
+- clusterprofiler
+purpose: マクロファージの各集団が、どのような働きをしているかを調べるため。
+procedure: 集団ごとに発現の高い上位 100 遺伝子を選び、Reactome の経路に偏って含まれるかを clusterProfiler で検定した。図の経路は著者が選んだ。
+parameters:
+- name: adjusted p
+  value: ≤ 0.05
+figures:
+- guimaraes-2024-myeloid-atlas-fig-4h
+evidence:
+- section: Methods
+  quote: The top hundred genes identified in the DEGs analysis, sorted by the log fold change for each cluster
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending
