@@ -494,3 +494,23 @@ GEO から、すべての細胞のカウント行列と、細胞の種類、実�
 約 309 MB: About 309 MB
 ? 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、SeuratObject 5.0.2、slingshot 2.14.0、mclust 6.1.3、RSpectra 0.16.2、ggplot2 3.5.1）、固定した環境はまだ提供していない。
 : The versions used are recorded (R 4.4.3, Seurat 4.3.0, SeuratObject 5.0.2, slingshot 2.14.0, mclust 6.1.3, RSpectra 0.16.2, ggplot2 3.5.1), but a pinned environment is not yet provided.
+カウント行列とクラスターの表を取得する: Download the count matrices and cluster table
+カウント行列を GEO から、細胞ごとのクラスターの表を著者の GitHub から取得する。: Download the count matrices from GEO and the table of clusters for each cell from the GitHub repository of the authors.
+クラスターの表は約 2.5 MB ある。: The cluster table is about 2.5 MB.
+6 検体を読み込み、クラスターと対応させる: Read six samples and match them to clusters
+細胞のバーコードに検体の番号をつけ、著者の表にある細胞だけを使う。: Add the sample number to each cell barcode, and use only cells in the table of the authors.
+同じバーコードは別の検体にも現れるので、検体の番号をつけないと細胞を取り違える。: The same barcode can appear in different samples, so cells are mixed up unless the sample number is added.
+クラスターごとの平均発現を求める: Calculate mean expression of each cluster
+細胞ごとの合計を 1 万にそろえ、クラスターで平均してから対数にする。: Scale the total of each cell to 10,000, average within clusters, and take the logarithm.
+平均にすると計算は速いが、クラスターに混ざった別の細胞は見えなくなる。: Averaging is fast, but hides other cells mixed into a cluster.
+SingleR で参照データと比べる: Compare with reference data using SingleR
+ヒトの細胞型 713 検体の参照データを使い、クラスターごとに各細胞型との相関を計算する。: Calculate the correlation of each cluster with each cell type, using reference data of 713 human samples.
+初めて実行するときは、参照データがダウンロードされる。: The reference data are downloaded on the first run.
+相関をクラスターごとに 0 から 1 にそろえて 3 乗し、図の 17 の細胞型を表示する。: Scale correlations of each cluster to 0–1, cube them, and show the 17 cell types in the figure.
+3 乗するのは、近い細胞型どうしの差を見やすくするため。相関の値そのものではない。: Cubing makes differences between similar cell types easier to see. The values are not the correlations themselves.
+クラスターの細胞型を SingleR で推定する: Predicting cell types of clusters with SingleR
+腎細胞がんの腫瘍と血液の免疫細胞を参照データと比べ、クラスターごとの細胞型を推定する。: Compare immune cells from tumors and blood in renal cell carcinoma with reference data, and predict the cell type of each cluster.
+6 検体のカウント行列: Count matrices of six samples
+細胞ごとの検体とクラスター: Sample and cluster of each cell
+約 2.5 MB: About 2.5 MB
+実行した版は記録したが（R 4.4.3、SingleR 2.8.0、celldex 1.16.0、Matrix 1.7.2、pheatmap 1.0.13）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, SingleR 2.8.0, celldex 1.16.0, Matrix 1.7.2, pheatmap 1.0.13), but a pinned environment is not yet provided.

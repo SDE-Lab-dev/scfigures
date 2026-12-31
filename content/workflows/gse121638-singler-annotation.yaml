@@ -1,0 +1,101 @@
+title: クラスターの細胞型を SingleR で推定する
+summary: 腎細胞がんの腫瘍と血液の免疫細胞を参照データと比べ、クラスターごとの細胞型を推定する。
+language: r
+methods:
+- cell-type-annotation
+dataset: gse121638
+tools:
+- singler
+inputs:
+- file: GSE121638_RAW.tar
+  contents: 6 検体のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE121nnn/GSE121638/suppl/GSE121638_RAW.tar
+  size: 約 139 MB
+- file: meta.txt
+  contents: 細胞ごとの検体とクラスター
+  url: https://raw.githubusercontent.com/ncborcherding/ccRCC/master/meta.txt
+  size: 約 2.5 MB
+setup: Rscript -e 'install.packages(c("BiocManager", "Matrix", "pheatmap")); BiocManager::install(c("SingleR", "celldex"))'
+run: Rscript gse121638-singler-annotation.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: カウント行列とクラスターの表を取得する
+  description: カウント行列を GEO から、細胞ごとのクラスターの表を著者の GitHub から取得する。
+  code: |-
+    options(timeout = 3600)
+    archive <- "GSE121638_RAW.tar"
+    if (!file.exists(archive)) download.file(paste0("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE121nnn/GSE121638/suppl/", archive), archive, mode = "wb")
+    if (!file.exists("meta.txt")) download.file("https://raw.githubusercontent.com/ncborcherding/ccRCC/master/meta.txt", "meta.txt", mode = "wb")
+    untar(archive, exdir = "GSE121638")
+  caution: クラスターの表は約 2.5 MB ある。
+- title: 6 検体を読み込み、クラスターと対応させる
+  description: 細胞のバーコードに検体の番号をつけ、著者の表にある細胞だけを使う。
+  code: |-
+    library(Matrix)
+
+    samples <- c("1" = "GU0700_P", "2" = "GU0700_T", "3" = "GU0744_P", "4" = "GU0744_T", "5" = "GU0715_P", "6" = "GU0715_T")
+    read_sample <- function(number) {
+      path <- function(file) Sys.glob(paste0("GSE121638/*_", samples[number], "_", file, ".gz"))
+      counts <- as(readMM(path("matrix.mtx")), "CsparseMatrix")
+      rownames(counts) <- read.delim(path("genes.tsv"), header = FALSE)$V2
+      colnames(counts) <- paste(sub("-1$", "", readLines(path("barcodes.tsv"))), number, sep = "_")
+      counts
+    }
+    counts <- do.call(cbind, lapply(names(samples), read_sample))
+
+    cells <- read.delim("meta.txt", row.names = 1)
+    rownames(cells) <- sub("^.*_([ACGT]+_[0-9]+)$", "\\1", rownames(cells))
+    shared <- intersect(colnames(counts), rownames(cells))
+    cluster <- factor(cells[shared, "seurat_clusters"])
+    print(table(cluster))
+  caution: 同じバーコードは別の検体にも現れるので、検体の番号をつけないと細胞を取り違える。
+- title: クラスターごとの平均発現を求める
+  description: 細胞ごとの合計を 1 万にそろえ、クラスターで平均してから対数にする。
+  code: |-
+    normalized <- counts[, shared] %*% Diagonal(x = 10000 / colSums(counts[, shared]))
+    average <- as.matrix(normalized %*% sparse.model.matrix(~ 0 + cluster))
+    average <- sweep(average, 2, as.vector(table(cluster)), "/")
+    colnames(average) <- levels(cluster)
+    average <- log1p(average[!duplicated(rownames(average)), ])
+  caution: 平均にすると計算は速いが、クラスターに混ざった別の細胞は見えなくなる。
+- title: SingleR で参照データと比べる
+  description: ヒトの細胞型 713 検体の参照データを使い、クラスターごとに各細胞型との相関を計算する。
+  code: |-
+    library(SingleR)
+
+    reference <- celldex::HumanPrimaryCellAtlasData()
+    result <- SingleR(test = average, ref = reference, labels = reference$label.fine)
+    print(data.frame(cluster = rownames(result), label = result$labels))
+  caution: 初めて実行するときは、参照データがダウンロードされる。
+- title: ヒートマップを描く
+  description: 相関をクラスターごとに 0 から 1 にそろえて 3 乗し、図の 17 の細胞型を表示する。
+  code: |-
+    shown <- c(
+      "B_cell:Memory" = "B cell: Memory", "B_cell:immature" = "B cell: immature",
+      "T_cell:Treg:Naive" = "Treg: Naive", "T_cell:gamma-delta" = "T cell: gamma-delta", "NK_cell" = "NK cell",
+      "T_cell:CD4+_central_memory" = "T cell: CD4+ cm", "T_cell:CD4+_effector_memory" = "T cell: CD4+ em",
+      "T_cell:CD4+" = "T cell: CD4+", "T_cell:CD8+" = "T cell: CD8+",
+      "DC:monocyte-derived:anti-DC-SIGN_2h" = "DC: moDC anti-DC-SIGN", "DC:monocyte-derived" = "DC: moDC",
+      "DC:monocyte-derived:AEC-conditioned" = "DC: moDC AEC-condition",
+      "Monocyte:leukotriene_D4" = "Monocyte: LTD4", "Monocyte:CD16+" = "Monocyte: CD16+", "Monocyte" = "Monocyte",
+      "Monocyte:CD14+" = "Monocyte: CD14+", "Monocyte:CD16-" = "Monocyte: CD16-"
+    )
+    scores <- result$scores
+    rownames(scores) <- rownames(result)
+    scaled <- (scores - apply(scores, 1, min)) / (apply(scores, 1, max) - apply(scores, 1, min))
+    heat <- t(scaled^3)[names(shown), ]
+
+    pheatmap::pheatmap(
+      heat, labels_row = unname(shown), cluster_rows = FALSE, clustering_method = "ward.D2",
+      color = colorRampPalette(c("#2B4A9F", "#7FB2D8", "#EAF4E6", "#F7B13C", "#EE4A1C"))(50),
+      border_color = "grey30", fontsize = 11, main = "Normalized rho", filename = "annotation.png", width = 7.6, height = 4.8
+    )
+  caution: 3 乗するのは、近い細胞型どうしの差を見やすくするため。相関の値そのものではない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、SingleR 2.8.0、celldex 1.16.0、Matrix 1.7.2、pheatmap 1.0.13）、固定した環境はまだ提供していない。
+review:
+  state: pending

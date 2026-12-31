@@ -155,3 +155,13 @@ UMAP や t-SNE の座標が計算されていること: UMAP or t-SNE coordinate
 検体の数が少ないと、差があっても検出しにくい: Differences are hard to detect with few samples
 細胞の少ない検体は合計が不安定になるので、除くことが多い: Sums are unstable for samples with few cells, which are often excluded
 検体の中での細胞ごとのばらつきは見えなくなる: Variation between cells within a sample is no longer visible
+細胞型の注釈: Cell type annotation
+アノテーション: Annotation
+細胞種同定: Cell type identification
+クラスターや細胞に、細胞型の名前を付ける。: Give cell type names to clusters or cells.
+既知のマーカー遺伝子の発現で判断する方法と、細胞型のわかっている参照データと比べて自動で割り当てる方法がある。両方を組み合わせて確かめることが多い。: Cell types are judged from the expression of known marker genes, or assigned automatically by comparison with reference data of known cell types. The two are often combined.
+見つかったクラスターが何の細胞かを知りたい: Find out which cells a cluster contains
+複数の研究で共通の細胞型の名前を使いたい: Use the same cell type names across studies
+組織と生物種が合う参照データやマーカーがあること: Reference data or markers that match the tissue and species
+参照にない細胞型は、最も似た別の細胞型に割り当てられる: Cell types missing from the reference are assigned to the most similar one
+細かい分類ほど、参照データや手法による違いが大きい: The finer the classification, the more results differ between references and methods

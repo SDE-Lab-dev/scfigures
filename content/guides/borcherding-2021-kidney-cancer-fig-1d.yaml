@@ -1,0 +1,32 @@
+figure: borcherding-2021-kidney-cancer-fig-1d
+workflow: gse121638-singler-annotation
+dataset: gse121638
+intro: GEO のカウント行列と著者のクラスターの表を使い、各クラスターがどの細胞型に近いかを SingleR で調べる。
+differences:
+- 公開されているクラスターの表は図と番号の付き方が違い、クラスターは 22 ではなく 23 ある。列の番号は原著の図と対応しない。
+- 原著は別の研究の正常な腎臓と血液の細胞も加えて平均している。ここでは GSE121638 の腫瘍と血液の細胞だけを使う。
+- 原著は SingleR 1.0.1 を使っている。ここでは新しい版を使うので、比較に使う遺伝子の選び方が違う。
+image:
+  src: /made/borcherding-2021-kidney-cancer-fig-1d.webp
+  alt: 公開データから描いたヒートマップ。列はクラスター、行は細胞型。左の列は単球と樹状細胞、中央は B 細胞、右は T 細胞と NK 細胞の行が赤い。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: SingleR
+    version: 2.8.0
+  - name: celldex
+    version: 1.16.0
+  - name: Matrix
+    version: 1.7.2
+  - name: pheatmap
+    version: 1.0.13
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 最も近い細胞型だけを見て決めない。この図でも T 細胞と NK 細胞の値は近い。CD3E や NKG7 などのマーカー遺伝子の発現も合わせて確かめる。
+  origin: ai
+review:
+  state: pending

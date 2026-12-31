@@ -1,0 +1,8 @@
+name: SingleR
+language:
+- R
+repository: https://github.com/SingleR-inc/SingleR
+license: GPL-3.0
+description: 参照データとの相関から、細胞やクラスターに細胞型を割り当てる R パッケージ。
+review:
+  state: pending

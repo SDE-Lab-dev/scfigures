@@ -1,0 +1,18 @@
+paper: borcherding-2021-kidney-cancer
+method: cell-type-annotation
+tools:
+- singler
+purpose: 腎細胞がんの患者から採った免疫細胞の各クラスターが、どの細胞型かを決めるため。
+procedure: 純粋な細胞集団の発現プロファイルとの相関を SingleR で計算し、マーカー遺伝子と T 細胞受容体の配列も合わせて判断した。
+parameters:
+- name: SingleR
+  value: 1.0.1
+figures:
+- borcherding-2021-kidney-cancer-fig-1d
+evidence:
+- section: Methods
+  quote: Cell-type identification utilized the SingleR (v1.0.1) R package
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending
