@@ -106,7 +106,7 @@ steps:
       pairs["re_weighted"] = (left * n_left + right * n_right) / 1000
       print(len(pairs), (pairs["re_intensity"] - pairs["intensity"]).abs().max())
       print((pairs["re_weighted"] - pairs["weighted"]).abs().max())
-    caution: 原著の本文は強さを「平均発現量の積」と説明しているが、補足データの値に合うのは、ここに示した和の式。log 倍率は、組織ごとではなく全組織の細胞をまとめて計算する。
+    caution: 原著の本文は強さを「平均発現量の積」と説明し、補足データの値は、ここに示した和の式と合う。積の対数は対数の和なので、2 つの説明は矛盾しない。log 倍率は、組織ごとではなく全組織の細胞をまとめて計算する。
   - title: 細胞種の組ごとに原発腫瘍と非腫瘍肝を比べる
     description: 重みつきの強さの平均を矢印の太さ、重みをつけない強さの比を矢印の色として使う。
     code: |-
@@ -121,7 +121,7 @@ steps:
       ).sort_values("width", ascending=False)
       result.to_csv("celltype_pairs.csv")
       print(result.round(2).to_string())
-    caution: 太さと色の計算方法は本文に書かれていない。色は、図から読み取った 12 本の矢印の値との相関（0.995）で選んだ。
+    caution: 細胞種の組へのまとめ方は本文に書かれていない。色は、図から読み取った 12 本の矢印の値との相関（0.995）で選んだ。相関は一定のずれを見ないので、log2 比は読み取った値と平均 0.37 違う。
   - title: 図を描く
     description: 原著と同じ配置で、6 種類の細胞の間の矢印を描く。
     code: |-
