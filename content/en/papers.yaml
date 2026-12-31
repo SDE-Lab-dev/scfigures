@@ -25,3 +25,7 @@
 大腸がん: Colorectal cancer
 大腸: Colon and rectum
 生データは申請制（GSA-Human HRA000979）。処理済みの発現データは補足資料として公開と記載。: Raw data require an application (GSA-Human HRA000979). The paper states that processed expression data are available as supplementary data.
+マウス中脳の約 7 万細胞を単一核 RNA-seq で調べ、ドパミン神経の多様性を、明確な境界のない連続的な「territory」と「neighborhood」として整理した。病変モデルの核をメタセルに集約し、共発現ネットワークを構築している。: About 70,000 cells from mouse midbrain were profiled by single-nucleus RNA-seq, and the diversity of dopamine neurons was organized into continuous "territories" and "neighborhoods" without sharp borders. Nuclei from the lesion model were aggregated into metacells to build a co-expression network.
+パーキンソン病: Parkinson's disease
+神経細胞: Neurons
+中脳: Midbrain

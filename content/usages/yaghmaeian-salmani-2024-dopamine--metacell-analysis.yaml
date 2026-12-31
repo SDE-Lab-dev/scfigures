@@ -1,0 +1,22 @@
+paper: yaghmaeian-salmani-2024-dopamine
+method: metacell-analysis
+tools:
+  - hdwgcna
+purpose: 共発現ネットワークを計算する前に、似た核を集約するため。
+procedure: Harmony で補正した主成分を使い、territory と条件の組ごとに hdWGCNA でメタセルを構築した。
+parameters:
+  - name: hdWGCNA
+    value: 0.2.20
+  - name: 次元
+    value: Harmony 補正後の主成分
+  - name: 集約の単位
+    value: territory × 条件
+figures:
+  - yaghmaeian-salmani-2024-dopamine-fig-6-supplement-3a
+evidence:
+  - section: Materials and methods > High dimensional weighted gene correlation network analysis
+    quote: Metacells were constructed based on the ‘territory x condition’ grouping.
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

@@ -71,3 +71,11 @@ FAP+ 線維芽細胞から SPP1+ マクロファージへのリガンドを、�
 発現量は細胞種の間で標準化しているので、遺伝子どうしの発現量の大小は読み取れない。: Expression is standardized across cell types, so expression levels cannot be compared between genes.
 スコアは、データベースにもとづく組の確からしさで、このデータで測った結合の強さではない。候補を絞ったあとは、実験や空間データで確かめる。: The score reflects how well a pair is supported by databases, not binding measured in these data. After narrowing down candidates, confirm them with experiments or spatial data.
 なし（乱数を使わない）: None (no random numbers used)
+GEO のカウント行列からドパミン神経の核を選び、近い核 25 個ずつをメタセルにまとめて、UMAP に描く。色は、領域の名前になっている遺伝子で決めた 8 つの集団を表す。: From the GEO count matrix, select nuclei of dopamine neurons, group every 25 neighboring nuclei into metacells and draw a UMAP. Colors show eight groups defined by the genes that give the territories their names.
+メタセルは 6,175 個で、原著の約 4,800 個より多い。: There are 6,175 metacells, more than about 4,800 in the original.
+原著の核ごとの注釈は公開データに見つからないため、領域は、名前になっている遺伝子の発現からクラスターごとに決めている。: The annotation of each nucleus was not found in the public data, so territories are assigned to clusters from the expression of the genes they are named after.
+原著は hdWGCNA（R）を使っている。このコードは、同じ条件（近い 25 核、共有は 10 核まで）のメタセルの計算を Python で書いたもの。: The paper uses hdWGCNA (R). This code implements metacell construction in Python with the same settings (25 neighboring nuclei, at most 10 shared).
+Sox6 と Gad2 の一部が、本体から離れた位置にある。集団の位置や向きも、原著と同じにはならない。: Some of the Sox6 and Gad2 metacells lie apart from their main groups. The positions and orientation of the groups also differ from the original.
+公開データから描いたメタセルの UMAP。Sox6、Pcsk6、Pdia5、Otx2、Fbn2、Ebf1、Gad2、ML の 8 つの集団を色分けし、それ以外を灰色で示している。: UMAP of metacells drawn from public data. Eight groups, Sox6, Pcsk6, Pdia5, Otx2, Fbn2, Ebf1, Gad2 and ML, are colored, and the rest are gray.
+領域の遺伝子の一覧（territories）は、データに合わせて書き換える。先にクラスターごとの平均発現を見て、どの遺伝子で分かれるかを確かめる。: Change the list of genes (territories) to suit your data. First look at the mean expression in each cluster to see which genes separate them.
+近いメタセルは同じ核を共有しているので、メタセルの数を検定の標本数として数えない。: Neighboring metacells share nuclei, so do not count metacells as the sample size of a test.

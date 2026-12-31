@@ -1,0 +1,36 @@
+title: Transcriptomic atlas of midbrain dopamine neurons uncovers differential vulnerability in a Parkinsonism lesion model
+doi: 10.7554/elife.89482
+pmcid: PMC11001297
+pmid: "38587883"
+authors:
+  - Yaghmaeian Salmani B
+  - Lahti L
+  - Gillberg L
+  - Jacobsen JK
+  - Mantas I
+  - Svenningsson P
+  - Perlmann T
+journal: eLife
+publishedAt: 2024-04-08
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: 2026-12-30
+heading: 中脳ドパミン神経の多様性とパーキンソン病モデルでの脆弱性
+summary: マウス中脳の約 7 万細胞を単一核 RNA-seq で調べ、ドパミン神経の多様性を、明確な境界のない連続的な「territory」と「neighborhood」として整理した。病変モデルの核をメタセルに集約し、共発現ネットワークを構築している。
+topics:
+  - パーキンソン病
+  - 神経細胞
+  - 細胞アトラス
+organisms:
+  - Mus musculus
+tissue: 中脳
+datasets:
+  - gse233866
+code:
+  state: open
+  url: https://github.com/behyag/perlmann_lab_eLife2024
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233866
+review:
+  state: pending

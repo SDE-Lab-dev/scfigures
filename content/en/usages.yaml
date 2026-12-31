@@ -39,3 +39,9 @@ FAP+ 線維芽細胞と SPP1+ マクロファージの相互作用を担うリ�
 上位 100: Top 100
 標的遺伝子: Target genes
 上位 1,000: Top 1,000
+共発現ネットワークを計算する前に、似た核を集約するため。: To aggregate similar nuclei before computing the co-expression network.
+Harmony で補正した主成分を使い、territory と条件の組ごとに hdWGCNA でメタセルを構築した。: Metacells were built with hdWGCNA for each combination of territory and condition, using Harmony-corrected principal components.
+次元: Dimensions
+Harmony 補正後の主成分: Principal components after Harmony correction
+集約の単位: Unit of aggregation
+territory × 条件: territory × condition

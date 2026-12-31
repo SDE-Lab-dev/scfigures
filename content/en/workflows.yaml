@@ -127,3 +127,23 @@ GEO の成体サンゴの行列から、原著の公開コードと同じ条件�
 原著は最終的に 16,080 細胞を残した。このコードでは 17,997 細胞が残る。: The paper kept 16,080 cells in the end. This code keeps 17,997.
 大腸の正常粘膜と腫瘍の細胞を、UMAP に描く: Drawing cells of normal colorectal mucosa and tumor as a UMAP
 原著の補足データの発現行列（54,103 細胞）を Seurat と Harmony で処理し、標準的なマーカーで 9 種類に分けて UMAP に描く。: Process the expression matrix in the supplementary data (54,103 cells) with Seurat and Harmony, separate nine cell types with standard markers and draw a UMAP.
+GEO から、病変側と非病変側の核のカウント行列を取得する。: Download the count matrix of nuclei from the lesioned and intact sides from GEO.
+ファイルは約 283 MB。本サイトでは配布していないので、GEO から直接取得する。: The file is about 283 MB. This site does not distribute it. Download it directly from GEO.
+ドパミン神経の核を取り出す: Select nuclei of dopamine neurons
+カウントを 1 遺伝子ずつ読み、Th か Slc6a3 が検出された核だけを残す。: Read the counts one gene at a time and keep nuclei in which Th or Slc6a3 is detected.
+ファイル全体を一度に表として読むと、メモリが足りなくなりやすい。: Reading the whole file at once as a table can easily run out of memory.
+検体の差を補正して、クラスターに分ける: Correct sample differences and cluster
+高変動遺伝子 1,000 個の主成分を検体ごとに Harmony で補正し、Leiden 法で細かく分ける。: Correct principal components of 1,000 highly variable genes by sample with Harmony, and cluster finely with the Leiden algorithm.
+クラスターに領域の名前をつける: Name the clusters by territory
+原著で領域の名前になっている 7 つの遺伝子のうち、相対的にもっとも高いものを、クラスターの名前にする。病変側の核が 8 割を超えるクラスターは ML とする。: Name each cluster after the gene with the highest relative expression among the seven genes that give the territories their names in the paper. Clusters in which more than 80% of nuclei come from the lesioned side are named ML.
+原著の核ごとの注釈は公開データに見つからないため、簡単な規則で決めている。境界に近い核は、原著と違う領域に入ることがある。: The annotation of each nucleus was not found in the public data, so a simple rule is used. Nuclei near a boundary may fall in a different territory from the paper.
+領域と条件の組ごとに、近い 25 個の核の平均を 1 つのメタセルにする。2 つのメタセルが共有する核は 10 個まで、メタセルは組ごとに 1,000 個までとする。: For each combination of territory and condition, average 25 neighboring nuclei into one metacell. Two metacells share at most 10 nuclei, and each combination has at most 1,000 metacells.
+核が 100 個に満たない組は使わない。: Combinations with fewer than 100 nuclei are not used.
+UMAP を描く: Draw the UMAP
+メタセルの発現から主成分を計算し、UMAP に配置して、領域ごとに色分けする。: Compute principal components from metacell expression, place the metacells on a UMAP and color them by territory.
+ドパミン神経の核をメタセルにまとめ、UMAP に描く: Grouping nuclei of dopamine neurons into metacells and drawing a UMAP
+GEO のカウント行列からドパミン神経の核を選び、領域と条件の組ごとにメタセルを作って、UMAP に領域ごとの色で描く。: Select nuclei of dopamine neurons from the GEO count matrix, build metacells for each combination of territory and condition, and draw a UMAP colored by territory.
+病変側と非病変側の核のカウント行列（70,464 核、27,828 遺伝子）: Count matrix of nuclei from the lesioned and intact sides (70,464 nuclei, 27,828 genes)
+約 283 MB: About 283 MB
+2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: The code on this page was run as is to the end on 2026-12-31. The figure on the page was made in this run (using files already downloaded).
+実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、harmonypy 2.1.0）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scanpy 1.10.4, harmonypy 2.1.0), but a pinned environment is not yet provided.
