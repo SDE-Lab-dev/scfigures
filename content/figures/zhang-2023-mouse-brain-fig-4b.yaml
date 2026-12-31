@@ -1,0 +1,18 @@
+paper: zhang-2023-mouse-brain
+label: Fig. 4b
+heading: 細胞の並び方で分けた脳の領域
+plotType: spatial
+description: 近くにある細胞の種類の構成が似た場所を同じ色にした、マウスの脳の切片の図。
+datasets:
+- zhuang-abca-1
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41586-023-06808-9/figures/4
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06808-9/MediaObjects/41586_2023_6808_Fig4_HTML.png
+  panel:
+  - 29.8
+  - 34.5
+  - 95.8
+  - 60.5
+review:
+  state: pending

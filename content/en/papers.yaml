@@ -94,3 +94,6 @@ T 細胞受容体: T cell receptor
 複数のがんと正常組織の公開データを 1 つにまとめ、マクロファージ、単球、樹状細胞の状態を細かく分けて、がんの経過との関係を調べた。: Public data from several cancers and normal tissues were combined, and states of macrophages, monocytes and dendritic cells were classified in detail and compared with cancer outcomes.
 腫瘍の骨髄系細胞: Myeloid cells in tumors
 腫瘍と正常組織: Tumors and normal tissues
+マウスの脳全体の細胞の位置と種類: Positions and types of cells in the whole mouse brain
+マウスの脳全体の約 1,000 万個の細胞で 1,100 を超える遺伝子を MERFISH で測定し、細胞の種類の位置と、近くにある細胞どうしの関係を調べた。: More than 1,100 genes were measured with MERFISH in about 10 million cells across the whole mouse brain, to examine where cell types are located and how neighboring cells relate.
+脳: Brain

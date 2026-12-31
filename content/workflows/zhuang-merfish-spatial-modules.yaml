@@ -1,0 +1,102 @@
+title: 近くの細胞の種類から組織の領域を分ける
+summary: MERFISH で測ったマウスの脳の 5 切片で、近くにある細胞の種類の構成が似た場所をまとめる。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: zhuang-abca-1
+tools:
+- scanpy
+inputs:
+- file: cell_metadata_with_cluster_annotation.csv
+  contents: 約 285 万細胞の座標と分類
+  url: https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zhuang-ABCA-1/20241115/views/cell_metadata_with_cluster_annotation.csv
+  size: 約 871 MB
+setup: pip install pandas scikit-learn scanpy igraph matplotlib
+run: python zhuang-merfish-spatial-modules.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 細胞の位置と種類の表を取得する
+  description: Allen Brain Cell Atlas から、すべての細胞の座標と分類が入った CSV を取得する。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    base = "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zhuang-ABCA-1/20241115/views/"
+    file = "cell_metadata_with_cluster_annotation.csv"
+    if not Path(file).exists():
+        urlretrieve(base + file, file)
+  caution: ファイルは約 871 MB ある。遺伝子の発現量や画像は使わない。
+- title: 5 切片を選び、血管と免疫の細胞を除く
+  description: 嗅球から延髄までの 5 切片を取り出す。血管と免疫の細胞は脳全体に散らばるので、原著と同じく除く。
+  code: |-
+    import pandas as pd
+
+    columns = ["brain_section_label", "x", "y", "class", "subclass"]
+    cells = pd.read_csv(file, usecols=columns)
+    sections = [f"Zhuang-ABCA-1.{n}" for n in ("013", "061", "083", "111", "136")]
+    cells = cells[cells["brain_section_label"].isin(sections)]
+    cells = cells[~cells["class"].isin(["33 Vascular", "34 Immune"])].reset_index(drop=True)
+    print(cells["brain_section_label"].value_counts())
+  caution: 除く細胞の種類は組織によって違う。どこにでもある細胞を残すと、領域の違いが見えにくくなる。
+- title: 近くの細胞の種類の構成を求める
+  description: 細胞ごとに近い 50 細胞を選び、近いほど重くして、種類ごとに足し合わせる。
+  code: |-
+    import numpy as np
+    from scipy.sparse import csr_matrix
+    from sklearn.neighbors import NearestNeighbors
+    from sklearn.preprocessing import normalize
+
+    subclass, names = pd.factorize(cells["subclass"], sort=True)
+    composition = np.zeros((len(cells), len(names)), dtype="float32")
+    for members in cells.groupby("brain_section_label").indices.values():
+        position = cells.loc[members, ["x", "y"]].to_numpy()
+        distance, near = NearestNeighbors(n_neighbors=51).fit(position).kneighbors(position)
+        distance, near = distance[:, 1:], near[:, 1:]
+        weight = np.exp(-((distance / (2 * distance[:, [4]])) ** 2))
+        row = np.repeat(np.arange(len(members)), 50)
+        entries = (weight.ravel(), (row, subclass[members][near].ravel()))
+        composition[members] = csr_matrix(entries, shape=(len(members), len(names))).toarray()
+    composition = normalize(composition)
+  caution: 近傍は必ず切片ごとに探す。まとめて探すと、別の切片の細胞が混ざる。
+- title: 構成の似た細胞をまとめる
+  description: 構成のベクトルを使い、Leiden 法で細胞をクラスターに分ける。これを空間モジュールと呼ぶ。
+  code: |-
+    import anndata
+    import scanpy as sc
+
+    data = anndata.AnnData(composition)
+    sc.pp.neighbors(data, n_neighbors=15, use_rep="X", random_state=0)
+    sc.tl.leiden(data, resolution=0.05, flavor="igraph", n_iterations=2, random_state=0)
+    cells["module"] = data.obs["leiden"].astype(int).to_numpy()
+    size = cells["module"].value_counts()
+    print(size.to_string())
+  caution: resolution を上げると、同じ領域がさらに細かく分かれる。知りたい構造の大きさに合わせて決める。
+- title: 切片の上にモジュールを描く
+  description: 細胞の座標に、モジュールの色で点を打つ。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    palette = plt.get_cmap("tab20")(np.arange(20))
+    colors = palette[cells["module"] % 20]
+    widths = [np.ptp(cells.loc[cells["brain_section_label"] == s, "x"]) for s in sections]
+    figure, axes = plt.subplots(1, 5, figsize=(16, 5), width_ratios=widths, sharey=True)
+    for axis, section in zip(axes, sections):
+        shown = (cells["brain_section_label"] == section).to_numpy()
+        axis.scatter(cells.loc[shown, "x"], cells.loc[shown, "y"], s=1.5, c=colors[shown], linewidths=0)
+        axis.set_aspect("equal")
+        axis.invert_xaxis()
+        axis.axis("off")
+    axes[0].invert_yaxis()
+    axes[0].plot([4.3, 5.3], [6.6, 6.6], color="black", linewidth=3)
+    axes[0].text(4.8, 6.7, "1 mm", ha="center", va="top")
+    figure.tight_layout()
+    figure.savefig("modules.png", dpi=150)
+  caution: 縦と横の縮尺を同じにする。違うと、組織の形がゆがむ。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、scikit-learn 1.5.2、scanpy 1.10.4、igraph 1.0.0、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

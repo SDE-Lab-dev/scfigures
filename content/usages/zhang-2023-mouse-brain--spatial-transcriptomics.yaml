@@ -1,0 +1,18 @@
+paper: zhang-2023-mouse-brain
+method: spatial-transcriptomics
+tools:
+- scanpy
+purpose: 細胞の種類の並び方から、脳の領域を決めるため。
+procedure: 細胞ごとに、近くの 50 細胞の種類を距離で重みづけして数え、その構成が似た細胞を Leiden 法でまとめた。境界のはっきりしないクラスターは、手作業でまとめた。
+parameters:
+- name: spatial neighbors
+  value: '50'
+figures:
+- zhang-2023-mouse-brain-fig-4b
+evidence:
+- section: Methods
+  quote: finding the 50 spatially nearest neighbours for each cell
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

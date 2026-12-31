@@ -63,3 +63,5 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 近位尿細管の細胞で、発現が一緒に変化する遺伝子を木でつなぎ、まとまりごとに下の帯の色を分けた図。: Genes whose expression changes together in proximal tubule cells are joined in a tree, and each module has its own color in the bar below.
 細胞の種類ごとに開いているクロマチン領域: Open chromatin regions of each cell type
 マウスの腎臓の scATAC-seq で、1 つの細胞の種類だけで開いている領域を並べたヒートマップ（Fig. 2a の左）。黄色は開いている領域。: Heatmap of regions open in only one cell type, from scATAC-seq of mouse kidney (left of Fig. 2a). Yellow means open.
+細胞の並び方で分けた脳の領域: Brain regions defined by neighboring cells
+近くにある細胞の種類の構成が似た場所を同じ色にした、マウスの脳の切片の図。: Sections of mouse brain in which places with similar neighboring cell types have the same color.

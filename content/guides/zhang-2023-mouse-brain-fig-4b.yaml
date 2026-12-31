@@ -1,0 +1,36 @@
+figure: zhang-2023-mouse-brain-fig-4b
+workflow: zhuang-merfish-spatial-modules
+dataset: zhuang-abca-1
+intro: Allen Brain Cell Atlas の細胞の座標と分類から、近くの細胞の種類の構成が似た場所を求め、マウスの脳の 5 切片に描く。
+differences:
+- 原著は 4 匹のマウスの全切片を使っている。ここでは 1 匹の 5 切片だけを使う。どの切片を使ったかは図に書かれていないため、形の似たものを選んだ。
+- モジュールは 14 で、原著は手作業でまとめたあとの 16。手作業でまとめる段階は省いたため、大脳皮質の浅い層が別の色に分かれている。
+- 色は番号の順につけたもので、原著の色とは対応しない。脳の領域の境界線と、モジュールの名前はつけていない。
+image:
+  src: /made/zhang-2023-mouse-brain-fig-4b.webp
+  alt: 公開データから描いたマウスの脳の 5 切片。左から嗅球、線条体、視床と海馬、中脳、小脳と延髄を含み、領域ごとに色が分かれている。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: scikit-learn
+    version: 1.5.2
+  - name: scanpy
+    version: 1.10.4
+  - name: igraph
+    version: 1.0.0
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 領域の境目の細胞は、両側の細胞を近傍に含む。そのため境目に、どちらの領域とも違う細いモジュールができることがある。新しい領域と決める前に、幅が近傍の範囲より広いかを確かめる。
+  origin: ai
+review:
+  state: pending
