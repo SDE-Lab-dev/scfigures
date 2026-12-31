@@ -1,0 +1,26 @@
+figure: miao-2021-developing-kidney-fig-2a-peaks
+workflow: gse157079-atac-peaks
+dataset: gse157079
+intro: GEO にある腎臓の scATAC-seq の行列から、細胞の種類ごとに特異的に開いているピークを選び、ヒートマップに描く。
+differences:
+- 特異的なピークは合計 61,785 で、原著の 60,684 に近い。図には、原著と同じ 12 の細胞の種類の 61,302 だけを描いた。
+- 細胞の種類ごとの内訳は違う。PST（近位直尿細管）は原著より多く、PCT（近位曲尿細管）と LOH（ヘンレループ）はかなり少ない。
+- 検定が片側か両側か、図にない細胞の集団も比べたかは、論文に書かれていない。ここでは両側とし、公開データの 15 集団をすべて比べた。片側で 13 集団だけを比べると 110,526 になり、原著から離れる。
+image:
+  src: /made/miao-2021-developing-kidney-fig-2a-peaks.webp
+  alt: 公開データから描いたヒートマップ。12 の細胞の種類の行に、黄色の帯が左上から右下へ階段状に並ぶ。PST の帯が一番広く、LOH の帯はほとんど見えない。
+run:
+  date: '2026-12-31'
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: data.table
+    version: 1.16.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: この検定は、1 細胞あたりの断片の量の違いを補正していない。断片の多い集団は、どのピークも開いて見えやすい。このデータでは、特異的なピークが一番多い PST が、1 細胞あたりの開いたピークの数も一番多い。
+  origin: ai
+review:
+  state: pending

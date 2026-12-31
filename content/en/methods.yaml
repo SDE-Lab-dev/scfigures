@@ -185,3 +185,12 @@ Visium の 1 点は直径 55 µm で、複数の細胞の RNA が混ざる: A Vi
 相関があっても、制御の関係があるとは限らない: Correlation does not mean regulation
 種類の違う細胞が混ざると、細胞の種類の違いがモジュールとして出る: If different cell types are mixed, differences between them appear as modules
 モジュールの数は、べき乗の値や切り分けの設定で変わる: The number of modules changes with the power and cutting settings
+scATAC-seq 解析: scATAC-seq analysis
+オープンクロマチン: Open chromatin
+DNA のどの領域が開いているかを細胞ごとに調べる。: Shows which DNA regions are open in each cell.
+開いているクロマチンに入り込む酵素 Tn5 で DNA を切り、読まれた断片の多い領域をピークとする。細胞の種類ごとにピークを比べると、遺伝子の発現を調節する領域の候補がわかる。: The enzyme Tn5 enters open chromatin and cuts DNA, and regions with many sequenced fragments are called peaks. Comparing peaks between cell types gives candidate regions that regulate gene expression.
+細胞の種類に特徴的な調節領域を探したい: Find regulatory regions characteristic of a cell type
+どの転写因子が働いていそうかを、モチーフから調べたい: Use motifs to examine which transcription factors may be active
+細胞ごとの断片のファイル、または細胞とピークの行列があること: A fragment file for each cell, or a cell-by-peak matrix
+1 細胞で読まれる断片は少なく、開いている領域でも 0 になることが多い: Few fragments are read per cell, so open regions often have a count of 0
+領域が開いていても、近くの遺伝子が発現しているとは限らない: An open region does not mean that a nearby gene is expressed

@@ -108,7 +108,7 @@ const datasets = defineCollection({
       repository: z.string(),
       title: z.string(),
       url: z.string().url(),
-      dataType: z.enum(['scRNA-seq', 'snRNA-seq', 'scRNA-seq + CITE-seq', 'scRNA-seq + snRNA-seq', 'spatial transcriptomics']),
+      dataType: z.enum(['scRNA-seq', 'snRNA-seq', 'scRNA-seq + CITE-seq', 'scRNA-seq + snRNA-seq', 'scRNA-seq + snATAC-seq', 'spatial transcriptomics']),
       organisms: z.array(z.string()).min(1),
       tissue: z.string(),
       design: z.string(),

@@ -1,0 +1,18 @@
+paper: miao-2021-developing-kidney
+label: Fig. 2a
+heading: 細胞の種類ごとに開いているクロマチン領域
+plotType: heatmap
+description: マウスの腎臓の scATAC-seq で、1 つの細胞の種類だけで開いている領域を並べたヒートマップ（Fig. 2a の左）。黄色は開いている領域。
+datasets:
+- gse157079
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41467-021-22266-1/figures/2
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-22266-1/MediaObjects/41467_2021_22266_Fig2_HTML.png
+  panel:
+  - 3.5
+  - 1.5
+  - 43.6
+  - 31.5
+review:
+  state: pending

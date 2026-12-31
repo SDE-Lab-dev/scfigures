@@ -104,3 +104,5 @@ Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallma
 集団ごとに発現の高い上位 100 遺伝子を選び、Reactome の経路に偏って含まれるかを clusterProfiler で検定した。図の経路は著者が選んだ。: The top 100 highly expressed genes of each group were selected and tested for enrichment in Reactome pathways with clusterProfiler. The authors chose the pathways in the figure.
 虚血の長さと時期ごとに働く遺伝子のまとまりと、その中心の遺伝子を見つけるため。: To find groups of genes active at each ischemia length and time point, and their central genes.
 同じ条件の近位尿細管の細胞をまとめてメタセルを作り、WGCNA で遺伝子をモジュールに分けた。: Proximal tubule cells of the same condition were combined into metacells, and genes were grouped into modules with WGCNA.
+腎臓の細胞の種類ごとに、特徴的に開いている領域を見つけるため。: To find regions characteristically open in each kidney cell type.
+細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。: Fisher exact tests were run for each peak between all pairs of cell types. Peaks significant in all pairs were defined as specific to the cell type.
