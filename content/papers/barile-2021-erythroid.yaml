@@ -1,0 +1,36 @@
+title: Coordinated changes in gene expression kinetics underlie both mouse and human erythroid maturation
+doi: 10.1186/s13059-021-02414-y
+pmcid: PMC8258993
+pmid: '34225769'
+authors:
+- Barile M
+- Imaz-Rosshandler I
+- Inzani I
+- Ghazanfar S
+- Nichols J
+- Marioni JC
+- Guibentif C
+- Göttgens B
+journal: Genome biology
+publishedAt: '2021-07-05'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2026-12-31'
+heading: 赤血球の成熟と RNA velocity
+summary: マウス胚の赤血球の分化では、RNA velocity の矢印が実際と逆を向く。転写の速さが途中で変わる遺伝子が原因であることを示した。
+topics:
+- 赤血球の分化
+- マウスの原腸形成
+organisms:
+- Mus musculus
+tissue: マウス胚
+datasets:
+- e-mtab-6967-erythroid
+code:
+  state: open
+  url: https://github.com/mebarile/Gata1_Erythroid_kinetics
+data:
+  state: open
+  url: https://doi.org/10.6084/m9.figshare.14465562.v2
+review:
+  state: pending

@@ -1,0 +1,72 @@
+title: RNA velocity を計算し、矢印を UMAP に描く
+summary: マウスの赤血球の系列で、scVelo の動的モデルを使って分化の向きを推定する。
+language: python
+methods:
+- rna-velocity
+dataset: e-mtab-6967-erythroid
+tools:
+- scvelo
+- scanpy
+inputs:
+- file: erythroid_lineage.h5ad
+  contents: 赤血球の系列の 9,815 細胞の、スプライス前と後のカウント、細胞の種類、UMAP の座標
+  url: https://ndownloader.figshare.com/files/27686871
+  size: 約 486 MB
+setup: pip install scvelo==0.3.3 scanpy==1.10.4 anndata==0.11.4 numpy==1.26.4 pandas==2.2.3 scipy==1.13.1 matplotlib==3.8.4 numba==0.60.0
+run: python erythroid-velocity-stream.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: スプライス前と後のカウント、細胞の種類、UMAP の座標が入ったファイルを figshare から取得する。
+  code: |-
+    import urllib.request
+    from pathlib import Path
+
+    path = Path("erythroid_lineage.h5ad")
+    if not path.exists():
+        urllib.request.urlretrieve("https://ndownloader.figshare.com/files/27686871", path)
+  caution: 公開されている発現行列の多くには、スプライス前のカウントが入っていない。自分のデータでは velocyto などでリードから数え直す。
+- title: 正規化し、近傍の細胞で平均する
+  description: 変動の大きい遺伝子を 2,500 個選び、データに付いている主成分で似た細胞 30 個どうしでスプライス前と後の量を平均する。
+  code: |-
+    import scanpy as sc
+    import scipy.sparse
+    import scvelo as scv
+
+    cells = sc.read_h5ad(path)
+    cells.var_names_make_unique()
+    scv.pp.filter_and_normalize(cells, min_shared_counts=20, n_top_genes=2500)
+    sc.pp.neighbors(cells, n_neighbors=30, use_rep="X_pca", random_state=0)
+    scv.pp.moments(cells, n_pcs=None, n_neighbors=None)
+    for name in list(cells.obsp):
+        cells.obsp[name] = scipy.sparse.csr_matrix(cells.obsp[name])
+    print(cells.n_obs, "cells", cells.n_vars, "genes")
+  caution: スプライス前の RNA は少なく、平均しないと形が見えにくい。
+- title: 動的モデルで向きを計算する
+  description: 遺伝子ごとに転写、スプライシング、分解の速さを推定し、発現が増える途中か減る途中かを求める。
+  code: |-
+    scv.tl.recover_dynamics(cells, n_jobs=4, show_progress_bar=False)
+    scv.tl.velocity(cells, mode="dynamical")
+  caution: この段階に数分かかる。n_jobs は使える CPU の数に合わせる。途中で進まなくなったら、n_jobs を 1 にして実行し直す。
+- title: 矢印を UMAP の上に描く
+  description: 全遺伝子を使った場合と、転写の速さが途中で変わる遺伝子を除いた場合の 2 通りで、矢印を描いて比べる。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    figure, axes = plt.subplots(1, 2, figsize=(12, 6))
+    is_murk = cells.var["MURK_gene"].astype(bool)
+    for ax, title, genes in [(axes[0], "All genes", is_murk | True), (axes[1], "Removing MURK genes", ~is_murk)]:
+        part = cells[:, genes].copy()
+        print(title, part.n_vars, "genes")
+        scv.tl.velocity_graph(part, n_jobs=1, show_progress_bar=False)
+        scv.pl.velocity_embedding_stream(part, basis="umap", color="celltype", legend_loc="none", title=title, ax=ax, show=False)
+    figure.savefig("stream.png", dpi=150, bbox_inches="tight")
+  caution: 除く遺伝子は、データに付いている MURK_gene の列で決まる。
+environment:
+  state: not_pinned
+  note: 実行した版は記録し、インストールのコマンドでも指定しているが（Python 3.11.8、scVelo 0.3.3）、固定した環境はまだ提供していない。
+review:
+  state: pending

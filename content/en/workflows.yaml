@@ -326,3 +326,24 @@ margin = 1 は行（条件）ごとに合計を 1 にする指定。2 にする�
 ショウジョウバエの幼虫の血球で、選抜と感染による割合の違いを比べる。: Compare how proportions of blood cell states in Drosophila larvae differ with selection and infection.
 19,344 細胞の発現量と、条件・細胞の種類の注釈が入った Seurat オブジェクト: Seurat object with expression of 19,344 cells and annotations of condition and cell state
 約 661 MB: About 661 MB
+スプライス前と後のカウント、細胞の種類、UMAP の座標が入ったファイルを figshare から取得する。: Download a file with unspliced and spliced counts, cell types and UMAP coordinates from figshare.
+公開されている発現行列の多くには、スプライス前のカウントが入っていない。自分のデータでは velocyto などでリードから数え直す。: Many public count matrices do not include unspliced counts. For your own data, count them from the reads with a tool such as velocyto.
+正規化し、近傍の細胞で平均する: Normalize and average over neighboring cells
+変動の大きい遺伝子を 2,500 個選び、データに付いている主成分で似た細胞 30 個どうしでスプライス前と後の量を平均する。: Select 2,500 highly variable genes and average unspliced and spliced amounts over 30 cells that are similar in the principal components included in the data.
+スプライス前の RNA は少なく、平均しないと形が見えにくい。: Unspliced RNA is scarce, and its pattern is hard to see without averaging.
+遺伝子ごとに散布図を描く: Draw a scatter plot for each gene
+スプライス後の量を横軸、スプライス前の量を縦軸にとり、細胞の種類で色をつける。: Plot spliced amounts on the horizontal axis and unspliced amounts on the vertical axis, colored by cell type.
+分化の終わりで縦に急に伸びる形は、転写の速さが途中で上がったことを示す。: A sharp vertical rise at the end of differentiation indicates that transcription sped up partway.
+動的モデルで向きを計算する: Compute directions with the dynamical model
+遺伝子ごとに転写、スプライシング、分解の速さを推定し、発現が増える途中か減る途中かを求める。: Estimate rates of transcription, splicing and degradation for each gene, and find whether expression is rising or falling.
+この段階に数分かかる。n_jobs は使える CPU の数に合わせる。途中で進まなくなったら、n_jobs を 1 にして実行し直す。: This step takes several minutes. Set n_jobs to the number of CPUs available. If it stops making progress, run it again with n_jobs set to 1.
+矢印を UMAP の上に描く: Draw arrows on the UMAP
+全遺伝子を使った場合と、転写の速さが途中で変わる遺伝子を除いた場合の 2 通りで、矢印を描いて比べる。: Draw the arrows with all genes and after removing genes whose transcription rate changes partway, and compare them.
+除く遺伝子は、データに付いている MURK_gene の列で決まる。: The genes to remove are given by the MURK_gene column in the data.
+赤血球の系列の 9,815 細胞の、スプライス前と後のカウント、細胞の種類、UMAP の座標: Unspliced and spliced counts, cell types and UMAP coordinates of 9,815 cells of the erythroid lineage
+約 486 MB: About 486 MB
+スプライス前と後の RNA 量を散布図にする: Plotting unspliced and spliced RNA
+マウスの赤血球の系列で、遺伝子ごとにスプライス前と後の RNA 量を比べる。: Compare unspliced and spliced RNA of each gene in the mouse erythroid lineage.
+実行した版は記録し、インストールのコマンドでも指定しているが（Python 3.11.8、scVelo 0.3.3）、固定した環境はまだ提供していない。: The versions used are recorded and given in the install command (Python 3.11.8, scVelo 0.3.3), but a pinned environment is not yet provided.
+RNA velocity を計算し、矢印を UMAP に描く: Computing RNA velocity and drawing arrows on a UMAP
+マウスの赤血球の系列で、scVelo の動的モデルを使って分化の向きを推定する。: Infer the direction of differentiation in the mouse erythroid lineage with the dynamical model of scVelo.

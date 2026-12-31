@@ -1,0 +1,39 @@
+figure: barile-2021-erythroid-fig-3c
+workflow: erythroid-spliced-unspliced
+dataset: e-mtab-6967-erythroid
+intro: 公開データにあるスプライス前と後のカウントを使い、赤血球の分化に沿って、遺伝子の転写の速さがどう変わるかを見る。
+differences:
+- 原著は scanpy と scVelo で遺伝子を 2,500 個ずつ選び、合わせて 4,000 個を使った。こちらは scVelo で選んだ 2,500 個を使った。
+- 近傍の細胞は、原著では元の UMAP の座標から、こちらではデータに付いている主成分から求めた。UMAP の座標から求めると、矢印の向きがそろわなかった。
+image:
+  src: /made/barile-2021-erythroid-fig-3c.webp
+  alt: 公開データから描いた散布図。Smim1 と Hba-x のどちらも、Erythroid3 の細胞でスプライス前の RNA が急に増える。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scVelo
+    version: 0.3.3
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.11.4
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 2.2.3
+  - name: scipy
+    version: 1.13.1
+  - name: matplotlib
+    version: 3.8.4
+  - name: numba
+    version: 0.60.0
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 矢印の図だけで判断せず、注目する遺伝子の散布図も見ると、モデルの仮定が合っているかを確かめられる。
+  origin: ai
+review:
+  state: pending

@@ -1,0 +1,14 @@
+accession: 10.6084/m9.figshare.14465562
+repository: figshare
+title: scRNA-seq dataset of erythroid lineage in mouse gastrulation, containing spliced and unspliced reads
+url: https://doi.org/10.6084/m9.figshare.14465562.v2
+dataType: scRNA-seq
+organisms:
+- Mus musculus
+tissue: マウス胚
+design: マウスの原腸形成期の胚から、赤血球の系列の 9,815 細胞を取り出したもの。スプライス前と後のカウントが分かれている。元のリードは E-MTAB-6967。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2026-12-31'
+review:
+  state: pending

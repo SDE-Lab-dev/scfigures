@@ -145,3 +145,14 @@ GEO にある T 細胞受容体の配列を使い、CD8 T 細胞の多いクロ�
 細胞の分類は原著の結果をそのまま使った。棒の高さは原著と同じで、枠の並びと凡例の位置だけが違う。: The cell classification of the paper was used as is. Bar heights are the same as in the paper, and only the arrangement of panels and the position of the legend differ.
 公開データから描いた棒グラフ。LAM1 から LAM3 の割合は、選抜も感染もない条件で最も小さく、感染や選抜があると大きい。: Bar plots drawn from public data. The proportions of LAM1 to LAM3 are lowest with neither selection nor infection, and higher with infection or selection.
 この図は反復のライブラリーを条件ごとに合わせて計算している。ばらつきを見るときは、ライブラリーごとに割合を出す。: This figure pools replicate libraries within each condition. To see variation, calculate proportions for each library.
+原著は scanpy と scVelo で遺伝子を 2,500 個ずつ選び、合わせて 4,000 個を使った。こちらは scVelo で選んだ 2,500 個を使った。: The paper selected 2,500 genes each with scanpy and scVelo, 4,000 in total. Here, 2,500 genes selected with scVelo were used.
+近傍の細胞は、原著では元の UMAP の座標から、こちらではデータに付いている主成分から求めた。UMAP の座標から求めると、矢印の向きがそろわなかった。: Neighboring cells were found from the original UMAP coordinates in the paper and from the principal components included in the data here. With UMAP coordinates, the arrows did not align.
+公開データにあるスプライス前と後のカウントを使い、赤血球の分化に沿って、遺伝子の転写の速さがどう変わるかを見る。: Use unspliced and spliced counts in public data to see how the transcription rate of genes changes along erythroid differentiation.
+公開データから描いた散布図。Smim1 と Hba-x のどちらも、Erythroid3 の細胞でスプライス前の RNA が急に増える。: Scatter plots drawn from public data. For both Smim1 and Hba-x, unspliced RNA rises sharply in Erythroid3 cells.
+矢印の図だけで判断せず、注目する遺伝子の散布図も見ると、モデルの仮定が合っているかを確かめられる。: Looking at scatter plots of key genes, and not only at the arrows, lets you check whether the assumptions of the model hold.
+公開データにあるスプライス前と後のカウントから、赤血球の分化の向きを推定し、転写の速さが途中で変わる遺伝子の影響を見る。: Infer the direction of erythroid differentiation from unspliced and spliced counts in public data, and see the effect of genes whose transcription rate changes partway.
+原著の図には潜在時間の段もあるが、こちらは矢印の段だけを描いた。遺伝子を除いた後の潜在時間は、原著と向きが合わなかった。: The original also has a row for latent time, but only the arrows are drawn here. Latent time after removing the genes did not run in the same direction as in the paper.
+遺伝子を除いた図で、Erythroid2 の付近の矢印は原著ほど一方向にそろわない。: In the plot after removing the genes, arrows near Erythroid2 do not point in one direction as clearly as in the paper.
+? 公開データから描いた矢印つきの UMAP。全遺伝子では Erythroid1 と Erythroid2 の矢印が分化と逆を向き、MURK 遺伝子を除くと、血液前駆細胞から Erythroid1 と、Erythroid3 の矢印が分化の向きになる。
+: UMAPs with arrows, drawn from public data. With all genes, arrows in Erythroid1 and Erythroid2 point against differentiation. After removing MURK genes, arrows from blood progenitors to Erythroid1 and in Erythroid3 follow differentiation.
+矢印の向きは、近傍の細胞の求め方と遺伝子の選び方で変わる。実際の時点やマーカー遺伝子と合うかを必ず確かめる。: Arrow directions change with how neighboring cells are found and which genes are selected. Always check them against real time points or marker genes.

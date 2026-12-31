@@ -1,0 +1,22 @@
+paper: barile-2021-erythroid
+method: rna-velocity
+tools:
+- scvelo
+- scanpy
+purpose: マウス胚の細胞が分化する向きを推定し、実際の時間の順番と合うかを調べるため。
+procedure: スプライス前と後のカウントを正規化し、変動の大きい遺伝子を選んで近傍の細胞で平均した後、scVelo の動的モデルで向きを計算した。
+parameters:
+- name: scVelo
+  value: 0.2.1
+- name: n_neighbors
+  value: '30'
+figures:
+- barile-2021-erythroid-fig-3c
+- barile-2021-erythroid-fig-3e
+evidence:
+- section: Methods
+  quote: The velocity vectors were computed in dynamical mode rather than steady state
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

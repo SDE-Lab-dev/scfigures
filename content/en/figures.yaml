@@ -35,3 +35,7 @@ UMAP の上の細胞の密度を、対照、短い虚血、長い虚血に分け
 CD8 T 細胞の多いクローンについて、血液と腫瘍での割合を患者ごとに積み上げ、同じクローンを帯でつないだ図。: For the largest CD8 T cell clones, proportions in blood and tumor are stacked for each patient, and the same clones are connected by bands.
 条件ごとの血球の割合: Proportion of blood cell states by condition
 寄生による選抜の有無と感染の有無を組み合わせた 4 条件で、8 種類の血球が占める割合を比べた棒グラフ。: Bar plots comparing the proportions of eight blood cell states across four conditions, with or without selection by parasitism and with or without infection.
+スプライス前と後の RNA 量: Unspliced and spliced RNA of each gene
+Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を横軸、スプライス前の量を縦軸にとった散布図。: Scatter plots of Smim1 and Hba-x, with spliced RNA of each cell on the horizontal axis and unspliced RNA on the vertical axis.
+赤血球の分化の向きを示す矢印: Arrows showing the direction of erythroid differentiation
+全遺伝子を使った場合と、転写の速さが途中で変わる遺伝子を除いた場合の、RNA velocity の矢印。図の下の段には潜在時間がある。: RNA velocity arrows with all genes and after removing genes whose transcription rate changes partway. The lower row of the original shows latent time.
