@@ -1,0 +1,40 @@
+title: SEACells infers transcriptional and epigenomic cellular states from single-cell genomics data
+doi: 10.1038/s41587-023-01716-9
+pmcid: PMC10713451
+pmid: '36973557'
+authors:
+- Persad S
+- Choo ZN
+- Dien C
+- Sohail N
+- Masilionis I
+- Chaligné R
+- Nawy T
+- Brown CC
+- Sharma R
+- Pe’er I
+- Setty M
+- Pe’er D
+journal: Nature Biotechnology
+publishedAt: '2023-03-27'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: 骨髄の幹細胞・前駆細胞とメタセル
+summary: 似た状態の細胞をまとめる SEACells を開発し、骨髄の CD34 陽性細胞などの遺伝子発現とオープンクロマチンのデータに使った。
+topics:
+- 造血
+- オープンクロマチン
+organisms:
+- Homo sapiens
+tissue: 骨髄
+datasets:
+- gse200046
+code:
+  state: open
+  url: https://github.com/dpeerlab/SEACells
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200046
+review:
+  state: pending

@@ -1,0 +1,122 @@
+title: 発現と一緒に開くピークをメタセルで探す
+summary: 骨髄の CD34 陽性細胞で、遺伝子の発現と近くのピークの開き具合の相関を、メタセルと 1 細胞で比べる。
+language: python
+methods:
+- chromatin-accessibility
+dataset: gse200046
+tools: []
+inputs:
+- file: GSE200046_cd34_multiome_rna.h5ad.gz
+  contents: 6,881 細胞の遺伝子発現と細胞の種類
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/GSE200046_cd34_multiome_rna.h5ad.gz
+  size: 約 400 MB
+- file: GSE200046_cd34_multiome_atac.h5ad.gz
+  contents: 同じ細胞の 246,113 ピークのカウントとメタセルの番号
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/GSE200046_cd34_multiome_atac.h5ad.gz
+  size: 約 487 MB
+setup: pip install anndata pandas scipy matplotlib
+run: python cd34-peak-gene-metacells.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 遺伝子発現と ATAC のデータを取得する
+  description: GEO から、CD34 陽性細胞の遺伝子発現とピークの h5ad ファイルを取得して展開する。
+  code: |-
+    import gzip
+    import shutil
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    base = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/"
+    for name in ["GSE200046_cd34_multiome_rna.h5ad.gz", "GSE200046_cd34_multiome_atac.h5ad.gz"]:
+        if not Path(name).exists():
+            urlretrieve(base + name, name)
+        if not Path(name.removesuffix(".gz")).exists():
+            with gzip.open(name) as packed, open(name.removesuffix(".gz"), "wb") as plain:
+                shutil.copyfileobj(packed, plain)
+  caution: 展開すると、2 つで約 2.1 GB になる。
+- title: 細胞をメタセルにまとめる
+  description: ファイルに入っているメタセルの番号を使い、同じメタセルの細胞のカウントを足して、合計が 100 万になるようにそろえる。
+  code: |-
+    import anndata as ad
+    import numpy as np
+    import pandas as pd
+    from scipy import sparse
+
+    rna = ad.read_h5ad("GSE200046_cd34_multiome_rna.h5ad")
+    atac = ad.read_h5ad("GSE200046_cd34_multiome_atac.h5ad")
+    assert (rna.obs_names == atac.obs_names).all()
+    print(atac.n_obs, "cells,", rna.n_vars, "genes,", atac.n_vars, "peaks")
+
+    def scale(counts, total):
+        return (sparse.diags(total / np.asarray(counts.sum(axis=1)).ravel()) @ counts).tocsc()
+
+    metacell, names = pd.factorize(atac.obs["SEACell"].astype(str))
+    members = sparse.csr_matrix((np.ones(atac.n_obs), (metacell, np.arange(atac.n_obs))))
+    meta_rna = scale(members @ rna.raw.X, 1e6)
+    meta_atac = scale(members @ atac.raw.X, 1e6)
+    cell_atac = scale(atac.raw.X, 1e4)
+    cell_type = atac.obs["celltype"].astype(str).to_numpy()
+    meta_type = pd.crosstab(metacell, cell_type).idxmax(axis=1).to_numpy()
+    print(len(names), "metacells, median", np.median(np.bincount(metacell)), "cells")
+  caution: 足し合わせるのは、正規化の前のカウント。正規化した値を足すと、細胞ごとの読まれた数の違いを正しく扱えない。
+- title: 一番よく相関するピークを探す
+  description: 遺伝子の前後 100 kb にあるピークごとに、発現との順位相関（Spearman）をメタセルで計算し、一番高いピークを選ぶ。
+  code: |-
+    from scipy.stats import spearmanr
+
+    genes = {  # GRCh38, Ensembl
+        "TAL1": ("chr1", 47216290, 47232225),
+        "MPO": ("chr17", 58269855, 58280935),
+        "IRF8": ("chr16", 85899116, 85922606),
+    }
+    column = lambda matrix, i: matrix[:, i].toarray().ravel()
+    best = {}
+    for gene, (chromosome, start, end) in genes.items():
+        peaks = atac.var
+        near = np.flatnonzero(
+            (peaks["seqnames"] == chromosome) & (peaks["end"] >= start - 100_000) & (peaks["start"] <= end + 100_000)
+        )
+        expression = column(meta_rna, rna.var_names.get_loc(gene))
+        rho = [spearmanr(expression, column(meta_atac, i))[0] for i in near]
+        best[gene] = near[int(np.argmax(rho))]
+        print(gene, len(near), "peaks, best", atac.var_names[best[gene]], round(max(rho), 2))
+  caution: 選ばれるピークは、その遺伝子の中や近くにあるとは限らない。TAL1 では、遺伝子の端から約 35 kb 離れたピークが選ばれた。
+- title: メタセルと 1 細胞の散布図を描く
+  description: 選んだピークについて、上の段にメタセル、下の段に 1 細胞の値を描き、細胞の種類で色を分ける。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    colors = {
+        "HSC": "#e377b4", "HMP": "#f4a6c8", "MEP": "#8bc34a", "Ery": "#2e9e4f",
+        "Mono": "#e41a1c", "CLP": "#e0b878", "cDC": "#1f6fb4", "pDC": "#7fbfe0",
+    }
+    cell_rna = rna.X.tocsc()
+    order = np.random.default_rng(0).permutation(atac.n_obs)
+    figure, axes = plt.subplots(2, 3, figsize=(11, 7))
+    for i, (gene, peak) in enumerate(best.items()):
+        j = rna.var_names.get_loc(gene)
+        top = column(meta_rna, j), column(meta_atac, peak)
+        bottom = column(cell_rna, j), np.log2(column(cell_atac, peak) + 1)
+        axes[0, i].scatter(*top, c=[colors[t] for t in meta_type], s=36, linewidths=0)
+        axes[1, i].scatter(bottom[0][order], bottom[1][order], c=[colors[t] for t in cell_type[order]], s=6, linewidths=0)
+        axes[0, i].set_title(f"{gene}\nMetacells, Spearman {spearmanr(*top)[0]:.2f}", fontsize=12)
+        axes[1, i].set_title(f"Single cells, Spearman {spearmanr(*bottom)[0]:.2f}", fontsize=12)
+        axes[0, i].set_xlabel("Expression (per million)")
+        axes[1, i].set_xlabel("Expression (log scale)")
+    axes[0, 0].set_ylabel("Peak accessibility (per million)")
+    axes[1, 0].set_ylabel("Peak accessibility (log scale)")
+    for axis in axes.flat:
+        axis.spines[["top", "right"]].set_visible(False)
+    handles = [plt.Line2D([], [], marker="o", linestyle="", color=c, label=t) for t, c in colors.items()]
+    figure.tight_layout(rect=(0, 0, 0.91, 1))
+    figure.legend(handles=handles, loc="center right", frameon=False, fontsize=12)
+    figure.savefig("peak_gene.png", dpi=170)
+  caution: 1 細胞では、開いている領域でも 0 になることが多い。相関が低いことは、関係がないことを意味しない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

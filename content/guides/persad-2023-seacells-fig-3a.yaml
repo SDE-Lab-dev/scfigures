@@ -1,0 +1,35 @@
+figure: persad-2023-seacells-fig-3a
+workflow: cd34-peak-gene-metacells
+dataset: gse200046
+intro: GEO にある骨髄の CD34 陽性細胞のデータから、TAL1、MPO、IRF8 の発現と一緒に開くピークを探し、メタセルと 1 細胞で比べる。
+differences:
+- SEACells は実行していない。公開ファイルに入っているメタセルの番号を使った。番号は 100 個分あり、論文に書かれた 85 個とは違う。
+- メタセルの順位相関は TAL1 0.83、MPO 0.82、IRF8 0.74 で、原著の 0.82、0.75、0.72 に近い。
+- 1 細胞の順位相関は 0.11、0.29、0.26 で、原著の 0.02 から 0.03 より高い。原著の 1 細胞での計算の詳しい条件はわからず、理由は確かめていない。
+- 原著がどのピークを選んだかは書かれていないため、同じピークとは限らない。軸の値のそろえ方も違う。
+image:
+  src: /made/persad-2023-seacells-fig-3a.webp
+  alt: 公開データから描いた 6 枚の散布図。上の段のメタセルでは、発現が高いほどピークも開いている。下の段の 1 細胞では、多くの点が値 0 の軸の上に並び、関係が見えにくい。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: anndata
+    version: 0.10.9
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: scipy
+    version: 1.13.1
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 50 から 90 個ほどのピークから一番高いものを選んでいるので、相関は高めに出る。調節領域と判断するには、GC 含量などが似たほかのピークと比べる必要がある。
+  origin: ai
+review:
+  state: pending
