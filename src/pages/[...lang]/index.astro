@@ -2,8 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import FigureCard from '../../components/FigureCard.astro';
 import Filterable from '../../components/Filterable.astro';
-import { graph, uniq } from '../../lib/graph';
-import { PLOT } from '../../lib/labels';
+import MethodNav from '../../components/MethodNav.astro';
+import { graph } from '../../lib/graph';
 import { i18n, langPaths } from '../../lib/i18n';
 export function getStaticPaths() {
   return langPaths();
@@ -12,21 +12,19 @@ const { lang, t } = i18n(Astro.url);
 const g = await graph(lang);
 const rows = g.figures
   .map((f) => ({ f, facets: {
-    plot: [PLOT[f.data.plotType][lang]],
     method: g.usages.filter((u) => u.data.figures.some((x) => x.id === f.id)).map((u) => g.method(u.data.method.id).data.heading),
-    organism: g.paper(f.data.paper.id).data.organisms,
   } }));
 const methods = g.methods
   .map((m) => ({ name: m.data.heading, count: rows.filter((r) => r.facets.method.includes(m.data.heading)).length }))
   .filter((m) => m.count > 0);
-const opt = (k: 'plot' | 'organism') => uniq(rows.flatMap((r) => r.facets[k])).sort();
 ---
 <Base
-  description={t('A free knowledge base for finding figures in single-cell RNA-seq papers by plot type and analysis method, with the public data, code and steps for making a similar figure.', 'シングルセル RNA-seq の論文の Figure を、図の種類と解析手法から探し、似た図を作るための公開データ、コード、手順までたどれる無料のナレッジベース。')}
+  description={t('A free knowledge base for finding figures in single-cell RNA-seq papers by analysis method, with the public data, code and steps for making a similar figure.', 'シングルセル RNA-seq の論文の Figure を解析手法から探し、似た図を作るための公開データ、コード、手順までたどれる無料のナレッジベース。')}
   jsonLd={{ '@type': 'WebSite', name: 'scFigures', url: Astro.site?.href, inLanguage: lang }}
 >
+  <MethodNav slot="side" name="method" label={t('Methods', '解析手法')} total={rows.length} options={methods} />
   <header class="page-head" style="border:0;padding-block:1.75rem 1rem;gap:.35rem"><h1 style="font-size:1.6rem">{t('Find single-cell RNA-seq analyses by the methods used in papers', 'シングルセルRNA-seq解析を論文の手法から探す')}</h1><p class="muted">{t('Select a figure to get the public data, code and steps for making a similar one.', '図を選ぶと、似た図を作るための公開データ、コード、手順を見られます。')}</p></header>
-  <Filterable unit={t('figures', '件')} side={{ key: 'method', label: t('Methods', '解析手法'), options: methods }} filters={[{ key: 'plot', label: t('Plot type', '図の種類'), options: opt('plot') }, { key: 'organism', label: t('Organism', '生物種'), options: opt('organism') }]}>
+  <Filterable unit={t('figures', '件')} filters={[]}>
     <ul class="figgrid">
       {rows.map(({ f, facets }) => <li class="figcard" data-f={JSON.stringify(facets)}><FigureCard figure={f} /></li>)}
     </ul>
