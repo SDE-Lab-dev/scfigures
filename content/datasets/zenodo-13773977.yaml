@@ -1,0 +1,14 @@
+accession: 10.5281/zenodo.13773977
+repository: Zenodo
+title: Tumor cell villages define the co-dependency of tumor and microenvironment in liver cancer
+url: https://doi.org/10.5281/zenodo.13773977
+dataType: spatial transcriptomics
+organisms:
+- Homo sapiens
+tissue: 肝臓の腫瘍
+design: 肝がんの患者 7 人から採った 15 検体の CosMx。細胞ごとの座標、細胞の種類、カウントがある。
+access: open
+terms: CC BY 4.0
+retrievedAt: '2027-01-01'
+review:
+  state: pending

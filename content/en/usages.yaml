@@ -121,3 +121,5 @@ NMF の因子の数: Number of NMF factors
 遺伝子の発現を調節する領域の候補を、発現とピークの開き具合の相関から探すため。: To find candidate regulatory regions from the correlation between gene expression and peak accessibility.
 似た状態の細胞を SEACells でメタセルにまとめた。遺伝子ごとに前後 100 kb にあるピークを選び、メタセルごとの発現と開き具合の相関を計算した。: Cells in similar states were grouped into metacells with SEACells. For each gene, peaks within 100 kb on either side were selected, and the correlation between expression and accessibility was calculated across metacells.
 ピークを探す範囲: Window for peaks
+腫瘍の中で、がん細胞とまわりの細胞がどこにいるかを 1 細胞ごとに見るため。: To see where tumor cells and surrounding cells are located in the tumor, cell by cell.
+CosMx の 1000 遺伝子のパネルで組織の切片を測定し、細胞ごとに種類を決めて、切片の座標に描いた。: Tissue sections were measured with the CosMx 1000-gene panel, a type was assigned to each cell, and the cells were drawn at their positions in the section.

@@ -1,0 +1,15 @@
+paper: liu-2026-liver-cancer-villages
+method: spatial-transcriptomics
+tools: []
+purpose: 腫瘍の中で、がん細胞とまわりの細胞がどこにいるかを 1 細胞ごとに見るため。
+procedure: CosMx の 1000 遺伝子のパネルで組織の切片を測定し、細胞ごとに種類を決めて、切片の座標に描いた。
+parameters: []
+figures:
+- liu-2026-liver-cancer-villages-fig-1c
+evidence:
+- section: Introduction
+  quote: We perform transcriptomic profiling of liver tumors at single-cell spatial resolution using CosMx™ SMI 1000-plex in situ spatial imaging platform
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending

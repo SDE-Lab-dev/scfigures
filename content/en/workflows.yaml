@@ -726,3 +726,17 @@ GEO から、CD34 陽性細胞の遺伝子発現とピークの h5ad ファイ�
 同じ細胞の 246,113 ピークのカウントとメタセルの番号: Counts in 246,113 peaks and metacell labels for the same cells
 約 487 MB: About 487 MB
 実行した版は記録したが（Python 3.11.8、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, anndata 0.10.9, pandas 3.0.6, numpy 1.26.4, scipy 1.13.1, matplotlib 3.9.4), but a pinned environment is not yet provided.
+細胞の表を取得する: Download the cell table
+Zenodo から、検体 1CT の細胞ごとの座標と種類が入った表を取得する。: Download the table of positions and types for each cell of sample 1CT from Zenodo.
+カウントは別のファイル（.qs）にある。この図には表だけで足りる。: Counts are in a separate file (.qs). This figure needs only the table.
+座標と細胞の種類を確かめる: Check positions and cell types
+細胞の数、種類ごとの数、座標の範囲を表示する。: Print the number of cells, the number of each type and the range of positions.
+種類の名前は図の凡例と少し違う（T-cell など）。名前がずれると、その細胞は色がつかずに図から消える。: Type names differ slightly from the legend in the paper (for example, T-cell). Cells whose names do not match a color disappear from the plot.
+切片の上に細胞を描く: Draw the cells on the section
+細胞ごとに、座標の位置へ種類の色で点を打つ。描く順番は無作為に並べ替える。: Draw a point at the position of each cell in the color of its type. The drawing order is shuffled.
+種類ごとに順番に描くと、後から描いた種類が上に重なって多く見える。: If types are drawn one after another, those drawn later cover the others and look more abundant.
+組織の切片に細胞の種類を 1 細胞ずつ描く: Drawing cell types on a tissue section, cell by cell
+CosMx で測った肝がんの切片で、約 23 万 5 千の細胞を種類で色分けして描く。: Draw about 235,000 cells in a liver cancer section measured with CosMx, colored by cell type.
+235,181 細胞の座標、細胞の種類、タンパク質の染色の強さなど: Positions, cell types, protein staining intensities and more for 235,181 cells
+約 32 MB: About 32 MB
+実行した版は記録したが（Python 3.11.8、pandas 3.0.6、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, pandas 3.0.6, matplotlib 3.9.4), but a pinned environment is not yet provided.

@@ -1,0 +1,38 @@
+title: Tumor cell villages define the co-dependency of tumor and microenvironment in liver cancer
+doi: 10.1038/s41467-026-69797-z
+pmcid: PMC12932787
+pmid: '41723121'
+authors:
+- Liu M
+- Hernandez MO
+- Castven D
+- Lee HP
+- Wu W
+- Wang L
+- Forgues M
+- Hernandez JM
+- Marquardt JU
+- Ma L
+journal: Nature Communications
+publishedAt: '2026-02-21'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: 肝がんの中のがん細胞とまわりの細胞
+summary: 原発性肝がんの患者 7 人の組織を、CosMx と scRNA-seq で測定し、がん細胞の状態とまわりにいる細胞の関係を調べた。
+topics:
+- 空間トランスクリプトーム
+- 肝がん
+organisms:
+- Homo sapiens
+tissue: 肝臓の腫瘍
+datasets:
+- zenodo-13773977
+code:
+  state: open
+  url: https://github.com/MengLiu1/Tumor-cell-villages
+data:
+  state: open
+  url: https://doi.org/10.5281/zenodo.13773977
+review:
+  state: pending
