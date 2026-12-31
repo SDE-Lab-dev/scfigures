@@ -1,0 +1,26 @@
+name: Cell type annotation
+heading: 細胞型の注釈
+aliases:
+- アノテーション
+- 細胞種同定
+- label transfer
+category: 細胞集団の同定
+order: 35
+tagline: クラスターや細胞に、細胞型の名前を付ける。
+figure: borcherding-2021-kidney-cancer-fig-1d
+principle: 既知のマーカー遺伝子の発現で判断する方法と、細胞型のわかっている参照データと比べて自動で割り当てる方法がある。両方を組み合わせて確かめることが多い。
+questions:
+- 見つかったクラスターが何の細胞かを知りたい
+- 複数の研究で共通の細胞型の名前を使いたい
+requirements:
+- 組織と生物種が合う参照データやマーカーがあること
+limitations:
+- 参照にない細胞型は、最も似た別の細胞型に割り当てられる
+- 細かい分類ほど、参照データや手法による違いが大きい
+tools:
+- singler
+related:
+- marker-genes
+origin: ai
+review:
+  state: pending
