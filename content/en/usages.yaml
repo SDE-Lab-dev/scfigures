@@ -51,3 +51,7 @@ territory × 条件: territory × condition
 反復回数: Iterations
 発生時期: Developmental periods
 5–6／9–11／15–22 週: 5–6 / 9–11 / 15–22 weeks
+原発巣とリンパ節転移に含まれる細胞を分類するため。: To classify the cells in primary tumors and lymph node metastases.
+BBKNN で患者の違いを補正した近傍グラフを作り、Leiden 法で分けた。大きな分類ごとに再びクラスタリングし、細かい細胞種を決めた。: A neighbor graph corrected for differences between patients was built with BBKNN and clustered with the Leiden algorithm. Major groups were clustered again to define detailed cell types.
+Leiden の解像度: Leiden resolution
+0.6〜2 で比較: Compared from 0.6 to 2

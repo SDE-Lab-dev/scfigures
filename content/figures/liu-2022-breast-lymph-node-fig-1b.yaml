@@ -1,0 +1,18 @@
+paper: liu-2022-breast-lymph-node
+label: Fig. 1b
+heading: 乳がんとリンパ節転移の細胞の UMAP
+plotType: embedding
+description: 原発巣とリンパ節転移の 118,845 細胞を UMAP に配置し、40 のクラスターで色分けしたもの。
+datasets:
+- gse167036
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9649678/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-34581-2/MediaObjects/41467_2022_34581_Fig1_HTML.png
+  panel:
+  - 0
+  - 17.1
+  - 100
+  - 38.45
+review:
+  state: pending

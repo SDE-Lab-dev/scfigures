@@ -15,3 +15,5 @@ NicheNet で予測した上位のリガンドと受容体の発現、および�
 似た核を 4,800 個を超えるメタセルに集約し、集約後の発現を UMAP に示したもの。: Similar nuclei were aggregated into more than 4,800 metacells, and the aggregated expression is shown on a UMAP.
 気道ニッチのリガンド・受容体: Ligands and receptors in the airway niche
 CellPhoneDB の予測から人手で選んだ、気道のニッチでのリガンド・受容体の相互作用。: Ligand-receptor interactions in the airway niche, selected manually from CellPhoneDB predictions.
+乳がんとリンパ節転移の細胞の UMAP: UMAP of cells from breast tumors and lymph node metastases
+原発巣とリンパ節転移の 118,845 細胞を UMAP に配置し、40 のクラスターで色分けしたもの。: UMAP of 118,845 cells from primary tumors and lymph node metastases, colored by 40 clusters.

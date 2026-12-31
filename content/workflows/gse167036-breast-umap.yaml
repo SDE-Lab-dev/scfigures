@@ -1,0 +1,93 @@
+title: 公開されている座標から、乳がんの細胞の UMAP を描く
+summary: GEO にある細胞ごとの UMAP の座標とクラスター名を使い、40 のクラスターを番号と色で示した UMAP を描く。
+language: python
+methods:
+- clustering-visualization
+dataset: gse167036
+tools: []
+inputs:
+- file: GSE167036_meta_all.csv.gz
+  contents: 118,845 細胞の UMAP の座標、クラスター名、患者、組織
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167036/suppl/GSE167036_meta_all.csv.gz
+  size: 約 4 MB
+setup: pip install pandas matplotlib
+run: python gse167036-breast-umap.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 細胞の注釈を取得する
+  description: GEO から、細胞ごとの UMAP の座標とクラスター名が入った表を取得する。
+  code: |-
+    import os
+    import urllib.request
+
+    url = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167036/suppl/GSE167036_meta_all.csv.gz"
+    folder = "GSE167036"
+    path = os.path.join(folder, os.path.basename(url))
+    os.makedirs(folder, exist_ok=True)
+    if not os.path.exists(path):
+        urllib.request.urlretrieve(url, path)
+  caution: ファイルは約 4 MB。カウント行列（約 555 MB）は、この図には使わない。
+- title: 細胞と検体の数を確かめる
+  description: 細胞、患者、検体の数を数え、原著の 118,845 細胞、8 人、16 検体と見比べる。
+  code: |-
+    import pandas as pd
+
+    cells = pd.read_csv(path, index_col=0)
+    print(len(cells), "cells,", cells["patient_id"].nunique(), "patients,", cells["orig.ident"].nunique(), "samples")
+    print(cells["sample_type"].value_counts().to_string())
+- title: クラスターの順番、名前、色を決める
+  description: 原著の凡例と同じ順に 40 のクラスターを並べ、色を対応させる。
+  code: |-
+    colors = {
+        "B": "#f3cabf", "plasma B": "#bbcee8", "NK-C1-XCL1": "#9083b7",
+        "NK-C2-GZMH": "#bbddf2", "CD4-C1-RPL": "#f5deba", "CD4-C2-ANXA1": "#c0daef",
+        "CD4-C3-YPEL5": "#e796b1", "CD4-C4-FOS": "#e0e0df", "CD4-C5-FOXP3": "#76a9d2",
+        "CD4-C6-CXCL13": "#87c8d9", "CD4-C7-GZMK": "#bb94be", "CD8-C1-CD8B": "#e4a277",
+        "CD8-C2-CCL5": "#dc75a3", "CD8-C3-GZMK": "#bad380", "CD8-C4-HSPA1A": "#8fcce8",
+        "CD8-C5-CXCL13": "#cbb1d0", "CD-GD": "#92c4e4", "DC-C1-CD1C": "#6198b3",
+        "DC-C2-CLEC9A": "#c975a5", "DC-C3-LAMP3": "#90bd4c", "pDC-LILRA4": "#d2bcd8",
+        "Macro-C1-APOC1": "#f7d9be", "Macro-C2-SLC40A1": "#e0826b", "Macro-C3-VCAN": "#eaa9b1",
+        "Macro-C4-CXCL11": "#7580b6", "Macro-C5-SPP1": "#84b7de", "Macro-C6-CCL3": "#2390a0",
+        "Mast cells": "#e9aa78", "TEC-C1-ACKR1": "#ea9e86", "TEC-C2-CD36": "#e4c681",
+        "TEC-C3-PROX1": "#bc7aa9", "TEC-C4-SEMA3G": "#c7cee6", "TEC-C5-INSR": "#f3c5a5",
+        "CAF-C1-POSTN": "#c4cbe5", "CAF-C2-APOD": "#df8994", "CAF-C3-PLA2G2A": "#edce79",
+        "PVL-C1-RGS5": "#6261a2", "PVL-C2-MYH11": "#da809c", "Epithelial Cells": "#eaa27f",
+        "KI67+ cells": "#76c0cc",
+    }
+    renamed = {"CAF-C4-ACTA2": "PVL-C1-RGS5", "CAF-C5-MYH11": "PVL-C2-MYH11"}
+    cells["cluster"] = cells["cell_label"].replace(renamed)
+    assert set(cells["cluster"]) == set(colors)
+    print(cells["cluster"].value_counts().reindex(list(colors)).to_string())
+  caution: 公開データの CAF-C4-ACTA2 と CAF-C5-MYH11 は、図では PVL-C1-RGS5 と PVL-C2-MYH11 にあたると判断し、名前を変えている。
+- title: UMAP を描く
+  description: 細胞をクラスターの色で描き、各クラスターの中央に番号を置く。右に凡例を並べる。
+  code: |-
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    order = cells.sample(frac=1, random_state=0)
+    centers = cells.groupby("cluster")[["umap_1", "umap_2"]].median()
+    fig, (ax, key) = plt.subplots(1, 2, figsize=(14, 7), gridspec_kw={"width_ratios": [1, 1]}, layout="constrained")
+    ax.scatter(order["umap_1"], order["umap_2"], s=1, c=order["cluster"].map(colors), linewidths=0, rasterized=True)
+    for number, name in enumerate(colors, start=1):
+        ax.text(*centers.loc[name], number, ha="center", va="center", fontsize=9, weight="bold")
+    ax.set_aspect("equal")
+    ax.axis("off")
+    for i, (name, color) in enumerate(colors.items()):
+        x, y = divmod(i, 14)
+        key.scatter(x, -y, s=230, color=color, linewidths=0)
+        key.text(x, -y, i + 1, ha="center", va="center", fontsize=9, weight="bold", color="white")
+        key.text(x + 0.09, -y, name, va="center", fontsize=11)
+    key.set(xlim=(-0.1, 3), ylim=(-15, 2))
+    key.axis("off")
+    fig.savefig("umap.png", dpi=150)
+  caution: 細胞を描く順番を混ぜている。順番に描くと、あとのクラスターが前のクラスターを隠す。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending
