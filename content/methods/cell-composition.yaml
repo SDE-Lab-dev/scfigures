@@ -4,7 +4,7 @@ aliases:
 - 細胞組成
 - differential abundance
 category: 群間比較
-order: 1
+order: 40
 tagline: 条件や提供者の間で、各細胞種が占める割合を比べる。
 figure: leitao-2020-hemocyte-fig-3c
 principle: 細胞を種類に分けたあと、試料ごとに各種類の細胞数を数え、全体に対する割合にする。割合の差から、病気や刺激で増えた細胞、減った細胞を探す。提供者が複数いれば、提供者を単位として差を検定する。

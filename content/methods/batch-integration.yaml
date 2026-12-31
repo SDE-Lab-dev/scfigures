@@ -1,11 +1,10 @@
-name: Batch integration
-heading: バッチ補正・データ統合
+name: Batch correction
+heading: バッチ補正
 aliases:
-  - batch correction
-  - データ統合
-  - integration
+  - batch effect
+  - Harmony
 category: 前処理・統合
-order: 6
+order: 10
 tagline: 検体や実験日による技術的な差を抑え、同じ細胞種をそろえる。
 figure: chan-2023-covid-prognosis-fig-4b
 principle: 検体ごとに異なる技術的な偏りを、主成分や潜在表現の空間で補正する。同じ細胞種が検体をまたいで近くに並ぶようになり、共通のラベルを付けて比べられる。

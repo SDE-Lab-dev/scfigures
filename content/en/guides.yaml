@@ -167,3 +167,8 @@ GEO のカウント行列から、条件ごとに遺伝子をばらつきの順�
 原著の図には縦軸の目盛りの数値がないため、曲線の形だけを見比べた。: The original figure has no numbers on the vertical axis, so only the shapes of the curves were compared.
 公開データから描いた 12 枚の曲線。どの条件でも、上皮間葉転換の遺伝子は順位の上位に集まり、曲線は左側で最大になる。: Twelve curves drawn from public data. In every condition, EMT genes are concentrated near the top of the ranking and the curve peaks on the left.
 条件の間の差を調べるときは、分散ではなく、発現の変化の大きさと向きで順位づけする。増えた経路と減った経路を分けて見られる。: To compare conditions, rank genes by size and direction of expression change and not by variance. This separates pathways that go up from those that go down.
+GEO のカウント行列と細胞の注釈を使い、骨髄系細胞の 11 の集団を見分ける遺伝子を調べて、ドットプロットに描く。: Use the count matrix and cell annotations in GEO to examine genes that distinguish 11 clusters of myeloid cells, and draw a dot plot.
+細胞の分類と描く遺伝子は、原著のものをそのまま使った。: The cell classification and the genes shown are those of the paper.
+色のそろえ方は原著に書かれていない。こちらは遺伝子ごとに最小から最大までを同じ幅にした。原著より色が濃い点がある。: The paper does not state how colors were scaled. Here, each gene is scaled from its minimum to its maximum, and some dots are darker than in the paper.
+公開データから描いたドットプロット。11 の集団それぞれで、4 個ずつのマーカー遺伝子の多くが最も高く発現している。: Dot plot drawn from public data. In each of the 11 clusters, most of its four marker genes have their highest expression.
+遺伝子を集団の順に並べると、対角線上に点が並び、特有の遺伝子かどうかを見分けやすい。: Ordering genes by cluster puts the dots along the diagonal and makes specific genes easy to recognize.

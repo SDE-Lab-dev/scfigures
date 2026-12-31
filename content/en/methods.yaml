@@ -1,5 +1,4 @@
 # Japanese text: English text (written by AI)
-データ統合: Data integration
 前処理・統合: Preprocessing and integration
 検体や実験日による技術的な差を抑え、同じ細胞種をそろえる。: Reduces technical differences between samples or experiment dates and aligns cells of the same type.
 検体ごとに異なる技術的な偏りを、主成分や潜在表現の空間で補正する。同じ細胞種が検体をまたいで近くに並ぶようになり、共通のラベルを付けて比べられる。: Technical bias that differs between samples is corrected in the space of principal components or latent representations. Cells of the same type from different samples then lie close together, so they can be given common labels and compared.
@@ -113,3 +112,14 @@ GSEA では、すべての遺伝子を変化の大きさなどで順位づけし
 結果は、使う遺伝子セットとその版によって変わる: Results depend on the gene sets used and their version
 分散で順位づけすると、増えたのか減ったのかはわからない: Ranking by variance does not show whether genes increased or decreased
 一緒に発現が動く遺伝子が多いセットでは、p 値が小さく出やすい: p values tend to be small for sets with many genes whose expression moves together
+マーカー遺伝子の特定: Marker gene identification
+マーカー遺伝子: Marker genes
+集団ごとに特徴的に発現する遺伝子を探し、細胞の種類を決める手がかりにする。: Finds genes characteristic of each cluster, as evidence for deciding cell types.
+1 つの集団とほかのすべての細胞で発現を比べ、その集団で高い遺伝子を選ぶ。発現量だけでなく、発現している細胞の割合も見ると、その集団に特有の遺伝子かどうかがわかる。知られている遺伝子と照らし合わせて、細胞の種類を決める。: Expression in one cluster is compared with all other cells to select genes that are high in the cluster. Looking at the percentage of expressing cells as well as expression level shows whether a gene is specific to the cluster. Cell types are then decided by comparison with known genes.
+クラスターが、どの種類の細胞にあたるかを決めたい: You want to decide which cell type each cluster corresponds to
+ある細胞の種類を見分ける、新しい遺伝子を探したい: You want to find new genes that identify a cell type
+細胞がすでに集団に分けられていること: Cells have already been divided into clusters
+組織と生物種に合った、既知のマーカー遺伝子の情報があること: Known marker genes for the tissue and species are available
+同じデータで分けた集団を同じデータで比べるので、p 値は実際より小さく出る: The clusters are defined and compared with the same data, so p values are smaller than they should be
+よく似た集団どうしの違いは、ほかの全細胞との比較では見えにくい: Differences between similar clusters are hard to see when each is compared with all other cells
+検出されにくい遺伝子は、実際に発現していても割合が低く出る: Genes that are hard to detect show low percentages even when they are expressed
