@@ -557,3 +557,19 @@ p 値は、経路の数に合わせて補正した値を使う。: Use p-values 
 約 2.6 GB: About 2.6 GB
 ? 実行した版は記録したが（R 4.4.3、rhdf5 2.50.2、Seurat 4.3.0、SeuratObject 5.0.2、clusterProfiler 4.14.4、ReactomePA 1.50.0、reactome.db 1.89.0、org.Hs.eg.db 3.20.0、ggplot2 3.5.1）、固定した環境はまだ提供していない。
 : The versions used are recorded (R 4.4.3, rhdf5 2.50.2, Seurat 4.3.0, SeuratObject 5.0.2, clusterProfiler 4.14.4, ReactomePA 1.50.0, reactome.db 1.89.0, org.Hs.eg.db 3.20.0, ggplot2 3.5.1), but a pinned environment is not yet provided.
+カウント行列と細胞の情報を取得する: Download the count matrix and cell information
+GEO から、カウント行列、細胞の種類、実験条件、UMAP の座標を取得する。: Download the count matrix, cell types, conditions and UMAP coordinates from GEO.
+近位尿細管の細胞だけを取り出す: Select proximal tubule cells
+近位尿細管の 2 つの細胞の種類を選び、発現量を正規化する。: Select the two proximal tubule cell types and normalize expression.
+ほかの種類の細胞を混ぜると、細胞の種類の違いがモジュールとして出てしまう。: If other cell types are mixed in, their differences appear as modules.
+近い細胞をまとめてメタセルを作る: Combine nearby cells into metacells
+条件ごとに 3 割の細胞をランダムに選び、UMAP で近い 25 個の発現量を平均する。: For each condition, choose 30% of cells at random and average expression of the 25 nearest cells on the UMAP.
+条件をまたいでまとめない。まとめると条件の違いが薄まる。: Do not combine cells across conditions, because this weakens the differences between them.
+WGCNA で遺伝子をモジュールに分ける: Grouping genes into modules with WGCNA
+変動の大きい 3,000 遺伝子の相関を 18 乗して強い相関を強調し、木を切り分ける。: Raise correlations of 3,000 variable genes to the power of 18 to emphasize strong ones, and cut the tree.
+18 は原著の値。自分のデータでは pickSoftThreshold の結果を見て決める。: The value 18 is from the paper. For your own data, decide from the results of pickSoftThreshold.
+木とモジュールの色を描く: Draw the tree and module colors
+遺伝子の木の下に、モジュールの色の帯を並べる。灰色はどのモジュールにも入らなかった遺伝子。: Place a bar of module colors below the gene tree. Gray genes belong to no module.
+色の名前は、大きいモジュールから順につくだけで、意味はない。: Color names are assigned in order of module size and have no meaning.
+腎臓の近位尿細管の細胞をメタセルにまとめ、発現が一緒に変化する遺伝子のモジュールを探す。: Combine proximal tubule cells of the kidney into metacells, and find modules of genes whose expression changes together.
+実行した版は記録したが（R 4.4.3、Seurat 4.3.0、SeuratObject 5.0.2、FNN 1.1.4.1、WGCNA 1.73）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0, SeuratObject 5.0.2, FNN 1.1.4.1, WGCNA 1.73), but a pinned environment is not yet provided.

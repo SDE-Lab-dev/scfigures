@@ -1,0 +1,32 @@
+figure: balzer-2022-kidney-repair-fig-6c
+workflow: gse180420-wgcna-modules
+dataset: gse180420
+intro: GEO のカウント行列から近位尿細管のメタセルを作り、WGCNA で遺伝子の木とモジュールを描く。
+differences:
+- モジュールは 8 ではなく 9 になる。どのモジュールにも入らない遺伝子（灰色）が 1,219 あり、原著の図には灰色がない。
+- 色の対応は違う。原著で Gsdmd と Il1b が入る黒のモジュールは、ここでは一番大きい青緑のモジュールに当たる。
+- 原著は cicero でメタセルを作っている。ここでは近い細胞を平均する簡単な方法を使い、メタセルは 8,777 個ではなく 8,515 個になる。
+image:
+  src: /made/balzer-2022-kidney-repair-fig-6c.webp
+  alt: 公開データから描いた遺伝子の木。右側に、なだらかに下がる大きな枝があり、下の帯は青緑。左側は灰色の遺伝子が多い。
+run:
+  date: '2026-12-31'
+  seed: 123, 12345
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: Seurat
+    version: 4.3.0
+  - name: SeuratObject
+    version: 5.0.2
+  - name: FNN
+    version: 1.1.4.1
+  - name: WGCNA
+    version: '1.73'
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: メタセルは同じ細胞を重ねて使うため、互いに独立ではない。メタセルの数を検体の数とみなして検定すると、p 値が小さく出すぎる。
+  origin: ai
+review:
+  state: pending

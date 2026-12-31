@@ -1,0 +1,107 @@
+title: WGCNA で遺伝子をモジュールに分ける
+summary: 腎臓の近位尿細管の細胞をメタセルにまとめ、発現が一緒に変化する遺伝子のモジュールを探す。
+language: r
+methods:
+- coexpression-network
+dataset: gse180420
+tools:
+- wgcna
+- seurat
+inputs:
+- file: GSE180420_EXPORT_counts.rds.gz
+  contents: すべての細胞のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_counts.rds.gz
+  size: 約 309 MB
+- file: GSE180420_EXPORT_clusters.txt.gz
+  contents: 細胞ごとの細胞種
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_clusters.txt.gz
+  size: 約 0.9 MB
+- file: GSE180420_EXPORT_pheno.txt.gz
+  contents: 細胞ごとの実験条件
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_pheno.txt.gz
+  size: 約 0.8 MB
+- file: GSE180420_EXPORT_umap.txt.gz
+  contents: 細胞ごとの UMAP の座標
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_umap.txt.gz
+  size: 約 2.7 MB
+setup: Rscript -e 'install.packages(c("BiocManager", "Seurat", "FNN")); BiocManager::install("WGCNA")'
+run: Rscript gse180420-wgcna-modules.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: カウント行列と細胞の情報を取得する
+  description: GEO から、カウント行列、細胞の種類、実験条件、UMAP の座標を取得する。
+  code: |-
+    options(timeout = 3600)
+    base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/"
+    files <- c(
+      "GSE180420_EXPORT_counts.rds.gz", "GSE180420_EXPORT_clusters.txt.gz",
+      "GSE180420_EXPORT_pheno.txt.gz", "GSE180420_EXPORT_umap.txt.gz"
+    )
+    for (file in files) if (!file.exists(file)) download.file(paste0(base, file), file, mode = "wb")
+  caution: カウント行列は約 309 MB ある。
+- title: 近位尿細管の細胞だけを取り出す
+  description: 近位尿細管の 2 つの細胞の種類を選び、発現量を正規化する。
+  code: |-
+    library(Seurat)
+
+    counts <- readRDS(gzcon(gzfile("GSE180420_EXPORT_counts.rds.gz", "rb")))
+    types <- read.delim("GSE180420_EXPORT_clusters.txt.gz")
+    phenotype <- read.delim("GSE180420_EXPORT_pheno.txt.gz")
+    umap <- read.delim("GSE180420_EXPORT_umap.txt.gz", row.names = 1)
+
+    barcodes <- types$barcodes[types$clusters %in% c("PT S1", "PT S3")]
+    condition <- phenotype$pheno[match(barcodes, phenotype$barcodes)]
+    position <- as.matrix(umap[barcodes, c("UMAP_1", "UMAP_2")])
+    values <- NormalizeData(counts[, barcodes], verbose = FALSE)
+    rm(counts)
+  caution: ほかの種類の細胞を混ぜると、細胞の種類の違いがモジュールとして出てしまう。
+- title: 近い細胞をまとめてメタセルを作る
+  description: 条件ごとに 3 割の細胞をランダムに選び、UMAP で近い 25 個の発現量を平均する。
+  code: |-
+    set.seed(123)
+    size <- 25
+    aggregate_group <- function(members) {
+      centers <- sample(length(members), round(0.3 * length(members)))
+      near <- FNN::get.knnx(position[members, ], position[members[centers], ], k = size)$nn.index
+      groups <- Matrix::sparseMatrix(i = members[near], j = rep(seq_along(centers), size), x = 1 / size, dims = c(length(barcodes), length(centers)))
+      values %*% groups
+    }
+    metacells <- do.call(cbind, unname(lapply(split(seq_along(barcodes), condition), aggregate_group)))
+    colnames(metacells) <- paste0("metacell", seq_len(ncol(metacells)))
+    print(dim(metacells))
+  caution: 条件をまたいでまとめない。まとめると条件の違いが薄まる。
+- title: WGCNA で遺伝子をモジュールに分ける
+  description: 変動の大きい 3,000 遺伝子の相関を 18 乗して強い相関を強調し、木を切り分ける。
+  code: |-
+    library(WGCNA)
+
+    variable <- VariableFeatures(FindVariableFeatures(CreateSeuratObject(metacells), nfeatures = 3000, verbose = FALSE))
+    expression <- as.matrix(Matrix::t(metacells[variable, ]))
+    network <- blockwiseModules(
+      expression, power = 18, networkType = "signed", TOMType = "unsigned", maxBlockSize = 3000,
+      deepSplit = 4, minModuleSize = 50, detectCutHeight = 0.995, mergeCutHeight = 0.2,
+      pamStage = FALSE, numericLabels = TRUE, randomSeed = 12345
+    )
+    modules <- labels2colors(network$colors)
+    names(modules) <- colnames(expression)
+    print(table(modules))
+    print(modules[c("Gsdmd", "Il1b")])
+  caution: 18 は原著の値。自分のデータでは pickSoftThreshold の結果を見て決める。
+- title: 木とモジュールの色を描く
+  description: 遺伝子の木の下に、モジュールの色の帯を並べる。灰色はどのモジュールにも入らなかった遺伝子。
+  code: |-
+    png("modules.png", width = 1600, height = 1000, res = 200)
+    plotDendroAndColors(
+      network$dendrograms[[1]], modules[network$blockGenes[[1]]], "Module",
+      dendroLabels = FALSE, addGuide = TRUE, guideHang = 0.05, hang = 0.03, main = ""
+    )
+    dev.off()
+  caution: 色の名前は、大きいモジュールから順につくだけで、意味はない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、SeuratObject 5.0.2、FNN 1.1.4.1、WGCNA 1.73）、固定した環境はまだ提供していない。
+review:
+  state: pending

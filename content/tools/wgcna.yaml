@@ -1,0 +1,8 @@
+name: WGCNA
+language:
+- R
+repository: https://cran.r-project.org/package=WGCNA
+license: GPL-2.0-or-later
+description: 発現の相関から遺伝子をモジュールに分け、中心の遺伝子を探す R パッケージ。
+review:
+  state: pending

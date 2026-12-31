@@ -174,3 +174,14 @@ UMAP や t-SNE の座標が計算されていること: UMAP or t-SNE coordinate
 点ごとのカウント行列と座標があること: A count matrix and coordinates for each spot
 Visium の 1 点は直径 55 µm で、複数の細胞の RNA が混ざる: A Visium spot is 55 µm across and mixes RNA from several cells
 点ごとの RNA の量は、組織の厚みや細胞の密度でも変わる: The amount of RNA per spot also depends on tissue thickness and cell density
+共発現ネットワーク解析: Co-expression network analysis
+遺伝子モジュール: Gene modules
+発現が一緒に変化する遺伝子をまとめ、中心になる遺伝子を探す。: Groups genes whose expression changes together and finds the central genes.
+遺伝子どうしの発現の相関を求め、強い相関を強調してから、つながりの似た遺伝子を木にまとめる。木を切り分けたまとまりをモジュールと呼ぶ。シングルセルでは、似た細胞を合わせたメタセルを使うことが多い。: Correlations between genes are calculated, strong ones are emphasized, and genes with similar connections are joined in a tree. The groups cut from the tree are called modules. Single-cell studies often use metacells made by combining similar cells.
+一緒に働いていそうな遺伝子のまとまりを知りたい: Find groups of genes that may work together
+条件や病気に関わるモジュールの中心の遺伝子を探したい: Find central genes of modules related to a condition or disease
+調べたい細胞の種類が、十分な数あること: Enough cells of the cell type of interest
+複数の検体や条件があること: Several samples or conditions
+相関があっても、制御の関係があるとは限らない: Correlation does not mean regulation
+種類の違う細胞が混ざると、細胞の種類の違いがモジュールとして出る: If different cell types are mixed, differences between them appear as modules
+モジュールの数は、べき乗の値や切り分けの設定で変わる: The number of modules changes with the power and cutting settings

@@ -211,3 +211,9 @@ CELLxGENE にある著者のデータからマクロファージを取り出し�
 公開データから描いたドットプロット。Mac_IFN はインターフェロン、Mac_Hypo は解糖系と細胞外マトリックス、Mac_AgPres は抗原提示と T 細胞に関わる経路に赤い点がある。: Dot plot drawn from public data. Red dots appear in interferon pathways for Mac_IFN, glycolysis and extracellular matrix for Mac_Hypo, and antigen presentation and T cell pathways for Mac_AgPres.
 ? 経路の名前だけで判断しない。この図の Mac_AgPres で PD-1 signaling に当たった 5 遺伝子は、すべて抗原提示に関わる HLA 遺伝子だった。どの遺伝子が当たったかを pathways.csv の geneID で確かめる。
 : Do not judge from pathway names alone. In Mac_AgPres, all five genes that matched PD-1 signaling were HLA genes for antigen presentation. Check which genes matched in the geneID column of pathways.csv.
+GEO のカウント行列から近位尿細管のメタセルを作り、WGCNA で遺伝子の木とモジュールを描く。: Make metacells of proximal tubule cells from the count matrix in GEO, and draw the gene tree and modules with WGCNA.
+モジュールは 8 ではなく 9 になる。どのモジュールにも入らない遺伝子（灰色）が 1,219 あり、原著の図には灰色がない。: There are 9 modules instead of 8. In this figure 1,219 genes belong to no module (gray), while the original figure has no gray.
+色の対応は違う。原著で Gsdmd と Il1b が入る黒のモジュールは、ここでは一番大きい青緑のモジュールに当たる。: Colors do not correspond. The black module with Gsdmd and Il1b in the paper corresponds to the largest module here, in turquoise.
+原著は cicero でメタセルを作っている。ここでは近い細胞を平均する簡単な方法を使い、メタセルは 8,777 個ではなく 8,515 個になる。: The paper made metacells with cicero. A simpler method that averages nearby cells is used here, giving 8,515 metacells instead of 8,777.
+公開データから描いた遺伝子の木。右側に、なだらかに下がる大きな枝があり、下の帯は青緑。左側は灰色の遺伝子が多い。: Gene tree drawn from public data. A large branch slopes down on the right with a turquoise bar below. Many genes on the left are gray.
+メタセルは同じ細胞を重ねて使うため、互いに独立ではない。メタセルの数を検体の数とみなして検定すると、p 値が小さく出すぎる。: Metacells share cells and are not independent of each other. Testing as if each metacell were a sample gives p-values that are too small.
