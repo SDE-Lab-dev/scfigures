@@ -118,3 +118,6 @@ cell2location で、スポットごとに細胞の種類の量を推定した。
 NMF の因子の数: Number of NMF factors
 ネフロン前駆細胞が、どの順に別の細胞へ分かれるかを推定するため。: To infer the order in which nephron progenitors branch into other cells.
 生後 0 日の scATAC-seq の細胞を LSI で次元削減し、Cicero（Monocle3 を拡張したもの）で道筋と擬似時間を推定した。: P0 scATAC-seq cells were reduced with LSI, and paths and pseudotime were inferred with Cicero, which extends Monocle3.
+遺伝子の発現を調節する領域の候補を、発現とピークの開き具合の相関から探すため。: To find candidate regulatory regions from the correlation between gene expression and peak accessibility.
+似た状態の細胞を SEACells でメタセルにまとめた。遺伝子ごとに前後 100 kb にあるピークを選び、メタセルごとの発現と開き具合の相関を計算した。: Cells in similar states were grouped into metacells with SEACells. For each gene, peaks within 100 kb on either side were selected, and the correlation between expression and accessibility was calculated across metacells.
+ピークを探す範囲: Window for peaks

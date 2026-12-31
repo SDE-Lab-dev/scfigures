@@ -100,3 +100,6 @@ T 細胞受容体: T cell receptor
 肺線維症の組織にできる細胞の集まり: Cell communities in lungs with pulmonary fibrosis
 特発性肺線維症（IPF）と対照の肺を Visium で測定し、scRNA-seq のデータと組み合わせて、組織の中で一緒にいる細胞の集まり（ニッチ）を調べた。: Lungs with idiopathic pulmonary fibrosis (IPF) and control lungs were measured with Visium and combined with scRNA-seq data to examine groups of cells found together in the tissue (niches).
 肺線維症: Pulmonary fibrosis
+骨髄の幹細胞・前駆細胞とメタセル: Metacells of stem and progenitor cells in bone marrow
+似た状態の細胞をまとめる SEACells を開発し、骨髄の CD34 陽性細胞などの遺伝子発現とオープンクロマチンのデータに使った。: SEACells, which groups cells in similar states, was developed and applied to gene expression and open chromatin data from CD34+ bone marrow cells and other samples.
+オープンクロマチン: Open chromatin

@@ -1,0 +1,18 @@
+paper: persad-2023-seacells
+label: Fig. 3a
+heading: 遺伝子の発現と近くのピークの開き具合
+plotType: scatter
+description: TAL1、MPO、IRF8 の発現と、一番よく相関するピークの開き具合を、メタセル（上）と 1 細胞（下）で比べた散布図。
+datasets:
+- gse200046
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10713451/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41587-023-01716-9/MediaObjects/41587_2023_1716_Fig3_HTML.png
+  panel:
+  - 0
+  - 0
+  - 52.4
+  - 58.3
+review:
+  state: pending
