@@ -22,3 +22,5 @@ Nature Communications（補足データ）: Nature Communications (supplementary
 骨髄: Bone marrow
 若い健常者 5 人、高齢の健常者 3 人、骨髄異形成症候群の患者の骨髄から集めた CD34 陽性細胞。: CD34-positive bone marrow cells from five young healthy donors, three elderly healthy donors and patients with myelodysplastic syndrome.
 生まれた日のマウスと成体のマウスの腎臓。シングルセル RNA-seq のほかに、シングル核 ATAC-seq を含む。: Kidneys from newborn and adult mice. Includes single-nucleus ATAC-seq in addition to single-cell RNA-seq.
+培養した酵母: Cultured yeast
+溶媒のみ、グアニン、ミコフェノール酸、その両方の 4 条件で培養した酵母、合わせて 844 細胞。: '844 yeast cells cultured in four conditions: solvent only, guanine, mycophenolic acid, and both.'

@@ -1,0 +1,108 @@
+title: 条件ごとに発現が高い遺伝子を探し、細胞ごとのヒートマップに描く
+summary: カウント行列から、4 つの条件それぞれで発現が高い遺伝子を選び、844 細胞の発現をヒートマップに描く。
+language: r
+methods:
+- clustering-visualization
+dataset: gse165686
+tools:
+- seurat
+inputs:
+- file: GSE165686_yeastdropseq_dge.mtx.gz
+  contents: 844 細胞、4,777 遺伝子のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165686/suppl/GSE165686_yeastdropseq_dge.mtx.gz
+  size: 約 1.2 MB
+- file: GSE165686_features.tsv.gz
+  contents: 遺伝子の番号
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165686/suppl/GSE165686_features.tsv.gz
+  size: 約 24 KB
+- file: GSE165686_barcodes.tsv.gz
+  contents: 細胞の ID
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165686/suppl/GSE165686_barcodes.tsv.gz
+  size: 約 6 KB
+- file: GSE165686_metadata.tsv.gz
+  contents: 細胞ごとの培養の条件
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165686/suppl/GSE165686_metadata.tsv.gz
+  size: 約 43 KB
+- file: SGD_features.tab
+  contents: 酵母の遺伝子の番号と名前の対応表（SGD）
+  url: http://sgd-archive.yeastgenome.org/curation/chromosomal_feature/SGD_features.tab
+  size: 約 3.4 MB
+setup: Rscript -e 'install.packages("Seurat")'
+run: Rscript gse165686-yeast-marker-heatmap.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、空のフォルダーから、データの取得も含めて掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの。
+codeLicense: MIT
+steps:
+- title: データを取得する
+  description: GEO から酵母のカウント行列と細胞の情報を、SGD（酵母のゲノムデータベース）から遺伝子名の対応表を取得する。
+  code: |-
+    base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165686/suppl/"
+    folder <- "GSE165686"
+    urls <- c(
+      counts = paste0(base, "GSE165686_yeastdropseq_dge.mtx.gz"),
+      genes = paste0(base, "GSE165686_features.tsv.gz"),
+      cells = paste0(base, "GSE165686_barcodes.tsv.gz"),
+      metadata = paste0(base, "GSE165686_metadata.tsv.gz"),
+      names = "http://sgd-archive.yeastgenome.org/curation/chromosomal_feature/SGD_features.tab"
+    )
+    paths <- setNames(file.path(folder, basename(urls)), names(urls))
+    dir.create(folder, showWarnings = FALSE)
+    for (i in names(urls)) {
+      if (!file.exists(paths[i])) download.file(urls[i], paths[i], mode = "wb")
+    }
+  caution: 5 つで約 5 MB。遺伝子名の対応表は更新されるので、原著と名前が変わっている遺伝子がある。
+- title: カウント行列を読み込み、条件をつける
+  description: 細胞に培養の条件をつけ、原著と同じ記号（D、G、M、MG）で表す。
+  code: |-
+    library(Matrix)
+    library(Seurat)
+
+    counts <- as(readMM(paths["counts"]), "CsparseMatrix")
+    rownames(counts) <- read.delim(paths["genes"], row.names = 1)$x
+    colnames(counts) <- read.delim(paths["cells"], row.names = 1)$x
+    metadata <- read.delim(paths["metadata"], row.names = 1)
+    stopifnot(identical(colnames(counts), rownames(metadata)))
+
+    yeast <- CreateSeuratObject(counts, meta.data = metadata)
+    yeast$group <- factor(
+      yeast$sample, levels = c("DMSO", "Guanine", "MPA", "Guanine_MPA"), labels = c("D", "G", "M", "MG")
+    )
+    Idents(yeast) <- "group"
+    print(table(yeast$group))
+  caution: D は溶媒のみ、G はグアニン、M はミコフェノール酸、MG はその両方。
+- title: 条件ごとに発現が高い遺伝子を探す
+  description: 各条件をほかの細胞と比べ、半分以上の細胞で検出され、発現の差が大きい遺伝子を選ぶ。
+  code: |-
+    yeast <- NormalizeData(yeast, verbose = FALSE)
+    markers <- FindAllMarkers(
+      yeast, only.pos = TRUE, min.pct = 0.5, logfc.threshold = 0.5 / log(2), test.use = "wilcox", verbose = FALSE
+    )
+    markers <- markers[markers$p_val_adj < 0.05, ]
+    markers$cluster <- factor(markers$cluster, levels = c("D", "MG", "G", "M"))
+    markers <- markers[order(markers$cluster), ]
+    print(table(markers$cluster))
+    write.csv(markers, "markers.csv", row.names = FALSE)
+  caution: 原著が使った Seurat 3 は差を自然対数で、Seurat 4 以降は底が 2 の対数で計算する。原著の 0.5 に合わせるため、0.5 / log(2) としている。
+- title: ヒートマップを描く
+  description: 選んだ遺伝子の発現をそろえ、細胞を条件ごとに並べて描く。行の名前は、対応表を使って一般的な遺伝子名にする。
+  code: |-
+    library(ggplot2)
+
+    sgd <- read.delim(paths["names"], header = FALSE, quote = "")
+    symbol <- setNames(sgd$V5, sgd$V4)
+    label <- function(id) ifelse(is.na(symbol[id]) | symbol[id] == "", id, symbol[id])
+
+    genes <- unique(markers$gene)
+    yeast <- ScaleData(yeast, features = genes, verbose = FALSE)
+    plot <- DoHeatmap(yeast, features = genes, size = 5, angle = 0, hjust = 0.5) +
+      scale_y_discrete(labels = label) +
+      guides(color = "none") +
+      theme(axis.text.y = element_text(size = 6))
+    ggsave("heatmap.png", plot, width = 9, height = 11, dpi = 180, bg = "white")
+  caution: 一般的な名前がない遺伝子は、もとの番号のまま表示する。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Seurat 4.3.0）、固定した環境はまだ提供していない。
+review:
+  state: pending

@@ -1,0 +1,22 @@
+paper: urbonaite-2021-yeast
+method: clustering-visualization
+tools:
+- seurat
+purpose: 薬剤の条件ごとに、発現が高い遺伝子を見つけるため。
+procedure: 4 つの条件の細胞をまとめて正規化し、条件ごとにほかの細胞と比べる Wilcoxon 検定を行った。検出された細胞の割合と発現の差で遺伝子を絞り込んだ。
+parameters:
+- name: Seurat
+  value: 3.2.0
+- name: 検出された細胞の割合
+  value: 50% 以上
+- name: 発現の差（対数）
+  value: '0.5'
+figures:
+- urbonaite-2021-yeast-fig-2b
+evidence:
+- section: Methods > Identification of differentially expressed genes
+  quote: The Wilcoxon test was used for statistical tests, and the Bonferroni correction method was used to adjust the p-values of each gene.
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending
