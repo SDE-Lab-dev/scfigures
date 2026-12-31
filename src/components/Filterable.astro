@@ -1,0 +1,66 @@
+---
+import { i18n } from '../lib/i18n';
+// Filters for a list. Items are static HTML; JavaScript only shows and hides them.
+interface Props {
+  filters: { key: string; label: string; options: string[] }[];
+  unit: string;
+  placeholder?: string;
+  /** Number of items shown first. The rest appear with "Show more". */
+  limit?: number;
+}
+const { t } = i18n(Astro.url);
+const { filters, unit, placeholder, limit = 48 } = Astro.props;
+---
+<div data-filterable data-unit={unit} data-limit={limit} data-total={t('of {n}', '（全 {n}）')} data-left={t('Show more ({n} left)', 'さらに表示（残り {n}）')}>
+  <form class="filters" role="search" onsubmit="return false">
+    <label class="q">{t('Filter', '絞り込み')}<input type="search" name="q" placeholder={placeholder ?? t('Keyword', 'キーワード')} autocomplete="off" /></label>
+    {filters.map((f) => (
+      <label>{f.label}
+        <select name={f.key}><option value="">{t('All', 'すべて')}</option>{f.options.map((o) => <option>{o}</option>)}</select>
+      </label>
+    ))}
+    <button type="reset">{t('Clear', '条件を消す')}</button>
+  </form>
+  <p class="count" aria-live="polite"></p>
+  <slot />
+  <button type="button" class="more" data-more hidden>{t('Show more', 'さらに表示')}</button>
+  <p class="muted" data-empty hidden>{t('Nothing matches. Try removing some conditions.', '条件に合うものがありません。条件を減らしてください。')}</p>
+</div>
+<script>
+  import { normalize } from '../lib/normalize.mjs';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-filterable]')) {
+    const form = root.querySelector('form')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-f]')].map((el) => ({
+      el, f: JSON.parse(el.dataset.f!) as Record<string, string[]>, text: normalize(el.textContent + ' ' + (el.dataset.q ?? '')),
+    }));
+    const params = new URLSearchParams(location.search);
+    for (const el of form.elements) {
+      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement) if (params.has(el.name)) el.value = params.get(el.name)!;
+    }
+    const step = Number(root.dataset.limit);
+    const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    let limit = step;
+    const apply = () => {
+      const data = [...new FormData(form)].map(([k, v]) => [k, String(v).trim()]).filter(([, v]) => v);
+      const terms = data.filter(([k]) => k === 'q').flatMap(([, v]) => normalize(v).split(' '));
+      const picks = data.filter(([k]) => k !== 'q');
+      let n = 0;
+      for (const { el, f, text } of items) {
+        const show = terms.every((t) => text.includes(t)) && picks.every(([k, v]) => f[k]?.includes(v));
+        if (show) n++;
+        el.hidden = !show || n > limit;
+      }
+      root.querySelector('.count')!.textContent = `${n} ${root.dataset.unit}` + (n < items.length ? ` ${root.dataset.total!.replace('{n}', String(items.length))}` : '');
+      more.hidden = n <= limit;
+      more.textContent = root.dataset.left!.replace('{n}', String(n - limit));
+      root.querySelector<HTMLElement>('[data-empty]')!.hidden = n > 0;
+      const qs = new URLSearchParams(data).toString();
+      history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash);
+    };
+    const restart = () => { limit = step; apply(); };
+    form.addEventListener('input', restart);
+    form.addEventListener('reset', () => setTimeout(restart));
+    more.addEventListener('click', () => { limit += step; apply(); });
+    apply();
+  }
+</script>

@@ -1,0 +1,11 @@
+name: Idea / 改善の提案
+description: An improvement to the site or the project / サイトや開発の改善
+labels: ["type: enhancement", "status: triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: What is inconvenient now / 今困っていること }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: Suggestion / 提案 }

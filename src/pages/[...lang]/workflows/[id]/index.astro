@@ -1,0 +1,21 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import WorkflowView from '../../../../components/WorkflowView.astro';
+import { graph } from '../../../../lib/graph';
+import { i18n, langPaths } from '../../../../lib/i18n';
+export async function getStaticPaths() {
+  return langPaths((await graph('ja')).workflows.map((w) => ({ id: w.id })));
+}
+const { lang, t, L } = i18n(Astro.url);
+const g = await graph(lang);
+const w = g.workflow(Astro.params.id!);
+const vs = g.guides.filter((v) => v.data.workflow.id === w.id);
+---
+<Base title={w.data.title} description={w.data.summary}>
+  <p class="crumb">{t('Workflow', '解析手順')}</p>
+  <header class="page-head">
+    <h1>{w.data.title}</h1><p class="prose">{w.data.summary}</p>
+    <p class="row small"><a href={L(`/datasets/${w.data.dataset.id}/`)}>{g.dataset(w.data.dataset.id).data.accession}</a>{w.data.methods.map((m) => <a class="tag" href={L(`/methods/${m.id}/`)}>{g.method(m.id).data.heading}</a>)}{vs.map((v) => <a href={L(`/figures/${v.data.figure.id}/`)}>{t('See the figure', '図を見る')}</a>)}</p>
+  </header>
+  <section class="block" style="margin-top:2rem"><WorkflowView workflow={w} /></section>
+</Base>

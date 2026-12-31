@@ -1,0 +1,8 @@
+name: SEACells
+language:
+  - Python
+repository: https://github.com/dpeerlab/SEACells
+license: GPL-2.0
+description: 細胞状態の密度の偏りを考慮してメタセルを求める Python パッケージ。
+review:
+  state: pending

@@ -1,0 +1,89 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Filterable from '../../../components/Filterable.astro';
+import Origin from '../../../components/Origin.astro';
+import Review from '../../../components/Review.astro';
+import UsageBody from '../../../components/UsageBody.astro';
+import { graph, shortCite, uniq } from '../../../lib/graph';
+import { AVAILABILITY } from '../../../lib/labels';
+import { i18n, langPaths } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  return langPaths((await graph('ja')).methods.map((m) => ({ id: m.id })));
+}
+const { lang, t, L, join, dot } = i18n(Astro.url);
+const g = await graph(lang);
+const method = g.method(Astro.params.id!);
+const m = method.data;
+const rows = g.usagesOfMethod(method.id).map((u) => {
+  const p = g.paper(u.data.paper.id);
+  return {
+    u, p,
+    f: {
+      tool: u.data.tools.map((t) => g.tool(t.id).data.name),
+      organism: p.data.organisms,
+      data: [AVAILABILITY[p.data.data.state][lang]],
+    },
+  };
+});
+const opt = (k: 'tool' | 'organism' | 'data') => uniq(rows.flatMap((r) => r.f[k])).sort();
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<Base
+  title={t(`${m.heading}: papers and settings`, `${m.heading}（${m.name}）の採用論文`)}
+  description={t(`${m.tagline} Purpose, use, settings and evidence from ${rows.length} papers that used it.`, `${m.tagline}${m.heading}を実際に採用した論文 ${rows.length} 本の目的、使い方、設定、根拠をまとめています。`)}
+  jsonLd={{ '@type': 'CollectionPage', name: t(`Papers using ${m.heading}`, `${m.heading}の採用論文`), url, inLanguage: lang, about: { '@type': 'DefinedTerm', name: m.name, alternateName: uniq([m.heading, ...m.aliases]), description: m.tagline }, hasPart: rows.map((r) => ({ '@type': 'ScholarlyArticle', name: r.p.data.title, sameAs: `https://doi.org/${r.p.data.doi}` })) }}
+>
+  <p class="crumb"><a href={L('/methods/')}>{t('Methods', '解析手法')}</a>{t(' / ', ' ／ ')}{m.category}</p>
+  <header class="page-head">
+    <h1>{m.heading}</h1>
+    {m.name !== m.heading && <p class="en" lang="en">{m.name}</p>}
+    <p class="prose">{m.tagline}{t(' ', '')}{m.principle}</p>
+    <p class="row"><Origin kind={m.origin} /><Review review={m.review} /></p>
+  </header>
+
+  <section class="block" id="adoptions">
+    <div class="block-head"><h2>{t('Papers using this method', '採用した論文')}</h2><p class="small muted">{t('Papers that only cite or mention the method are not included.', '引用や言及だけの論文は含めていません。')}</p></div>
+    <Filterable unit={t('papers', '本')} placeholder={t('Paper, disease, tissue or setting', '論文名、疾患、組織、設定')} filters={[{ key: 'tool', label: t('Tool', 'ツール'), options: opt('tool') }, { key: 'organism', label: t('Organism', '生物種'), options: opt('organism') }, { key: 'data', label: t('Data', 'データ'), options: opt('data') }]}>
+      {rows.map(({ u, p, f }) => (
+        <article class="usage" id={p.id} data-f={JSON.stringify(f)} data-q={[p.data.title, p.data.tissue, ...p.data.topics].join(' ')}>
+          <div class="stack" style="gap:.5rem;align-content:start">
+            <h3><a href={L(`/papers/${p.id}/`)}>{p.data.heading}</a></h3>
+            <p class="small muted">{shortCite(p)}{dot}{p.data.journal}</p>
+            <p class="small">{p.data.tissue}<br /><i lang="la">{p.data.organisms.join(', ')}</i></p>
+            <p class="small">{t('Data: ', 'データ：')}{AVAILABILITY[p.data.data.state][lang]}<br />{t('Code: ', 'コード：')}{AVAILABILITY[p.data.code.state][lang]}</p>
+          </div>
+          <UsageBody usage={u} />
+        </article>
+      ))}
+    </Filterable>
+  </section>
+
+  {rows.length > 1 && (
+    <section class="block">
+      <h2>{t('Comparison of settings', '設定の比較')}</h2>
+      <p class="small muted" style="margin:.3rem 0 .8rem">{t('Only settings stated in the papers are listed.', '論文に明記された設定だけを並べています。')}</p>
+      <div class="scroll"><table class="table fold">
+        <thead><tr><th>{t('Paper', '論文')}</th><th>{t('Tool', 'ツール')}</th><th>{t('Sample', '対象')}</th><th>{t('Settings', '設定')}</th></tr></thead>
+        <tbody>{rows.map(({ u, p }) => (
+          <tr><th scope="row"><a href={`#${p.id}`}>{shortCite(p)}</a></th><td data-l={t('Tool', 'ツール')}>{join(u.data.tools.map((x) => g.tool(x.id).data.name)) || t('No specific tool stated', '特定のツールの記載なし')}</td><td data-l={t('Sample', '対象')}>{p.data.tissue}</td><td data-l={t('Settings', '設定')}>{join(u.data.parameters.map((x) => `${x.name} ${x.value}`)) || t('Not extracted', '記載を抽出していない')}</td></tr>
+        ))}</tbody>
+      </table></div>
+    </section>
+  )}
+
+  <section class="block">
+    <h2>{t('Before you use it', '使う前に確かめること')}</h2>
+    <div class="cols" style="margin-top:1rem">
+      <div><h3>{t('Good for', '向いている問い')}</h3><ul>{m.questions.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h3>{t('Requirements', '前提')}</h3><ul>{m.requirements.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h3>{t('Limitations', '限界')}</h3><ul>{m.limitations.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+    <p class="row" style="margin-top:1rem"><Origin kind={m.origin} /><Review review={m.review} /></p>
+  </section>
+
+  <section class="block">
+    <h2>{t('Tools and related methods', 'ツールと関連する手法')}</h2>
+    <ul class="list" style="margin-top:.5rem">{m.tools.map((ref) => { const x = g.tool(ref.id); return <li><h3><a href={L(`/tools/${x.id}/`)}>{x.data.name}</a></h3><p class="small">{x.data.description}</p></li>; })}</ul>
+    {m.related.length > 0 && <p class="row" style="margin-top:1.1rem"><span class="small muted">{t('Related methods', '関連する手法')}</span>{m.related.map((r) => <a class="tag" href={L(`/methods/${r.id}/`)}>{g.method(r.id).data.heading}</a>)}</p>}
+  </section>
+</Base>

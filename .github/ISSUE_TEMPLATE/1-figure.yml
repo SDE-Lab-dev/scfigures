@@ -1,0 +1,31 @@
+name: Suggest a figure / 図の提案
+description: A figure you would like to be able to make / 作り方を載せてほしい図
+labels: ["type: new figure", "status: triage"]
+body:
+  - type: input
+    id: doi
+    attributes: { label: Paper (DOI) / 論文の DOI, placeholder: 10.1038/s41467-022-29366-6 }
+    validations: { required: true }
+  - type: input
+    id: figure
+    attributes: { label: Figure and panel / 図とパネル, placeholder: Fig. 1b }
+    validations: { required: true }
+  - type: dropdown
+    id: plot
+    attributes: { label: Plot type / 図の種類, options: [UMAP / t-SNE, Heatmap, Dot plot, Trajectory, RNA velocity, Network, Dendrogram, Other] }
+    validations: { required: true }
+  - type: input
+    id: license
+    attributes: { label: License of the paper / 論文のライセンス, description: Only CC BY and CC0 can be shown / 載せられるのは CC BY と CC0 だけです, placeholder: CC BY 4.0 }
+  - type: input
+    id: data
+    attributes: { label: Public data / 公開データ, placeholder: GSE123456 }
+  - type: textarea
+    id: why
+    attributes: { label: Why it is useful / どう役立つか }
+  - type: checkboxes
+    id: self
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this / 自分で取り組みたい

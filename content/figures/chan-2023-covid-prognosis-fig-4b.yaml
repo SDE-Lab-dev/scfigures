@@ -1,0 +1,18 @@
+paper: chan-2023-covid-prognosis
+label: Fig. 4b
+heading: 末梢血の細胞種を示す UMAP
+plotType: embedding
+description: GSE149689 の PBMC 48,583 細胞の UMAP。CD14+ 単球、T 細胞、NK 細胞、B 細胞、血小板など 11 種類の免疫細胞種で色分けしている。
+datasets:
+  - gse149689
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9934388/
+image:
+  source: https://ars.els-cdn.com/content/image/1-s2.0-S2352396423000373-gr4_lrg.jpg
+  panel:
+    - 43.5
+    - 0
+    - 100
+    - 41
+review:
+  state: pending

@@ -1,0 +1,32 @@
+figure: lu-2022-hcc-fig-6a
+workflow: gse149614-ligand-receptor
+dataset: gse149614
+intro: リガンドと受容体の発現の log 倍率を足して相互作用の強さとし、細胞種の間の矢印の太さと色で表す。色は、赤いほど原発腫瘍で強いことを示す。
+differences:
+  - 強さは、本文にある「平均発現量の積」ではなく、原著の補足データの値と合う「log 倍率の和」で計算している。
+  - 矢印の太さと色の計算方法は本文に書かれていないため、原著の図に近くなる方法を選んだ。矢印の太さや形は原著と違う。
+  - 有意な組は、原著の補足データの一覧をそのまま使う。組を選ぶ検定は含まない。
+image:
+  src: /made/lu-2022-hcc-fig-6a.webp
+  alt: 公開データから描いた細胞種間の相互作用のネットワーク。肝細胞から骨髄系細胞や内皮細胞への矢印が赤く、原発腫瘍で強いことを示す。
+run:
+  date: 2026-12-30
+  seed: 乱数は使わない
+  environment:
+    - name: Python
+      version: 3.11.8
+    - name: NumPy
+      version: 1.26.4
+    - name: pandas
+      version: 2.3.3
+    - name: matplotlib（作図）
+      version: 3.10.7
+    - name: OS
+      version: macOS 26.7.5（Intel）
+tips:
+  - text: 相互作用の強さは、使う式によって順位が変わる。論文の説明だけでなく、補足データの値と合うかを確かめてから、ほかのデータに当てはめる。
+    origin: ai
+  - text: 組織ごとに発現が変わる遺伝子の差は、この計算では見えない。組織の間で発現を比べたいときは、組織ごとに平均を計算する。
+    origin: ai
+review:
+  state: pending

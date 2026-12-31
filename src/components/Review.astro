@@ -1,0 +1,7 @@
+---
+// Shown only for content that a person has reviewed. The about and terms pages say that most content has not been.
+import { i18n } from '../lib/i18n';
+const { review } = Astro.props as { review: { state: 'pending' | 'reviewed'; reviewer?: string; date?: string } };
+const { t } = i18n(Astro.url);
+---
+{review.state === 'reviewed' && <span class="origin origin-human">{t(`Reviewed by a person (${review.reviewer}, ${review.date})`, `人手レビュー済み（${review.reviewer}、${review.date}）`)}</span>}

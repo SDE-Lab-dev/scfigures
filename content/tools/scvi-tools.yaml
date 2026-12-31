@@ -1,0 +1,8 @@
+name: scVI（scvi-tools）
+language:
+  - Python
+repository: https://github.com/scverse/scvi-tools
+license: BSD-3-Clause
+description: 変分オートエンコーダーで、バッチを考慮した潜在表現を学習する Python パッケージ。
+review:
+  state: pending

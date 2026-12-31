@@ -1,0 +1,15 @@
+---
+// The figure comes first; text is only the heading and source.
+import type { CollectionEntry } from 'astro:content';
+import { graph, shortCite } from '../lib/graph';
+import FigureImage from './FigureImage.astro';
+import PlotIcon from './PlotIcon.astro';
+import { i18n } from '../lib/i18n';
+const { lang, L, dot } = i18n(Astro.url);
+const { figure } = Astro.props as { figure: CollectionEntry<'figures'> };
+const g = await graph(lang);
+const p = g.paper(figure.data.paper.id);
+---
+{figure.data.image ? <FigureImage figure={figure} /> : <div class="figtype"><PlotIcon type={figure.data.plotType} /></div>}
+<h3><a href={L(`/figures/${figure.id}/`)}>{figure.data.heading}</a></h3>
+<p class="small muted">{figure.data.label}{dot}{shortCite(p)}, {p.data.journal}{figure.data.image && `${dot}${figure.data.license}`}</p>

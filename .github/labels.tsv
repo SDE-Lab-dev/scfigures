@@ -1,0 +1,43 @@
+type: new figure	1d4ed8	Add a figure and how to make it
+type: correction	b91c1c	Something on the site is wrong
+type: bug	d73a4a	Something does not work
+type: enhancement	0e7490	Improvement to the site or project
+type: question	7c3aed	Question or discussion
+type: dependencies	6b7280	Dependency update
+area: content	bfdbfe	Text and data in content/
+area: analysis code	bfdbfe	R or Python code in content/workflows/
+area: site	bfdbfe	Pages and components
+area: mcp	bfdbfe	MCP server
+area: tests	bfdbfe	Tests
+area: ci	bfdbfe	GitHub Actions and repository settings
+area: docs	bfdbfe	Documentation and skills
+area: translation	bfdbfe	Japanese and English text
+plot: umap	bbf7d0	UMAP or t-SNE
+plot: heatmap	bbf7d0	Heatmap
+plot: dot plot	bbf7d0	Dot plot
+plot: trajectory	bbf7d0	Trajectory
+plot: velocity	bbf7d0	RNA velocity
+plot: network	bbf7d0	Network
+plot: dendrogram	bbf7d0	Dendrogram
+method: integration	ddd6fe	Batch correction and integration
+method: clustering	ddd6fe	Clustering and visualization
+method: annotation	ddd6fe	Cell type annotation
+method: trajectory	ddd6fe	Trajectory inference and RNA velocity
+method: cell communication	ddd6fe	Cell-cell communication
+method: regulatory network	ddd6fe	Gene regulatory and co-expression networks
+method: metacell	ddd6fe	Metacell analysis
+language: R	fde68a	Uses R
+language: Python	fde68a	Uses Python
+status: triage	fef3c7	Not looked at yet
+status: accepted	86efac	Agreed; anyone can start
+status: in progress	93c5fd	Someone is working on it
+status: needs info	fdba74	Waiting for the author
+status: needs data	fdba74	Public data are missing or not enough
+status: rights check	fca5a5	License or rights must be confirmed
+status: blocked	9ca3af	Cannot move for now
+priority: high	dc2626	Do first
+priority: low	e5e7eb	When there is time
+good first issue	7057ff	Good for newcomers
+help wanted	008672	Contributions are especially welcome
+duplicate	cfd3d7	Already reported
+wontfix	ffffff	Will not be worked on

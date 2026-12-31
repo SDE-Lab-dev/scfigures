@@ -1,0 +1,14 @@
+accession: Qi 2022 Supplementary Data 3・4
+repository: Nature Communications（補足データ）
+title: Processed gene expression data and metadata of single cells from human colorectal cancer and adjacent mucosa
+url: https://www.nature.com/articles/s41467-022-29366-6#Sec39
+dataType: scRNA-seq
+organisms:
+  - Homo sapiens
+tissue: 大腸（腫瘍と隣接する正常粘膜）
+design: 大腸がん患者 5 人の腫瘍と隣接正常粘膜。54,103 細胞の発現行列と、患者・組織・細胞種の注釈。
+access: open
+terms: データ本体は再配布しない。原著の利用条件（CC BY 4.0）に従う。
+retrievedAt: 2026-12-30
+review:
+  state: pending

@@ -1,0 +1,18 @@
+"area: content":
+  - changed-files: [{ any-glob-to-any-file: "content/**" }]
+"area: analysis code":
+  - changed-files: [{ any-glob-to-any-file: "content/workflows/**" }]
+"area: site":
+  - changed-files: [{ any-glob-to-any-file: ["src/**", "public/favicon.svg", "astro.config.mjs"] }]
+"area: mcp":
+  - changed-files: [{ any-glob-to-any-file: "mcp/**" }]
+"area: tests":
+  - changed-files: [{ any-glob-to-any-file: "tests/**" }]
+"area: ci":
+  - changed-files: [{ any-glob-to-any-file: ".github/**" }]
+"area: docs":
+  - changed-files: [{ any-glob-to-any-file: ["*.md", ".claude/**"] }]
+"area: translation":
+  - changed-files: [{ any-glob-to-any-file: "content/en/**" }]
+"type: new figure":
+  - changed-files: [{ any-glob-to-any-file: "public/made/**" }]

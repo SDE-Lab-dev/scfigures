@@ -1,0 +1,32 @@
+figure: levy-2021-coral-atlas-fig-1d
+workflow: levy-2021-coral-metacell
+dataset: gse166901
+intro: よく似た細胞をメタセルという小さなまとまりに集めてから二次元に配置し、細胞種で色分けする。
+differences:
+  - 左側の二次元の図だけを作る。右側のヒートマップは含まない。
+  - 細胞は 17,997 個で、原著の 16,080 個より多い。メタセルを除く条件の一部が本文に書かれていないため。
+  - 分類に使う遺伝子は 584 個で、原著の 809 個より少ない。
+image:
+  src: /made/levy-2021-coral-atlas-fig-1d.webp
+  alt: 公開データから描いた成体サンゴの細胞の二次元投影。胃層、表皮、神経細胞、共生藻を宿す細胞、造骨細胞、腺細胞などの 12 種類で色分けしている。
+run:
+  date: 2026-12-30
+  seed: "42"
+  environment:
+    - name: R
+      version: 4.4.3
+    - name: metacell
+      version: 0.3.5
+    - name: tgstat
+      version: 2.3.32
+    - name: ggplot2
+      version: 3.5.1
+    - name: OS
+      version: macOS 26.7.5（Intel）
+tips:
+  - text: メタセルの細胞種の名前は、多数を占める原著の注釈から付けた。細胞種を独立に決め直した結果ではない。
+    origin: executed
+  - text: 図の配置は毎回変わりうる。離れているか近いかの見た目ではなく、同じメタセルに同じ細胞種が集まるかで比べる。
+    origin: ai
+review:
+  state: pending

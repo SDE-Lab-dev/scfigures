@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { graph } from '../../../lib/graph';
+import { i18n, langPaths } from '../../../lib/i18n';
+export function getStaticPaths() {
+  return langPaths();
+}
+const { lang, t, L, dot } = i18n(Astro.url);
+const g = await graph(lang);
+const used = (id: string) => g.papers.filter((p) => p.data.datasets.some((d) => d.id === id)).length;
+---
+<Base title={t('Datasets', 'データセット')} description={t('Public datasets, with the papers that used them and similar figures made from them.', '公開データセットの一覧。使った論文と、データから作った図をたどれます。')}>
+  <p class="crumb"><a href={L('/')}>{t('Home', 'トップ')}</a></p>
+  <header class="page-head"><h1>{t('Datasets', 'データセット')}</h1></header>
+  <ul class="list">{g.datasets.map((e) => <li><h2><a href={L(`/datasets/${e.id}/`)}>{e.data.accession}</a></h2><p class="small">{e.data.title}</p><p class="small muted">{[e.data.dataType, e.data.tissue, t(`Papers: ${used(e.id)}`, `使った論文 ${used(e.id)} 本`)].join(dot)}</p></li>)}</ul>
+</Base>

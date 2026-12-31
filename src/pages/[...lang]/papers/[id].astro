@@ -1,0 +1,74 @@
+---
+import Base from '../../../layouts/Base.astro';
+import FigureCard from '../../../components/FigureCard.astro';
+import Origin from '../../../components/Origin.astro';
+import Review from '../../../components/Review.astro';
+import UsageBody from '../../../components/UsageBody.astro';
+import { graph, uniq } from '../../../lib/graph';
+import { AVAILABILITY } from '../../../lib/labels';
+import { i18n, langPaths } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  return langPaths((await graph('ja')).papers.map((p) => ({ id: p.id })));
+}
+const { lang, t, L, join, paren, dot } = i18n(Astro.url);
+const g = await graph(lang);
+const paper = g.paper(Astro.params.id!);
+const p = paper.data;
+const us = g.usagesOfPaper(paper.id);
+const figs = g.figuresOf(paper.id);
+const doi = `https://doi.org/${p.doi}`;
+const methodIds = new Set(us.map((u) => u.data.method.id));
+const similar = g.papers
+  .filter((x) => x.id !== paper.id)
+  .map((x) => ({ x, shared: g.usagesOfPaper(x.id).filter((u) => methodIds.has(u.data.method.id)).map((u) => g.method(u.data.method.id).data.heading) }))
+  .filter((r) => r.shared.length > 1)
+  .sort((a, b) => b.shared.length - a.shared.length)
+  .slice(0, 4);
+---
+<Base
+  title={p.heading}
+  description={p.summary}
+  jsonLd={{ '@type': 'WebPage', name: p.heading, inLanguage: lang, url: new URL(Astro.url.pathname, Astro.site).href, about: { '@type': 'ScholarlyArticle', headline: p.title, name: p.title, author: p.authors.map((name) => ({ '@type': 'Person', name })), datePublished: p.publishedAt, isPartOf: { '@type': 'Periodical', name: p.journal }, identifier: `doi:${p.doi}`, sameAs: doi } }}
+>
+  <p class="crumb"><a href={L('/')}>{t('Figures', 'Figure')}</a>{t(' / Paper', ' ／ 論文')}</p>
+  <header class="page-head">
+    <h1>{p.heading}</h1>
+    {p.title !== p.heading && <p class="en" lang="en">{p.title}</p>}
+    <p class="small">{p.authors.slice(0, 6).join(', ')}{p.authors.length > 6 && t(` and ${p.authors.length - 6} others`, ` ほか ${p.authors.length - 6} 人`)}</p>
+    <p class="row small"><span>{p.journal}{dot}{p.publishedAt}</span><a href={doi}>{t('Read the paper', '原著を読む')}{paren(`doi:${p.doi}`)}</a></p>
+  </header>
+
+  <section class="block" style="margin-top:1.75rem">
+    <p class="prose">{p.summary}</p>
+    <p class="row" style="margin-top:.7rem"><Origin kind="ai" /><Review review={p.review} /></p>
+  </section>
+
+  <section class="block">
+    <h2>{t('Methods used', '使われた解析手法')}</h2>
+    <div style="margin-top:1rem">
+      {us.map((u) => { const m = g.method(u.data.method.id); const others = g.usagesOfMethod(m.id).length - 1; return (
+        <article class="usage" id={m.id}>
+          <div class="stack" style="gap:.4rem;align-content:start"><h3><a href={L(`/methods/${m.id}/`)}>{m.data.heading}</a></h3><p class="small muted">{m.data.tagline}</p>{others > 0 && <p class="small"><a href={L(`/methods/${m.id}/#adoptions`)}>{t(`Other papers using this method: ${others}`, `ほかの採用論文 ${others} 本`)}</a></p>}</div>
+          <UsageBody usage={u} />
+        </article>
+      ); })}
+    </div>
+  </section>
+
+  {figs.length > 0 && <section class="block"><h2>{t('Figures you can make', '作り方を紹介している図')}</h2><ul class="figgrid">{figs.map((f) => <li class="figcard"><FigureCard figure={f} /></li>)}</ul></section>}
+
+  <section class="block">
+    <h2>{t('Data, code and bibliography', 'データ、コード、書誌情報')}</h2>
+    <dl class="facts" style="margin-top:1rem">
+      <dt>{t('Data', 'データ')}</dt><dd>{AVAILABILITY[p.data.state][lang]}{p.datasets.map((d) => <> <a href={L(`/datasets/${d.id}/`)}>{g.dataset(d.id).data.accession}</a></>)}{p.data.url && p.datasets.length === 0 && <> <a href={p.data.url}>{t('Source', '取得先')}</a></>}{p.data.note && <span class="muted"> {p.data.note}</span>}</dd>
+      <dt>{t('Code of the paper', '原著のコード')}</dt><dd>{AVAILABILITY[p.code.state][lang]}{p.code.url && <> <a href={p.code.url}>{p.code.url.replace('https://', '')}</a></>}{p.code.note && <span class="muted"> {p.code.note}</span>}</dd>
+      <dt>{t('Tools', 'ツール')}</dt><dd class="row">{uniq(us.flatMap((u) => u.data.tools.map((x) => x.id))).map((id) => <a href={L(`/tools/${id}/`)}>{g.tool(id).data.name}</a>)}</dd>
+      <dt>{t('Organism and tissue', '生物種・組織')}</dt><dd><i lang="la">{p.organisms.join(', ')}</i>{t(', ', '、')}{p.tissue}</dd>
+      <dt>{t('License of the paper', '論文のライセンス')}</dt><dd>{p.license}</dd>
+      <dt>{t('Identifiers', '識別子')}</dt><dd class="mono">doi:{p.doi}{p.pmcid && <>, <a href={`https://pmc.ncbi.nlm.nih.gov/articles/${p.pmcid}/`}>{p.pmcid}</a></>}{p.pmid && `, PMID ${p.pmid}`}</dd>
+      <dt>{t('Source of bibliography', '書誌の出典')}</dt><dd>{p.metadataSource}{paren(t(`retrieved ${p.retrievedAt}`, `${p.retrievedAt} 取得`))}</dd>
+    </dl>
+  </section>
+
+  {similar.length > 0 && <section class="block"><h2>{t('Papers with a similar combination of methods', '手法の組み合わせが近い論文')}</h2><ul class="list">{similar.map(({ x, shared }) => <li><h3><a href={L(`/papers/${x.id}/`)}>{x.data.heading}</a></h3><p class="small muted">{t('Shared: ', '共通：')}{join(shared)}</p></li>)}</ul></section>}
+</Base>

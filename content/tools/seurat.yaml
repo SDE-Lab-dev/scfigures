@@ -1,0 +1,8 @@
+name: Seurat
+language:
+  - R
+repository: https://github.com/satijalab/seurat
+license: 要確認（GitHub がライセンスを自動判別できない）
+description: シングルセル解析の一連の処理（正規化、次元削減、クラスタリング、統合、可視化）をまとめた R パッケージ。
+review:
+  state: pending

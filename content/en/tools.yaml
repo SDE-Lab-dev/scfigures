@@ -1,0 +1,13 @@
+# Japanese text: English text (written by AI)
+リガンド・受容体の発現から細胞間の情報伝達の確率を推定する R パッケージ。: An R package that estimates the probability of cell-cell communication from ligand and receptor expression.
+複合体を考慮したリガンド・受容体のデータベースと、相互作用の推定ツール。: A ligand-receptor database that accounts for protein complexes, with a tool to infer interactions.
+要確認（GitHub がライセンスを自動判別できない）: To be confirmed (GitHub cannot identify the license automatically)
+主成分空間で、バッチの影響を繰り返し補正する R パッケージ。: An R package that iteratively corrects batch effects in principal component space.
+メタセルに集約した発現行列で共発現ネットワークを構築する R パッケージ。: An R package that builds co-expression networks from expression aggregated into metacells.
+近傍グラフの分割とリサンプリングによってメタセルを求める R パッケージ。: An R package that finds metacells by partitioning a neighbor graph with resampling.
+リポジトリにライセンス表示を確認できず: No license could be found in the repository
+受け手の細胞の標的遺伝子の変化から、作用したリガンドを推定する R パッケージ。: An R package that infers which ligands acted from changes in target genes in receiver cells.
+AnnData を中心にシングルセル解析の一連の処理を行う Python パッケージ。: A Python package for the full single-cell analysis workflow, built around AnnData.
+変分オートエンコーダーで、バッチを考慮した潜在表現を学習する Python パッケージ。: A Python package that learns batch-aware latent representations with variational autoencoders.
+細胞状態の密度の偏りを考慮してメタセルを求める Python パッケージ。: A Python package that finds metacells while accounting for uneven density of cell states.
+シングルセル解析の一連の処理（正規化、次元削減、クラスタリング、統合、可視化）をまとめた R パッケージ。: An R package for the full single-cell analysis workflow (normalization, dimensionality reduction, clustering, integration and visualization).

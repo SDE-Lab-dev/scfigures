@@ -1,0 +1,31 @@
+name: Clustering and visualization
+heading: クラスタリングと次元削減
+aliases:
+  - UMAP
+  - t-SNE
+  - Louvain
+  - Leiden
+  - 次元削減
+category: 細胞集団の同定
+order: 7
+tagline: 似た細胞をまとまりに分け、二次元の図に示す。
+figure: chan-2023-covid-prognosis-fig-4b
+principle: 変動の大きい遺伝子で主成分分析を行い、近傍グラフをつくってクラスターに分ける。UMAP や t-SNE は、その近傍関係を二次元に描くために使う。
+questions:
+  - データにどのような細胞集団が含まれるかを把握したい
+  - 以降の解析で比べる集団を定義したい
+requirements:
+  - 低品質な細胞や二重細胞を先に除くこと
+  - 主成分の数と解像度を記録すること
+limitations:
+  - UMAP 上の距離や面積に定量的な意味はない
+  - 解像度の設定でクラスターの数が変わる
+  - 乱数とパッケージの版で配置や番号が変わる
+tools:
+  - seurat
+  - scanpy
+related:
+  - batch-integration
+origin: ai
+review:
+  state: pending

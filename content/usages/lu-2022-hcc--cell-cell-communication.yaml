@@ -1,0 +1,24 @@
+paper: lu-2022-hcc
+method: cell-cell-communication
+tools:
+  - cellphonedb
+purpose: 原発腫瘍と非腫瘍肝で、細胞種どうしの相互作用の強さを比べるため。
+procedure: CellPhoneDB と FANTOM5 からリガンド・受容体の組を集め、平均発現の積を並べ替え検定で評価した。CellPhoneDB の解析プログラムではなく、データベースを利用した独自の計算である。
+parameters:
+  - name: リガンド・受容体の組
+    value: 1,169
+  - name: 並べ替え
+    value: 1,000 回
+  - name: 補正
+    value: Bonferroni、P < 0.01
+  - name: 相互作用の強さ
+    value: "> 1"
+figures:
+  - lu-2022-hcc-fig-6a
+evidence:
+  - section: Methods > Cell-cell interaction analysis
+    quote: ligand-receptor (L-R) interactions were collected from the Fantom5 and CellPhoneDB databases
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

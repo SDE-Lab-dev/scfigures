@@ -1,0 +1,24 @@
+paper: chan-2023-covid-prognosis
+method: clustering-visualization
+tools:
+  - seurat
+purpose: PBMC と BALF に含まれる免疫細胞の集団を分けるため。
+procedure: 高変動遺伝子 2,000 個で主成分分析を行い、上位 20 主成分、解像度 1 でクラスタリングした。CD14+ 集団は 10 主成分、解像度 0.5 で解析し直している。
+parameters:
+  - name: Seurat
+    value: version 3
+  - name: 主成分
+    value: "20"
+  - name: 解像度
+    value: "1"
+  - name: CD14+ の再解析
+    value: 10 主成分、解像度 0.5
+figures:
+  - chan-2023-covid-prognosis-fig-4b
+evidence:
+  - section: Methods > Single-cell data processing and analysis
+    quote: the top 20 PCs were selected. The resolution parameter for cell clustering was set to 1.
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

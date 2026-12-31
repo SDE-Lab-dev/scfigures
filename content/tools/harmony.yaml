@@ -1,0 +1,8 @@
+name: Harmony
+language:
+  - R
+repository: https://github.com/immunogenomics/harmony
+license: 要確認（GitHub がライセンスを自動判別できない）
+description: 主成分空間で、バッチの影響を繰り返し補正する R パッケージ。
+review:
+  state: pending

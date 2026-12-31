@@ -1,0 +1,42 @@
+title: A single-cell atlas of the multicellular ecosystem of primary and metastatic hepatocellular carcinoma
+doi: 10.1038/s41467-022-32283-3
+pmcid: PMC9357016
+pmid: "35933472"
+authors:
+  - Lu Y
+  - Yang A
+  - Quan C
+  - Pan Y
+  - Zhang H
+  - Li Y
+  - Gao C
+  - Lu H
+  - Wang X
+  - Cao P
+  - Chen H
+  - Lu S
+  - Zhou G
+journal: Nature communications
+publishedAt: 2022-08-06
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: 2026-12-30
+heading: 原発・転移性肝細胞がんの多細胞生態系のアトラス
+summary: 肝細胞がん患者 10 人の 4 種類の組織部位から細胞アトラスを作成した。MMP9+ マクロファージを終末分化した腫瘍関連マクロファージと位置づけ、その分化を担う転写因子として PPARγ を挙げている。
+topics:
+  - 肝細胞がん
+  - 腫瘍微小環境
+  - マクロファージ
+organisms:
+  - Homo sapiens
+tissue: 肝臓
+datasets:
+  - gse149614
+code:
+  state: not_stated
+  note: 本文から独自の解析コードの公開先を確認できなかった。
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149614
+review:
+  state: pending

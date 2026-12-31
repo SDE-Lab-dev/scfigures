@@ -1,0 +1,134 @@
+title: GSE149689 の PBMC を原著と同じ条件で細胞種に分け、軽症と重症を比べる
+language: r
+dataset: gse149689
+tools:
+  - seurat
+  - harmony
+methods:
+  - batch-integration
+  - clustering-visualization
+summary: GEO のカウント行列から健常 4、軽症 4、重症 6、無症候 1 の 15 検体を選び、Seurat と Harmony で細胞種に分け、CD14+ 単球などで MCEMP1 と HLA-DRA の発現を軽症と重症で比べる。
+inputs:
+  - file: GSE149689_matrix.mtx.gz
+    contents: カウント行列（全 20 検体）
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149689/suppl/GSE149689_matrix.mtx.gz
+    size: 約 490 MB
+  - file: GSE149689_features.tsv.gz
+    contents: 遺伝子の一覧
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149689/suppl/GSE149689_features.tsv.gz
+    size: 約 0.3 MB
+  - file: GSE149689_barcodes.tsv.gz
+    contents: 細胞の一覧。末尾の番号が検体を表す
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149689/suppl/GSE149689_barcodes.tsv.gz
+    size: 約 0.5 MB
+setup: Rscript -e 'install.packages(c("Seurat", "harmony"))'
+run: Rscript gse149689-pbmc-seurat.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-30 に、掲載コードをそのまま最後まで実行した（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+  - title: データを取得する
+    description: GEO の補足ファイル 3 点（約 470 MB）を取得し、Read10X が読める名前で保存する。
+    code: |-
+      base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149689/suppl"
+      dir.create("GSE149689", showWarnings = FALSE)
+      options(timeout = 3600)
+      for (f in c("barcodes.tsv.gz", "features.tsv.gz", "matrix.mtx.gz")) {
+        dest <- file.path("GSE149689", f)
+        if (!file.exists(dest)) {
+          download.file(sprintf("%s/GSE149689_%s", base, f), dest, mode = "wb")
+        }
+      }
+    caution: データ本体は本サイトでは配布していない。GEO から直接取得する。
+  - title: 検体を選ぶ
+    description: 検体はバーコードの末尾の番号で区別する。番号と群の対応は GEO の検体情報（GSM4509011〜GSM4509030）による。
+    code: |-
+      library(Seurat)
+      library(harmony)
+
+      group_of <- c(
+        "5" = "Healthy", "13" = "Healthy", "14" = "Healthy", "19" = "Healthy",
+        "20" = "Asymptomatic",
+        "2" = "Mild", "11" = "Mild", "12" = "Mild", "18" = "Mild",
+        "1" = "Severe", "9" = "Severe", "10" = "Severe",
+        "15" = "Severe", "16" = "Severe", "17" = "Severe"
+      )
+      counts <- Read10X("GSE149689")
+      sample_id <- sub(".*-", "", colnames(counts))
+      keep <- sample_id %in% names(group_of)
+      obj <- CreateSeuratObject(counts[, keep])
+      obj$sample <- factor(sample_id[keep], levels = sort(as.integer(names(group_of))))
+      obj$group <- factor(unname(group_of[sample_id[keep]]), levels = c("Healthy", "Asymptomatic", "Mild", "Severe"))
+      rm(counts)
+    caution: 原著の本文にある対象は健常・軽症・重症の 14 検体。原著と同じ 48,583 細胞にするには、無症候の 1 検体を加える。インフルエンザの 5 検体は使わない。
+  - title: 品質管理
+    description: ミトコンドリア遺伝子の割合が 15% 未満、遺伝子数が 200 より多く 5,000 より少なく、RNA 数が 30,000 以下の細胞を残す。
+    code: |-
+      obj[["percent.mt"]] <- PercentageFeatureSet(obj, pattern = "^MT-")
+      obj <- subset(
+        obj,
+        subset = percent.mt < 15 & nFeature_RNA > 200 & nFeature_RNA < 5000 & nCount_RNA <= 30000
+      )
+      ncol(obj) # 48583
+    caution: 原著の本文は「遺伝子数 200〜5,000 または RNA 数 1,000〜30,000」。本文どおりに 14 検体へ当てはめると 45,524 細胞になる。ここでは、原著と同じ細胞数になる条件を使う。
+  - title: 正規化、検体間の差の補正、UMAP
+    description: 高変動遺伝子 2,000 個で主成分分析を行い、上位 20 主成分を検体ごとに Harmony で補正して UMAP を計算する。
+    code: |-
+      seed <- 42
+      obj <- NormalizeData(obj)
+      obj <- FindVariableFeatures(obj, selection.method = "vst", nfeatures = 2000)
+      obj <- ScaleData(obj)
+      obj <- RunPCA(obj, npcs = 50, seed.use = seed)
+      set.seed(seed)
+      obj <- RunHarmony(obj, "sample", dims.use = 1:20)
+      obj <- RunUMAP(obj, reduction = "harmony", dims = 1:20, seed.use = seed)
+  - title: クラスタリング
+    description: 補正後の 20 主成分の近傍グラフを、解像度 1 で分割する。
+    code: |-
+      obj <- FindNeighbors(obj, reduction = "harmony", dims = 1:20)
+      obj <- FindClusters(obj, resolution = 1, random.seed = seed)
+      nlevels(obj$seurat_clusters) # 26
+      markers <- c("CD14", "LYZ", "FCGR3A", "MS4A7", "FCER1A", "LILRA4", "CD3D", "IL7R", "CD8A",
+                   "GNLY", "KLRF1", "MS4A1", "MZB1", "PPBP", "HBB", "MKI67")
+      AverageExpression(obj, features = markers, assays = "RNA")
+  - title: 細胞種を割り当てる
+    description: 系統マーカーの発現で、26 クラスターを 10 の細胞種にまとめる。異なる系統のマーカーが重なる 2 クラスター（301 細胞）は割り当てない。
+    code: |-
+      type_of <- c(
+        "0" = "CD14", "6" = "CD14", "9" = "CD14", "14" = "CD14", "15" = "CD14", "22" = "CD14",
+        "11" = "CD16", "18" = "DC",
+        "5" = "CD4 T", "8" = "CD4 T", "25" = "CD4 T",
+        "1" = "CD8 T", "7" = "CD8 T", "20" = "CD8 T",
+        "3" = "NK", "4" = "NK", "16" = "NK", "2" = "B cell", "10" = "B cell",
+        "12" = "Platelet", "13" = "Platelet", "21" = "Platelet", "19" = "RBC",
+        "17" = "Proliferative cell", "23" = "Unassigned", "24" = "Unassigned"
+      )
+      obj$cell_type <- unname(type_of[as.character(obj$seurat_clusters)])
+      table(obj$cell_type)
+      DimPlot(obj, reduction = "umap", group.by = "cell_type", label = TRUE)
+    caution: クラスターの番号は計算環境で変わる。別の環境では、前の手順のマーカー発現を見て対応を作り直す。
+  - title: 軽症と重症を比べる
+    description: 細胞種ごとに、MCEMP1 と HLA-DRA の発現を Wilcoxon 順位和検定で比べる。原著と同じく細胞を単位にする。
+    code: |-
+      expr <- FetchData(obj, c("MCEMP1", "HLA-DRA", "cell_type", "group"))
+      compare <- function(gene, type) {
+        x <- expr[expr$cell_type == type, ]
+        mild <- x[x$group == "Mild", gene]
+        severe <- x[x$group == "Severe", gene]
+        data.frame(gene, type, mild = mean(mild), severe = mean(severe),
+                   p = wilcox.test(severe, mild)$p.value)
+      }
+      types <- setdiff(unique(expr$cell_type), "Unassigned")
+      result <- do.call(rbind, c(lapply(types, compare, gene = "MCEMP1"), lapply(types, compare, gene = "HLA-DRA")))
+      result
+      VlnPlot(obj, c("MCEMP1", "HLA-DRA"), group.by = "cell_type", split.by = "group", pt.size = 0)
+    caution: 細胞を単位にした検定は細胞数が多いほど p 値が小さくなる。検体ごとの平均でも同じ向きかを確かめる。
+  - title: 環境を記録する
+    description: パッケージの版で結果が変わるため、実行した環境を必ず保存する。
+    code: writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、harmony 2.0.5）、renv.lock などの固定した環境はまだ提供していない。
+review:
+  state: pending

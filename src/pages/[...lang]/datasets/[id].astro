@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Review from '../../../components/Review.astro';
+import { graph, shortCite } from '../../../lib/graph';
+import { i18n, langPaths } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  return langPaths((await graph('ja')).datasets.map((d) => ({ id: d.id })));
+}
+const { lang, t, L, dot } = i18n(Astro.url);
+const g = await graph(lang);
+const e = g.dataset(Astro.params.id!);
+const d = e.data;
+const papers = g.papers.filter((p) => p.data.datasets.some((x) => x.id === e.id));
+const vs = g.guides.filter((v) => v.data.dataset.id === e.id);
+---
+<Base title={t(`${d.accession}: ${d.dataType}, ${d.tissue}`, `${d.accession}：${d.tissue}の ${d.dataType}`)} description={t(`Overview of ${d.accession} (${d.title}), papers that used it, and similar figures made from it.`, `${d.accession}（${d.title}）の概要と、このデータを使った論文、このデータから作った図。`)} jsonLd={{ '@type': 'Dataset', name: d.title, identifier: d.accession, url: d.url, description: `${d.title}. ${d.design}`, includedInDataCatalog: { '@type': 'DataCatalog', name: d.repository } }}>
+  <p class="crumb"><a href={L('/datasets/')}>{t('Datasets', 'データセット')}</a></p>
+  <header class="page-head"><h1>{d.accession}</h1><p class="en" lang="en">{d.title}</p><p><a href={d.url}>{t(`Get the data from ${d.repository}`, `${d.repository} で取得する`)}</a></p></header>
+  <section class="block" style="margin-top:2rem"><dl class="facts">
+    <dt>{t('Data type', 'データの種類')}</dt><dd>{d.dataType}</dd><dt>{t('Organism and tissue', '生物種・組織')}</dt><dd><i lang="la">{d.organisms.join(', ')}</i>{t(', ', '、')}{d.tissue}</dd><dt>{t('Design', '構成')}</dt><dd>{d.design}</dd><dt>{t('Terms', '利用条件')}</dt><dd>{d.terms}</dd><dt>{t('Checked', '確認')}</dt><dd class="row">{t(`Record retrieved on ${d.retrievedAt}`, `${d.retrievedAt} に登録情報を取得`)} <Review review={d.review} /></dd>
+  </dl></section>
+  <section class="block"><h2>{t('Papers using this dataset', 'このデータを使った論文')}</h2><ul class="list">{papers.map((p) => <li><h3><a href={L(`/papers/${p.id}/`)}>{p.data.heading}</a></h3><p class="small muted">{shortCite(p)}{dot}{p.data.journal}</p></li>)}</ul></section>
+  {vs.length > 0 && <section class="block"><h2>{t('Figures made from this dataset', 'このデータから作った図')}</h2><ul class="list">{vs.map((v) => { const f = g.figure(v.data.figure.id); return <li><h3><a href={L(`/figures/${f.id}/`)}>{f.data.heading}</a></h3><p class="small">{v.data.intro}</p></li>; })}</ul></section>}
+</Base>

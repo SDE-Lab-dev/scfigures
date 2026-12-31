@@ -1,0 +1,13 @@
+---
+// Icon for a plot type. Not drawn from real data.
+const { type } = Astro.props as { type: string };
+---
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+  {type === 'embedding' && <g fill="var(--blue)" stroke="none"><circle cx="11" cy="12" r="3"/><circle cx="17" cy="9" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="29" cy="17" r="3" opacity=".55"/><circle cx="32" cy="23" r="3" opacity=".55"/><circle cx="13" cy="29" r="3" opacity=".25"/><circle cx="20" cy="31" r="3" opacity=".25"/></g>}
+  {type === 'heatmap' && <g fill="var(--blue)" stroke="none">{[1, .3, .15, .4, .9, .25, .15, .45, 1].map((o, i) => <rect x={6 + (i % 3) * 10} y={6 + Math.floor(i / 3) * 10} width="8.5" height="8.5" opacity={o}/>)}</g>}
+  {type === 'dotplot' && <g fill="var(--blue)" stroke="none">{[4, 2, 1.4, 1.5, 4, 2.6, 2.4, 1.4, 4].map((r, i) => <circle cx={10 + (i % 3) * 10} cy={10 + Math.floor(i / 3) * 10} r={r}/>)}</g>}
+  {type === 'trajectory' && <g stroke="var(--blue)"><path d="M5 28c8 0 10-6 15-8s8-10 15-11M20 20c5 1 8 9 15 10"/><circle cx="5" cy="28" r="2.200" fill="var(--blue)"/><circle cx="35" cy="9" r="2.200" fill="#fff"/><circle cx="35" cy="30" r="2.200" fill="#fff"/></g>}
+  {type === 'velocity' && <g stroke="var(--blue)"><path d="M6 30l8-6M10 24h4v4M17 21l8-6M21 15h4v4M27 12l7-6M30 6h4v4M20 33l9-5M25 28h4v4"/></g>}
+  {type === 'network' && <g stroke="var(--blue)"><path d="M10 11l12 9 9-10M22 20l-9 11M22 20l10 9"/><g fill="#fff"><circle cx="10" cy="11" r="3.200"/><circle cx="31" cy="10" r="3.200"/><circle cx="13" cy="31" r="3.200"/><circle cx="32" cy="29" r="3.200"/></g><circle cx="22" cy="20" r="4" fill="var(--blue)"/></g>}
+  {type === 'dendrogram' && <g stroke="var(--blue)"><path d="M20 5v6M10 11h20M10 11v9M30 11v5M5 20h10M5 20v14M15 20v14M24 16h12M24 16v18M36 16v18"/></g>}
+</svg>

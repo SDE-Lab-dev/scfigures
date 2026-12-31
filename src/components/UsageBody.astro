@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { graph } from '../lib/graph';
+import FigureImage from './FigureImage.astro';
+import Origin from './Origin.astro';
+import Review from './Review.astro';
+import { i18n } from '../lib/i18n';
+const { lang, t, L } = i18n(Astro.url);
+const { usage } = Astro.props as { usage: CollectionEntry<'usages'> };
+const g = await graph(lang);
+const u = usage.data;
+---
+<div class="body">
+  <div><h4>{t('Purpose', '使った目的')}</h4><p>{u.purpose}</p></div>
+  <div><h4>{t('How it was used', '使い方')}</h4><p>{u.procedure}</p></div>
+  {u.parameters.length > 0 && <dl class="params">{u.parameters.map((x) => <div><dt>{x.name}</dt><dd>{x.value}</dd></div>)}</dl>}
+  {u.figures.length > 0 && <div class="thumbs">{u.figures.map((f) => <FigureImage figure={g.figure(f.id)} variant="thumb" />)}</div>}
+  <div class="row small">
+    {u.tools.map((t) => <a class="tag" href={L(`/tools/${t.id}/`)}>{g.tool(t.id).data.name}</a>)}
+    {u.figures.map((f) => <a href={L(`/figures/${f.id}/`)}>{g.figure(f.id).data.label}</a>)}
+  </div>
+  <details>
+    <summary>{t('Evidence of use (original text)', '採用の根拠（原文）')}</summary>
+    {u.evidence.map((e) => <blockquote lang="en">{e.quote}<footer>{e.section}</footer></blockquote>)}
+    <p class="row" style="margin-top:.7rem"><Origin kind="paper" /><span class="small muted">{t('Quotes are from the paper', '引用文は原著の記載')}</span></p>
+    <p class="row" style="margin-top:.35rem"><Origin kind={u.extractedBy === 'ai' ? 'ai' : 'paper'} /><Review review={u.review} /><span class="small muted">{t('Summary of purpose and use', '目的と使い方の要約')}</span></p>
+  </details>
+</div>

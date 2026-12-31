@@ -1,0 +1,8 @@
+name: Scanpy
+language:
+  - Python
+repository: https://github.com/scverse/scanpy
+license: BSD-3-Clause
+description: AnnData を中心にシングルセル解析の一連の処理を行う Python パッケージ。
+review:
+  state: pending

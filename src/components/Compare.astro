@@ -1,0 +1,22 @@
+---
+// Shows the original figure next to the one made from public data.
+import type { CollectionEntry } from 'astro:content';
+import { graph } from '../lib/graph';
+import FigureImage from './FigureImage.astro';
+import Origin from './Origin.astro';
+import { i18n } from '../lib/i18n';
+const { lang, t } = i18n(Astro.url);
+const { guide } = Astro.props as { guide: CollectionEntry<'guides'> };
+const g = await graph(lang);
+const figure = g.figure(guide.data.figure.id);
+const r = guide.data.image;
+---
+{figure.data.image && (
+  <div class="compare">
+    <div><p><Origin kind="paper" />{' '}{figure.data.label}</p><FigureImage figure={figure} variant="large" /></div>
+    <div>
+      <p><Origin kind="executed" />{' '}{t('Figure made from public data', '公開データから作った図')}</p>
+      <img class="refig" src={r.src} alt={r.alt} decoding="async" />
+    </div>
+  </div>
+)}

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { i18n, langPaths } from '../../lib/i18n';
+export function getStaticPaths() {
+  return langPaths();
+}
+const { t } = i18n(Astro.url);
+const sections: { id: string; title: string; body: string[] }[] = [
+  { id: 'use', title: t('Using this site', 'このサイトの利用'), body: [
+    t('This site is free and needs no account. It is provided for research and education.', 'このサイトは無料で、会員登録なしで使えます。研究と教育のために提供しています。'),
+    t('The site includes summaries, translations and code written by AI, and most of them have not yet been reviewed by a person. Check the labels on each page, and refer to the original papers and data before relying on the content.', '要約、英訳、コードには AI が作成したものがあり、その多くは人がまだ確認していません。各ページのラベルを確かめ、内容を使う前に原著とデータを参照してください。'),
+  ] },
+  { id: 'disclaimer', title: t('Disclaimer', '免責'), body: [
+    t('We do not guarantee that the content is accurate, complete or up to date, and are not responsible for losses arising from its use, to the extent permitted by law. Do not use it for diagnosis, treatment or other medical decisions.', '内容の正確さ、完全さ、新しさは保証しません。利用によって生じた損害について、法令で認められる範囲で責任を負いません。診断や治療など、医療上の判断には使わないでください。'),
+    t('The figures made here are results under the conditions listed on each page. They are not judgments on the quality of the paper or its authors.', 'このサイトで作った図は、各ページに示した条件での結果で、論文や著者の評価ではありません。'),
+  ] },
+  { id: 'rights', title: t('Figures, code, data and licenses', '図、コード、データとライセンス'), body: [
+    t('Rights to papers, figures, code and data belong to their respective owners. Original figures come only from papers published under CC BY or CC0 and are shown with their source, license and any changes made. When reusing them, follow the license of the original.', '論文、図、コード、データの権利は、それぞれの権利者に帰属します。原著の図は、CC BY または CC0 で公開された論文のものだけを、出典、ライセンス、加えた変更を示して掲載しています。再利用するときは、原著のライセンスに従ってください。'),
+    t('Text and figures made by this site are available under CC BY 4.0, and code under the MIT License. Quotes from papers and original figures are not covered by these licenses.', 'このサイトで作成した文章と図は CC BY 4.0、コードは MIT ライセンスで利用できます。論文からの引用文と原著の図は、これらのライセンスの対象外です。'),
+  ] },
+  { id: 'privacy', title: t('Privacy', 'プライバシー'), body: [
+    t('This site has no accounts or input of personal information, and does not use cookies, analytics or advertising. Filters run in your browser. Keywords and filters appear in the page address, so they are included if you share the link.', '会員登録や個人情報の入力はなく、Cookie、アクセス解析、広告は使っていません。絞り込みはブラウザの中で動きます。キーワードと条件はページの URL に入るため、リンクを共有すると相手にも伝わります。'),
+    t('The service that hosts the site may keep access logs, such as IP addresses, for operation and security. The contact form is on the SDE Lab website, and what you send there is handled by that site.', 'サイトを配信するサービスが、運用と安全のために IP アドレスなどのアクセス記録を残すことがあります。問い合わせフォームは SDE Lab のサイトにあり、送信した内容はそちらで扱われます。'),
+  ] },
+];
+---
+<Base title={t('Terms and privacy', '利用条件とプライバシー')} description={t('Terms of use, disclaimer, handling of figures and licenses, and privacy at scFigures.', 'scFigures の利用条件、免責、図とライセンスの扱い、プライバシー。')}>
+  <header class="page-head" style="padding-top:2rem"><h1>{t('Terms and privacy', '利用条件とプライバシー')}</h1></header>
+  {sections.map((s) => <section class="block" id={s.id}><h2>{s.title}</h2>{s.body.map((x) => <p class="prose" style="margin-top:.6rem">{x}</p>)}</section>)}
+  <section class="block" id="contact"><h2>{t('Contact', 'お問い合わせ')}</h2><p class="prose" style="margin-top:.6rem">{t('For errors, requests about figures or rights, or other questions, use the ', '誤りの指摘、図や権利についての申し出、その他の質問は、')}<a href="https://sde-lab.com/contact/">{t('SDE Lab contact form', 'SDE Lab の問い合わせフォーム')}</a>{t('.', 'からお送りください。')}</p></section>
+</Base>

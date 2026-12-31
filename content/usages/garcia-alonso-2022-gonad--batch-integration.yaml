@@ -1,0 +1,19 @@
+paper: garcia-alonso-2022-gonad
+method: batch-integration
+tools:
+  - scvi-tools
+purpose: 検体の由来とドナーの影響を補正し、共通の細胞アトラスをつくるため。
+procedure: 高変動遺伝子 2,000 個の生カウントを scVI に入力し、潜在表現を以降の解析に使った。
+parameters:
+  - name: scVI
+    value: 0.6.8
+  - name: 高変動遺伝子
+    value: 2,000
+figures: []
+evidence:
+  - section: Methods > Quality filters, alignment of data across different batches and clustering
+    quote: which were used to correct for batch effect with single-cell variational inference (scVI) v.0.6.8
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

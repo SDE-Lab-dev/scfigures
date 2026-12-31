@@ -1,0 +1,29 @@
+name: Cell–cell communication
+heading: 細胞間コミュニケーション解析
+aliases:
+  - 細胞間相互作用
+  - ligand-receptor
+  - リガンド・受容体解析
+category: 制御と相互作用
+order: 4
+tagline: リガンドと受容体の発現から、細胞種どうしの情報伝達の候補を挙げる。
+figure: lu-2022-hcc-fig-6a
+principle: 既知のリガンドと受容体の組をデータベースから引き、送り手と受け手の細胞種での発現を組み合わせて点数化する。受け手の標的遺伝子の変化まで使う手法もある。
+questions:
+  - どの細胞種がどの細胞種に働きかけているかの候補を知りたい
+  - 疾患で強まる相互作用を探したい
+requirements:
+  - 細胞種のラベルが信頼できること
+  - 使うデータベースと版を記録すること
+limitations:
+  - RNA の発現から推定した候補であり、相互作用の証明にはならない
+  - 離れた場所にある細胞の組も候補に挙がる
+  - データベースと点数の計算方法によって上位の候補が変わる
+tools:
+  - cellphonedb
+  - cellchat
+  - nichenet
+related: []
+origin: ai
+review:
+  state: pending

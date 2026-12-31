@@ -1,0 +1,16 @@
+paper: chan-2023-covid-prognosis
+method: batch-integration
+tools:
+  - harmony
+purpose: 公開データの検体間のバッチの影響を除くため。
+procedure: Seurat で主成分分析を行ったあと、Harmony で検体ごとの差を補正した。
+parameters: []
+figures:
+  - chan-2023-covid-prognosis-fig-4b
+evidence:
+  - section: Methods > Single-cell data processing and analysis
+    quote: The Harmony algorithm R package was used to remove batch effects between individual samples.
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

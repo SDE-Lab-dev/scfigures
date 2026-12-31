@@ -1,0 +1,33 @@
+figure: qi-2022-colorectal-fig-1b
+workflow: qi-2022-colorectal-seurat
+dataset: qi-2022-supplementary-data
+intro: 公開された発現行列を Seurat と Harmony で処理し、正常粘膜と腫瘍の UMAP を 9 種類の細胞で色分けして描く。
+differences:
+  - UMAP の配置と色は原著と違う。配置は計算環境や乱数によって変わる。
+  - 公開されているのは選別済みの細胞なので、品質の悪い細胞や二重細胞を除く手順は含まない。
+image:
+  src: /made/qi-2022-colorectal-fig-1b.webp
+  alt: 公開データから描いた UMAP。正常粘膜と腫瘍のそれぞれで、上皮細胞、T 細胞・ILC、B 細胞、形質細胞、骨髄系細胞、肥満細胞、間葉系細胞、内皮細胞、グリア細胞の 9 種類が分かれている。
+run:
+  date: 2026-12-30
+  seed: "42"
+  environment:
+    - name: R
+      version: 4.4.3
+    - name: Seurat
+      version: 4.3.0
+    - name: SeuratObject
+      version: 5.0.2
+    - name: harmony
+      version: 2.0.5
+    - name: uwot
+      version: 0.2.2
+    - name: OS
+      version: macOS 26.7.5（Intel）
+tips:
+  - text: UMAP の配置は環境で変わるので、見た目の位置ではなく、細胞種の分かれ方を見る。
+    origin: ai
+  - text: 患者と組織の組み合わせごとに補正すると、正常粘膜と腫瘍の本来の違いも小さくなることがある。組織の間の差を調べるときは、補正前の発現量を使う。
+    origin: ai
+review:
+  state: pending

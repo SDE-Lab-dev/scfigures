@@ -1,0 +1,8 @@
+name: NicheNet
+language:
+  - R
+repository: https://github.com/saeyslab/nichenetr
+license: リポジトリにライセンス表示を確認できず
+description: 受け手の細胞の標的遺伝子の変化から、作用したリガンドを推定する R パッケージ。
+review:
+  state: pending

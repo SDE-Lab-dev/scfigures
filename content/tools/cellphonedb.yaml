@@ -1,0 +1,8 @@
+name: CellPhoneDB
+language:
+  - Python
+repository: https://github.com/ventolab/CellphoneDB
+license: MIT
+description: 複合体を考慮したリガンド・受容体のデータベースと、相互作用の推定ツール。
+review:
+  state: pending

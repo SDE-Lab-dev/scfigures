@@ -1,0 +1,14 @@
+accession: GSE149614
+repository: GEO
+title: A Single-Cell Atlas of the Multicellular Ecosystem of Primary and Metastatic Hepatocellular Carcinoma
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149614
+dataType: scRNA-seq
+organisms:
+  - Homo sapiens
+tissue: 肝臓
+design: 肝細胞がん患者 10 人、4 種類の組織部位。10x Genomics Chromium。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: 2026-12-30
+review:
+  state: pending

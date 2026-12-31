@@ -1,0 +1,14 @@
+accession: E-MTAB-10551
+repository: ArrayExpress
+title: scRNA-seq of first and second trimester human gonads - 10x dataset
+url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-10551
+dataType: scRNA-seq
+organisms:
+  - Homo sapiens
+tissue: 生殖腺
+design: 妊娠初期・中期のヒト生殖腺。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: 2026-12-30
+review:
+  state: pending

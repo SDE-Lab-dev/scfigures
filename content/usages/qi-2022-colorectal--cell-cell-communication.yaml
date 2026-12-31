@@ -1,0 +1,21 @@
+paper: qi-2022-colorectal
+method: cell-cell-communication
+tools:
+  - nichenet
+purpose: FAP+ 線維芽細胞と SPP1+ マクロファージの相互作用を担うリガンドを推定するため。
+procedure: 10% を超える細胞で発現する遺伝子を対象に、上位 100 リガンドと上位 1,000 標的で活性を評価した。
+parameters:
+  - name: 発現する細胞の割合
+    value: "> 10%"
+  - name: リガンド
+    value: 上位 100
+  - name: 標的遺伝子
+    value: 上位 1,000
+figures: []
+evidence:
+  - section: Methods > Quantitatively characterizing cell–cell communications
+    quote: NicheNet was used to infer the interaction between FAP+ fibroblasts and SPP1+ macrophages
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

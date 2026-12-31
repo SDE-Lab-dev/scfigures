@@ -1,0 +1,15 @@
+name: Bug / 不具合
+description: The site, the analysis code or the MCP server does not work / サイト、解析コード、MCP の不具合
+labels: ["type: bug", "status: triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes: { label: Where / 場所, options: [Site / サイト, Analysis code / 解析コード, MCP server / MCP サーバー] }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps and what happened / 手順と起きたこと, description: Paste the full error message / エラーは全文を貼ってください }
+    validations: { required: true }
+  - type: textarea
+    id: env
+    attributes: { label: Environment / 環境, placeholder: "OS, browser, R or Python version, sessionInfo()" }

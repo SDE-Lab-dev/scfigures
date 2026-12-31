@@ -1,0 +1,27 @@
+# Japanese text: English text (written by AI)
+7 つの公開トランスクリプトームデータを横断して重症 COVID-19 で一貫して変動する遺伝子を探し、MCEMP1 の上昇と HLA-DRA の低下を予後マーカーの候補とした。GSE149689 のシングルセルデータでは、この変動が主に CD14+ 単球で見られることを示した。: The authors searched seven public transcriptome datasets for genes that change consistently in severe COVID-19, and proposed high MCEMP1 and low HLA-DRA as candidate prognostic markers. In the GSE149689 single-cell data, these changes were seen mainly in CD14+ monocytes.
+バイオマーカー: Biomarkers
+単球: Monocytes
+末梢血・気管支肺胞洗浄液: Peripheral blood and bronchoalveolar lavage fluid
+リポジトリにライセンスの明示なし（2026-12-30 確認）。コードは転載しない。: No license is stated in the repository (checked 2026-12-30). The code is not copied here.
+公開済みデータの再解析: Reanalysis of published data
+妊娠初期から中期のヒト生殖腺を、シングルセル・空間トランスクリプトームとクロマチン解析で調べ、マウスの対応する段階と比較した。性決定期の体細胞の分化方向と、卵巣の微小環境での細胞間相互作用を推定している。: Human gonads from the first and second trimesters were profiled with single-cell and spatial transcriptomics and chromatin assays, and compared with matching mouse stages. The authors infer how somatic cells differentiate during sex determination and how cells interact within ovarian microenvironments.
+発生: Development
+性決定: Sex determination
+生殖細胞: Germ cells
+生殖腺: Gonad
+造礁サンゴ Stylophora pistillata の成体・ポリプ・幼生をシングルセル RNA-seq で調べ、40 種類を超える細胞型を定義した。共生、石灰化、免疫に関わる細胞の遺伝子発現を、他の刺胞動物とも比較している。: Adults, polyps and larvae of the stony coral Stylophora pistillata were profiled by single-cell RNA-seq, defining more than 40 cell types. Gene expression in cells involved in symbiosis, calcification and immunity is also compared with other cnidarians.
+細胞アトラス: Cell atlas
+進化: Evolution
+共生: Symbiosis
+成体・ポリプ・幼生の全体: Whole adults, polyps and larvae
+肝細胞がん患者 10 人の 4 種類の組織部位から細胞アトラスを作成した。MMP9+ マクロファージを終末分化した腫瘍関連マクロファージと位置づけ、その分化を担う転写因子として PPARγ を挙げている。: A cell atlas was built from four tissue sites in 10 patients with hepatocellular carcinoma. The authors identify MMP9+ macrophages as terminally differentiated tumor-associated macrophages and propose PPARγ as a transcription factor driving this differentiation.
+肝細胞がん: Hepatocellular carcinoma
+腫瘍微小環境: Tumor microenvironment
+マクロファージ: Macrophages
+肝臓: Liver
+本文から独自の解析コードの公開先を確認できなかった。: We could not find a location for custom analysis code from the text of the paper.
+大腸がんの腫瘍と隣接組織の 54,103 細胞を解析し、腫瘍に特異的な FAP+ 線維芽細胞と SPP1+ マクロファージの浸潤が相関し、近接して存在することを示した。両者の由来、転写制御、相互作用を複数の推定手法で調べている。: Analysis of 54,103 cells from colorectal tumors and adjacent tissue showed that infiltration of tumor-specific FAP+ fibroblasts and SPP1+ macrophages is correlated and that the two are located close to each other. Their origin, transcriptional regulation and interaction were examined with several inference methods.
+大腸がん: Colorectal cancer
+大腸: Colon and rectum
+生データは申請制（GSA-Human HRA000979）。処理済みの発現データは補足資料として公開と記載。: Raw data require an application (GSA-Human HRA000979). The paper states that processed expression data are available as supplementary data.

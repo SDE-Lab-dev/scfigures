@@ -1,0 +1,37 @@
+title: A stony coral cell atlas illuminates the molecular and cellular basis of coral symbiosis, calcification, and immunity
+doi: 10.1016/j.cell.2021.04.005
+pmcid: PMC8162421
+pmid: "33945788"
+authors:
+  - Levy S
+  - Elek A
+  - Grau-Bové X
+  - Menéndez-Bravo S
+  - Iglesias M
+  - Tanay A
+  - Mass T
+  - Sebé-Pedrós A
+journal: Cell
+publishedAt: 2021-05-03
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: 2026-12-30
+heading: 造礁サンゴの細胞アトラス
+summary: 造礁サンゴ Stylophora pistillata の成体・ポリプ・幼生をシングルセル RNA-seq で調べ、40 種類を超える細胞型を定義した。共生、石灰化、免疫に関わる細胞の遺伝子発現を、他の刺胞動物とも比較している。
+topics:
+  - 細胞アトラス
+  - 進化
+  - 共生
+organisms:
+  - Stylophora pistillata
+tissue: 成体・ポリプ・幼生の全体
+datasets:
+  - gse166901
+code:
+  state: open
+  url: https://github.com/sebepedroslab/Stylophora_single_cell_atlas
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166901
+review:
+  state: pending

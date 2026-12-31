@@ -1,0 +1,14 @@
+accession: GSE166901
+repository: GEO
+title: Stylophora pistillata cell atlas illuminates stony coral symbiosis, calcification and immunity
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166901
+dataType: scRNA-seq
+organisms:
+  - Stylophora pistillata
+tissue: 成体・ポリプ・幼生
+design: MARS-seq。発生段階ごとに複数個体を解離してまとめ、単一細胞を分取。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: 2026-12-30
+review:
+  state: pending

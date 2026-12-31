@@ -1,0 +1,200 @@
+title: 卵巣のリガンドと受容体の発現を、ドットプロットに描く
+summary: 公開されているカウントから、細胞種ごとの平均発現と発現している細胞の割合を計算し、原著と同じ並びのドットプロットを描く。
+language: python
+methods:
+  - cell-cell-communication
+dataset: e-mtab-10551
+tools: []
+inputs:
+  - file: human_main_female.h5ad
+    contents: 女性の生殖腺の 213,898 細胞のカウント
+    url: https://cellgeni.cog.sanger.ac.uk/vento/reproductivecellatlas/gonads/human_main_female.h5ad
+    size: 約 9.8 GB
+  - file: ovarian_meta.tsv
+    contents: 原著の解析に含まれる細胞と細胞種。原著の公開リポジトリ
+    url: https://raw.githubusercontent.com/Ventolab/HGDA/019a9530281d205961c37ad515684b75811756ca/human/scRNAseq/cellphoneDB/in_granulosa/ovarian_meta.tsv
+    size: 約 3.5 MB
+  - file: ovarian_average_log.csv
+    contents: 原著の細胞種ごとの平均発現。計算した値と見比べるのに使う
+    url: https://raw.githubusercontent.com/Ventolab/HGDA/019a9530281d205961c37ad515684b75811756ca/human/scRNAseq/cellphoneDB/in_granulosa/ovarian_average_log.csv
+    size: 約 6.4 MB
+  - file: ovarian_percent.csv
+    contents: 原著の発現している細胞の割合。計算した値と見比べるのに使う
+    url: https://raw.githubusercontent.com/Ventolab/HGDA/019a9530281d205961c37ad515684b75811756ca/human/scRNAseq/cellphoneDB/in_granulosa/ovarian_percent.csv
+    size: 約 1.9 MB
+setup: pip install h5py numpy==1.26.4 pandas scipy matplotlib
+run: python garcia-alonso-2022-ovary-dotplot.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-30 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+  - title: データを取得する
+    description: 女性の生殖腺の全細胞のデータと、原著の公開リポジトリから細胞種の注釈と計算値を取得する。
+    code: |-
+      import os
+      import urllib.request
+
+      base = "https://cellgeni.cog.sanger.ac.uk/vento/reproductivecellatlas/gonads/"
+      repo = (
+          "https://raw.githubusercontent.com/Ventolab/HGDA/019a9530281d205961c37ad515684b75811756ca/"
+          "human/scRNAseq/cellphoneDB/in_granulosa/"
+      )
+      urls = [
+          base + "human_main_female.h5ad",
+          repo + "ovarian_meta.tsv",
+          repo + "ovarian_average_log.csv",
+          repo + "ovarian_percent.csv",
+      ]
+      folder = "GarciaAlonso2022"
+      os.makedirs(folder, exist_ok=True)
+      for url in urls:
+          dest = os.path.join(folder, os.path.basename(url))
+          if not os.path.exists(dest):
+              urllib.request.urlretrieve(url, dest)
+    caution: データ本体は約 9.8 GB ある。本サイトでは配布していないので、配布元から直接取得する。
+  - title: 原著が使った細胞のカウントを読む
+    description: 補正していないカウントから、原著の解析に含まれる細胞だけを読み出す。
+    code: |-
+      import h5py
+      import numpy as np
+      import pandas as pd
+      import scipy.sparse as sp
+
+      meta = pd.read_csv(f"{folder}/ovarian_meta.tsv", sep="\t", index_col=0)
+      with h5py.File(f"{folder}/human_main_female.h5ad", "r") as f:
+          cells = np.array([x.decode() for x in f["obs/_index"][:]])
+          genes = np.array([x.decode() for x in f["raw/var/_index"][:]])
+          x = f["raw/X"]
+          used = pd.Index(cells).isin(meta.index)
+          indptr = x["indptr"][:].astype(np.int64)
+          blocks = []
+          for start in range(0, len(cells), 10000):
+              stop = min(start + 10000, len(cells))
+              a, b = indptr[start], indptr[stop]
+              block = sp.csr_matrix(
+                  (x["data"][a:b], x["indices"][a:b], indptr[start:stop + 1] - a),
+                  shape=(stop - start, len(genes)),
+              )
+              blocks.append(block[used[start:stop]])
+      counts = sp.vstack(blocks, format="csr")
+      cell_type = meta.loc[cells[used], "cell_type"].to_numpy()
+      print(len(meta), "cells in the paper,", counts.shape[0], "found")  # 69158, 69114
+    caution: 原著の 69,158 細胞のうち 44 細胞は、公開データに見つからない。
+  - title: 細胞種ごとの平均と割合を計算する
+    description: カウントそのままの平均と、発現している細胞の割合を、細胞種ごとに求める。比較のため、細胞ごとの総カウントをそろえて対数に変換した平均も求める。
+    code: |-
+      total = np.asarray(counts.sum(axis=1)).ravel()
+      norm = (sp.diags(np.median(total) / total) @ counts).tocsr()
+      norm.data = np.log1p(norm.data)
+
+      types = sorted(meta.cell_type.unique())
+
+      def average(matrix):
+          columns = {t: np.asarray(matrix[cell_type == t].mean(axis=0)).ravel() for t in types}
+          return pd.DataFrame(columns, index=genes)
+
+      mean = average(counts)
+      mean_norm = average(norm)
+      percent = average((counts > 0).astype(np.float32))
+    caution: 原著の公開コードには総カウントをそろえる手順があるが、公開されている平均値に合うのは、カウントそのままの平均。図もカウントそのままの平均で描く。
+  - title: 図に使う遺伝子を並べ、z スコアにする
+    description: 原著の図と同じ遺伝子を同じ順に並べる。平均発現は、生殖細胞の 6 種類と支持細胞の 7 種類のそれぞれの中で z スコアにする。
+    code: |-
+      germ = ["PGC", "GC", "oogonia_STRA8", "oogonia_meiotic", "pre_oocyte", "oocyte"]
+      somatic = ["preGC_I", "granulosa", "preGC_IIb", "preGC_IIa", "OSE", "early_supporting", "CoelEpi_LHX9"]
+      groups = {
+          "Germ": [f"Germ.{t}" for t in germ],
+          "Somatic": [f"Somatic.{t}" for t in somatic],
+      }
+      panels = {
+          "Outer cortex": {
+              "Germ": "ACVR2B BMPR1A IGF1R PTGES2 PTGES3 PDGFB PNMT EFNA4 EPHB4 CXCL12 CXCL14 KIT ERBB3 DLL3",
+              "Somatic": "BMP4 IGF1 PTGER3 PDGFRA ADRA2A ADRB3 EPHA4 EFNB2 EFNB3 CXCR4 KITLG NRG1 NOTCH2",
+          },
+          "Inner cortex/medulla": {
+              "Germ": "DLK1 HSD17B12 BMP4 ACVR2B BMPR1A RBP4 ESR1 PTH1R RARA CRABP2 EPHB6 CYP11A1 CYP19A1",
+              "Somatic": "NOTCH2 AR ACVR2B BMPR1B BMP2 STRA6 CYP19A1 HSD17B1 PTHLH ALDH1A1 EFNB1 NR1H4 ESR1",
+          },
+          "Follicle": {
+              "Germ": "ESR2 BMP6 GDF9 JAG1 HDC NRG4 CMKLR1 TGFA DCC",
+              "Somatic": "BMPR1B BMPR2 TGFBR1 NOTCH2 NOTCH3 CD46 HRH1 ERBB4 RARRES2 EGFR NTN1",
+          },
+      }
+
+      def zscore(table):
+          return table.sub(table.mean(axis=1), axis=0).div(table.std(axis=1, ddof=1), axis=0)
+
+      z = {k: zscore(mean[v]) for k, v in groups.items()}
+      z_norm = {k: zscore(mean_norm[v]) for k, v in groups.items()}
+  - title: 原著の値と見比べる
+    description: 図の点ごとに、計算した値と原著の値を並べて差を見る。
+    code: |-
+      paper_mean = pd.read_csv(f"{folder}/ovarian_average_log.csv", index_col=0)
+      paper_percent = pd.read_csv(f"{folder}/ovarian_percent.csv", index_col=0)
+      rows = []
+      for k, columns in groups.items():
+          names = sorted({g for p in panels.values() for g in p[k].split()})
+          paper_z = zscore(paper_mean[columns])
+          for g in names:
+              for t in columns:
+                  rows.append((k, g, t, mean.at[g, t], paper_mean.at[g, t], z[k].at[g, t], paper_z.at[g, t],
+                               100 * percent.at[g, t], 100 * paper_percent.at[g, t], z_norm[k].at[g, t]))
+      points = pd.DataFrame(rows, columns=["group", "gene", "cell_type", "mean", "paper_mean", "z", "paper_z",
+                                           "percent", "paper_percent", "z_norm"])
+      print(len(points), "points,", points.groupby("group").gene.nunique().to_dict())
+      print("largest difference: mean", (points["mean"] - points.paper_mean).abs().max().round(3),
+            "z", (points.z - points.paper_z).abs().max().round(3),
+            "percent", (points.percent - points.paper_percent).abs().max().round(2))
+      print("correlation of z", points.z.corr(points.paper_z).round(4))
+
+      def top_type(column):
+          rows = points.loc[points.groupby(["group", "gene"])[column].idxmax()]
+          return rows.set_index(["group", "gene"]).cell_type
+
+      print("same top cell type:", (top_type("z") == top_type("paper_z")).sum(), "of", len(top_type("z")))
+      changed = top_type("z_norm") != top_type("paper_z")
+      print("after normalization:", (~changed).sum(), "of", len(changed), changed[changed].index.tolist())
+      print("correlation of z after normalization", points.z_norm.corr(points.paper_z).round(4))
+      points.round(4).to_csv("points.csv", index=False)
+  - title: 図を描く
+    description: 点の大きさを発現している細胞の割合、色を平均発現の z スコアとして描く。
+    code: |-
+      import matplotlib
+      matplotlib.use("Agg")
+      import matplotlib.pyplot as plt
+      from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+
+      labels = {
+          "Germ": ["PGC", "FGC", "Oogonia STRA8", "Oogonia meiotic", "Pre-oocyte", "Oocyte"],
+          "Somatic": ["PreGC-I", "Granulosa", "PreGC-IIb", "PreGC-IIa", "OSE", "ESGC", "CoelEpi"],
+      }
+      cmap = LinearSegmentedColormap.from_list("bwr", ["#3182bd", "#e5e5e5", "#de2d26"])
+      color = TwoSlopeNorm(0, vmin=-2.3, vmax=2.3)
+      fig, axes = plt.subplots(2, 3, figsize=(13, 7.4), gridspec_kw={"width_ratios": [14, 13, 11]}, layout="constrained")
+      for j, (title, parts) in enumerate(panels.items()):
+          for i, (k, columns) in enumerate(groups.items()):
+              ax = axes[i, j]
+              names = parts[k].split()
+              gx, gy = np.meshgrid(range(len(names)), range(len(columns)))
+              size = 100 * percent.loc[names, columns].to_numpy().T
+              value = z[k].loc[names, columns].to_numpy().T
+              dots = ax.scatter(gx, gy, s=4 + 3 * size, c=value, cmap=cmap, norm=color, linewidths=0)
+              ax.set_xticks(range(len(names)), names, rotation=90, style="italic")
+              ax.set_yticks(range(len(columns)), labels[k] if j == 0 else [])
+              ax.set(xlim=(-0.7, len(names) - 0.3), ylim=(len(columns) - 0.4, -0.6))
+              ax.grid(color="0.92")
+              ax.set_axisbelow(True)
+              if i == 0:
+                  ax.set_title(title)
+      axes[0, 0].set_ylabel("Germ cells")
+      axes[1, 0].set_ylabel("Supporting cells")
+      fig.colorbar(dots, ax=axes[0, :], shrink=0.7, label="Mean expression (z score)")
+      handles = [plt.scatter([], [], s=4 + 3 * p, color="0.3", label=str(p)) for p in (0, 20, 40, 60, 80)]
+      fig.legend(handles=handles, title="% of cells", loc="outside right lower", frameon=False)
+      fig.savefig("dotplot.png", dpi=150)
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、numpy 1.26.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

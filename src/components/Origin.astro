@@ -1,0 +1,7 @@
+---
+import { i18n } from '../lib/i18n';
+import { ORIGIN, type OriginKey } from '../lib/labels';
+const { kind } = Astro.props as { kind: OriginKey };
+const { lang } = i18n(Astro.url);
+---
+<span class={`origin origin-${kind}`} title={ORIGIN[kind].note[lang]}>{ORIGIN[kind][lang]}</span>

@@ -1,0 +1,8 @@
+name: MetaCell
+language:
+  - R
+repository: https://github.com/tanaylab/metacell
+license: 要確認（GitHub がライセンスを自動判別できない）
+description: 近傍グラフの分割とリサンプリングによってメタセルを求める R パッケージ。
+review:
+  state: pending

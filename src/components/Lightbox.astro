@@ -1,0 +1,51 @@
+---
+import { i18n } from '../lib/i18n';
+const { t } = i18n(Astro.url);
+---
+<dialog id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-head">
+    <strong id="lb-title"></strong>
+    <span class="lb-tools"><button type="button" id="lb-size" aria-pressed="false" data-on={t('Fit to screen', '画面に合わせる')} data-off={t('Actual size', '原寸で見る')}>{t('Actual size', '原寸で見る')}</button><button type="button" id="lb-close">{t('Close', '閉じる')}</button></span>
+  </div>
+  <div class="lb-body" tabindex="0"><img id="lb-img" alt="" /></div>
+  <p class="lb-foot small"><a id="lb-page">{t('About this figure', 'この Figure の詳細')}</a><a id="lb-doi"></a><span>{t('Panel cropped, image format converted. ', '該当パネルを切り抜き、画像形式を変換。')}<a id="lb-license"></a></span></p>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  const $ = <T extends HTMLElement>(id: string) => box.querySelector<T>(`#${id}`)!;
+  const img = $<HTMLImageElement>('lb-img');
+  const size = $<HTMLButtonElement>('lb-size');
+  const body = box.querySelector<HTMLElement>('.lb-body')!;
+  const setFull = (on: boolean) => {
+    box.classList.toggle('actual', on);
+    size.setAttribute('aria-pressed', String(on));
+    size.textContent = (on ? size.dataset.on : size.dataset.off)!;
+  };
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-zoom]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const d = a.dataset;
+    $('lb-title').textContent = d.title!;
+    img.src = a.href;
+    img.alt = d.title!;
+    img.style.setProperty('--w', `${d.w}px`);
+    Object.assign($<HTMLAnchorElement>('lb-page'), { href: d.page!, hidden: location.pathname === d.page });
+    Object.assign($<HTMLAnchorElement>('lb-doi'), { href: d.doi!, textContent: d.cite! });
+    Object.assign($<HTMLAnchorElement>('lb-license'), { href: d.licenseUrl!, textContent: d.license! });
+    setFull(false);
+    box.showModal();
+  });
+  // Switch between actual size and fit, centered on the selected point
+  img.addEventListener('click', (e) => {
+    const r = img.getBoundingClientRect();
+    const [x, y] = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+    setFull(!box.classList.contains('actual'));
+    const n = img.getBoundingClientRect();
+    body.scrollTo(n.width * x - body.clientWidth / 2, n.height * y - body.clientHeight / 2);
+  });
+  size.addEventListener('click', () => setFull(!box.classList.contains('actual')));
+  $('lb-close').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => img.removeAttribute('src'));
+</script>

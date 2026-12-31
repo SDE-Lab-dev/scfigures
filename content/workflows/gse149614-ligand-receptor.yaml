@@ -1,0 +1,176 @@
+title: 細胞種間のリガンド・受容体の強さを、ネットワーク図に描く
+language: python
+dataset: gse149614
+tools: []
+methods:
+  - cell-cell-communication
+summary: 肝細胞がんの公開カウント行列と細胞の注釈から、リガンドと受容体の log 倍率の和を計算し、原発腫瘍と非腫瘍肝の違いを細胞種の間の矢印で描く。
+inputs:
+  - file: GSE149614_HCC.scRNAseq.S71915.count.txt.gz
+    contents: カウント行列（71,915 細胞）
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149614/suppl/GSE149614_HCC.scRNAseq.S71915.count.txt.gz
+    size: 約 165 MB
+  - file: GSE149614_HCC.metadata.updated.txt.gz
+    contents: 細胞ごとの組織、集団、細胞種
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149614/suppl/GSE149614_HCC.metadata.updated.txt.gz
+    size: 約 0.5 MB
+  - file: 41467_2022_32283_MOESM3_ESM.zip
+    contents: 原著の補足データ。Supplementary Data 8 と 9 がリガンド・受容体の組
+    url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-32283-3/MediaObjects/41467_2022_32283_MOESM3_ESM.zip
+    size: 約 1.3 MB
+setup: pip install numpy pandas openpyxl matplotlib
+run: python gse149614-ligand-receptor.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-30 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+  - title: データを取得する
+    description: GEO のカウント行列（約 160 MB）と細胞の注釈、原著の補足データ（リガンド・受容体の組の一覧を含む）を取得する。
+    code: |-
+      import gzip
+      import io
+      import os
+      import urllib.request
+      import zipfile
+
+      import numpy as np
+      import pandas as pd
+
+      GEO = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149614/suppl/"
+      SUPP = (
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-32283-3/"
+          "MediaObjects/41467_2022_32283_MOESM3_ESM.zip"
+      )
+      os.makedirs("GSE149614", exist_ok=True)
+      files = {
+          "counts.txt.gz": GEO + "GSE149614_HCC.scRNAseq.S71915.count.txt.gz",
+          "metadata.txt.gz": GEO + "GSE149614_HCC.metadata.updated.txt.gz",
+          "supplementary.zip": SUPP,
+      }
+      for name, url in files.items():
+          path = f"GSE149614/{name}"
+          if not os.path.exists(path):
+              urllib.request.urlretrieve(url, path)
+    caution: データ本体は本サイトでは配布していない。配布元から直接取得する。
+  - title: 原著の補足データを読む
+    description: Supplementary Data 8（非腫瘍肝）と 9（原発腫瘍）から、有意とされた組と原著の値を読む。
+    code: |-
+      columns = ["cl", "cr", "type_l", "type_r", "ligand", "receptor", "intensity", "weighted"]
+      tables = []
+      with zipfile.ZipFile("GSE149614/supplementary.zip") as z:
+          for number, site in [(8, "Normal"), (9, "Tumor")]:
+              raw = z.read(f"SupplementaryData/Supplementary Data {number}.xlsx")
+              t = pd.read_excel(io.BytesIO(raw), header=None, names=columns)
+              t = t[pd.to_numeric(t["cl"], errors="coerce").notna()].copy()
+              t[["cl", "cr"]] = t[["cl", "cr"]].astype(int)
+              t[["intensity", "weighted"]] = t[["intensity", "weighted"]].astype(float)
+              tables.append(t.assign(site=site))
+      pairs = pd.concat(tables, ignore_index=True)
+      print(pairs["site"].value_counts())  # Tumor 9758, Normal 6687
+    caution: 有意かどうかの検定（1,000 回の並べ替え）は含まない。原著の候補 1,169 組の一覧が公開されていないため、有意とされた組をそのまま使う。
+  - title: 必要な遺伝子の発現を集計する
+    description: 行列を 1 行ずつ読み、53 の細胞集団ごとに、1 万カウントあたりに正規化した値を合計する。1 回目は全遺伝子の合計、2 回目は対象の遺伝子を集計する。
+    code: |-
+      wanted = set(pairs["ligand"]) | set(pairs["receptor"])
+      total, counts = 0, {}
+      with gzip.open("GSE149614/counts.txt.gz", "rb") as f:
+          cells = f.readline().decode().split()
+          for line in f:
+              gene, _, rest = line.partition(b"\t")
+              row = np.array(rest.split(), dtype=np.int32)
+              total = total + row.astype(np.int64)
+              if gene.decode() in wanted:
+                  counts[gene.decode()] = row
+
+      meta = pd.read_csv("GSE149614/metadata.txt.gz", sep="\t").set_index("Cell").loc[cells]
+      cluster = meta["res.3"].astype(int).to_numpy()
+      ids = np.unique(cluster)
+      normalized = np.array(list(counts.values())) / total * 1e4
+      print(len(cells), len(ids), len(counts))  # 71915 53 365
+  - title: log 倍率の和として強さを計算する
+    description: 集団の平均とほか全細胞の平均から log 倍率を求め、リガンドと受容体の値を足す。重みつきの値は、それぞれの log 倍率に、その組織での集団の細胞数を掛けて足し、1,000 で割る。
+    code: |-
+      fold = {}
+      for c in ids:
+          inside = cluster == c
+          fold[c] = np.log1p(normalized[:, inside].mean(axis=1)) - np.log1p(normalized[:, ~inside].mean(axis=1))
+      fold = pd.DataFrame(fold, index=list(counts))
+      n = pd.crosstab(cluster, meta["site"].to_numpy())
+
+      left = np.array([fold.at[g, c] for g, c in zip(pairs["ligand"], pairs["cl"])])
+      right = np.array([fold.at[g, c] for g, c in zip(pairs["receptor"], pairs["cr"])])
+      n_left = np.array([n.at[c, s] for c, s in zip(pairs["cl"], pairs["site"])])
+      n_right = np.array([n.at[c, s] for c, s in zip(pairs["cr"], pairs["site"])])
+      pairs["re_intensity"] = left + right
+      pairs["re_weighted"] = (left * n_left + right * n_right) / 1000
+      print(len(pairs), (pairs["re_intensity"] - pairs["intensity"]).abs().max())
+      print((pairs["re_weighted"] - pairs["weighted"]).abs().max())
+    caution: 原著の本文は強さを「平均発現量の積」と説明しているが、補足データの値に合うのは、ここに示した和の式。log 倍率は、組織ごとではなく全組織の細胞をまとめて計算する。
+  - title: 細胞種の組ごとに原発腫瘍と非腫瘍肝を比べる
+    description: 重みつきの強さの平均を矢印の太さ、重みをつけない強さの比を矢印の色として使う。
+    code: |-
+      g = pairs.groupby(["type_l", "type_r", "site"])
+      wide = g[["re_intensity", "re_weighted"]].sum().unstack("site", fill_value=0)
+      result = pd.DataFrame(
+          {
+              "width": wide["re_weighted"].mean(axis=1),
+              "log2_ratio": np.log2(wide[("re_intensity", "Tumor")] / wide[("re_intensity", "Normal")].replace(0, np.nan)),
+              "log2_ratio_weighted": np.log2(wide[("re_weighted", "Tumor")] / wide[("re_weighted", "Normal")].replace(0, np.nan)),
+          }
+      ).sort_values("width", ascending=False)
+      result.to_csv("celltype_pairs.csv")
+      print(result.round(2).to_string())
+    caution: 太さと色の計算方法は本文に書かれていない。色は、図から読み取った 12 本の矢印の値との相関（0.995）で選んだ。
+  - title: 図を描く
+    description: 原著と同じ配置で、6 種類の細胞の間の矢印を描く。
+    code: |-
+      import matplotlib
+      matplotlib.use("Agg")
+      import matplotlib.pyplot as plt
+      from matplotlib.colors import LinearSegmentedColormap, Normalize
+      from matplotlib.patches import FancyArrowPatch
+
+      place = {
+          "Hepatocyte": (0, 6), "Myeloid": (3, 6), "T/NK": (0, 3),
+          "B": (3, 3), "Fibroblast": (0, 0), "Endothelial": (3, 0),
+      }
+      cmap = LinearSegmentedColormap.from_list("fold", ["#0571c0", "#b8b8b8", "#ee1c25"])
+      norm = Normalize(-2, 2)
+      fig, ax = plt.subplots(figsize=(8.4, 8))
+      for (a, b), row in result.iterrows():
+          (x0, y0), (x1, y1) = place[a], place[b]
+          ratio = 2 if np.isnan(row["log2_ratio"]) else row["log2_ratio"]
+          if a == b:
+              side = -1 if x0 == 0 else 1
+              edge = x0 + side * (0.25 + 0.075 * len(a))
+              start, end = (edge, y0 - 0.2), (edge, y0 + 0.2)
+              bend = f"arc3,rad={side * 1.6}"
+          else:
+              start, end, bend = (x0, y0), (x1, y1), "arc3,rad=0.12"
+          ax.add_patch(
+              FancyArrowPatch(
+                  start, end, connectionstyle=bend, color=cmap(norm(ratio)),
+                  linewidth=0.4 + row["width"] / 1000 * 13, zorder=1,
+                  arrowstyle="-|>,head_width=0.35,head_length=0.6", mutation_scale=12 + row["width"] / 1000 * 12,
+                  shrinkA=0 if a == b else 26, shrinkB=0 if a == b else 26,
+              )
+          )
+      for name, (x, y) in place.items():
+          ax.text(x, y, name, ha="center", va="center", fontsize=13, zorder=3, bbox=dict(fc="#8ecff5", ec="none", boxstyle="square,pad=0.5"))
+      for k, width in enumerate([1000, 500, 250, 1]):
+          ax.plot([5.1, 5.5], [5.6 - 0.45 * k] * 2, color="#888888", lw=0.4 + width / 1000 * 13, solid_capstyle="butt")
+          ax.text(5.65, 5.6 - 0.45 * k, str(width), va="center", fontsize=11)
+      ax.text(5.1, 6.1, "Intensity", fontsize=12)
+      ax.set(xlim=(-1.9, 6.3), ylim=(-0.8, 6.9))
+      ax.axis("off")
+      bar = fig.add_axes([0.79, 0.28, 0.025, 0.2])
+      fig.colorbar(plt.cm.ScalarMappable(norm, cmap), cax=bar)
+      bar.set_title("Fold change\n(log2)", fontsize=11, loc="left")
+      fig.savefig("network.png", dpi=180, bbox_inches="tight", facecolor="white")
+    caution: B 細胞から線維芽細胞への矢印は、非腫瘍肝に有意な組がなく比を計算できない。原発腫瘍だけにあるので、色の上限（2）で描いている。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、NumPy 1.26.4、pandas 2.3.3、openpyxl 3.1.5）、固定した環境はまだ提供していない。乱数は使わない。
+review:
+  state: pending

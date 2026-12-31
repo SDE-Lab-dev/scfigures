@@ -1,0 +1,52 @@
+title: Single-cell roadmap of human gonadal development
+doi: 10.1038/s41586-022-04918-4
+pmcid: PMC9300467
+pmid: "35794482"
+authors:
+  - Garcia-Alonso L
+  - Lorenzi V
+  - Mazzeo CI
+  - Alves-Lopes JP
+  - Roberts K
+  - Sancho-Serra C
+  - Engelbert J
+  - Marečková M
+  - Gruhn WH
+  - Botting RA
+  - Li T
+  - Crespo B
+  - van Dongen S
+  - Kiselev VY
+  - Prigmore E
+  - Herbert M
+  - Moffett A
+  - Chédotal A
+  - Bayraktar OA
+  - Surani A
+  - Haniffa M
+  - Vento-Tormo R
+journal: Nature
+publishedAt: 2022-07-06
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: 2026-12-30
+heading: ヒト生殖腺の発生のシングルセルアトラス
+summary: 妊娠初期から中期のヒト生殖腺を、シングルセル・空間トランスクリプトームとクロマチン解析で調べ、マウスの対応する段階と比較した。性決定期の体細胞の分化方向と、卵巣の微小環境での細胞間相互作用を推定している。
+topics:
+  - 発生
+  - 性決定
+  - 生殖細胞
+organisms:
+  - Homo sapiens
+  - Mus musculus
+tissue: 生殖腺
+datasets:
+  - e-mtab-10551
+code:
+  state: open
+  url: https://github.com/Ventolab/HGDA
+data:
+  state: open
+  url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-10551
+review:
+  state: pending

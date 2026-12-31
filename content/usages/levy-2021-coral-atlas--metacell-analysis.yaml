@@ -1,0 +1,24 @@
+paper: levy-2021-coral-atlas
+method: metacell-analysis
+tools:
+  - metacell
+purpose: サンゴの成体・ポリプ・幼生から細胞クラスターを求め、細胞型のアトラスをつくるため。
+procedure: 特徴遺伝子を選んで近傍グラフをつくり、75% の細胞のリサンプリングを 1,000 回くり返して、安定なメタセルを得た。
+parameters:
+  - name: K（近傍グラフ）
+    value: "100"
+  - name: K（メタセル構築）
+    value: "30"
+  - name: 最小モジュールサイズ
+    value: 20（ポリプ・幼生は 10）
+  - name: リサンプリング
+    value: 75% × 1,000 回
+figures:
+  - levy-2021-coral-atlas-fig-1d
+evidence:
+  - section: Star Methods > Metacell analysis
+    quote: For kNN graph building we used K = 100 target number of edges per cell, and for metacell construction we used K = 30
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

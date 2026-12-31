@@ -1,0 +1,8 @@
+name: hdWGCNA
+language:
+  - R
+repository: https://github.com/smorabit/hdWGCNA
+license: 要確認（GitHub がライセンスを自動判別できない）
+description: メタセルに集約した発現行列で共発現ネットワークを構築する R パッケージ。
+review:
+  state: pending

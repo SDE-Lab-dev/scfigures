@@ -1,0 +1,51 @@
+title: Single-cell and spatial analysis reveal interaction of FAP+ fibroblasts and SPP1+ macrophages in colorectal cancer
+doi: 10.1038/s41467-022-29366-6
+pmcid: PMC8976074
+pmid: "35365629"
+authors:
+  - Qi J
+  - Sun H
+  - Zhang Y
+  - Wang Z
+  - Xun Z
+  - Li Z
+  - Ding X
+  - Bao R
+  - Hong L
+  - Jia W
+  - Fang F
+  - Liu H
+  - Chen L
+  - Zhong J
+  - Zou D
+  - Liu L
+  - Han L
+  - Ginhoux F
+  - Liu Y
+  - Ye Y
+  - Su B
+journal: Nature communications
+publishedAt: 2022-04-01
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: 2026-12-30
+heading: 大腸がんにおける FAP+ 線維芽細胞と SPP1+ マクロファージの相互作用
+summary: 大腸がんの腫瘍と隣接組織の 54,103 細胞を解析し、腫瘍に特異的な FAP+ 線維芽細胞と SPP1+ マクロファージの浸潤が相関し、近接して存在することを示した。両者の由来、転写制御、相互作用を複数の推定手法で調べている。
+topics:
+  - 大腸がん
+  - 腫瘍微小環境
+  - マクロファージ
+organisms:
+  - Homo sapiens
+tissue: 大腸
+datasets:
+  - qi-2022-supplementary-data
+code:
+  state: open
+  url: https://github.com/youqiongye/CRC_scRNAseq/tree/V1.0.0
+data:
+  state: restricted
+  url: https://ngdc.cncb.ac.cn/gsa-human/request/HRA000979
+  note: 生データは申請制（GSA-Human HRA000979）。処理済みの発現データは補足資料として公開と記載。
+review:
+  state: pending

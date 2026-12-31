@@ -1,0 +1,43 @@
+title: Early peripheral blood MCEMP1 and HLA-DRA expression predicts COVID-19 prognosis
+doi: 10.1016/j.ebiom.2023.104472
+pmcid: PMC9934388
+pmid: "36801619"
+authors:
+  - Chan KR
+  - Koh CWT
+  - Ng DHL
+  - Qin S
+  - Ooi JSG
+  - Ong EZ
+  - Zhang SLX
+  - Sam H
+  - Kalimuddin S
+  - Low JGH
+  - Ooi EE
+journal: EBioMedicine
+publishedAt: 2023-02-16
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: 2026-12-30
+heading: 末梢血の MCEMP1 と HLA-DRA の発現による COVID-19 の予後予測
+summary: 7 つの公開トランスクリプトームデータを横断して重症 COVID-19 で一貫して変動する遺伝子を探し、MCEMP1 の上昇と HLA-DRA の低下を予後マーカーの候補とした。GSE149689 のシングルセルデータでは、この変動が主に CD14+ 単球で見られることを示した。
+topics:
+  - COVID-19
+  - バイオマーカー
+  - 単球
+organisms:
+  - Homo sapiens
+tissue: 末梢血・気管支肺胞洗浄液
+datasets:
+  - gse149689
+  - gse145926
+code:
+  state: open
+  url: https://github.com/kuanrongchan/COVID19-severity
+  note: リポジトリにライセンスの明示なし（2026-12-30 確認）。コードは転載しない。
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149689
+  note: 公開済みデータの再解析
+review:
+  state: pending

@@ -1,0 +1,126 @@
+title: 大腸の正常粘膜と腫瘍の細胞を、UMAP に描く
+language: r
+dataset: qi-2022-supplementary-data
+tools:
+  - seurat
+  - harmony
+methods:
+  - batch-integration
+  - clustering-visualization
+summary: 原著の補足データの発現行列（54,103 細胞）を Seurat と Harmony で処理し、標準的なマーカーで 9 種類に分けて UMAP に描く。
+inputs:
+  - file: 41467_2022_29366_MOESM6_ESM.gz
+    contents: 発現行列（Supplementary Data 3、54,103 細胞、R の RDS 形式）
+    url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29366-6/MediaObjects/41467_2022_29366_MOESM6_ESM.gz
+    size: 約 263 MB
+  - file: 41467_2022_29366_MOESM7_ESM.xlsx
+    contents: 細胞ごとの患者、組織、細胞種（Supplementary Data 4）
+    url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29366-6/MediaObjects/41467_2022_29366_MOESM7_ESM.xlsx
+    size: 約 3.4 MB
+setup: Rscript -e 'install.packages(c("Seurat", "harmony", "readxl", "ggplot2"))'
+run: Rscript qi-2022-colorectal-seurat.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-30 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+  - title: データを取得する
+    description: 原著の補足データから、発現行列（Supplementary Data 3、約 260 MB）と注釈（Supplementary Data 4）を取得する。
+    code: |-
+      base <- paste0(
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29366-6/",
+        "MediaObjects/41467_2022_29366_"
+      )
+      dir.create("Qi2022", showWarnings = FALSE)
+      options(timeout = 3600)
+      files <- c("matrix.rds" = "MOESM6_ESM.gz", "metadata.xlsx" = "MOESM7_ESM.xlsx")
+      for (f in names(files)) {
+        dest <- file.path("Qi2022", f)
+        if (!file.exists(dest)) download.file(paste0(base, files[[f]]), dest, mode = "wb")
+      }
+    caution: データ本体は本サイトでは配布していない。原著のページから直接取得する。
+  - title: 読み込む
+    description: 行列は選別済みの細胞だけを含む。患者と組織の組み合わせを、補正の単位にする。
+    code: |-
+      library(Seurat)
+      library(harmony)
+      library(ggplot2)
+      set.seed(42)
+
+      counts <- readRDS("Qi2022/matrix.rds")
+      meta <- as.data.frame(readxl::read_excel("Qi2022/metadata.xlsx"))
+      rownames(meta) <- meta$Barcode
+      obj <- CreateSeuratObject(counts, meta.data = meta[colnames(counts), ])
+      rm(counts)
+      obj$tissue <- ifelse(obj$Tissues == "N", "Normal", "Tumor")
+      obj$patient_tissue <- paste(obj$PatientID, obj$Tissues, sep = "_")
+      table(obj$tissue) # Normal 29481, Tumor 24622
+  - title: 正規化、検体間の補正、UMAP、クラスタリング
+    description: 原著の公開コードと同じく、高変動遺伝子 2,000、30 主成分、患者と組織の組み合わせごとの Harmony、20 次元、解像度 0.8 で計算する。
+    code: |-
+      obj <- NormalizeData(obj)
+      obj <- FindVariableFeatures(obj)
+      obj <- ScaleData(obj)
+      obj <- RunPCA(obj, npcs = 30, verbose = FALSE)
+      obj <- RunHarmony(obj, "patient_tissue")
+      obj <- RunUMAP(obj, reduction = "harmony", dims = 1:20)
+      obj <- FindNeighbors(obj, reduction = "harmony", dims = 1:20)
+      obj <- FindClusters(obj, resolution = 0.8, algorithm = 1, random.seed = 42)
+      nlevels(obj$seurat_clusters)
+  - title: マーカー遺伝子で 9 種類に割り当てる
+    description: クラスターごとに、各細胞種の標準的なマーカーの平均発現量を遺伝子ごとに標準化し、もっとも高い細胞種に割り当てる。原著の注釈は使わない。
+    code: |-
+      markers <- list(
+        "Epithelial cells" = c("EPCAM", "KRT8", "KRT18"),
+        "T/ILCs" = c("CD3D", "CD3E", "CD2"),
+        "B cells" = c("MS4A1", "CD19", "BANK1"),
+        "Plasma B cells" = c("MZB1", "JCHAIN", "DERL3"),
+        "Myeloid cells" = c("CD68", "LYZ", "FCER1G"),
+        "Mast cells" = c("TPSAB1", "CPA3", "KIT"),
+        "MSCs" = c("COL1A1", "COL1A2", "COL6A2"),
+        "Endothelial cells" = c("VWF", "PLVAP", "CDH5"),
+        "Glial cells" = c("S100B", "PLP1", "CDH19")
+      )
+      avg <- AverageExpression(obj, features = unlist(markers), assays = "RNA")$RNA
+      z <- t(scale(t(log1p(as.matrix(avg)))))
+      score <- sapply(markers, function(g) colMeans(z[intersect(g, rownames(z)), , drop = FALSE]))
+      type_of <- setNames(colnames(score)[max.col(score)], levels(obj$seurat_clusters))
+      obj$cell_type <- factor(unname(type_of[as.character(obj$seurat_clusters)]), levels = names(markers))
+      print(round(score, 1))
+      print(type_of)
+      table(obj$cell_type, obj$tissue)
+    caution: クラスター単位で割り当てるため、少数の細胞が別の系統のクラスターに混ざることがある。
+  - title: 原著の注釈と照合する
+    description: 原著の 58 種類の注釈を Fig. 1b の 9 種類にまとめ、細胞ごとに一致した割合を数える。
+    code: |-
+      fine <- obj$`Cell Types`
+      main <- obj$MainTypes
+      paper <- ifelse(main == "Epithelial", "Epithelial cells",
+        ifelse(main == "T", "T/ILCs",
+          ifelse(main == "B", ifelse(grepl("Plasma", fine), "Plasma B cells", "B cells"),
+            ifelse(main == "Myeloid", ifelse(grepl("Mast", fine), "Mast cells", "Myeloid cells"),
+              ifelse(grepl("ECs$", fine), "Endothelial cells", ifelse(fine == "Glial cells", "Glial cells", "MSCs"))
+            )
+          )
+        )
+      )
+      obj$paper_type <- factor(paper, levels = names(markers))
+      confusion <- table(paper = obj$paper_type, reanalysis = obj$cell_type)
+      print(confusion)
+      mean(obj$paper_type == obj$cell_type)
+      round(100 * diag(confusion) / rowSums(confusion), 1)
+    caution: 原著の注釈は、主要な細胞種ごとに分け直した第 2 段階の結果を含む。58 種類から 9 種類へのまとめ方は本サイトで決めた。
+  - title: 図を描く
+    description: 同じ UMAP を正常粘膜と腫瘍に分けて示す。
+    code: |-
+      p <- DimPlot(obj, reduction = "umap", group.by = "cell_type", split.by = "tissue", label = TRUE, repel = TRUE) +
+        NoLegend() + ggtitle(NULL)
+      ggsave("umap.png", p, width = 10, height = 5.4, dpi = 200)
+      write.csv(as.data.frame.matrix(confusion), "confusion.csv")
+      write.csv(as.data.frame.matrix(table(obj$cell_type, obj$tissue)), "celltype_counts.csv")
+      writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、harmony 2.0.5）、renv.lock などの固定した環境はまだ提供していない。
+review:
+  state: pending

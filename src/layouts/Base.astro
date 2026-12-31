@@ -1,0 +1,110 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/global.css';
+import Lightbox from '../components/Lightbox.astro';
+import { i18n, LANGS } from '../lib/i18n';
+import { RELEASED } from '../lib/release';
+import { REPO } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description: string;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+const { title, description, jsonLd, noindex = false } = Astro.props;
+const { lang, t, L, bare, paths } = i18n(Astro.url);
+const full = title ? `${title} | scFigures` : t('scFigures | Single-cell RNA-seq analyses by the methods used in papers', 'scFigures | シングルセルRNA-seq解析を論文の手法から探す');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const nav = [
+  ['/', t('Figures', 'Figure')],
+  ['/methods/', t('Methods', '解析手法')],
+  ['/about/', t('About', '概要')],
+];
+// There is one 404 page for all languages
+const page = bare.startsWith('/404') ? { en: '/', ja: '/ja/' } : paths;
+const foot: [string, [string, string][]][] = [
+  [t('Browse', '探す'), [
+    [L('/'), t('Figures', 'Figure')],
+    [L('/methods/'), t('Methods', '解析手法')],
+    [L('/datasets/'), t('Datasets', 'データセット')],
+    [L('/tools/'), t('Tools', 'ツール')],
+  ]],
+  [t('About', 'このサイトについて'), [
+    [L('/about/'), t('About', '概要')],
+    [L('/about/#labels'), t('What the labels mean', 'ラベルの見方')],
+    [L('/about/#data'), t('Machine-readable data', '機械可読データ')],
+    [REPO, 'GitHub'],
+    [`${REPO}/blob/main/${t('CONTRIBUTING.md', 'CONTRIBUTING.ja.md')}`, t('How to contribute', '開発に参加する')],
+    ['https://sde-lab.com/contact/', t('Contact and corrections', 'お問い合わせ・訂正の連絡')],
+  ]],
+  [t('Policies', '規約など'), [
+    [L('/terms/'), t('Terms and disclaimer', '利用条件と免責')],
+    [L('/terms/#rights'), t('Figures and licenses', '図とライセンス')],
+    [L('/terms/#privacy'), t('Privacy', 'プライバシー')],
+  ]],
+];
+// The list of figures is the top page
+const isHere = (href: string) => (href === '/' ? bare === '/' || ['/figures/', '/papers/'].some((p) => bare.startsWith(p)) : bare.startsWith(href));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(page[l], Astro.site).href} />)}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {(!RELEASED || noindex) && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t('en_US', 'ja_JP')} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('Skip to content', '本文へ移動')}</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={L('/')}>scFigures</a>
+        <nav aria-label={t('Main', 'メイン')}>
+          {nav.map(([href, label]) => <a href={L(href)} aria-current={isHere(href) ? 'page' : undefined}>{label}</a>)}
+          <a href={REPO}>GitHub</a>
+        </nav>
+        <p class="lang" aria-label={t('Language', '言語')}>
+          <a href={page.en} hreflang="en" lang="en" title="English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a><span aria-hidden="true">/</span><a href={page.ja} hreflang="ja" lang="ja" title="日本語" aria-current={lang === 'ja' ? 'true' : undefined}>JA</a>
+        </p>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="site-foot small">
+      <div class="wrap">
+        <div class="foot-cols">
+          <div class="foot-brand">
+            <a class="brand" href={L('/')}>scFigures</a>
+            <p class="muted">{t('Make figures similar to those in single-cell RNA-seq papers, from public data and code.', 'シングルセルRNA-seq の論文と似た図を、公開データとコードで作る。')}</p>
+            <p>Powered by <a href="https://sde-lab.com/">SDE Lab</a></p>
+          </div>
+          {foot.map(([title, links]) => (
+            <nav aria-label={title}>
+              <p class="foot-title">{title}</p>
+              <ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+            </nav>
+          ))}
+        </div>
+        <div class="foot-end muted">
+          <p>{t('For research and education only. Not for medical decisions. Rights to papers, figures, code and data belong to their respective owners.', '研究と教育のための情報です。医療上の判断には使えません。論文、図、コード、データの権利は、それぞれの権利者に帰属します。')}</p>
+          <p>© {new Date().getFullYear()} SDE Lab</p>
+        </div>
+      </div>
+    </footer>
+    <Lightbox />
+  </body>
+</html>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Rights or licensing concern / 権利に関する連絡
+    url: https://sde-lab.com/contact/
+    about: For authors and rights holders. Not public. / 著者・権利者の方はこちら（非公開）
+  - name: Report a vulnerability / 脆弱性の報告
+    url: https://github.com/SDE-Lab-dev/scfigures/security/advisories/new
+    about: Please report privately. / 非公開で知らせてください

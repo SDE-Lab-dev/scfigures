@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Code } from 'astro:components';
+import { scriptExt } from '../lib/workflow-files';
+import Origin from './Origin.astro';
+import Review from './Review.astro';
+import { i18n } from '../lib/i18n';
+const { t, L, paren } = i18n(Astro.url);
+const { workflow } = Astro.props as { workflow: CollectionEntry<'workflows'> };
+const w = workflow.data;
+---
+<div class="notice">
+  <p class="row"><Origin kind={w.codeOrigin} /><Review review={w.review} /><strong>{w.executedAsIs ? t('Run exactly as published', '掲載コードのまま実行済み') : t('Not run exactly as published', '掲載コードのままでは未実行')}</strong></p>
+  <p class="small">{w.executionNote}{t(' ', '')}{w.environment.note}</p>
+  <p class="row small">
+    <a href={L(`/workflows/${workflow.id}.${scriptExt(workflow)}`)} download>{t('Script', 'スクリプト')}{paren(`.${scriptExt(workflow)}`)}</a>
+    <a href={L(`/workflows/${workflow.id}.qmd`)} download>Notebook{paren('Quarto')}</a>
+    <span class="muted">{t('License: ', 'ライセンス：')}{w.codeLicense}</span>
+  </p>
+</div>
+<div style="margin-top:1rem">
+  {w.steps.map((s, i) => (
+    <div class="step" id={`step-${i + 1}`}>
+      <h3>{i + 1}. {s.title}</h3>
+      <p class="prose">{s.description}</p>
+      <Code code={s.code.trimEnd()} lang={w.language} theme="github-light" />
+      {s.caution && <p class="caution">{t('Note: ', '注意：')}{s.caution}</p>}
+    </div>
+  ))}
+</div>

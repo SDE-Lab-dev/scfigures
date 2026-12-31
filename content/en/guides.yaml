@@ -1,0 +1,41 @@
+# Japanese text: English text (written by AI)
+matplotlib（作図）: matplotlib (plotting)
+乱数は使わない: No random numbers used
+相互作用の強さは、使う式によって順位が変わる。論文の説明だけでなく、補足データの値と合うかを確かめてから、ほかのデータに当てはめる。: The ranking of interaction strength depends on the formula. Before applying it to other data, check not only the description in the paper but also that it gives the supplementary values.
+組織ごとに発現が変わる遺伝子の差は、この計算では見えない。組織の間で発現を比べたいときは、組織ごとに平均を計算する。: Genes whose expression changes between tissues do not show up in this calculation. To compare expression between tissues, compute means tissue by tissue.
+公開データには、目的の比較に使わない群が含まれることがある。先に検体情報を確かめ、対象を絞ってから解析する。: Public data may contain groups that are not part of the comparison. Check the sample information first and select the samples to analyze.
+細胞数は、検体の選び方と選別条件が原著と同じかを確かめる手がかりになる。: The number of cells is a clue to whether sample selection and filters match the paper.
+UMAP の向きや位置は計算環境で変わる。配置ではなく、細胞種の分かれ方とマーカー遺伝子の発現で比べる。: The orientation and position of a UMAP change with the computing environment. Compare how cell types separate and marker gene expression, not the layout.
+患者と組織の組み合わせごとに補正すると、正常粘膜と腫瘍の本来の違いも小さくなることがある。組織の間の差を調べるときは、補正前の発現量を使う。: Correcting by combination of patient and tissue can also reduce real differences between normal mucosa and tumor. Use uncorrected expression to study differences between tissues.
+メタセルの細胞種の名前は、多数を占める原著の注釈から付けた。細胞種を独立に決め直した結果ではない。: Metacells were named after the majority of the paper's annotations. This is not an independent assignment of cell types.
+図の配置は毎回変わりうる。離れているか近いかの見た目ではなく、同じメタセルに同じ細胞種が集まるかで比べる。: The layout can change from run to run. Compare whether the same cell types gather in the same metacells, not how near or far they look.
+原著の 69,158 細胞のうち 44 細胞は、公開データに見つからない。: 44 of the paper's 69,158 cells were not found in the public data.
+平均発現を細胞種の間で比べるときは、細胞ごとの総カウントをそろえた値かどうかを先に確かめる。総カウントの違いが、発現の差に見えることがある。: When comparing mean expression between cell types, first check whether total counts per cell were normalized. Differences in total counts can look like differences in expression.
+色は遺伝子ごとの z スコアなので、遺伝子どうしの発現量の大小は読み取れない。: Colors are z scores within each gene, so they do not show which genes are expressed more than others.
+使わない: Not used
+公開されているカウントから、細胞種ごとの平均発現と、発現している細胞の割合を計算し、ドットプロットに描く。色が平均発現、点の大きさが細胞の割合を表す。: From public counts, calculate the mean expression and the percentage of expressing cells for each cell type, and draw them as a dot plot. Color shows mean expression and dot size shows the percentage of cells.
+公開データに見つからない 44 細胞を除き、69,114 細胞で描いている。: 69,114 cells are used, leaving out 44 cells that are not in the public data.
+リガンドと受容体の組は、原著の図にあるものをそのまま使う。組を選ぶ計算（CellPhoneDB）は含まない。: The ligand and receptor pairs are taken from the original figure. The step that selects pairs (CellPhoneDB) is not included.
+平均は、カウントそのままの値で計算している。細胞ごとの総カウントをそろえてから平均すると、4 つの遺伝子で、もっとも高い細胞種が変わる。: Means are calculated from raw counts. If total counts per cell are normalized first, the cell type with the highest expression changes for four genes.
+公開データから描いたドットプロット。生殖細胞 6 種類と支持細胞 7 種類について、外側皮質、内側皮質・髄質、卵胞に分けてリガンドと受容体の発現を示している。: Dot plot drawn from public data, showing ligand and receptor expression in 6 germ cell types and 7 supporting cell types, split into outer cortex, inner cortex/medulla and follicle.
+リガンドと受容体の発現の log 倍率を足して相互作用の強さとし、細胞種の間の矢印の太さと色で表す。色は、赤いほど原発腫瘍で強いことを示す。: Add the log fold changes of ligand and receptor expression to obtain interaction strength, and show it as the width and color of arrows between cell types. Redder arrows are stronger in primary tumor.
+強さは、本文にある「平均発現量の積」ではなく、原著の補足データの値と合う「log 倍率の和」で計算している。: Strength is the sum of log fold changes, which agrees with the values in the supplementary data, not the product of mean expression described in the text.
+矢印の太さと色の計算方法は本文に書かれていないため、原著の図に近くなる方法を選んだ。矢印の太さや形は原著と違う。: The text does not say how arrow width and color are calculated, so a method that comes close to the original figure was chosen. The width and shape of the arrows differ from the original.
+有意な組は、原著の補足データの一覧をそのまま使う。組を選ぶ検定は含まない。: Significant pairs are taken from the supplementary data. The test that selects pairs is not included.
+公開データから描いた細胞種間の相互作用のネットワーク。肝細胞から骨髄系細胞や内皮細胞への矢印が赤く、原発腫瘍で強いことを示す。: Network of interactions between cell types drawn from public data. Arrows from hepatocytes to myeloid and endothelial cells are red, showing that they are stronger in primary tumor.
+GEO のカウント行列を Seurat と Harmony で処理し、48,583 細胞の UMAP を細胞種ごとに色分けして描く。: Process the GEO count matrix with Seurat and Harmony, and draw a UMAP of 48,583 cells colored by cell type.
+中間型単球は独立したまとまりに分かれないため、色分けは 10 種類になる。原著は 11 種類。: Intermediate monocytes do not form a separate group, so 10 cell types are colored. The original has 11.
+原著と同じ細胞数にするため、本文にある 14 検体に、無症候の 1 検体を加えている。: One asymptomatic sample is added to the 14 samples in the text to obtain the same number of cells as the original.
+UMAP の配置は、計算環境によって変わる。: The layout of the UMAP changes with the computing environment.
+公開データから描いた UMAP。CD14、CD16、DC、CD4 T、CD8 T、NK、B 細胞、血小板、赤血球、増殖細胞の 10 種類と、割り当てなしを色分けしている。: UMAP drawn from public data, colored by 10 types (CD14, CD16, DC, CD4 T, CD8 T, NK, B cells, platelets, erythrocytes and proliferating cells) plus unassigned cells.
+よく似た細胞をメタセルという小さなまとまりに集めてから二次元に配置し、細胞種で色分けする。: Group similar cells into small units called metacells, place them in two dimensions and color them by cell type.
+左側の二次元の図だけを作る。右側のヒートマップは含まない。: Only the two-dimensional plot on the left is made. The heatmap on the right is not included.
+細胞は 17,997 個で、原著の 16,080 個より多い。メタセルを除く条件の一部が本文に書かれていないため。: There are 17,997 cells, more than the 16,080 in the original, because some conditions for removing metacells are not given in the text.
+分類に使う遺伝子は 584 個で、原著の 809 個より少ない。: 584 genes are used for grouping, fewer than the 809 in the original.
+公開データから描いた成体サンゴの細胞の二次元投影。胃層、表皮、神経細胞、共生藻を宿す細胞、造骨細胞、腺細胞などの 12 種類で色分けしている。: Two-dimensional projection of adult coral cells drawn from public data, colored by 12 types including gastrodermis, epidermis, neurons, alga-hosting cells, calicoblasts and gland cells.
+公開された発現行列を Seurat と Harmony で処理し、正常粘膜と腫瘍の UMAP を 9 種類の細胞で色分けして描く。: Process the public expression matrix with Seurat and Harmony, and draw UMAPs of normal mucosa and tumor colored by nine cell types.
+UMAP の配置と色は原著と違う。配置は計算環境や乱数によって変わる。: The layout and colors of the UMAP differ from the original. The layout changes with the computing environment and random numbers.
+公開されているのは選別済みの細胞なので、品質の悪い細胞や二重細胞を除く手順は含まない。: The public data contain cells that are already filtered, so removal of low-quality cells and doublets is not included.
+公開データから描いた UMAP。正常粘膜と腫瘍のそれぞれで、上皮細胞、T 細胞・ILC、B 細胞、形質細胞、骨髄系細胞、肥満細胞、間葉系細胞、内皮細胞、グリア細胞の 9 種類が分かれている。: "UMAP drawn from public data. In both normal mucosa and tumor, nine types are separated: epithelial cells, T cells and ILCs, B cells, plasma cells, myeloid cells, mast cells, mesenchymal cells, endothelial cells and glial cells."
+UMAP の配置は環境で変わるので、見た目の位置ではなく、細胞種の分かれ方を見る。: The layout of a UMAP changes with the environment, so look at how cell types separate, not at their positions.
+ページの図は、下のコードと同じ条件で計算した結果を、原著と見比べやすい配置に描き直したもの。: The figure on this page is redrawn from results calculated under the same conditions as the code below, arranged for easier comparison with the original.

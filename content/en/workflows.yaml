@@ -1,0 +1,129 @@
+# Japanese text: English text (written by AI)
+カウント行列（71,915 細胞）: Count matrix (71,915 cells)
+約 165 MB: About 165 MB
+細胞ごとの組織、集団、細胞種: Tissue, population and cell type of each cell
+約 0.5 MB: About 0.5 MB
+原著の補足データ。Supplementary Data 8 と 9 がリガンド・受容体の組: Supplementary data of the paper. Supplementary Data 8 and 9 contain the ligand-receptor pairs
+約 1.3 MB: About 1.3 MB
+データを取得する: Download the data
+GEO のカウント行列（約 160 MB）と細胞の注釈、原著の補足データ（リガンド・受容体の組の一覧を含む）を取得する。: Download the count matrix (about 160 MB) and cell annotations from GEO, and the paper's supplementary data (which include the list of ligand-receptor pairs).
+データ本体は本サイトでは配布していない。配布元から直接取得する。: This site does not distribute the data. Download them directly from the source.
+原著の補足データを読む: Read the paper's supplementary data
+Supplementary Data 8（非腫瘍肝）と 9（原発腫瘍）から、有意とされた組と原著の値を読む。: Read the pairs called significant and the original values from Supplementary Data 8 (non-tumor liver) and 9 (primary tumor).
+必要な遺伝子の発現を集計する: Summarize expression of the required genes
+行列を 1 行ずつ読み、53 の細胞集団ごとに、1 万カウントあたりに正規化した値を合計する。1 回目は全遺伝子の合計、2 回目は対象の遺伝子を集計する。: Read the matrix line by line and sum the values normalized per 10,000 counts for each of 53 cell populations. The first pass sums all genes, and the second pass summarizes the genes of interest.
+集団の平均とほか全細胞の平均から log 倍率を求め、リガンドと受容体の値を足す。重みつきの値は、それぞれの log 倍率に、その組織での集団の細胞数を掛けて足し、1,000 で割る。: Compute log fold changes from the mean of each population and the mean of all other cells, and add the ligand and receptor values. For the weighted value, each log fold change is multiplied by the number of cells of that population in the tissue, added, and divided by 1,000.
+細胞種の組ごとに原発腫瘍と非腫瘍肝を比べる: Compare primary tumor and non-tumor liver for each pair of cell types
+重みつきの強さの平均を矢印の太さ、重みをつけない強さの比を矢印の色として使う。: Mean weighted strength is used for arrow width, and the ratio of unweighted strength for arrow color.
+太さと色の計算方法は本文に書かれていない。色は、図から読み取った 12 本の矢印の値との相関（0.995）で選んだ。: The paper does not state how width and color are computed. Color was chosen by its correlation (0.995) with the values of 12 arrows read from the figure.
+図を描く: Draw the figure
+原著と同じ配置で、6 種類の細胞の間の矢印を描く。: Draw arrows between six cell types in the same layout as the paper.
+B 細胞から線維芽細胞への矢印は、非腫瘍肝に有意な組がなく比を計算できない。原発腫瘍だけにあるので、色の上限（2）で描いている。: The ratio cannot be computed for the arrow from B cells to fibroblasts because non-tumor liver has no significant pairs. As it exists only in primary tumor, it is drawn at the upper limit of the color scale (2).
+実行した版は記録したが（Python 3.11.8、NumPy 1.26.4、pandas 2.3.3、openpyxl 3.1.5）、固定した環境はまだ提供していない。乱数は使わない。: The versions used are recorded (Python 3.11.8, NumPy 1.26.4, pandas 2.3.3, openpyxl 3.1.5), but a pinned environment is not yet provided. No random numbers are used.
+GSE149689 の PBMC を原著と同じ条件で細胞種に分け、軽症と重症を比べる: Assign cell types to GSE149689 PBMCs under the paper's conditions and compare mild and severe disease
+GEO のカウント行列から健常 4、軽症 4、重症 6、無症候 1 の 15 検体を選び、Seurat と Harmony で細胞種に分け、CD14+ 単球などで MCEMP1 と HLA-DRA の発現を軽症と重症で比べる。: Select 15 samples (4 healthy, 4 mild, 6 severe and 1 asymptomatic) from the GEO count matrix, assign cell types with Seurat and Harmony, and compare MCEMP1 and HLA-DRA expression between mild and severe disease in CD14+ monocytes and other cells.
+カウント行列（全 20 検体）: Count matrix (all 20 samples)
+約 490 MB: About 490 MB
+遺伝子の一覧: List of genes
+約 0.3 MB: About 0.3 MB
+細胞の一覧。末尾の番号が検体を表す: List of cells. The number at the end identifies the sample
+GEO の補足ファイル 3 点（約 470 MB）を取得し、Read10X が読める名前で保存する。: Download three supplementary files from GEO (about 470 MB) and save them under names that Read10X can read.
+データ本体は本サイトでは配布していない。GEO から直接取得する。: This site does not distribute the data. Download them directly from GEO.
+検体を選ぶ: Select the samples
+検体はバーコードの末尾の番号で区別する。番号と群の対応は GEO の検体情報（GSM4509011〜GSM4509030）による。: Samples are identified by the number at the end of each barcode. The mapping of numbers to groups follows the GEO sample records (GSM4509011 to GSM4509030).
+品質管理: Quality control
+ミトコンドリア遺伝子の割合が 15% 未満、遺伝子数が 200 より多く 5,000 より少なく、RNA 数が 30,000 以下の細胞を残す。: Keep cells with less than 15% mitochondrial genes, more than 200 and fewer than 5,000 genes, and at most 30,000 RNA molecules.
+正規化、検体間の差の補正、UMAP: Normalization, correction between samples and UMAP
+高変動遺伝子 2,000 個で主成分分析を行い、上位 20 主成分を検体ごとに Harmony で補正して UMAP を計算する。: Run principal component analysis on 2,000 highly variable genes, correct the top 20 components by sample with Harmony, and compute the UMAP.
+クラスタリング: Clustering
+補正後の 20 主成分の近傍グラフを、解像度 1 で分割する。: Split the neighbor graph of the 20 corrected components at resolution 1.
+細胞種を割り当てる: Assign cell types
+系統マーカーの発現で、26 クラスターを 10 の細胞種にまとめる。異なる系統のマーカーが重なる 2 クラスター（301 細胞）は割り当てない。: Group 26 clusters into 10 cell types by lineage marker expression. Two clusters (301 cells) with overlapping markers of different lineages are left unassigned.
+クラスターの番号は計算環境で変わる。別の環境では、前の手順のマーカー発現を見て対応を作り直す。: Cluster numbers depend on the computing environment. In another environment, rebuild the mapping from the marker expression in the previous step.
+軽症と重症を比べる: Compare mild and severe disease
+細胞種ごとに、MCEMP1 と HLA-DRA の発現を Wilcoxon 順位和検定で比べる。原著と同じく細胞を単位にする。: Compare MCEMP1 and HLA-DRA expression in each cell type with the Wilcoxon rank-sum test. As in the paper, the cell is the unit.
+細胞を単位にした検定は細胞数が多いほど p 値が小さくなる。検体ごとの平均でも同じ向きかを確かめる。: In tests that use the cell as the unit, p values shrink as the number of cells grows. Check that the means per sample point in the same direction.
+環境を記録する: Record the environment
+パッケージの版で結果が変わるため、実行した環境を必ず保存する。: Results change with package versions, so always save the environment used.
+実行した版は記録したが（R 4.4.3、Seurat 4.3.0、harmony 2.0.5）、renv.lock などの固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Seurat 4.3.0, harmony 2.0.5), but a pinned environment such as renv.lock is not yet provided.
+発現行列（Supplementary Data 3、54,103 細胞、R の RDS 形式）: Expression matrix (Supplementary Data 3, 54,103 cells, R RDS format)
+約 263 MB: About 263 MB
+細胞ごとの患者、組織、細胞種（Supplementary Data 4）: Patient, tissue and cell type of each cell (Supplementary Data 4)
+約 3.4 MB: About 3.4 MB
+原著の補足データから、発現行列（Supplementary Data 3、約 260 MB）と注釈（Supplementary Data 4）を取得する。: Download the expression matrix (Supplementary Data 3, about 260 MB) and annotations (Supplementary Data 4) from the paper's supplementary data.
+データ本体は本サイトでは配布していない。原著のページから直接取得する。: This site does not distribute the data. Download them directly from the page of the paper.
+読み込む: Load the data
+行列は選別済みの細胞だけを含む。患者と組織の組み合わせを、補正の単位にする。: The matrix contains only cells that passed filtering. Each combination of patient and tissue is the unit of correction.
+正規化、検体間の補正、UMAP、クラスタリング: Normalization, correction between samples, UMAP and clustering
+原著の公開コードと同じく、高変動遺伝子 2,000、30 主成分、患者と組織の組み合わせごとの Harmony、20 次元、解像度 0.8 で計算する。: "As in the paper's public code: 2,000 highly variable genes, 30 principal components, Harmony by combination of patient and tissue, 20 dimensions, resolution 0.8."
+マーカー遺伝子で 9 種類に割り当てる: Assign nine types with marker genes
+クラスターごとに、各細胞種の標準的なマーカーの平均発現量を遺伝子ごとに標準化し、もっとも高い細胞種に割り当てる。原著の注釈は使わない。: For each cluster, standardize the mean expression of standard markers gene by gene and assign the cell type with the highest value. The paper's annotations are not used.
+クラスター単位で割り当てるため、少数の細胞が別の系統のクラスターに混ざることがある。: Because assignment is by cluster, a few cells may end up in a cluster of another lineage.
+原著の注釈と照合する: Check against the paper's annotations
+原著の 58 種類の注釈を Fig. 1b の 9 種類にまとめ、細胞ごとに一致した割合を数える。: Group the paper's 58 annotations into the nine types of Fig. 1b and count the fraction of cells that match.
+原著の注釈は、主要な細胞種ごとに分け直した第 2 段階の結果を含む。58 種類から 9 種類へのまとめ方は本サイトで決めた。: The paper's annotations include a second round of clustering within each major cell type. The grouping of 58 types into nine was decided by this site.
+同じ UMAP を正常粘膜と腫瘍に分けて示す。: Show the same UMAP separately for normal mucosa and tumor.
+成体のカウント行列、遺伝子名、細胞名: Adult count matrix, gene names and cell names
+約 38 MB: About 38 MB
+除く遺伝子（共生藻の混入）の一覧。原著の公開リポジトリ: List of genes to remove (contamination from symbiotic algae), from the paper's public repository
+1 KB 未満: Less than 1 KB
+分類に使わない遺伝子の一覧。原著の公開リポジトリ: List of genes not used for grouping, from the paper's public repository
+約 26 KB: About 26 KB
+転写因子の一覧。低品質のメタセルを見分けるのに使う: List of transcription factors, used to identify low-quality metacells
+約 49 KB: About 49 KB
+約 0.4 MB: About 0.4 MB
+GEO から成体の行列を、原著の公開リポジトリから遺伝子の一覧と細胞種の注釈を取得する。: Download the adult matrix from GEO, and gene lists and cell type annotations from the paper's public repository.
+遺伝子と細胞を選ぶ: Select genes and cells
+添加した対照 RNA、共生藻の混入、発現の少ない未注釈領域を除き、UMI が 100〜8,000 の細胞を残す。: Remove spike-in control RNA, contamination from symbiotic algae and weakly expressed unannotated regions, and keep cells with 100 to 8,000 UMIs.
+分類に使う遺伝子を選ぶ: Select genes for grouping
+細胞の間で発現の差が大きい遺伝子を、原著の公開コードと同じしきい値で選ぶ。: Select genes whose expression differs strongly between cells, with the same thresholds as the paper's public code.
+本文の変動遺伝子は 809 個だが、GEO の行列と公開コードのしきい値では 584 個になる。: The paper uses 809 variable genes, but the GEO matrix and the thresholds of the public code give 584.
+メタセルを作る: Build metacells
+近い細胞どうしをつなぎ、75% の細胞を選ぶ抽出を 1,000 回くり返して、いつも同じまとまりに入る細胞をメタセルにする。: Connect nearby cells, resample 75% of the cells 1,000 times, and group cells that always fall together into metacells.
+約 15 分かかり、メモリは 10 GB 以上使う。: Takes about 15 minutes and more than 10 GB of memory.
+低品質のメタセルを除く: Remove low-quality metacells
+検出された遺伝子と UMI が少なく、特徴的な転写因子もないメタセルを除く。: Remove metacells with few detected genes and UMIs and no characteristic transcription factors.
+メタセルを、多数を占める原著の細胞種で色分けする。: Color metacells by the most common cell type in the paper.
+色は原著の注釈にもとづく。注釈のない細胞にも、同じメタセルで多数を占める細胞種の色がつく。: Colors are based on the paper's annotations. Cells without annotations also take the color of the most common cell type in the same metacell.
+実行した版は記録したが（R 4.4.3、metacell 0.3.5）、renv.lock などの固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, metacell 0.3.5), but a pinned environment such as renv.lock is not yet provided.
+女性の生殖腺の 213,898 細胞のカウント: Counts of 213,898 cells from female gonads
+約 9.8 GB: About 9.8 GB
+原著の解析に含まれる細胞と細胞種。原著の公開リポジトリ: Cells and cell types included in the paper's analysis, from the paper's public repository
+約 3.5 MB: About 3.5 MB
+約 6.4 MB: About 6.4 MB
+約 1.9 MB: About 1.9 MB
+女性の生殖腺の全細胞のデータと、原著の公開リポジトリから細胞種の注釈と計算値を取得する。: Download the data for all cells from female gonads, and cell type annotations and computed values from the paper's public repository.
+データ本体は約 9.8 GB ある。本サイトでは配布していないので、配布元から直接取得する。: The data file is about 9.8 GB. It is not distributed on this site, so get it directly from the original distributor.
+原著が使った細胞のカウントを読む: Read the counts of the cells used in the paper
+補正していないカウントから、原著の解析に含まれる細胞だけを読み出す。: Read only the cells included in the paper's analysis from the uncorrected counts.
+細胞種ごとの平均と割合を計算する: Compute means and percentages per cell type
+カウントそのままの平均と、発現している細胞の割合を、細胞種ごとに求める。比較のため、細胞ごとの総カウントをそろえて対数に変換した平均も求める。: For each cell type, compute the mean of raw counts and the percentage of expressing cells. For comparison, also compute the mean after normalizing total counts per cell and taking logs.
+図に使う遺伝子を並べ、z スコアにする: Arrange the genes in the figure and compute z scores
+原著の図と同じ遺伝子を同じ順に並べる。平均発現は、生殖細胞の 6 種類と支持細胞の 7 種類のそれぞれの中で z スコアにする。: Arrange the same genes in the same order as the paper's figure. Mean expression is converted to z scores separately within the 6 germ cell types and the 7 supporting cell types.
+点の大きさを発現している細胞の割合、色を平均発現の z スコアとして描く。: Draw dot size as the percentage of expressing cells and color as the z score of mean expression.
+実行した版は記録したが（Python 3.11.8、numpy 1.26.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, numpy 1.26.4), but a pinned environment is not yet provided.
+卵巣のリガンドと受容体の発現を、ドットプロットに描く: Drawing ligand and receptor expression in the ovary as a dot plot
+公開されているカウントから、細胞種ごとの平均発現と発現している細胞の割合を計算し、原著と同じ並びのドットプロットを描く。: Calculate the mean expression and percentage of expressing cells for each cell type from public counts, and draw a dot plot in the same order as the original.
+原著の細胞種ごとの平均発現。計算した値と見比べるのに使う: Mean expression by cell type from the paper, used to compare with the calculated values
+原著の発現している細胞の割合。計算した値と見比べるのに使う: Percentage of expressing cells from the paper, used to compare with the calculated values
+原著の値と見比べる: Compare with the values of the paper
+図の点ごとに、計算した値と原著の値を並べて差を見る。: List the calculated and original values for each dot and look at the difference.
+原著の公開コードには総カウントをそろえる手順があるが、公開されている平均値に合うのは、カウントそのままの平均。図もカウントそのままの平均で描く。: The public code of the paper has a step that normalizes total counts, but the published means agree with means of raw counts, so the figure is drawn from raw counts.
+2026-12-30 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: On 2026-12-30 the published code was run as is to the end. The figure on the page was made in that run (previously downloaded data files were used).
+細胞種間のリガンド・受容体の強さを、ネットワーク図に描く: Drawing ligand and receptor interaction strength between cell types as a network
+肝細胞がんの公開カウント行列と細胞の注釈から、リガンドと受容体の log 倍率の和を計算し、原発腫瘍と非腫瘍肝の違いを細胞種の間の矢印で描く。: Calculate the sum of ligand and receptor log fold changes from the public count matrix and cell annotation of hepatocellular carcinoma, and draw the difference between primary tumor and non-tumor liver as arrows between cell types.
+log 倍率の和として強さを計算する: Calculate strength as the sum of log fold changes
+有意かどうかの検定（1,000 回の並べ替え）は含まない。原著の候補 1,169 組の一覧が公開されていないため、有意とされた組をそのまま使う。: The significance test (1,000 permutations) is not included. The list of 1,169 candidate pairs is not public, so the pairs reported as significant are used as they are.
+原著の本文は強さを「平均発現量の積」と説明しているが、補足データの値に合うのは、ここに示した和の式。log 倍率は、組織ごとではなく全組織の細胞をまとめて計算する。: The text of the paper describes strength as the product of mean expression, but the sum shown here agrees with the values in the supplementary data. Log fold changes are calculated from cells of all tissues together, not per tissue.
+2026-12-30 に、掲載コードをそのまま最後まで実行した（データは取得済みのファイルを使用）。: On 2026-12-30 the published code was run as is to the end (previously downloaded data files were used).
+原著の本文にある対象は健常・軽症・重症の 14 検体。原著と同じ 48,583 細胞にするには、無症候の 1 検体を加える。インフルエンザの 5 検体は使わない。: "The text of the paper lists 14 samples: healthy, mild and severe. Add one asymptomatic sample to obtain the same 48,583 cells as the paper. The five influenza samples are not used."
+原著の本文は「遺伝子数 200〜5,000 または RNA 数 1,000〜30,000」。本文どおりに 14 検体へ当てはめると 45,524 細胞になる。ここでは、原著と同じ細胞数になる条件を使う。: The text of the paper says "200 to 5,000 genes or 1,000 to 30,000 RNA counts". Applied as written to the 14 samples, this gives 45,524 cells. Conditions that give the same number of cells as the paper are used here.
+成体サンゴの細胞をメタセルにまとめ、二次元に描く: Grouping adult coral cells into metacells and drawing them in two dimensions
+GEO の成体サンゴの行列から、原著の公開コードと同じ条件でメタセル（よく似た細胞の小さなまとまり）を作り、二次元に配置して細胞種で色分けする。: From the adult coral matrix in GEO, build metacells (small groups of similar cells) with the settings in the public code of the paper, place them in two dimensions and color them by cell type.
+原著の細胞種（大分類）。色分けに使う: Cell types of the paper (broad classes), used for coloring
+原著の細胞種（37 種類）。結果と見比べるのに使う: Cell types of the paper (37 types), used to compare with the result
+二次元に配置し、細胞種の名前を付ける: Place cells in two dimensions and name the cell types
+原著と同じ設定で二次元に配置する。メタセルごとに多数を占める原著の細胞種を求めて名前にし、同じ細胞種の細胞の割合も数える。: Place cells in two dimensions with the settings of the paper. Name each metacell after its most common cell type in the paper, and count the percentage of cells of the same type.
+原著は最終的に 16,080 細胞を残した。このコードでは 17,997 細胞が残る。: The paper kept 16,080 cells in the end. This code keeps 17,997.
+大腸の正常粘膜と腫瘍の細胞を、UMAP に描く: Drawing cells of normal colorectal mucosa and tumor as a UMAP
+原著の補足データの発現行列（54,103 細胞）を Seurat と Harmony で処理し、標準的なマーカーで 9 種類に分けて UMAP に描く。: Process the expression matrix in the supplementary data (54,103 cells) with Seurat and Harmony, separate nine cell types with standard markers and draw a UMAP.

@@ -1,0 +1,41 @@
+# Japanese text: English text (written by AI)
+公開データの検体間のバッチの影響を除くため。: To remove batch effects between samples in public data.
+Seurat で主成分分析を行ったあと、Harmony で検体ごとの差を補正した。: Principal component analysis was run in Seurat, and differences between samples were then corrected with Harmony.
+PBMC と BALF に含まれる免疫細胞の集団を分けるため。: To separate the immune cell populations in PBMC and BALF.
+高変動遺伝子 2,000 個で主成分分析を行い、上位 20 主成分、解像度 1 でクラスタリングした。CD14+ 集団は 10 主成分、解像度 0.5 で解析し直している。: Principal component analysis was run on 2,000 highly variable genes, followed by clustering with the top 20 components at resolution 1. CD14+ cells were reanalyzed with 10 components at resolution 0.5.
+主成分: Principal components
+解像度: Resolution
+CD14+ の再解析: Reanalysis of CD14+ cells
+10 主成分、解像度 0.5: 10 principal components, resolution 0.5
+検体の由来とドナーの影響を補正し、共通の細胞アトラスをつくるため。: To correct for sample origin and donor effects and build a common cell atlas.
+高変動遺伝子 2,000 個の生カウントを scVI に入力し、潜在表現を以降の解析に使った。: Raw counts of 2,000 highly variable genes were input to scVI, and the latent representation was used in later analyses.
+高変動遺伝子: Highly variable genes
+卵巣の微小環境ごとに、支持細胞と生殖細胞の相互作用の候補を求めるため。: To find candidate interactions between supporting cells and germ cells in each ovarian microenvironment.
+非タンパク質リガンドなどを追加した CellPhoneDB で候補を求め、空間データで同じ場所にない細胞の組を除いた。: Candidates were found with CellPhoneDB extended with non-protein ligands and others, and cell pairs not located in the same place in the spatial data were removed.
+発現する細胞の割合: Fraction of expressing cells
+10% 以上: 10% or more
+補正後 P 値: Adjusted P value
+log2 倍率変化: log2 fold change
+サンゴの成体・ポリプ・幼生から細胞クラスターを求め、細胞型のアトラスをつくるため。: To cluster cells from coral adults, polyps and larvae and build an atlas of cell types.
+特徴遺伝子を選んで近傍グラフをつくり、75% の細胞のリサンプリングを 1,000 回くり返して、安定なメタセルを得た。: Feature genes were selected to build a neighbor graph, and resampling 75% of the cells 1,000 times gave stable metacells.
+K（近傍グラフ）: K (neighbor graph)
+K（メタセル構築）: K (metacell construction)
+最小モジュールサイズ: Minimum module size
+20（ポリプ・幼生は 10）: 20 (10 for polyps and larvae)
+リサンプリング: Resampling
+75% × 1,000 回: 75% × 1,000 times
+原発腫瘍と非腫瘍肝で、細胞種どうしの相互作用の強さを比べるため。: To compare the strength of interactions between cell types in primary tumor and non-tumor liver.
+CellPhoneDB と FANTOM5 からリガンド・受容体の組を集め、平均発現の積を並べ替え検定で評価した。CellPhoneDB の解析プログラムではなく、データベースを利用した独自の計算である。: Ligand-receptor pairs were collected from CellPhoneDB and FANTOM5, and the product of mean expression was assessed with a permutation test. This is a custom calculation that uses the CellPhoneDB database, not its analysis program.
+リガンド・受容体の組: Ligand-receptor pairs
+並べ替え: Permutations
+1,000 回: 1,000
+補正: Correction
+相互作用の強さ: Interaction strength
+正常粘膜と腫瘍を含む複数患者の細胞を統合するため。: To integrate cells from multiple patients, including normal mucosa and tumor.
+クラスタリングの前に Harmony で補正し、補正後の近傍グラフで細胞の亜型を求めた。: Data were corrected with Harmony before clustering, and cell subtypes were found on the corrected neighbor graph.
+FAP+ 線維芽細胞と SPP1+ マクロファージの相互作用を担うリガンドを推定するため。: To infer the ligands that mediate the interaction of FAP+ fibroblasts and SPP1+ macrophages.
+10% を超える細胞で発現する遺伝子を対象に、上位 100 リガンドと上位 1,000 標的で活性を評価した。: For genes expressed in more than 10% of cells, activity was evaluated with the top 100 ligands and top 1,000 targets.
+リガンド: Ligands
+上位 100: Top 100
+標的遺伝子: Target genes
+上位 1,000: Top 1,000

@@ -1,0 +1,227 @@
+title: 成体サンゴの細胞をメタセルにまとめ、二次元に描く
+summary: GEO の成体サンゴの行列から、原著の公開コードと同じ条件でメタセル（よく似た細胞の小さなまとまり）を作り、二次元に配置して細胞種で色分けする。
+language: r
+methods:
+  - metacell-analysis
+dataset: gse166901
+tools:
+  - metacell
+inputs:
+  - file: GSE166901_Stylophora_adult_sc_matrix.tar.gz
+    contents: 成体のカウント行列、遺伝子名、細胞名
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166901/suppl/GSE166901_Stylophora_adult_sc_matrix.tar.gz
+    size: 約 38 MB
+  - file: Blacklist_genes_symbio_contamination
+    contents: 除く遺伝子（共生藻の混入）の一覧。原著の公開リポジトリ
+    url: https://raw.githubusercontent.com/sebepedroslab/Stylophora_single_cell_atlas/09960d488295c8ac46584b1725f9f5531efdb0c0/annotation/Blacklist_genes_symbio_contamination
+    size: 1 KB 未満
+  - file: coral_bl_extended.txt
+    contents: 分類に使わない遺伝子の一覧。原著の公開リポジトリ
+    url: https://raw.githubusercontent.com/sebepedroslab/Stylophora_single_cell_atlas/09960d488295c8ac46584b1725f9f5531efdb0c0/clustering_coral/coral_bl_extended.txt
+    size: 約 26 KB
+  - file: curated_TFh_Spis_EDITED_NAMES.csv
+    contents: 転写因子の一覧。低品質のメタセルを見分けるのに使う
+    url: https://raw.githubusercontent.com/sebepedroslab/Stylophora_single_cell_atlas/09960d488295c8ac46584b1725f9f5531efdb0c0/annotation/curated_TFh_Spis_EDITED_NAMES.csv
+    size: 約 49 KB
+  - file: Spis_coral_broad_cell_type_assignments
+    contents: 原著の細胞種（大分類）。色分けに使う
+    url: https://raw.githubusercontent.com/sebepedroslab/Stylophora_single_cell_atlas/09960d488295c8ac46584b1725f9f5531efdb0c0/clustering_coral/scdb/Spis_coral_broad_cell_type_assignments
+    size: 約 0.4 MB
+  - file: Spis_coral_cell_type_assignments
+    contents: 原著の細胞種（37 種類）。結果と見比べるのに使う
+    url: https://raw.githubusercontent.com/sebepedroslab/Stylophora_single_cell_atlas/09960d488295c8ac46584b1725f9f5531efdb0c0/clustering_coral/scdb/Spis_coral_cell_type_assignments
+    size: 約 0.4 MB
+setup: |-
+  # metacell 0.3.5 depends on RSvgDevice, which is no longer distributed.
+  # It is needed only for SVG output, which is not used here, so the dependency is removed first.
+  Rscript -e 'install.packages(c("BiocManager", "data.table", "ggplot2", "lpSolve", "tidyverse"))'
+  Rscript -e 'install.packages(c("tgstat", "tgconfig", "tgutil", "graph", "Rgraphviz", "pdist", "doMC", "dbscan", "entropy", "umap", "zoo", "KernSmooth", "qlcMatrix", "RCurl", "cowplot", "broom"), repos = c("https://tanaylab.github.io/repo", BiocManager::repositories()))'
+  curl -O https://tanaylab.github.io/repo/src/contrib/metacell_0.3.5.tar.gz
+  tar xzf metacell_0.3.5.tar.gz
+  perl -pi -e 's/ RSvgDevice,//' metacell/DESCRIPTION
+  perl -pi -e 's/RSvgDevice::devSVG\(/grDevices::svg(/' metacell/R/scfigs.r
+  R CMD INSTALL metacell
+run: Rscript levy-2021-coral-metacell.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-30 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+  - title: データを取得する
+    description: GEO から成体の行列を、原著の公開リポジトリから遺伝子の一覧と細胞種の注釈を取得する。
+    code: |-
+      dir.create("Levy2021", showWarnings = FALSE)
+      options(timeout = 3600)
+      geo <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166901/suppl/"
+      repo <- paste0(
+        "https://raw.githubusercontent.com/sebepedroslab/Stylophora_single_cell_atlas/",
+        "09960d488295c8ac46584b1725f9f5531efdb0c0/"
+      )
+      urls <- c(
+        paste0(geo, "GSE166901_Stylophora_adult_sc_matrix.tar.gz"),
+        paste0(repo, "annotation/Blacklist_genes_symbio_contamination"),
+        paste0(repo, "annotation/curated_TFh_Spis_EDITED_NAMES.csv"),
+        paste0(repo, "clustering_coral/coral_bl_extended.txt"),
+        paste0(repo, "clustering_coral/scdb/Spis_coral_broad_cell_type_assignments"),
+        paste0(repo, "clustering_coral/scdb/Spis_coral_cell_type_assignments")
+      )
+      for (url in urls) {
+        dest <- file.path("Levy2021", basename(url))
+        if (!file.exists(dest)) download.file(url, dest, mode = "wb")
+      }
+      untar("Levy2021/GSE166901_Stylophora_adult_sc_matrix.tar.gz", exdir = "Levy2021/matrix")
+  - title: 遺伝子と細胞を選ぶ
+    description: 添加した対照 RNA、共生藻の混入、発現の少ない未注釈領域を除き、UMI が 100〜8,000 の細胞を残す。
+    code: |-
+      library(metacell)
+      library(Matrix)
+      library(data.table)
+      library(ggplot2)
+      set.seed(42)
+
+      find_file <- function(pattern) {
+        list.files("Levy2021/matrix", pattern, recursive = TRUE, full.names = TRUE)[1]
+      }
+      counts <- as(readMM(find_file("adult_matrix.mtx$")), "CsparseMatrix")
+      rownames(counts) <- readLines(find_file("adult_genes.tsv$"))
+      colnames(counts) <- readLines(find_file("adult_cells.tsv$"))
+
+      peak <- grepl("peak_", rownames(counts))
+      ignored <- c(
+        grep("ERCC", rownames(counts), value = TRUE),
+        readLines("Levy2021/Blacklist_genes_symbio_contamination"),
+        rownames(counts)[peak][rowSums(counts[peak, , drop = FALSE]) < 100]
+      )
+      counts <- counts[!rownames(counts) %in% ignored, ]
+      counts <- counts[, colSums(counts) >= 100 & colSums(counts) <= 8000]
+      dim(counts)  # 37356 25093
+  - title: 分類に使う遺伝子を選ぶ
+    description: 細胞の間で発現の差が大きい遺伝子を、原著の公開コードと同じしきい値で選ぶ。
+    code: |-
+      dir.create("scdb", showWarnings = FALSE)
+      dir.create("figs", showWarnings = FALSE)
+      scdb_init("scdb", force_reinit = TRUE)
+      scfigs_init("figs")
+      tgconfig::set_param("mc_cores", 4, "metacell")
+
+      info <- data.frame(
+        row.names = colnames(counts), type = rep("10x", ncol(counts)),
+        batch_set_id = "GEO", amp_batch_id = "GEO", seq_batch_id = "GEO"
+      )
+      scdb_add_mat("coral", scm_new_matrix(counts, info))
+      mcell_add_gene_stat(mat_id = "coral", gstat_id = "gstat", force = TRUE)
+      mcell_gset_filter_multi(
+        gstat_id = "gstat", gset_id = "markers",
+        T_tot = 30, T_top3 = 2, T_szcor = -0.05, T_niche = 0.01,
+        blacklist = readLines("Levy2021/coral_bl_extended.txt"), force_new = TRUE
+      )
+      markers <- names(scdb_gset("markers")@gene_set)
+      length(markers)  # 584 (809 in the paper)
+    caution: 本文の変動遺伝子は 809 個だが、GEO の行列と公開コードのしきい値では 584 個になる。
+  - title: メタセルを作る
+    description: 近い細胞どうしをつなぎ、75% の細胞を選ぶ抽出を 1,000 回くり返して、いつも同じまとまりに入る細胞をメタセルにする。
+    code: |-
+      mcell_add_cgraph_from_mat_bknn(
+        mat_id = "coral", gset_id = "markers", graph_id = "graph", K = 100, dsamp = FALSE
+      )
+      mcell_coclust_from_graph_resamp(
+        coc_id = "coclust", graph_id = "graph",
+        min_mc_size = 20, p_resamp = 0.75, n_resamp = 1000
+      )
+
+      # Since R 4.1, c(factor, factor) returns a factor, but metacell 0.3.5 expects integers.
+      # Convert to integers in that one line only (the computation is unchanged).
+      code <- deparse(metacell:::mcell_coclust_filt_by_k_deg)
+      code <- code[!grepl("^<", code)]
+      code <- sub(
+        "c(edges$node1, edges$node2)",
+        "c(as.integer(edges$node1), as.integer(edges$node2))",
+        code, fixed = TRUE
+      )
+      fixed <- eval(parse(text = code), envir = asNamespace("metacell"))
+      assignInNamespace("mcell_coclust_filt_by_k_deg", fixed, "metacell")
+
+      mcell_mc_from_coclust_balanced(
+        mc_id = "metacells", coc_id = "coclust", mat_id = "coral",
+        K = 30, min_mc_size = 20, alpha = 2
+      )
+    caution: 約 15 分かかり、メモリは 10 GB 以上使う。
+  - title: 低品質のメタセルを除く
+    description: 検出された遺伝子と UMI が少なく、特徴的な転写因子もないメタセルを除く。
+    code: |-
+      mat <- scdb_mat("coral")
+      mc <- scdb_mc("metacells")
+      expression <- mat@mat[markers, names(mc@mc)]
+      typical_genes <- tapply(colSums(expression > 0), mc@mc, function(v) {
+        z <- density(v)
+        z$x[which.max(z$y)]
+      })
+      total_umi <- tapply(colSums(expression), mc@mc, sum)
+      tf <- fread("Levy2021/curated_TFh_Spis_EDITED_NAMES.csv", header = FALSE)$V1
+      n_tf <- colSums(mc@mc_fp[intersect(tf, rownames(mc@mc_fp)), ] > 2)
+      low <- typical_genes < 10 & total_umi < 3000 & !(n_tf > 2 & total_umi > 1000)
+      mc <- mc_set_outlier_mc(mc, as.integer(names(typical_genes)[low]))
+      mc <- mc_update_stats(mc, mat)
+      scdb_add_mc("kept", mc)
+      c(metacells = ncol(mc@mc_fp), cells = length(mc@mc))
+    caution: 原著は最終的に 16,080 細胞を残した。このコードでは 17,997 細胞が残る。
+  - title: 二次元に配置し、細胞種の名前を付ける
+    description: 原著と同じ設定で二次元に配置する。メタセルごとに多数を占める原著の細胞種を求めて名前にし、同じ細胞種の細胞の割合も数える。
+    code: |-
+      tgconfig::set_param("mcell_mc2d_K", 30, "metacell")
+      tgconfig::set_param("mcell_mc2d_T_edge", 0.03, "metacell")
+      tgconfig::set_param("mcell_mc2d_proj_blur", 0.02, "metacell")
+      tgconfig::set_param("mcell_mc2d_max_confu_deg", 5.5, "metacell")
+      tgconfig::set_param("mcell_mc2d_edge_asym", FALSE, "metacell")
+      tgconfig::set_param("mcell_mc2d_k_expand_inout_factor", NULL, "metacell")
+      mcell_mc2d_force_knn(mc2d_id = "layout", mc_id = "kept", graph_id = "graph")
+      layout <- scdb_mc2d("layout")
+
+      cells <- data.table(cell = names(mc@mc), metacell = mc@mc)
+      cells[, `:=`(x = layout@sc_x[cell], y = layout@sc_y[cell])]
+      broad <- fread("Levy2021/Spis_coral_broad_cell_type_assignments", col.names = c("cell", "broad"))
+      fine <- fread("Levy2021/Spis_coral_cell_type_assignments", col.names = c("cell", "fine"))
+      cells <- merge(cells, merge(broad, fine, by = "cell"), by = "cell", all.x = TRUE)
+
+      annotated <- cells[!is.na(broad) & broad != ""]
+      for (level in c("broad", "fine")) {
+        major <- annotated[, .(major = names(which.max(table(get(level))))), metacell]
+        check <- merge(annotated, major, by = "metacell")
+        cat(
+          level, "cells", nrow(check), "agreement", round(100 * mean(check[[level]] == check$major), 1),
+          "types", uniqueN(check[[level]]), "separated", uniqueN(major$major), "\n"
+        )
+      }
+  - title: 図を描く
+    description: メタセルを、多数を占める原著の細胞種で色分けする。
+    code: |-
+      major <- annotated[, .(type = names(which.max(table(broad)))), metacell]
+      shown <- merge(cells[!is.na(x)], major, by = "metacell")
+      colors <- c(
+        gastrodermis = "#4f8a3c", epidermis = "#6fc0cf", neuron = "#3a4fa3",
+        "alga-hosting_cells" = "#6fb648", calicoblast = "#5b2f91", gland = "#c98a2b",
+        digestive_filaments = "#b0252c", mitotic_host_cells = "#e2bd82", unknown = "#6e6e6e",
+        immune = "#a9ad4e", cnidocyte = "#c48ac4", germline = "#7a3fa0"
+      )
+      names_en <- c(
+        "Gastrodermis", "Epidermis", "Neurons", "Alga-hosting cells", "Calicoblasts", "Gland cells",
+        "Digestive filaments", "Mitotic host cells", "Unknown", "Immune cells", "Cnidocytes", "Sperm cells"
+      )
+      shown[, type := factor(type, names(colors), names_en)]
+      plot <- ggplot(shown, aes(x, y, colour = type)) +
+        geom_point(size = 0.45, alpha = 0.6) +
+        scale_colour_manual(values = setNames(colors, names_en), name = NULL) +
+        guides(colour = guide_legend(override.aes = list(size = 3, alpha = 1))) +
+        labs(x = "Dimension 1", y = "Dimension 2") +
+        coord_equal() +
+        theme_classic(13) +
+        theme(axis.text = element_blank(), axis.ticks = element_blank())
+      ggsave("metacell_2d.png", plot, width = 8, height = 6, dpi = 180)
+      fwrite(cells[, .(cell, metacell, x, y)], "metacells.csv")
+      writeLines(capture.output(sessionInfo()), "sessionInfo.txt")
+    caution: 色は原著の注釈にもとづく。注釈のない細胞にも、同じメタセルで多数を占める細胞種の色がつく。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、metacell 0.3.5）、renv.lock などの固定した環境はまだ提供していない。
+review:
+  state: pending

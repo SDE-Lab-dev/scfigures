@@ -1,0 +1,72 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Compare from '../../../components/Compare.astro';
+import FigureCard from '../../../components/FigureCard.astro';
+import FigureImage from '../../../components/FigureImage.astro';
+import Origin from '../../../components/Origin.astro';
+import HowToMake from '../../../components/HowToMake.astro';
+import Review from '../../../components/Review.astro';
+import UsageBody from '../../../components/UsageBody.astro';
+import { graph, shortCite } from '../../../lib/graph';
+import { PLOT } from '../../../lib/labels';
+import { i18n, langPaths } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  return langPaths((await graph('ja')).figures.map((f) => ({ id: f.id })));
+}
+const { lang, t, L, paren } = i18n(Astro.url);
+const g = await graph(lang);
+const figure = g.figure(Astro.params.id!);
+const f = figure.data;
+const paper = g.paper(f.paper.id);
+const us = g.usages.filter((u) => u.data.figures.some((x) => x.id === figure.id));
+const vs = g.guidesOfFigure(figure.id);
+const alike = g.figures.filter((x) => x.id !== figure.id && x.data.plotType === f.plotType && x.data.paper.id !== f.paper.id).slice(0, 4);
+---
+<Base title={`${f.heading}${paren(`${shortCite(paper)} ${f.label}`)}`} description={f.description}>
+  <p class="crumb"><a href={L('/')}>{t('Figures', 'Figure')}</a>{t(' / ', ' ／ ')}<a href={L(`/papers/${paper.id}/`)}>{shortCite(paper)}</a></p>
+  <header class="page-head">
+    <p class="row"><strong>{f.label}</strong></p>
+    <h1>{f.heading}</h1>
+    <p class="prose">{f.description}</p>
+    <p class="row"><Origin kind="ai" /><Review review={f.review} /></p>
+  </header>
+
+  <section class="block" id="similar-figure" style="margin-top:2rem">
+    <h2>{t('Make a similar figure', '似た図を作る')}</h2>
+    {vs.map((v) => (
+      <div class="notice" style="margin-top:1rem">
+        <p>{v.data.intro}</p>
+        <Compare guide={v} />
+        <h3>{t('How it differs from the original figure', '原著の図と違うところ')}</h3>
+        <ul>{v.data.differences.map((x) => <li>{x}</li>)}</ul>
+        <p class="row"><a href="#how-to-make"><strong>{t('How to make it (data and code)', '作り方（データとコード）')}</strong></a></p>
+      </div>
+    ))}
+  </section>
+
+  {vs.map((v) => <HowToMake guide={v} />)}
+
+  {vs.map((v) => v.data.tips.length > 0 && (
+    <section class="block">
+      <h2>{t('Tips for using it with your data', '自分のデータで使うときのポイント')}</h2>
+      <ul class="claims" style="margin-top:1rem">{v.data.tips.map((a) => <li><span><Origin kind={a.origin} /></span><span>{a.text}</span></li>)}</ul>
+    </section>
+  ))}
+
+  <section class="block">
+    <h2>{vs.length > 0 ? t('About the figure', '図の情報') : t('Original figure', '原著の図')}</h2>
+    {vs.length > 0 ? null : f.image
+      ? <div class="figlarge" style="margin-top:1rem"><FigureImage figure={figure} variant="large" /></div>
+      : <p class="muted">{t('Figures from this paper are not shown because the license could not be confirmed.', 'この論文の図は、ライセンスを確認できないため掲載していません。')}</p>}
+    <p class="row small" style="margin-top:.6rem">{f.image && <Origin kind="paper" />}<a href={f.url}>{t(`See ${f.label} in the paper`, `原著で ${f.label} を見る`)}</a></p>
+    <dl class="facts" style="margin-top:1.5rem">
+      <dt>{t('Paper', '論文')}</dt><dd><a href={L(`/papers/${paper.id}/`)}>{paper.data.heading}</a></dd>
+      <dt>{t('Plot type', '図の種類')}</dt><dd><a href={L(`/?plot=${encodeURIComponent(PLOT[f.plotType][lang])}`)}>{PLOT[f.plotType][lang]}</a></dd>
+      {f.datasets.length > 0 && <><dt>{t('Data', 'データ')}</dt><dd>{f.datasets.map((d) => <a href={L(`/datasets/${d.id}/`)}>{g.dataset(d.id).data.accession}</a>)}</dd></>}
+    </dl>
+  </section>
+
+  {us.length > 0 && <section class="block"><h2>{t('Methods used in this figure', 'この図に使われた解析手法')}</h2><div style="margin-top:1rem">{us.map((u) => { const m = g.method(u.data.method.id); return <article class="usage"><div><h3><a href={L(`/methods/${m.id}/`)}>{m.data.heading}</a></h3><p class="small muted">{m.data.tagline}</p></div><UsageBody usage={u} /></article>; })}</div></section>}
+
+  {alike.length > 0 && <section class="block"><h2>{t(`${PLOT[f.plotType].en} figures from other papers`, `ほかの論文の${PLOT[f.plotType].ja}`)}</h2><ul class="figgrid">{alike.map((x) => <li class="figcard"><FigureCard figure={x} /></li>)}</ul></section>}
+</Base>

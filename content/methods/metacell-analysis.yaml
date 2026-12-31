@@ -1,0 +1,30 @@
+name: Metacell analysis
+heading: メタセル解析
+aliases:
+  - メタセル
+  - metacells
+  - SEACell
+category: 細胞集団の同定
+order: 1
+tagline: よく似た細胞を小さなまとまりに集約し、データの疎さを補う。
+figure: levy-2021-coral-atlas-fig-1d
+principle: シングルセルの発現行列はゼロが多く、1 細胞ごとの値は不安定になる。メタセル解析では、同じ状態とみなせる細胞を数十個ほどの単位でまとめ、その合計や平均を 1 つの観測として扱う。クラスタリングより細かく、1 細胞より安定した単位が得られる。
+questions:
+  - まれな細胞状態を、クラスターより細かい単位で見つけたい
+  - 遺伝子間の相関や制御関係を、疎なデータから推定したい
+  - 大規模なデータの計算量を減らしたい
+requirements:
+  - 1 つの状態に十分な数の細胞があること
+  - 条件やドナーをまたいで集約するかを先に決めること
+limitations:
+  - まとめる細胞数の選び方で結果が変わる
+  - 異なる状態の細胞が混ざると、実在しない中間状態に見える
+  - メタセルは独立した標本ではないため、検定の標本数として数えられない
+tools:
+  - seacells
+  - metacell
+  - hdwgcna
+related: []
+origin: ai
+review:
+  state: pending

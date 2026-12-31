@@ -1,0 +1,15 @@
+name: Correction / 誤りの訂正
+description: Something on the site is wrong / サイトの内容の誤り
+labels: ["type: correction", "status: triage"]
+body:
+  - type: input
+    id: url
+    attributes: { label: Page / ページ, placeholder: https://scfigures.sde-lab.com/figures/... }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: What is wrong / 誤っているところ }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Correct information and source / 正しい内容と根拠 }

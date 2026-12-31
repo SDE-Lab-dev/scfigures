@@ -1,0 +1,11 @@
+# Japanese text: English text (written by AI)
+末梢血の細胞種を示す UMAP: UMAP of cell types in peripheral blood
+GSE149689 の PBMC 48,583 細胞の UMAP。CD14+ 単球、T 細胞、NK 細胞、B 細胞、血小板など 11 種類の免疫細胞種で色分けしている。: UMAP of 48,583 PBMCs from GSE149689, colored by 11 immune cell types including CD14+ monocytes, T cells, NK cells, B cells and platelets.
+卵巣の支持細胞と生殖細胞のリガンド・受容体: Ligands and receptors between ovarian supporting cells and germ cells
+外側皮質、内側皮質、原始卵胞で、相互作用するリガンドと受容体の発現を示すドットプロット。: Dot plot of interacting ligands and receptors in the outer cortex, inner cortex and primordial follicles.
+成体サンゴの細胞の二次元投影とメタセルの発現: Two-dimensional projection of adult coral cells and metacell expression
+成体の単一細胞の二次元投影と、メタセルごとの変動遺伝子の発現。: Two-dimensional projection of adult single cells, and expression of variable genes in each metacell.
+腫瘍と非腫瘍肝での細胞種間の相互作用: Interactions between cell types in tumor and non-tumor liver
+6 種類の主要な細胞種の間のリガンド・受容体の相互作用の強さを、原発腫瘍と非腫瘍肝で比べた有向ネットワーク。: Directed network comparing the strength of ligand-receptor interactions among six major cell types between primary tumor and non-tumor liver.
+大腸の正常粘膜と腫瘍の UMAP: UMAP of normal colorectal mucosa and tumor
+大腸がん患者 5 人の正常粘膜 29,481 細胞と腫瘍 24,622 細胞の UMAP。Harmony でバッチの影響を補正している。: UMAP of 29,481 normal mucosa cells and 24,622 tumor cells from five patients with colorectal cancer. Batch effects are corrected with Harmony.

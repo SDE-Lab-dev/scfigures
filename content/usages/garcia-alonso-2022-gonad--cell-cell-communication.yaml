@@ -1,0 +1,22 @@
+paper: garcia-alonso-2022-gonad
+method: cell-cell-communication
+tools:
+  - cellphonedb
+purpose: 卵巣の微小環境ごとに、支持細胞と生殖細胞の相互作用の候補を求めるため。
+procedure: 非タンパク質リガンドなどを追加した CellPhoneDB で候補を求め、空間データで同じ場所にない細胞の組を除いた。
+parameters:
+  - name: 発現する細胞の割合
+    value: 10% 以上
+  - name: 補正後 P 値
+    value: < 0.01
+  - name: log2 倍率変化
+    value: "> 0.2"
+figures:
+  - garcia-alonso-2022-gonad-fig-4d
+evidence:
+  - section: Methods > CellPhoneDB and CellSign
+    quote: We filtered cell–cell interactions to exclude cell pairs that do not share the same location.
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

@@ -1,0 +1,14 @@
+accession: GSE145926
+repository: GEO
+title: Single-cell landscape of bronchoalveolar immune cells in COVID-19 patients
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145926
+dataType: scRNA-seq
+organisms:
+  - Homo sapiens
+tissue: 気管支肺胞洗浄液（BALF）
+design: 重症 COVID-19 6 人、中等症 3 人、健常 3 人。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: 2026-12-30
+review:
+  state: pending

@@ -1,0 +1,8 @@
+name: CellChat
+language:
+  - R
+repository: https://github.com/jinworks/CellChat
+license: GPL-3.0
+description: リガンド・受容体の発現から細胞間の情報伝達の確率を推定する R パッケージ。
+review:
+  state: pending

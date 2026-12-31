@@ -1,0 +1,18 @@
+paper: qi-2022-colorectal
+label: Fig. 1b
+heading: 大腸の正常粘膜と腫瘍の UMAP
+plotType: embedding
+description: 大腸がん患者 5 人の正常粘膜 29,481 細胞と腫瘍 24,622 細胞の UMAP。Harmony でバッチの影響を補正している。
+datasets:
+  - qi-2022-supplementary-data
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8976074/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-29366-6/MediaObjects/41467_2022_29366_Fig1_HTML.png
+  panel:
+    - 0
+    - 22.8
+    - 50.6
+    - 50
+review:
+  state: pending

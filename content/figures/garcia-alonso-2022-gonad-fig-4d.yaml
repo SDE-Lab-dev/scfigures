@@ -1,0 +1,18 @@
+paper: garcia-alonso-2022-gonad
+label: Fig. 4d
+heading: 卵巣の支持細胞と生殖細胞のリガンド・受容体
+plotType: dotplot
+description: 外側皮質、内側皮質、原始卵胞で、相互作用するリガンドと受容体の発現を示すドットプロット。
+datasets:
+  - e-mtab-10551
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9300467/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-022-04918-4/MediaObjects/41586_2022_4918_Fig4_HTML.png
+  panel:
+    - 45.3
+    - 45.5
+    - 100
+    - 100
+review:
+  state: pending

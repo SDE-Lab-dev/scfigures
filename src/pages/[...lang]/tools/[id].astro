@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { graph, shortCite } from '../../../lib/graph';
+import { i18n, langPaths } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  return langPaths((await graph('ja')).tools.map((t) => ({ id: t.id })));
+}
+const { lang, t, L, dot } = i18n(Astro.url);
+const g = await graph(lang);
+const e = g.tool(Astro.params.id!);
+const x = e.data;
+const us = g.usages.filter((u) => u.data.tools.some((x) => x.id === e.id));
+const ms = g.methods.filter((m) => us.some((u) => u.data.method.id === m.id) || m.data.tools.some((x) => x.id === e.id));
+---
+<Base title={t(`Papers using ${x.name}`, `${x.name} を採用した論文`)} description={t(`${x.description} Papers that used ${x.name} and how.`, `${x.description}${x.name} を採用した論文と使い方。`)} jsonLd={{ '@type': 'SoftwareApplication', name: x.name, description: x.description, codeRepository: x.repository, programmingLanguage: x.language, applicationCategory: 'Bioinformatics' }}>
+  <p class="crumb"><a href={L('/tools/')}>{t('Tools', 'ツール')}</a></p>
+  <header class="page-head"><h1>{x.name}</h1><p class="prose">{x.description}</p><p class="row small"><a href={x.repository}>{t('Official source', '公式の配布元')}</a><span>{x.language.join(dot)}</span><span class="muted">{t('License: ', 'ライセンス：')}{x.license}</span></p></header>
+  {ms.map((m) => { const list = us.filter((u) => u.data.method.id === m.id); return (
+    <section class="block" style="margin-top:2.25rem"><h2><a href={L(`/methods/${m.id}/`)} style="color:inherit">{m.data.heading}</a></h2>
+      {list.length === 0 ? <p class="muted small" style="margin-top:.5rem">{t('No papers recorded yet.', '登録済みの採用論文はまだありません。')}</p> :
+      <ul class="list">{list.map((u) => { const p = g.paper(u.data.paper.id); return <li><h3><a href={L(`/methods/${m.id}/#${p.id}`)}>{p.data.heading}</a></h3><p class="small muted">{shortCite(p)}{dot}{p.data.journal}</p><p class="small prose">{u.data.purpose}</p></li>; })}</ul>}
+    </section>); })}
+</Base>

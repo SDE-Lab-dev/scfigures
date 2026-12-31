@@ -1,0 +1,57 @@
+---
+// Panel of the original figure. In lists it links to the figure page; on the figure page (large) it opens an enlarged view.
+// Without JavaScript, the link opens the image itself.
+import type { CollectionEntry } from 'astro:content';
+import { figureImage, LICENSE_URL } from '../lib/figure-image';
+import { graph, shortCite } from '../lib/graph';
+import { i18n } from '../lib/i18n';
+interface Props {
+  figure: CollectionEntry<'figures'>;
+  variant?: 'card' | 'thumb' | 'large';
+  /** Link target and accessible name. Defaults to the figure page. */
+  href?: string;
+  label?: string;
+}
+const { figure, variant = 'card', label } = Astro.props;
+const { lang, t, L } = i18n(Astro.url);
+const href = Astro.props.href ?? L(`/figures/${figure.id}/`);
+const g = await graph(lang);
+const paper = g.paper(figure.data.paper.id);
+const img = await figureImage(figure);
+const f = figure.data;
+const cite = `${paper.data.authors[0]} ${t('et al.', 'ほか')}, ${paper.data.journal} (${paper.data.publishedAt.slice(0, 4)})`;
+---
+{img && variant !== 'large' && (
+  <a
+    class={`figimg figimg-${variant}`}
+    href={href}
+    aria-label={label ?? t(`How to make a figure similar to ${shortCite(paper)} ${f.label}`, `${shortCite(paper)} ${f.label} と似た図の作り方を見る`)}
+  >
+    <img src={img.panel.src} width={img.panel.width} height={img.panel.height} alt={t(`${f.label} of the paper. ${f.heading}`, `原著の ${f.label}。${f.heading}`)} loading="lazy" decoding="async" />
+  </a>
+)}
+{img && variant === 'large' && (
+  <a
+    class="figimg figimg-large"
+    href={img.panel.src}
+    data-zoom
+    data-w={img.panel.width}
+    data-title={`${f.label}${t(': ', '：')}${f.heading}`}
+    data-cite={cite}
+    data-doi={`https://doi.org/${paper.data.doi}`}
+    data-license={f.license}
+    data-license-url={LICENSE_URL[f.license]}
+    data-page={L(`/figures/${figure.id}/`)}
+    aria-label={t(`Enlarge ${shortCite(paper)} ${f.label}`, `${shortCite(paper)} ${f.label} を拡大する`)}
+  >
+    <img src={img.panel.src} width={img.panel.width} height={img.panel.height} alt={t(`${f.label} of the paper. ${f.heading}`, `原著の ${f.label}。${f.heading}`)} loading="eager" decoding="async" />
+  </a>
+)}
+{img && variant === 'large' && (
+  <p class="small muted credit">
+    {t(
+      <>Panel cropped from {f.label.replace(/[a-zA-Z]$/, '')} of <a href={`https://doi.org/${paper.data.doi}`}>{cite}</a> and converted to another image format. License: <a href={LICENSE_URL[f.license]}>{f.license}</a>.</>,
+      <><a href={`https://doi.org/${paper.data.doi}`}>{cite}</a> の {f.label.replace(/[a-zA-Z]$/, '')} から該当パネルを切り抜き、画像形式を変換。ライセンスは <a href={LICENSE_URL[f.license]}>{f.license}</a>。</>,
+    )}
+  </p>
+)}

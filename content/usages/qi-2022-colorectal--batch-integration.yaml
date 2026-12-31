@@ -1,0 +1,16 @@
+paper: qi-2022-colorectal
+method: batch-integration
+tools:
+  - harmony
+purpose: 正常粘膜と腫瘍を含む複数患者の細胞を統合するため。
+procedure: クラスタリングの前に Harmony で補正し、補正後の近傍グラフで細胞の亜型を求めた。
+parameters: []
+figures:
+  - qi-2022-colorectal-fig-1b
+evidence:
+  - section: Methods > Dimension reduction and clustering analysis
+    quote: To eliminate the batch effect, we performed harmony algorithm in Harmony R package
+extractedBy: ai
+extractedAt: 2026-12-30
+review:
+  state: pending

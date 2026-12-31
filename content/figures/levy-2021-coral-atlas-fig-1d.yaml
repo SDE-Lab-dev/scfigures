@@ -1,0 +1,18 @@
+paper: levy-2021-coral-atlas
+label: Figure 1D
+heading: 成体サンゴの細胞の二次元投影とメタセルの発現
+plotType: embedding
+description: 成体の単一細胞の二次元投影と、メタセルごとの変動遺伝子の発現。
+datasets:
+  - gse166901
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8162421/
+image:
+  source: https://ars.els-cdn.com/content/image/1-s2.0-S0092867421004402-gr1_lrg.jpg
+  panel:
+    - 0
+    - 17.1
+    - 100
+    - 51
+review:
+  state: pending

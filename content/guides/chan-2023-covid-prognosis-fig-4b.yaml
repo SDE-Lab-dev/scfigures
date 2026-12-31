@@ -1,0 +1,37 @@
+figure: chan-2023-covid-prognosis-fig-4b
+workflow: gse149689-pbmc-seurat
+dataset: gse149689
+intro: GEO のカウント行列を Seurat と Harmony で処理し、48,583 細胞の UMAP を細胞種ごとに色分けして描く。
+differences:
+  - 中間型単球は独立したまとまりに分かれないため、色分けは 10 種類になる。原著は 11 種類。
+  - 原著と同じ細胞数にするため、本文にある 14 検体に、無症候の 1 検体を加えている。
+  - UMAP の配置は、計算環境によって変わる。
+  - ページの図は、下のコードと同じ条件で計算した結果を、原著と見比べやすい配置に描き直したもの。
+image:
+  src: /made/chan-2023-covid-prognosis-fig-4b.webp
+  alt: 公開データから描いた UMAP。CD14、CD16、DC、CD4 T、CD8 T、NK、B 細胞、血小板、赤血球、増殖細胞の 10 種類と、割り当てなしを色分けしている。
+run:
+  date: 2026-12-30
+  seed: "42"
+  environment:
+    - name: R
+      version: 4.4.3
+    - name: Seurat
+      version: 4.3.0
+    - name: SeuratObject
+      version: 5.0.2
+    - name: harmony
+      version: 2.0.5
+    - name: uwot
+      version: 0.2.2
+    - name: OS
+      version: macOS 26.7.5（Intel）
+tips:
+  - text: 公開データには、目的の比較に使わない群が含まれることがある。先に検体情報を確かめ、対象を絞ってから解析する。
+    origin: ai
+  - text: 細胞数は、検体の選び方と選別条件が原著と同じかを確かめる手がかりになる。
+    origin: ai
+  - text: UMAP の向きや位置は計算環境で変わる。配置ではなく、細胞種の分かれ方とマーカー遺伝子の発現で比べる。
+    origin: ai
+review:
+  state: pending

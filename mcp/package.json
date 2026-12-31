@@ -1,0 +1,13 @@
+{
+  "name": "scfigures-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that returns scFigures analysis code for making figures similar to those in single-cell RNA-seq papers",
+  "homepage": "https://scfigures.sde-lab.com/about/#mcp",
+  "author": "SDE Lab",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/SDE-Lab-dev/scfigures.git", "directory": "mcp" },
+  "type": "module",
+  "bin": { "scfigures-mcp": "server.mjs" },
+  "files": ["server.mjs"],
+  "engines": { "node": ">=18" }
+}

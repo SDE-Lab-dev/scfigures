@@ -1,0 +1,30 @@
+name: Batch integration
+heading: バッチ補正・データ統合
+aliases:
+  - batch correction
+  - データ統合
+  - integration
+category: 前処理・統合
+order: 6
+tagline: 検体や実験日による技術的な差を抑え、同じ細胞種をそろえる。
+figure: chan-2023-covid-prognosis-fig-4b
+principle: 検体ごとに異なる技術的な偏りを、主成分や潜在表現の空間で補正する。同じ細胞種が検体をまたいで近くに並ぶようになり、共通のラベルを付けて比べられる。
+questions:
+  - 複数の検体や公開データをまとめて解析したい
+  - 検体ごとに分かれてしまうクラスターを解消したい
+requirements:
+  - 検体間に共通する細胞種があること
+  - 補正したい要因と、比べたい生物学的な条件が完全に重なっていないこと
+limitations:
+  - 補正が強すぎると、生物学的な差まで消える
+  - 補正後の値をそのまま発現変動の検定に使うのは適さないことが多い
+  - 補正の有無や手法でクラスターの数が変わる
+tools:
+  - harmony
+  - scvi-tools
+  - seurat
+related:
+  - clustering-visualization
+origin: ai
+review:
+  state: pending

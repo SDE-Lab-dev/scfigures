@@ -1,0 +1,14 @@
+accession: GSE149689
+repository: GEO
+title: Immunophenotyping of COVID-19 and Influenza Underscores the Association of Type I IFN Response in Severe COVID-19
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149689
+dataType: scRNA-seq
+organisms:
+  - Homo sapiens
+tissue: 末梢血（PBMC）
+design: 20 検体（COVID-19 11、インフルエンザ 5、健常 4）。バーコードの末尾の番号が検体を表す。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: 2026-12-30
+review:
+  state: pending
