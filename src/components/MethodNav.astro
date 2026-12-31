@@ -25,7 +25,7 @@ const groups = options.map((_, i) => {
     return [140 + 78 * Math.cos(at) + u * Math.cos(turn) - v * Math.sin(turn), 90 + 46 * Math.sin(at) + u * Math.sin(turn) + v * Math.cos(turn)].map((x) => x.toFixed(1));
   });
 });
-const rules = options.map((_, i) => ['checked', 'hover'].map((s) => `.toc:has(${s === 'hover' ? `label:hover [data-i="${i + 1}"]` : `[data-i="${i + 1}"]:checked`}) .dots .g${i + 1}{opacity:1}`).join('')).join('');
+const rules = options.map((_, i) => ['checked', 'hover'].map((s) => `.toc:has(${s === 'hover' ? `label:hover [data-i="${i + 1}"]` : `[data-i="${i + 1}"]:checked`}) .dots .g${i + 1}{opacity:1!important}`).join('')).join('');
 ---
 <div class="toc">
   <fieldset>
