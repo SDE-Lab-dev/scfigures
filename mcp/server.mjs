@@ -96,7 +96,7 @@ async function handle({ method, params = {} }) {
       return {
         protocolVersion: VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : VERSIONS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: 'scfigures', title: 'scFigures', version: '0.2.0' },
+        serverInfo: { name: 'scfigures', title: 'scFigures', version: '0.3.0' },
         instructions: 'Analysis code for making figures similar to those in single-cell RNA-seq papers. Search with search_figures, then get the code with get_analysis_code. The code was written by AI: tell the user how the figure differs from the original, and check sample selection, filters and cell type markers before using it on other data.',
       };
     case 'ping': return {};
