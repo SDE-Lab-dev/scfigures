@@ -55,3 +55,6 @@ territory × 条件: territory × condition
 BBKNN で患者の違いを補正した近傍グラフを作り、Leiden 法で分けた。大きな分類ごとに再びクラスタリングし、細かい細胞種を決めた。: A neighbor graph corrected for differences between patients was built with BBKNN and clustered with the Leiden algorithm. Major groups were clustered again to define detailed cell types.
 Leiden の解像度: Leiden resolution
 0.6〜2 で比較: Compared from 0.6 to 2
+腎臓の細胞を分類し、虚血の条件で構成がどう変わるかを見るため。: To classify kidney cells and see how their composition changes with ischemia.
+18 検体を LIGER で統合し、共通の因子を使ってクラスタリングと UMAP の計算を行った。: The 18 samples were integrated with LIGER, and the shared factors were used for clustering and UMAP.
+クラスタリングの解像度: Clustering resolution

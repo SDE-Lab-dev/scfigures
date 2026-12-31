@@ -1,0 +1,18 @@
+paper: balzer-2022-kidney-repair
+label: Fig. 1g
+heading: 腎臓の細胞種を示す UMAP
+plotType: embedding
+description: 対照と虚血後の腎臓の 113,579 細胞を UMAP に配置し、18 のクラスターで色分けしたもの。
+datasets:
+- gse180420
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9276703/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-31772-9/MediaObjects/41467_2022_31772_Fig1_HTML.png
+  panel:
+  - 0
+  - 58.2
+  - 24.9
+  - 83
+review:
+  state: pending

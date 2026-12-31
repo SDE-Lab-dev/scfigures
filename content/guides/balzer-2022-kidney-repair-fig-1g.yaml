@@ -1,0 +1,32 @@
+figure: balzer-2022-kidney-repair-fig-1g
+workflow: gse180420-kidney-umap
+dataset: gse180420
+intro: GEO にある細胞ごとの UMAP の座標と細胞種を使い、113,579 細胞を 18 の細胞種で色分けして描く。
+differences:
+- 座標と細胞種は著者が公開した値をそのまま使う。カウント行列からの統合、クラスタリング、UMAP の計算は含まない。
+- 色は原著の図に近い色を選んでいる。点の大きさと、細胞の重なり方は少し違う。
+- 左下の軸の矢印は描いていない。
+image:
+  src: /made/balzer-2022-kidney-repair-fig-1g.webp
+  alt: 公開されている座標から描いた UMAP。マウスの腎臓の細胞を 18 の細胞種で色分けし、名前をつけている。
+run:
+  date: '2026-12-31'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 近い細胞種には近い色を使うと読みやすい。この図では、近位尿細管を緑、免疫細胞を黄色と茶色でまとめている。
+  origin: ai
+- text: 濃い色の上に置く名前は白にする。この図では PC と IC の 2 つを白にしている。
+  origin: ai
+review:
+  state: pending

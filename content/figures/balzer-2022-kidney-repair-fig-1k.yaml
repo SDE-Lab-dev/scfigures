@@ -1,0 +1,18 @@
+paper: balzer-2022-kidney-repair
+label: Fig. 1k
+heading: 条件ごとの細胞の密度
+plotType: embedding
+description: UMAP の上の細胞の密度を、対照、短い虚血、長い虚血に分けて示したもの。
+datasets:
+- gse180420
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9276703/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-31772-9/MediaObjects/41467_2022_31772_Fig1_HTML.png
+  panel:
+  - 0
+  - 84.8
+  - 57.2
+  - 100
+review:
+  state: pending

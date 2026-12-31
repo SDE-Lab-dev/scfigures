@@ -17,3 +17,7 @@ NicheNet で予測した上位のリガンドと受容体の発現、および�
 CellPhoneDB の予測から人手で選んだ、気道のニッチでのリガンド・受容体の相互作用。: Ligand-receptor interactions in the airway niche, selected manually from CellPhoneDB predictions.
 乳がんとリンパ節転移の細胞の UMAP: UMAP of cells from breast tumors and lymph node metastases
 原発巣とリンパ節転移の 118,845 細胞を UMAP に配置し、40 のクラスターで色分けしたもの。: UMAP of 118,845 cells from primary tumors and lymph node metastases, colored by 40 clusters.
+腎臓の細胞種を示す UMAP: UMAP of kidney cell types
+対照と虚血後の腎臓の 113,579 細胞を UMAP に配置し、18 のクラスターで色分けしたもの。: UMAP of 113,579 cells from control and post-ischemic kidneys, colored by 18 clusters.
+条件ごとの細胞の密度: Cell density by condition
+UMAP の上の細胞の密度を、対照、短い虚血、長い虚血に分けて示したもの。: Density of cells on the UMAP, shown separately for control, short ischemia and long ischemia.

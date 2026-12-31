@@ -4,6 +4,8 @@ The images in `public/figures/panel/` are panels from published papers. They are
 
 | File | Source | License |
 |---|---|---|
+| `balzer-2022-kidney-repair-fig-1g.webp` | Balzer MS et al. Single-cell analysis highlights differences in druggable pathways underlying adaptive or fibrotic kidney regeneration. *Nature communications* (2022), Fig. 1g. <https://doi.org/10.1038/s41467-022-31772-9> | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `balzer-2022-kidney-repair-fig-1k.webp` | Balzer MS et al. Single-cell analysis highlights differences in druggable pathways underlying adaptive or fibrotic kidney regeneration. *Nature communications* (2022), Fig. 1k. <https://doi.org/10.1038/s41467-022-31772-9> | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `chan-2023-covid-prognosis-fig-4b.webp` | Chan KR et al. Early peripheral blood MCEMP1 and HLA-DRA expression predicts COVID-19 prognosis. *EBioMedicine* (2023), Fig. 4b. <https://doi.org/10.1016/j.ebiom.2023.104472> | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `garcia-alonso-2022-gonad-fig-4d.webp` | Garcia-Alonso L et al. Single-cell roadmap of human gonadal development. *Nature* (2022), Fig. 4d. <https://doi.org/10.1038/s41586-022-04918-4> | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `he-2022-fetal-lung-fig-5a.webp` | He P et al. A human fetal lung cell atlas uncovers proximal-distal gradients of differentiation and key regulators of epithelial fates. *Cell* (2022), Figure 5A. <https://doi.org/10.1016/j.cell.2022.11.005> | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
