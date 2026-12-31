@@ -13,3 +13,5 @@ FAP+ 線維芽細胞から SPP1+ マクロファージへのリガンド: Ligand
 NicheNet で予測した上位のリガンドと受容体の発現、およびその組み合わせを示すヒートマップ。: Heatmaps of the top ligands predicted by NicheNet, the expression of their receptors, and their pairings.
 ドパミン神経のメタセルの UMAP: UMAP of dopamine neuron metacells
 似た核を 4,800 個を超えるメタセルに集約し、集約後の発現を UMAP に示したもの。: Similar nuclei were aggregated into more than 4,800 metacells, and the aggregated expression is shown on a UMAP.
+気道ニッチのリガンド・受容体: Ligands and receptors in the airway niche
+CellPhoneDB の予測から人手で選んだ、気道のニッチでのリガンド・受容体の相互作用。: Ligand-receptor interactions in the airway niche, selected manually from CellPhoneDB predictions.

@@ -45,3 +45,9 @@ Harmony で補正した主成分を使い、territory と条件の組ごとに h
 Harmony 補正後の主成分: Principal components after Harmony correction
 集約の単位: Unit of aggregation
 territory × 条件: territory × condition
+胎児肺のニッチごとに、シグナル伝達の候補を挙げるため。: To list candidate signals in each niche of the fetal lung.
+発生時期を 3 つに分けて CellPhoneDB の statistical_analysis を実行し、結果を人手で選別した。: Development was split into three periods, the statistical_analysis method of CellPhoneDB was run on each, and the results were selected manually.
+データベース: Database
+反復回数: Iterations
+発生時期: Developmental periods
+5–6／9–11／15–22 週: 5–6 / 9–11 / 15–22 weeks

@@ -1,0 +1,55 @@
+title: A human fetal lung cell atlas uncovers proximal-distal gradients of differentiation and key regulators of epithelial fates
+doi: 10.1016/j.cell.2022.11.005
+pmcid: PMC7618435
+pmid: "36493756"
+authors:
+  - He P
+  - Lim K
+  - Sun D
+  - Pett JP
+  - Jeng Q
+  - Polanski K
+  - Dong Z
+  - Bolt L
+  - Richardson L
+  - Mamanova L
+  - Dabrowska M
+  - Wilbrey-Clark A
+  - Madissoon E
+  - Tuong ZK
+  - Dann E
+  - Suo C
+  - Goh I
+  - Yoshida M
+  - Nikolić MZ
+  - Janes SM
+  - He X
+  - Barker RA
+  - Teichmann SA
+  - Marioni JC
+  - Meyer KB
+  - Rawlins EL
+journal: Cell
+publishedAt: 2022-12-01
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: 2026-12-30
+heading: ヒト胎児肺の細胞アトラスと上皮分化の制御因子
+summary: 受精後 5〜22 週のヒト胎児肺を、シングルセル RNA-seq・ATAC-seq、空間トランスクリプトーム、イメージングで調べた。細胞間シグナルと転写因子の階層をアトラスから予測し、オルガノイドで検証している。
+topics:
+  - 発生
+  - 肺
+  - オルガノイド
+organisms:
+  - Homo sapiens
+tissue: 胎児肺
+datasets:
+  - e-mtab-11278
+code:
+  state: open
+  url: https://github.com/brianpenghe/python-genomics/tree/master/Human_fetal_lung_cell_atlas_2022
+data:
+  state: open
+  url: https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-11278
+review:
+  state: pending
