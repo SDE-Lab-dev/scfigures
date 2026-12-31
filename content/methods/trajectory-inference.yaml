@@ -22,6 +22,7 @@ limitations:
 - 起点の選び方と次元削減の設定に左右される
 tools:
 - psupertime
+- slingshot
 related: []
 origin: ai
 review:

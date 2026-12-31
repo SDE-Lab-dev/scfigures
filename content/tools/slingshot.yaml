@@ -1,0 +1,8 @@
+name: Slingshot
+language:
+- R
+repository: https://github.com/kstreet13/slingshot
+license: Artistic-2.0
+description: クラスターをつないだ木から、枝分かれのある軌跡と擬似時間を求める R パッケージ。
+review:
+  state: pending

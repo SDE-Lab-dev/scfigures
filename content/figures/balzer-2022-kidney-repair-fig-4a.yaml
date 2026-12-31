@@ -1,0 +1,18 @@
+paper: balzer-2022-kidney-repair
+label: Fig. 4a
+heading: 腎臓の修復の枝分かれ
+plotType: trajectory
+description: 虚血で傷ついた近位尿細管の細胞が、正常へ戻る道筋（1）と、線維化に向かう道筋（2）に分かれることを示した図。色は細胞の集団。
+datasets:
+- gse180420
+license: CC BY 4.0
+url: https://www.nature.com/articles/s41467-022-31772-9/figures/4
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-31772-9/MediaObjects/41467_2022_31772_Fig4_HTML.png
+  panel:
+  - 0
+  - 0
+  - 19.4
+  - 26
+review:
+  state: pending

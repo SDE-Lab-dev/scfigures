@@ -94,3 +94,5 @@ Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallma
 1 つの系統の細胞だけで UMAP を計算し、Slc34a1 の UMI 数の対数を色で示した。: A UMAP was calculated with cells of one strain, and the log of Slc34a1 UMI counts was shown by color.
 腫瘍の中の制御性 T 細胞を特徴づける遺伝子を調べるため。: To identify genes that characterize regulatory T cells in the tumor.
 カウントを犬と細胞の種類ごとに合計し、同じ犬の中で対にして DESeq2 で比べた。: Counts were summed for each dog and cell type, and compared with DESeq2 as pairs within the same dog.
+傷ついた近位尿細管の細胞が、どのような道筋で回復または線維化に向かうかを調べるため。: To examine the paths by which injured proximal tubule cells recover or move toward fibrosis.
+近位尿細管の細胞を集団ごとに同じ数だけ選び、拡散マップで次元を減らし、混合ガウスモデルで分けた集団を Slingshot でつないだ。: The same number of proximal tubule cells was sampled from each group. Dimensions were reduced with diffusion maps, and clusters from Gaussian mixture modeling were connected with Slingshot.

@@ -1,0 +1,36 @@
+figure: balzer-2022-kidney-repair-fig-4a
+workflow: gse180420-kidney-trajectory
+dataset: gse180420
+intro: GEO のカウント行列から近位尿細管の細胞を選び、虚血で傷ついた細胞が、回復と線維化のどちらへ向かうかを 2 本の線で示す。
+differences:
+- 細胞を選ぶもとになる 11 の集団は公開されていないため、こちらで分け直した。集団が 13 になり、選んだ細胞は 1,650 個ではなく 1,908 個になる。
+- 拡散マップは、原著では destiny で計算している。このパッケージは必要な smoother が CRAN から外れて導入しにくいため、同じ考え方の計算を直接書いた。
+- GMM の集団の番号と境界は違う。始点から 2 つに分かれ、片方に正常な細胞、もう片方に長い虚血の 14 日後の細胞が並ぶところは同じになる。
+image:
+  src: /made/balzer-2022-kidney-repair-fig-4a.webp
+  alt: 公開データから描いた軌跡の図。下の紫の集団から線が 2 本に分かれ、1 は左上の緑の集団、2 は右上のオレンジの集団に向かう。
+run:
+  date: '2026-12-31'
+  seed: 0, 1
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: Seurat
+    version: 4.3.0
+  - name: SeuratObject
+    version: 5.0.2
+  - name: slingshot
+    version: 2.14.0
+  - name: mclust
+    version: 6.1.3
+  - name: RSpectra
+    version: 0.16.2
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 離れた集団に向かう線は、間をつなぐ細胞が少なくても引かれる。このデータでは道筋 2 の終点の集団で、免疫細胞でよく見る Il1b や S100a8 も高い。自分のデータでは、軌跡を引く前にダブレットや混入 RNA の影響を確かめる。
+  origin: ai
+review:
+  state: pending
