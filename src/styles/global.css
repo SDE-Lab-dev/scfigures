@@ -82,7 +82,7 @@ a.tag:hover { background: #d3dffd; }
 .filters .q input { width: 100%; }
 .filters button { font: inherit; font-size: 0.9rem; color: var(--blue); background: none; border: 0; padding: 0.55rem 0.2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
 /* Filter shown on the left as a table of contents. On narrow screens it moves above the list */
-.sided { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 0 2.25rem; border-top: 1px solid var(--line); }
+.sided { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 0 2.25rem; border-top: 1px solid var(--line); }
 .sided .main { min-width: 0; }
 .sided .filters { border-top: 0; }
 .sided .figgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
@@ -92,6 +92,7 @@ a.tag:hover { background: #d3dffd; }
 .side label:hover { color: var(--blue); }
 .side label:has(:checked) { color: var(--blue); font-weight: 600; background: var(--blue-wash); border-left-color: var(--blue); }
 .side label:has(:focus-visible) { outline: 3px solid #7d9bff; outline-offset: -3px; }
+.side label > :not(.num) { min-width: 0; overflow-wrap: anywhere; }
 .side input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .side .num { color: var(--ink-2); font-size: 0.8rem; font-weight: 400; }
 .count { font-size: 0.9rem; color: var(--ink-2); padding: 0.8rem 0 0.2rem; }
