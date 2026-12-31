@@ -49,6 +49,11 @@ const foot: [string, [string, string][]][] = [
 const isHere = (href: string) => (href === '/' ? bare === '/' || ['/figures/', '/papers/'].some((p) => bare.startsWith(p)) : bare.startsWith(href));
 // アクセス解析は公開用のビルドだけで動かす
 const GA_ID = RELEASED ? 'G-5C6644JGXX' : '';
+// ?ga=off を一度開いたブラウザは計測しない（運営者の端末を除くため。?ga=on で戻す）
+const gaText = {
+  off: t('Analytics is off in this browser', 'このブラウザのアクセスは計測しません'),
+  on: t('Analytics is on in this browser', 'このブラウザのアクセスを計測します'),
+};
 ---
 
 <!doctype html>
@@ -68,12 +73,32 @@ const GA_ID = RELEASED ? 'G-5C6644JGXX' : '';
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={t('en_US', 'ja_JP')} />
-    {GA_ID && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />}
-    {GA_ID && <script is:inline define:vars={{ GA_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    {GA_ID && <script is:inline define:vars={{ GA_ID, gaText }}>
+      const mode = new URLSearchParams(location.search).get('ga');
+      let off = false;
+      try {
+        if (mode === 'off') localStorage.setItem('ga-off', '1');
+        if (mode === 'on') localStorage.removeItem('ga-off');
+        off = localStorage.getItem('ga-off') === '1';
+      } catch {}
+      if (mode === 'off' || mode === 'on') {
+        document.addEventListener('DOMContentLoaded', () => {
+          const p = document.createElement('p');
+          p.textContent = off ? gaText.off : gaText.on;
+          p.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;margin:0;padding:12px 16px;background:#0f766e;color:#fff;text-align:center;border-radius:8px';
+          document.body.append(p);
+        });
+      }
+      if (!off) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+        document.head.append(s);
+        gtag('js', new Date());
+        gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      }
     </script>}
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c')} />}
   </head>
