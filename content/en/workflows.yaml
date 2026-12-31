@@ -474,3 +474,23 @@ T 細胞の対数正規化された発現量: Log-normalized expression of T cel
 細胞の種類、犬の番号、総 UMI 数: Cell types, dog numbers and total UMI counts
 約 0.6 MB: About 0.6 MB
 実行した版は記録したが（R 4.4.3、DESeq2 1.46.0、data.table 1.16.4、ggplot2 3.5.1、ggrepel 0.9.6）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, DESeq2 1.46.0, data.table 1.16.4, ggplot2 3.5.1, ggrepel 0.9.6), but a pinned environment is not yet provided.
+GEO から、すべての細胞のカウント行列と、細胞の種類、実験条件の表を取得する。: Download the count matrix of all cells and tables of cell types and conditions from GEO.
+カウント行列は約 309 MB ある。: The count matrix is about 309 MB.
+近位尿細管の細胞を分け、同じ数ずつ選ぶ: Group proximal tubule cells and sample them evenly
+近位尿細管の細胞だけでクラスタリングし、各集団から最大 150 個をランダムに選ぶ。: Cluster proximal tubule cells alone, and randomly select up to 150 cells from each group.
+細胞を同じ数ずつ選ぶのは、正常な細胞が多すぎて、少ない途中の細胞が埋もれるのを防ぐため。: Sampling evenly keeps the many normal cells from hiding the few cells in between.
+拡散マップで 2 次元にする: Reduce to two dimensions with a diffusion map
+細胞ごとの発現量の分布をそろえ、近い細胞どうしのつながりから 2 つの軸を求める。: Align the distribution of expression between cells, and find two axes from connections between nearby cells.
+軸の向きには意味がない。傷ついた細胞が下、線維化に向かう細胞が右になるように反転している。: The direction of the axes has no meaning. They are flipped so that injured cells are at the bottom and cells moving toward fibrosis are on the right.
+集団に分け、枝分かれの線を求める: Find clusters and branching curves
+混合ガウスモデルで 5 つの集団に分け、虚血の 1 日後の細胞が最も多い集団を始点として Slingshot で線を求める。: Divide cells into five clusters with a Gaussian mixture model, and find curves with Slingshot starting from the cluster with the highest share of cells one day after ischemia.
+始点は計算では決まらない。採取した時点など、データの外の知識で決める。: The starting point cannot be decided by calculation. Choose it from outside knowledge such as sampling times.
+細胞と軌跡を描く: Draw cells and trajectories
+細胞を集団の色で塗り、2 本の線を重ねて、終点に番号をつける。: Color cells by cluster, overlay the two curves, and number their ends.
+線は始点の側で重なり、途中から分かれる。: The curves overlap near the start and separate along the way.
+枝分かれする軌跡を Slingshot で推定する: Inferring branching trajectories with Slingshot
+虚血のあとの腎臓の近位尿細管の細胞から、回復と線維化に分かれる 2 本の道筋を求める。: From proximal tubule cells of the kidney after ischemia, find two paths that separate into recovery and fibrosis.
+すべての細胞のカウント行列: Count matrix of all cells
+約 309 MB: About 309 MB
+? 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、SeuratObject 5.0.2、slingshot 2.14.0、mclust 6.1.3、RSpectra 0.16.2、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+: The versions used are recorded (R 4.4.3, Seurat 4.3.0, SeuratObject 5.0.2, slingshot 2.14.0, mclust 6.1.3, RSpectra 0.16.2, ggplot2 3.5.1), but a pinned environment is not yet provided.

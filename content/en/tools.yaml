@@ -18,3 +18,4 @@ RNA velocity を確率モデル・動的モデルで推定する Python パッ�
 順位づけした遺伝子のリストに対して、GSEA を速く計算する R パッケージ。: R package for fast GSEA on ranked gene lists.
 液滴を使う測定のデータから、細胞の入った液滴を見分ける R パッケージ。: R package for identifying droplets with cells in droplet-based data.
 カウントデータから、条件の間で発現が違う遺伝子を調べる R パッケージ。バルク RNA-seq のほか、疑似バルクにも使う。: R package that finds genes with different expression between conditions from count data. Used for bulk RNA-seq and pseudobulk data.
+クラスターをつないだ木から、枝分かれのある軌跡と擬似時間を求める R パッケージ。: R package that finds branching trajectories and pseudotime from a tree connecting clusters.

@@ -51,3 +51,5 @@ Smim1 と Hba-x について、細胞ごとのスプライス後の RNA 量を�
 近位尿細管の細胞で働く Slc34a1 の発現量を、UMAP の上に色の濃さで示した図。ほかの種類の細胞にも弱く検出される。: Expression of Slc34a1, a gene of proximal tubule cells, shown by color on a UMAP. It is also weakly detected in other cell types.
 制御性 T 細胞で変化する遺伝子: Genes that differ in regulatory T cells
 制御性 T 細胞と活性化した CD4 T 細胞を比べた火山図。横軸が発現の差、縦軸が統計的な確からしさで、右上が制御性 T 細胞で高い遺伝子。: Volcano plot comparing regulatory T cells with activated CD4 T cells. The horizontal axis is the difference in expression and the vertical axis is statistical significance. Genes higher in regulatory T cells are at the upper right.
+腎臓の修復の枝分かれ: Branching paths of kidney repair
+虚血で傷ついた近位尿細管の細胞が、正常へ戻る道筋（1）と、線維化に向かう道筋（2）に分かれることを示した図。色は細胞の集団。: Proximal tubule cells injured by ischemia split into a path back to normal (1) and a path toward fibrosis (2). Colors show groups of cells.

@@ -1,0 +1,18 @@
+paper: balzer-2022-kidney-repair
+method: trajectory-inference
+tools:
+- slingshot
+purpose: 傷ついた近位尿細管の細胞が、どのような道筋で回復または線維化に向かうかを調べるため。
+procedure: 近位尿細管の細胞を集団ごとに同じ数だけ選び、拡散マップで次元を減らし、混合ガウスモデルで分けた集団を Slingshot でつないだ。
+parameters:
+- name: cells per subcluster
+  value: '150'
+figures:
+- balzer-2022-kidney-repair-fig-4a
+evidence:
+- section: Methods
+  quote: Slingshot functions getLineages and getCurves were used to calculate trajectories
+extractedBy: ai
+extractedAt: '2026-12-31'
+review:
+  state: pending

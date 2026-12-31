@@ -1,0 +1,123 @@
+title: 枝分かれする軌跡を Slingshot で推定する
+summary: 虚血のあとの腎臓の近位尿細管の細胞から、回復と線維化に分かれる 2 本の道筋を求める。
+language: r
+methods:
+- trajectory-inference
+dataset: gse180420
+tools:
+- slingshot
+- seurat
+inputs:
+- file: GSE180420_EXPORT_counts.rds.gz
+  contents: すべての細胞のカウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_counts.rds.gz
+  size: 約 309 MB
+- file: GSE180420_EXPORT_clusters.txt.gz
+  contents: 細胞ごとの細胞種
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_clusters.txt.gz
+  size: 約 0.9 MB
+- file: GSE180420_EXPORT_pheno.txt.gz
+  contents: 細胞ごとの実験条件
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/GSE180420_EXPORT_pheno.txt.gz
+  size: 約 0.8 MB
+setup: Rscript -e 'install.packages(c("BiocManager", "Seurat", "mclust", "RSpectra", "ggplot2")); BiocManager::install("slingshot")'
+run: Rscript gse180420-kidney-trajectory.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2026-12-31 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: カウント行列と細胞の注釈を取得する
+  description: GEO から、すべての細胞のカウント行列と、細胞の種類、実験条件の表を取得する。
+  code: |-
+    options(timeout = 3600)
+    base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180420/suppl/"
+    for (file in c("GSE180420_EXPORT_counts.rds.gz", "GSE180420_EXPORT_clusters.txt.gz", "GSE180420_EXPORT_pheno.txt.gz")) {
+      if (!file.exists(file)) download.file(paste0(base, file), file, mode = "wb")
+    }
+  caution: カウント行列は約 309 MB ある。
+- title: 近位尿細管の細胞を分け、同じ数ずつ選ぶ
+  description: 近位尿細管の細胞だけでクラスタリングし、各集団から最大 150 個をランダムに選ぶ。
+  code: |-
+    library(Seurat)
+
+    counts <- readRDS(gzcon(gzfile("GSE180420_EXPORT_counts.rds.gz", "rb")))
+    types <- read.delim("GSE180420_EXPORT_clusters.txt.gz")
+    tubule <- CreateSeuratObject(counts[, types$barcodes[types$clusters %in% c("PT S1", "PT S3")]])
+    rm(counts)
+    tubule <- NormalizeData(tubule, verbose = FALSE)
+    tubule <- FindVariableFeatures(tubule, verbose = FALSE)
+    tubule <- ScaleData(tubule, verbose = FALSE)
+    tubule <- RunPCA(tubule, npcs = 20, verbose = FALSE)
+    tubule <- FindNeighbors(tubule, dims = 1:20, verbose = FALSE)
+    tubule <- FindClusters(tubule, resolution = 0.22, random.seed = 0, verbose = FALSE)
+    print(table(Idents(tubule)))
+
+    set.seed(1)
+    groups <- split(colnames(tubule), Idents(tubule))
+    sampled <- unlist(lapply(groups, function(cells) sample(cells, min(150, length(cells)))), use.names = FALSE)
+    phenotype <- read.delim("GSE180420_EXPORT_pheno.txt.gz")
+    condition <- phenotype$pheno[match(sampled, phenotype$barcodes)]
+  caution: 細胞を同じ数ずつ選ぶのは、正常な細胞が多すぎて、少ない途中の細胞が埋もれるのを防ぐため。
+- title: 拡散マップで 2 次元にする
+  description: 細胞ごとの発現量の分布をそろえ、近い細胞どうしのつながりから 2 つの軸を求める。
+  code: |-
+    values <- as.matrix(tubule[["RNA"]]@counts[, sampled])
+    values <- values[rowSums(values >= 3) >= 10, ]
+    reference <- apply(apply(values, 2, sort), 1, median)
+    normalized <- apply(values, 2, function(x) reference[rank(x, ties.method = "min")])
+
+    distance <- as.matrix(stats::dist(t(log1p(normalized))))
+    width <- apply(distance, 1, function(x) sort(x)[6])
+    spread <- outer(width^2, width^2, "+")
+    kernel <- sqrt(2 * outer(width, width) / spread) * exp(-distance^2 / spread)
+    diag(kernel) <- 0
+    kernel <- kernel / outer(rowSums(kernel), rowSums(kernel))
+    degree <- rowSums(kernel)
+    vectors <- RSpectra::eigs_sym(kernel / sqrt(outer(degree, degree)), 3)$vectors
+    map <- scale(vectors[, 2:3] / vectors[, 1], center = FALSE)
+
+    early <- grepl("_1$", condition)
+    late <- condition == "IRI_long_14"
+    map[, 1] <- map[, 1] * sign(mean(map[late, 1]) - mean(map[!late, 1]))
+    map[, 2] <- map[, 2] * sign(mean(map[condition == "Control", 2]) - mean(map[early, 2]))
+    colnames(map) <- c("dim1", "dim2")
+  caution: 軸の向きには意味がない。傷ついた細胞が下、線維化に向かう細胞が右になるように反転している。
+- title: 集団に分け、枝分かれの線を求める
+  description: 混合ガウスモデルで 5 つの集団に分け、虚血の 1 日後の細胞が最も多い集団を始点として Slingshot で線を求める。
+  code: |-
+    library(mclust)
+    library(slingshot)
+
+    cluster <- Mclust(map, G = 5, verbose = FALSE)$classification
+    print(table(cluster, condition))
+    start <- names(which.max(tapply(early, cluster, mean)))
+    curves <- slingshot(map, clusterLabels = cluster, start.clus = start)
+    print(slingLineages(curves))
+  caution: 始点は計算では決まらない。採取した時点など、データの外の知識で決める。
+- title: 細胞と軌跡を描く
+  description: 細胞を集団の色で塗り、2 本の線を重ねて、終点に番号をつける。
+  code: |-
+    library(ggplot2)
+
+    paths <- do.call(rbind, lapply(seq_along(slingCurves(curves)), function(i) {
+      curve <- slingCurves(curves)[[i]]
+      data.frame(curve$s[curve$ord, ], lineage = i)
+    }))
+    ends <- do.call(rbind, lapply(split(paths, paths$lineage), tail, 1))
+    plot <- ggplot(data.frame(map, cluster = factor(cluster)), aes(dim1, dim2)) +
+      geom_point(aes(color = cluster), size = 0.9) +
+      geom_path(data = paths, aes(group = lineage), linewidth = 0.7) +
+      geom_label(data = ends, aes(label = lineage), size = 4) +
+      scale_color_brewer(palette = "Set1", name = "GMM\ncluster") +
+      labs(title = paste0("n=", format(length(sampled), big.mark = ","), " randomly sampled PT cells")) +
+      coord_fixed() +
+      theme_classic() +
+      theme(axis.text = element_blank(), axis.ticks = element_blank())
+    ggsave("trajectory.png", plot, width = 6, height = 5.4, dpi = 250)
+  caution: 線は始点の側で重なり、途中から分かれる。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Seurat 4.3.0、SeuratObject 5.0.2、slingshot 2.14.0、mclust 6.1.3、RSpectra 0.16.2、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending
