@@ -64,3 +64,7 @@ Cite scFigures as <https://doi.org/10.5281/zenodo.25824198>, which always points
 - Code, including the analysis code in `content/workflows/`: [MIT](LICENSE)
 - Text in `content/` and images in `public/made/`: [CC BY 4.0](LICENSE-CONTENT)
 - Original figures in `public/figures/panel/` and quotes from papers: not covered by the above. See [NOTICE.md](NOTICE.md)
+
+---
+
+Made by [Tatsuya Koreeda](https://sde-lab.com/en/profile/) at [SDE Lab](https://sde-lab.com/en/).

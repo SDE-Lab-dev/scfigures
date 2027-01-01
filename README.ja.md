@@ -54,3 +54,7 @@ scFigures の DOI は <https://doi.org/10.5281/zenodo.25824198> で、いつも�
 - コード（`content/workflows/` の解析コードを含む）: [MIT](LICENSE)
 - `content/` の文章と `public/made/` の画像: [CC BY 4.0](LICENSE-CONTENT)
 - `public/figures/panel/` の原著の図と、論文からの引用文: 上のライセンスの対象外。[NOTICE.md](NOTICE.md) を参照
+
+---
+
+[是枝 達也](https://sde-lab.com/profile/)（[SDE Lab](https://sde-lab.com/)）が作っています。
