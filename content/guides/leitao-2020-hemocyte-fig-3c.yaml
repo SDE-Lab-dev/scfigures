@@ -9,6 +9,7 @@ image:
   alt: 公開データから描いた棒グラフ。LAM1 から LAM3 の割合は、選抜も感染もない条件で最も小さく、感染や選抜があると大きい。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
   - name: R

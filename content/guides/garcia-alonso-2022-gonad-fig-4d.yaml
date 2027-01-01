@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いたドットプロット。生殖細胞 6 種類と支持細胞 7 種類について、外側皮質、内側皮質・髄質、卵胞に分けてリガンドと受容体の発現を示している。
 run:
   date: 2026-12-30
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
     - name: Python

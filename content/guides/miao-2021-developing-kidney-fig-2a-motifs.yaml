@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いたドットプロット。NP の Six2、PST の Hnf4a、Endo の Erg と Sox17、Immune の Spi1 などが濃い色の点で示されている。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: R

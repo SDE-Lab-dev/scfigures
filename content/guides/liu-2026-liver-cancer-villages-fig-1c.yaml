@@ -10,6 +10,7 @@ image:
   alt: 公開データから描いた肝がんの切片。緑色の上皮細胞がかたまりを作り、そのあいだを青い線維芽細胞とピンクの骨髄系の細胞が埋めている。左上の結合組織には、赤紫の T 細胞とオレンジの B 細胞が集まる。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

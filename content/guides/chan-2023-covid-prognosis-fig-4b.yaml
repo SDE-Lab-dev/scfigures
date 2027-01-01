@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いた UMAP。CD14、CD16、DC、CD4 T、CD8 T、NK、B 細胞、血小板、赤血球、増殖細胞の 10 種類と、割り当てなしを色分けしている。
 run:
   date: 2026-12-30
+  aiModel: Claude Opus 5.6
   seed: "42"
   environment:
     - name: R

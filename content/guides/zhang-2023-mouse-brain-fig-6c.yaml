@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いた弧の図。横に大脳皮質の細胞の種類が並び、右側の血管や免疫などの細胞どうしが、太いオレンジ色の弧で多く結ばれている。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

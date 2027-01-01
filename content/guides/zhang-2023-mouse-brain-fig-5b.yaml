@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いた 3 つの図。左は切片の上の D1 ニューロンの分類。中央は第 1 主成分で、背外側の紫から腹内側の黄へ少しずつ変わる。右は第 1 主成分と位置の散布図で、右上がりに分布する。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

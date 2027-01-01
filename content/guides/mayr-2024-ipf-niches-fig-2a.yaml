@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いたヒートマップ。行が 8 つのニッチ、列が 37 種類の細胞。Ciliated は Airway に 87%、Macrophage CHI3L1+ は Airway macrophage に 87%、Myofibroblast は Fibrotic に 61% が入る。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
   - name: Python

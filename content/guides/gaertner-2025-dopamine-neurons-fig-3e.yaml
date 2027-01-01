@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いた 3 枚の脳の切片。灰色の神経細胞の中で、中脳の腹側に Th の高い赤い細胞が左右に広がって並ぶ。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

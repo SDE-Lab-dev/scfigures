@@ -24,6 +24,7 @@ const vs = g.guidesOfFigure(figure.id);
 const alike = g.figures.filter((x) => x.id !== figure.id && x.data.plotType === f.plotType && x.data.paper.id !== f.paper.id).slice(0, 4);
 ---
 <Base title={`${f.heading}${paren(`${shortCite(paper)} ${f.label}`)}`} description={f.description}>
+  <div class="figpage">
   <p class="crumb"><a href={L('/')}>{t('Figures', 'Figure')}</a>{t(' / ', ' ／ ')}<a href={L(`/papers/${paper.id}/`)}>{shortCite(paper)}</a></p>
   <header class="page-head">
     <p class="row"><strong>{f.label}</strong></p>
@@ -32,7 +33,7 @@ const alike = g.figures.filter((x) => x.id !== figure.id && x.data.plotType === 
     <p class="row"><Origin kind="ai" /><Review review={f.review} /></p>
   </header>
 
-  <section class="block" id="similar-figure" style="margin-top:2rem">
+  <section class="block" id="similar-figure" style="margin-top:2.5rem">
     <h2>{t('Make a similar figure', '似た図を作る')}</h2>
     {vs.map((v) => (
       <div class="notice" style="margin-top:1rem">
@@ -72,4 +73,5 @@ const alike = g.figures.filter((x) => x.id !== figure.id && x.data.plotType === 
   {alike.length > 0 && <section class="block"><h2>{t(`${PLOT[f.plotType].en} figures from other papers`, `ほかの論文の${PLOT[f.plotType].ja}`)}</h2><ul class="figgrid">{alike.map((x) => <li class="figcard"><FigureCard figure={x} /></li>)}</ul></section>}
 
   <Developer variant="note" />
+  </div>
 </Base>

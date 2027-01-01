@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いた軌跡の図。下の紫の集団から線が 2 本に分かれ、1 は左上の緑の集団、2 は右上のオレンジの集団に向かう。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 0, 1
   environment:
   - name: R

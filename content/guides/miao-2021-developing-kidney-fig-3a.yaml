@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いた UMAP。右上の前駆細胞（NP）から、右下の足細胞（Podo）、左の近位尿細管（PT）、下のヘンレループ（LOH）と遠位尿細管（DCT）へ線が分かれている。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: R

@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いた線の図。橙の 608 遺伝子は分化に沿って開き具合が上がり、青の 308 遺伝子は下がる。下に HSC、MEP、Ery のメタセルの点が並ぶ。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

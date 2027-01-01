@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いた GATA2 の周りの図。3 種類の細胞の開いた領域が棒で並び、その下で 12 本の弧が GATA2 の転写開始点と離れた領域を結ぶ。転写開始点の左側の 1 か所は、HSC ではほとんど閉じていて、MEP と Ery で開く。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

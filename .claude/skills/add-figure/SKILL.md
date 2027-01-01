@@ -36,7 +36,7 @@ If the main message of the figure does not come out, do not add it. Open an issu
 - `content/guides/<figure-id>.yaml`:
   - `intro`: from which data, how, and what the figure shows. One or two sentences.
   - `differences`: two to four sentences. Different cell numbers, missing steps, other software versions, layout.
-  - `run`: date, seed and versions from the actual run.
+  - `run`: date, seed and versions from the actual run, and `aiModel`, the AI model that wrote and ran the code (`none` if no AI was used).
   - `tips`: what to watch when using the code on other data.
 - `public/made/<figure-id>.webp`: the image your run produced, at most 1,600 px wide.
 - Japanese in `content/`, English in `content/en/`. Plain, standard scientific wording in both.

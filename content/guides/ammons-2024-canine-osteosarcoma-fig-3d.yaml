@@ -10,6 +10,7 @@ image:
   alt: 公開データから描いた火山図。右側に TNFRSF4 と CTLA4、左側に CD52 と SELL が、差の大きい遺伝子として並ぶ。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '1'
   environment:
   - name: R

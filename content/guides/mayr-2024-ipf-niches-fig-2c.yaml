@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いた肺の 11 切片。上の段の対照 6 切片はほとんどがオレンジ色の Alveolar で、下の段の IPF 5 切片は赤、紫、緑などの多くの色が混ざっている。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

@@ -13,6 +13,7 @@ image:
   alt: 公開データから描いた密度曲線。ピンクの HSC は 0.4 付近に 1 つの高い山をもつ。緑の Ery は山が低く左に寄り、0.8 付近まで裾が広がる。右の図では、擬似時間が進むほどこの形に近づく。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

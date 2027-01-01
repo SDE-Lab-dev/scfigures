@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いたヒートマップ。列はクラスター、行は細胞型。左の列は単球と樹状細胞、中央は B 細胞、右は T 細胞と NK 細胞の行が赤い。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
   - name: R

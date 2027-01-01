@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いたメタセルの UMAP。Sox6、Pcsk6、Pdia5、Otx2、Fbn2、Ebf1、Gad2、ML の 8 つの集団を色分けし、それ以外を灰色で示している。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

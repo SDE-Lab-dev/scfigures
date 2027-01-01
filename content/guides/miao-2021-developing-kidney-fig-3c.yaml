@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いた 5 つの折れ線の図。Wt1 は足細胞だけで高いまま保たれ、Hnf4a は近位尿細管、Pou3f3 はヘンレループ、Hnf1b は近位尿細管とヘンレループで上がる。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: R

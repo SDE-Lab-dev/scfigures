@@ -23,7 +23,7 @@ export const GET: APIRoute = async ({ url, site }) => {
       methods: us.map((u) => g.method(u.data.method.id).data.name),
       tools: [...new Set(us.flatMap((u) => u.data.tools.map((x) => g.tool(x.id).data.name)))],
       intro: v.data.intro, differences: v.data.differences,
-      language: w.language, inputs: w.inputs, setup: w.setup, environment: w.environment.note,
+      language: w.language, inputs: w.inputs, setup: w.setup, environment: w.environment.note, aiModel: v.data.run.aiModel,
       steps: w.steps.map((s) => ({ ...s, code: s.code.trimEnd() })),
       tips: v.data.tips.map((a) => a.text),
       origin: t('The code and explanations were written by AI, and most have not been reviewed by a person.', 'コードと説明は AI が作成し、その多くは人が確認していません。') + t(' ', '') + w.executionNote,
