@@ -1,0 +1,18 @@
+paper: gaertner-2025-dopamine-neurons
+label: Figure 3E
+heading: 中脳の切片での Th の発現
+plotType: spatial
+description: マウスの脳の 3 枚の切片で、神経細胞の位置に Th（ドパミンを作る酵素）の発現を塗った図。
+datasets:
+- zenodo-13971633
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12068872/
+image:
+  source: https://iiif.elifesciences.org/lax:101035%2Felife-101035-fig3-v1.tif/full/2000,/0/default.jpg
+  panel:
+  - 0
+  - 77.4
+  - 100
+  - 100
+review:
+  state: pending

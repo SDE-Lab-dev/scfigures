@@ -1,0 +1,38 @@
+title: Molecular and spatial transcriptomic classification of midbrain dopamine neurons and their alterations in a LRRK2G2019S model of Parkinson’s disease
+doi: 10.7554/eLife.101035
+pmcid: PMC12068872
+pmid: '40353820'
+authors:
+- Gaertner Z
+- Oram C
+- Schneeweis A
+- Schonfeld E
+- Bolduc C
+- Chen C
+- Dombeck D
+- Parisiadou L
+- Poulin JF
+- Awatramani R
+journal: eLife
+publishedAt: '2025-05-12'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: マウスの中脳のドパミンニューロンの分類
+summary: マウスの中脳のドパミンニューロンをシングル核 RNA-seq で分類し、MERFISH で切片の中の位置を調べた。パーキンソン病に関わる LRRK2 の変異の影響も比べた。
+topics:
+- ドパミンニューロンの種類
+- パーキンソン病
+organisms:
+- Mus musculus
+tissue: 中脳
+datasets:
+- zenodo-13971633
+code:
+  state: open
+  url: https://github.com/AwatramaniLab/Gaertner_Oram_etal
+data:
+  state: open
+  url: https://zenodo.org/records/13971633
+review:
+  state: pending

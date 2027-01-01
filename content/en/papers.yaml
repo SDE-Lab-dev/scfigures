@@ -116,3 +116,6 @@ T 細胞受容体: T cell receptor
 クロマチンの開き具合: Chromatin accessibility
 間質の細胞: Stromal cells
 脳、心臓、肺、肝臓、腎臓、膵臓、脾臓、小腸、大腸: Brain, heart, lung, liver, kidney, pancreas, spleen, small intestine and large intestine
+マウスの中脳のドパミンニューロンの分類: Classification of dopamine neurons in the mouse midbrain
+マウスの中脳のドパミンニューロンをシングル核 RNA-seq で分類し、MERFISH で切片の中の位置を調べた。パーキンソン病に関わる LRRK2 の変異の影響も比べた。: Dopamine neurons in the mouse midbrain were classified by single-nucleus RNA-seq, and their positions in tissue sections were examined with MERFISH. Effects of an LRRK2 mutation linked to Parkinson’s disease were also compared.
+ドパミンニューロンの種類: Dopamine neuron subtypes

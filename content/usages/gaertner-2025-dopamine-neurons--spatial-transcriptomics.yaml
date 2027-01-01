@@ -1,0 +1,20 @@
+paper: gaertner-2025-dopamine-neurons
+method: spatial-transcriptomics
+tools:
+- seurat
+purpose: シングル核 RNA-seq で分けたドパミンニューロンの種類が、中脳のどこにあるかを調べるため。
+procedure: 500 遺伝子を MERFISH で測り、Cellpose で細胞の範囲を決めた。大きすぎる細胞と転写産物の少ない細胞を除き、7 枚の切片を Seurat の RPCA で統合してクラスタリングした。Th、Slc6a3、Slc18a2 の発現からドパミンニューロンのクラスターを決めた。
+parameters:
+- name: 測った遺伝子の数
+  value: '500'
+figures:
+- gaertner-2025-dopamine-neurons-fig-3e
+evidence:
+- section: Results
+  quote: Cells were segmented using the CellPose algorithm based on DAPI and Poly-T staining
+- section: Results
+  quote: Cells were integrated in Seurat using reciprocal principal component analysis (RPCA) algorithm
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending

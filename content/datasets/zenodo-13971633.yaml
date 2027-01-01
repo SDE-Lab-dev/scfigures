@@ -1,0 +1,14 @@
+accession: Zenodo 13971633
+repository: Zenodo
+title: MERFISH Dataset of Mouse Dopamine Neurons_03Jul2024
+url: https://zenodo.org/records/13971633
+dataType: spatial transcriptomics
+organisms:
+- Mus musculus
+tissue: 中脳
+design: マウスの中脳を通る 7 枚の切片。500 遺伝子を MERFISH で測り、細胞ごとの数と位置の表がある。
+access: open
+terms: CC BY 4.0。データ本体は再配布しない。
+retrievedAt: '2027-01-01'
+review:
+  state: pending

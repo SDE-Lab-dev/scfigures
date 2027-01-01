@@ -130,3 +130,7 @@ CellChatDB の分泌型のリガンドと受容体の組を使い、COMMOT で�
 ゲノムを 5 kb ごとに区切って細胞ごとに数え、ArchR の反復 LSI で次元を減らした。Harmony でバッチ補正をしたあと、クラスタリングと UMAP を行った。: Counts were made for each cell in 5 kb windows across the genome, and dimensions were reduced with iterative LSI in ArchR. After batch correction with Harmony, clustering and UMAP were performed.
 LSI の反復: LSI iterations
 使う領域の数: Number of variable features
+シングル核 RNA-seq で分けたドパミンニューロンの種類が、中脳のどこにあるかを調べるため。: To examine where the dopamine neuron subtypes defined by single-nucleus RNA-seq are located in the midbrain.
+? 500 遺伝子を MERFISH で測り、Cellpose で細胞の範囲を決めた。大きすぎる細胞と転写産物の少ない細胞を除き、7 枚の切片を Seurat の RPCA で統合してクラスタリングした。Th、Slc6a3、Slc18a2 の発現からドパミンニューロンのクラスターを決めた。
+: 500 genes were measured with MERFISH, and cells were segmented with Cellpose. Cells that were too large or had few transcripts were removed, and the seven sections were integrated with RPCA in Seurat and clustered. The dopamine neuron cluster was identified by expression of Th, Slc6a3 and Slc18a2.
+測った遺伝子の数: Number of genes measured

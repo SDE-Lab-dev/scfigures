@@ -870,3 +870,28 @@ TF-IDF と LSI で次元を減らす: Reduce dimensions with TF-IDF and LSI
 約 866 MB: About 866 MB
 ? 実行した版は記録したが（Python 3.11.8、umap-learn 0.5.7、numpy 1.26.4、pandas 3.0.6、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
 : The versions used are recorded (Python 3.11.8, umap-learn 0.5.7, numpy 1.26.4, pandas 3.0.6, scipy 1.13.1, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.
+3 枚の切片の表を読み込む: Load tables for three sections
+Zenodo から、切片 A、E、B の細胞ごとの遺伝子の数と、位置と体積の表を取得して読み込む。: Download tables of gene counts, positions and volumes for each cell in sections A, E and B from Zenodo, and load them.
+名前が Blank で始まる列は、誤検出の量を見るための対照で、遺伝子ではないため除く。: Columns whose names start with Blank are controls for false detection, not genes, and are removed.
+細胞を選び、発現量をそろえる: Filter cells and normalize expression
+3 枚をつなげ、転写産物が 40 未満の細胞と、体積が小さすぎるか大きすぎる細胞を除いて、合計をそろえて対数に直す。: Join the three sections, remove cells with fewer than 40 transcripts or with a volume that is too small or too large, normalize by total counts and take the logarithm.
+体積が大きすぎるものは、2 つ以上の細胞が 1 つとして数えられている可能性がある。: Very large objects may be two or more cells counted as one.
+細胞をクラスターに分ける: Cluster the cells
+主成分分析と Leiden 法で分け、神経細胞とグリアのマーカー遺伝子の平均をクラスターごとに表示する。: Cluster cells with principal component analysis and the Leiden method, and print the mean of neuron and glia marker genes for each cluster.
+ほとんどのクラスターで Mbp が検出される。ミエリンの転写産物は細胞の外側にも広がっているため、神経細胞でないことの根拠には使わない。: Mbp is detected in most clusters. Myelin transcripts spread outside the cell body, so Mbp is not used to rule out neurons.
+神経細胞のクラスターを選ぶ: Select neuron clusters
+グルタミン酸、GABA、ドパミンの神経細胞のマーカーのどれかが高いクラスターを残す。: Keep clusters with high expression of any marker of glutamatergic, GABAergic or dopaminergic neurons.
+しきい値は前の段階の表を見て決めた。ほかのデータでは、表を見て決め直す。: The thresholds were set from the table in the previous step. Set them again from the table for other data.
+切片の向きをそろえて Th を塗る: Align the sections and color by Th
+切片ごとに回転して背側を上にし、Th の高い細胞があとに描かれる順で点を打つ。: Rotate each section so that the dorsal side is up, and draw points so that cells with high Th are drawn last.
+回転の角度は図を見て決めた。: The rotation angles were chosen by eye.
+MERFISH の切片で、神経細胞の遺伝子発現を位置に重ねて描く: Drawing gene expression of neurons at their positions in MERFISH sections
+マウスの中脳を通る 3 枚の切片から神経細胞を選び、Th の発現を細胞の位置に塗る。: Select neurons in three sections through the mouse midbrain, and color them by Th expression at their positions.
+細胞ごとの遺伝子の数: Gene counts for each cell
+約 102 MB: About 102 MB
+細胞の位置と体積: Cell positions and volumes
+約 19 MB: About 19 MB
+約 116 MB: About 116 MB
+約 22 MB: About 22 MB
+約 151 MB: About 151 MB
+実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scanpy 1.10.4, anndata 0.10.9, pandas 3.0.6, numpy 1.26.4, matplotlib 3.9.4), but a pinned environment is not yet provided.

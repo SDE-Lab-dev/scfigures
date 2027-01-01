@@ -1,0 +1,32 @@
+figure: gaertner-2025-dopamine-neurons-fig-3e
+workflow: midbrain-th-merfish
+dataset: zenodo-13971633
+intro: Zenodo にあるマウスの中脳の MERFISH データから神経細胞を選び、Th の発現を切片の中の位置に塗る。
+differences:
+- 原著は 7 枚の切片を Seurat の RPCA で統合してから分けている。こちらは図に使われた 3 枚だけを、補正をせずに Scanpy で分けた。
+- 細胞を除く基準の数値は原著の本文で確認できなかったため、転写産物 40 以上、体積 100 µm³ 超で中央値の 3 倍未満とした。
+- 切片の左右が原著と逆になっている。公開されている座標をそのまま使い、回転だけをした。
+image:
+  src: /made/gaertner-2025-dopamine-neurons-fig-3e.webp
+  alt: 公開データから描いた 3 枚の脳の切片。灰色の神経細胞の中で、中脳の腹側に Th の高い赤い細胞が左右に広がって並ぶ。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending
