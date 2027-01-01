@@ -1,0 +1,33 @@
+figure: haviv-2024-envi-fig-5c
+workflow: interneuron-depth
+dataset: merfish-mouse-motor-cortex
+intro: 公開されているマウスの運動野の MERFISH から、Sst 介在ニューロンのまわりの環境を COVET で表し、皮質の深さに沿った変化を切片の上に描く。
+differences:
+- 原著は、ENVI でシングルセル RNA-seq から推定した COVET も合わせて拡散成分を求めている。こちらは MERFISH の Sst 介在ニューロンだけで求めた。
+- 中くらいの深さの細胞が、原著では青、こちらでは白から薄い緑に見えるところがある。0 から 1 にそろえる方法と、合わせた細胞の違いによると考えられる。
+- 層の名前は L2/3、L5、L6 の 3 つだけを置いた。位置はデータにある細胞の種類から決めたため、原著と少しずれる。
+image:
+  src: /made/haviv-2024-envi-fig-5c.webp
+  alt: 公開データから描いたマウスの運動野の切片。三角で示した Sst 介在ニューロンの色が、外側の縁に近い青から、深いところの濃い緑へ変わる。
+run:
+  date: '2027-01-01'
+  aiModel: Claude Opus 5.6
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: numpy
+    version: 1.26.4
+  - name: scipy
+    version: 1.13.1
+  - name: scikit-learn
+    version: 1.5.2
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending

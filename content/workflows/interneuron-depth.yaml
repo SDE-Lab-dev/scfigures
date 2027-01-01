@@ -1,0 +1,118 @@
+title: まわりの細胞から、介在ニューロンの皮質での深さを表す
+summary: マウスの運動野の MERFISH から、Sst 介在ニューロンのまわりの環境を遺伝子の共分散（COVET）で表し、皮質の深さに沿った変化を切片の上に描く。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: merfish-mouse-motor-cortex
+tools:
+- scanpy
+inputs:
+- file: st_data.h5ad
+  contents: MERFISH の発現、細胞の位置と種類
+  url: https://dp-lab-data-public.s3.amazonaws.com/ENVI/st_data.h5ad
+  size: 約 600 MB
+setup: pip install scanpy scikit-learn matplotlib
+run: python interneuron-depth.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した（約 20 秒）。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: マウスの運動野の MERFISH のデータを取得する
+  description: ENVI の著者がチュートリアル用に公開しているファイルを取得する。発現の値、細胞の位置、細胞の種類、切片の番号が入っている。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    import scanpy as sc
+
+    file = "st_data.h5ad"
+    if not Path(file).exists():
+        urlretrieve("https://dp-lab-data-public.s3.amazonaws.com/ENVI/st_data.h5ad", file)
+    data = sc.read_h5ad(file)
+    print(data)
+  caution: 約 600 MB ある。発現の値は細胞の体積で補正済みで、整数のカウントではない。
+- title: Sst 介在ニューロンごとに、同じ切片の近い 8 細胞を探す
+  description: 変動の大きい 64 遺伝子を選び、発現を全細胞の平均からの差にする。64 切片の 4,193 個の Sst 介在ニューロンについて、近い細胞を切片ごとに探す。
+  code: |-
+    import numpy as np
+    from scipy.sparse import issparse
+    from sklearn.neighbors import NearestNeighbors
+
+    data.X = np.log1p(data.X.toarray() if issparse(data.X) else data.X).astype("float32")
+    sc.pp.highly_variable_genes(data, n_top_genes=64)
+    expression = data[:, data.var.highly_variable].X
+    centered = expression - expression.mean(axis=0)
+
+    xy = np.asarray(data.obsm["spatial"])
+    slices = data.obs["batch"].astype(str).to_numpy()
+    target = (data.obs["cell_type"] == "Sst").to_numpy()
+    near = np.zeros((target.sum(), 8), dtype=int)
+    for name in np.unique(slices[target]):
+        cells = np.where(slices == name)[0]
+        query = slices[target] == name
+        index = NearestNeighbors(n_neighbors=9).fit(xy[cells]).kneighbors(xy[target][query], return_distance=False)
+        near[query] = cells[index[:, 1:]]
+  caution: 座標は切片ごとに別の基準で付いている。切片を分けずに探すと、違う切片の細胞が近くにあると判定される。
+- title: まわりの細胞の共分散（COVET）を求める
+  description: 近い 8 細胞での発現から、64 遺伝子どうしの共分散の行列を作り、その平方根をとる。
+  code: |-
+    around = centered[near]
+    covariance = around.transpose(0, 2, 1) @ around / 7
+    values, vectors = np.linalg.eigh(covariance)
+    root = (vectors * np.sqrt(np.clip(values, 0, None))[:, None, :]) @ vectors.transpose(0, 2, 1)
+    covet = root.reshape(len(root), -1)
+    print(covet.shape)
+  caution: 平方根をとった行列どうしの距離を、まわりの環境の違いとして使う。共分散のままの距離とは値が変わる。
+- title: まわりの環境の違いから深さの値を求める
+  description: COVET の近い細胞を 30 個ずつつないだグラフを作り、2 番目の固有ベクトルを最初の拡散成分とする。上下 2% を端にそろえて 0 から 1 にする。
+  code: |-
+    from scipy.sparse import csr_matrix, diags
+    from scipy.sparse.linalg import eigsh
+
+    n = len(covet)
+    distance, index = NearestNeighbors(n_neighbors=31).fit(covet).kneighbors(covet)
+    weight = np.exp(-((distance[:, 1:] / distance[:, [10]]) ** 2))
+    graph = csr_matrix((weight.ravel(), index[:, 1:].ravel(), np.arange(0, 30 * n + 1, 30)), shape=(n, n))
+    graph = graph + graph.T
+    scale = diags(1 / np.sqrt(np.asarray(graph.sum(axis=1)).ravel()))
+    values, vectors = eigsh(scale @ graph @ scale, k=4, v0=np.ones(n))
+    print(values[::-1])
+    component = scale @ vectors[:, -2]
+    depth = data.obs["Depth"].to_numpy()[target]
+    if np.corrcoef(component, depth)[0, 1] < 0:
+        component = -component
+    low, high = np.quantile(component, [0.02, 0.98])
+    pseudodepth = np.clip((component - low) / (high - low), 0, 1)
+  caution: 固有ベクトルの向きに意味はない。データに付いている深さ（Depth）の値は、向きをそろえるためだけに使った。
+- title: 1 枚の切片の上に描く
+  description: 原著と同じ切片（mouse1_slice162）の全細胞を薄い色で置き、Sst 介在ニューロンを三角で重ねる。層の名前は、左端での興奮性ニューロンの種類ごとの高さに置く。
+  code: |-
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+    from scipy.stats import spearmanr
+
+    print(spearmanr(pseudodepth, depth))
+    here = slices == "mouse1_slice162"
+    shown = here[target]
+    types = data.obs["cell_type"].to_numpy()
+    colors = LinearSegmentedColormap.from_list("depth", ["#12295e", "#2f8fe8", "#ececec", "#2f9e63", "#0b3d0b"])
+    fig, ax = plt.subplots(figsize=(6.4, 7))
+    ax.scatter(*xy[here].T, s=5, color="#d5bf9f", linewidths=0)
+    points = ax.scatter(*xy[target][shown].T, c=pseudodepth[shown], cmap=colors, vmin=0, vmax=1, marker="^", s=75, edgecolors="white", linewidths=0.4)
+    left = xy[here, 0].min()
+    edge = here & (xy[:, 0] < left + 500)
+    for label, cell_type in {"L2/3": "L23_IT", "L5": "L5_IT", "L6": "L6_CT"}.items():
+        ax.text(left - 60, np.median(xy[edge & (types == cell_type), 1]), label, ha="right", va="center", fontsize=13)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    bar = fig.colorbar(points, ax=ax, orientation="horizontal", shrink=0.6, aspect=14, pad=0.03, ticks=[0, 1])
+    bar.set_label("Pseudo-depth", fontsize=13, labelpad=-8)
+    bar.ax.tick_params(labelsize=13)
+    fig.savefig("interneuron-depth.png", dpi=250, bbox_inches="tight")
+  caution: 切片が曲がっているため、深さは縦の位置とは一致しない。右側では、外側の縁からの距離として読む。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

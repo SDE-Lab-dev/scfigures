@@ -1007,3 +1007,24 @@ COVET の近い細胞を 30 個ずつつないだグラフを作り、その 2 �
 約 27 MB: About 27 MB
 2027-01-01 に、掲載コードをそのまま最後まで実行した（約 1 分）。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: The code on this page was run as is to the end on 2027-01-01 (about one minute). The figure on the page was made in this run (using files already downloaded).
 実行した版は記録したが（R 4.4.3、Matrix 1.7.2、Seurat 4.3.0、RANN 2.6.2、RSpectra 0.16.2、ggplot2 3.5.1）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Matrix 1.7.2, Seurat 4.3.0, RANN 2.6.2, RSpectra 0.16.2, ggplot2 3.5.1), but a pinned environment is not yet provided.
+マウスの運動野の MERFISH のデータを取得する: Download MERFISH data of the mouse motor cortex
+ENVI の著者がチュートリアル用に公開しているファイルを取得する。発現の値、細胞の位置、細胞の種類、切片の番号が入っている。: Download the file that the ENVI authors provide for their tutorial. It has expression values, cell positions, cell types and section IDs.
+約 600 MB ある。発現の値は細胞の体積で補正済みで、整数のカウントではない。: The file is about 600 MB. Expression values are already adjusted for cell volume and are not integer counts.
+Sst 介在ニューロンごとに、同じ切片の近い 8 細胞を探す: Find the 8 nearest cells in the same section for each Sst interneuron
+変動の大きい 64 遺伝子を選び、発現を全細胞の平均からの差にする。64 切片の 4,193 個の Sst 介在ニューロンについて、近い細胞を切片ごとに探す。: Select 64 highly variable genes and convert expression to differences from the mean of all cells. Search for nearby cells of 4,193 Sst interneurons, separately in each of the 64 sections.
+座標は切片ごとに別の基準で付いている。切片を分けずに探すと、違う切片の細胞が近くにあると判定される。: Coordinates are set separately for each section. Searching without separating sections would pick cells from other sections.
+まわりの細胞の共分散（COVET）を求める: Compute the covariance of surrounding cells (COVET)
+近い 8 細胞での発現から、64 遺伝子どうしの共分散の行列を作り、その平方根をとる。: Make a covariance matrix of the 64 genes from expression in the 8 nearest cells, and take its square root.
+平方根をとった行列どうしの距離を、まわりの環境の違いとして使う。共分散のままの距離とは値が変わる。: The distance between square-root matrices is used as the difference in surroundings. It is not the same as the distance between the covariance matrices themselves.
+まわりの環境の違いから深さの値を求める: Estimate depth from differences in surroundings
+COVET の近い細胞を 30 個ずつつないだグラフを作り、2 番目の固有ベクトルを最初の拡散成分とする。上下 2% を端にそろえて 0 から 1 にする。: Connect each cell to the 30 cells with the most similar COVET, and use the second eigenvector as the first diffusion component. The top and bottom 2% are set to the ends, and values are scaled to 0–1.
+固有ベクトルの向きに意味はない。データに付いている深さ（Depth）の値は、向きをそろえるためだけに使った。: The sign of an eigenvector has no meaning. The depth values in the data (Depth) were used only to set the direction.
+1 枚の切片の上に描く: Draw on one section
+原著と同じ切片（mouse1_slice162）の全細胞を薄い色で置き、Sst 介在ニューロンを三角で重ねる。層の名前は、左端での興奮性ニューロンの種類ごとの高さに置く。: Draw all cells of the same section as in the paper (mouse1_slice162) in a light color, and place Sst interneurons as triangles. Layer names are placed at the height of each type of excitatory neuron at the left edge.
+切片が曲がっているため、深さは縦の位置とは一致しない。右側では、外側の縁からの距離として読む。: The section is curved, so depth does not match vertical position. On the right side, read it as distance from the outer edge.
+まわりの細胞から、介在ニューロンの皮質での深さを表す: Describing cortical depth of interneurons from surrounding cells
+マウスの運動野の MERFISH から、Sst 介在ニューロンのまわりの環境を遺伝子の共分散（COVET）で表し、皮質の深さに沿った変化を切片の上に描く。: Describe the surroundings of Sst interneurons by gene covariance (COVET) from MERFISH of the mouse motor cortex, and draw the change along cortical depth on a tissue section.
+MERFISH の発現、細胞の位置と種類: MERFISH expression, cell positions and types
+約 600 MB: About 600 MB
+2027-01-01 に、掲載コードをそのまま最後まで実行した（約 20 秒）。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: The code on this page was run as is to the end on 2027-01-01 (about 20 seconds). The figure on the page was made in this run (using files already downloaded).
+実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scanpy 1.10.4, numpy 1.26.4, scipy 1.13.1, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.

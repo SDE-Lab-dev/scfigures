@@ -141,6 +141,6 @@ Signac の FindMarkers で、細胞の種類ごとに開いている領域を選
 腫瘍の中のニッチが、治療の前、薬のあとに残った時期、再発した時期でどう変わるかを調べるため。: To examine how niches in the tumor change before treatment, while residual after drugs, and after recurrence.
 25 切片の空間的な発現を共通の低次元の空間にまとめ、Chrysalis でニッチに分けた。ニッチごとのスコアを切片の上に描き、時期の間で比べた。: Spatial expression in 25 sections was integrated into a shared low-dimensional space and divided into niches with Chrysalis. The score of each niche was drawn on the sections and compared between time points.
 切片の数: Number of sections
-脊髄の細胞で、まわりの環境が頭側から尾側へ連続して変わる様子を捉えるため。: To capture how the surroundings of spinal cord cells change continuously from head to tail.
-近くの 8 細胞での遺伝子発現の共分散（COVET）を細胞ごとに求めた。seqFISH の COVET と、ENVI でシングルセル RNA-seq から推定した COVET を合わせ、その近さから拡散成分を計算した。: The covariance of gene expression in the 8 nearest cells (COVET) was computed for each cell. Diffusion components were calculated from the similarity of COVET matrices, combining those of seqFISH with those predicted by ENVI for single-cell RNA-seq.
 COVET に使う近くの細胞の数: Number of nearby cells for COVET
+脊髄の細胞や大脳皮質の介在ニューロンで、まわりの環境が位置とともに連続して変わる様子を捉えるため。: To capture how the surroundings of spinal cord cells and cortical interneurons change continuously with position.
+近くの 8 細胞での遺伝子発現の共分散（COVET）を細胞ごとに求めた。空間データの COVET と、ENVI でシングルセル RNA-seq から推定した COVET を合わせ、その近さから拡散成分を計算した。: The covariance of gene expression in the 8 nearest cells (COVET) was computed for each cell. Diffusion components were calculated from the similarity of COVET matrices, combining those of spatial data with those predicted by ENVI for single-cell RNA-seq.

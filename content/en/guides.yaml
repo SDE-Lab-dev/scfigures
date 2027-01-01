@@ -360,3 +360,8 @@ GEO にあるマウスの乳腺腫瘍の 25 切片からニッチを求め、増
 64 遺伝子の選び方は原著のコードと同じ方法ではなく、Seurat の変動遺伝子の順位を使った。: The 64 genes were selected by the Seurat ranking of variable genes, not by the method in the code of the paper.
 原著にある相関係数（r）は計算していない。: The correlation coefficient (r) in the paper was not calculated.
 公開データから描いたマウスの胚の図。脊髄の細胞の色が、左の頭側の紫から、右の尾側の黄色へ連続して変わる。: Mouse embryo drawn from public data. The color of spinal cord cells changes continuously from purple at the head side on the left to yellow at the tail side on the right.
+公開されているマウスの運動野の MERFISH から、Sst 介在ニューロンのまわりの環境を COVET で表し、皮質の深さに沿った変化を切片の上に描く。: Describe the surroundings of Sst interneurons with COVET from public MERFISH data of the mouse motor cortex, and draw the change along cortical depth on a tissue section.
+原著は、ENVI でシングルセル RNA-seq から推定した COVET も合わせて拡散成分を求めている。こちらは MERFISH の Sst 介在ニューロンだけで求めた。: The paper computes diffusion components together with COVET predicted by ENVI for single-cell RNA-seq. Here, only Sst interneurons in MERFISH were used.
+中くらいの深さの細胞が、原著では青、こちらでは白から薄い緑に見えるところがある。0 から 1 にそろえる方法と、合わせた細胞の違いによると考えられる。: Some cells at middle depth are blue in the paper but white to light green here. Likely reasons are how values were scaled to 0–1 and which cells were combined.
+層の名前は L2/3、L5、L6 の 3 つだけを置いた。位置はデータにある細胞の種類から決めたため、原著と少しずれる。: Only three layer names are shown, L2/3, L5 and L6. Their positions were set from cell types in the data and differ slightly from the paper.
+公開データから描いたマウスの運動野の切片。三角で示した Sst 介在ニューロンの色が、外側の縁に近い青から、深いところの濃い緑へ変わる。: Section of the mouse motor cortex drawn from public data. The color of Sst interneurons, shown as triangles, changes from blue near the outer edge to dark green in deep layers.

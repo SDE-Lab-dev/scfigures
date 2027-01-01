@@ -2,18 +2,21 @@ paper: haviv-2024-envi
 method: spatial-transcriptomics
 tools:
 - envi
-purpose: 脊髄の細胞で、まわりの環境が頭側から尾側へ連続して変わる様子を捉えるため。
-procedure: 近くの 8 細胞での遺伝子発現の共分散（COVET）を細胞ごとに求めた。seqFISH の COVET と、ENVI でシングルセル RNA-seq から推定した COVET を合わせ、その近さから拡散成分を計算した。
+purpose: 脊髄の細胞や大脳皮質の介在ニューロンで、まわりの環境が位置とともに連続して変わる様子を捉えるため。
+procedure: 近くの 8 細胞での遺伝子発現の共分散（COVET）を細胞ごとに求めた。空間データの COVET と、ENVI でシングルセル RNA-seq から推定した COVET を合わせ、その近さから拡散成分を計算した。
 parameters:
 - name: COVET に使う近くの細胞の数
   value: '8'
 figures:
 - haviv-2024-envi-fig-4b
+- haviv-2024-envi-fig-5c
 evidence:
 - section: Results
   quote: demonstrating that COVET can capture gradual spatial trends
 - section: Figure 4
   quote: seqFISH NMPs and spine cells colored by the first COVET DC, which traverses the AP axis
+- section: Figure 5
+  quote: Sst interneurons from MERFISH data, colored by first COVET DC representing pseudodepth
 extractedBy: ai
 extractedAt: '2027-01-01'
 review:

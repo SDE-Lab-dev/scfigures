@@ -1,0 +1,14 @@
+accession: ENVI st_data.h5ad
+repository: ENVI tutorial data
+title: Spatially resolved cell atlas of the mouse primary motor cortex by MERFISH
+url: https://dp-lab-data-public.s3.amazonaws.com/ENVI/st_data.h5ad
+dataType: spatial transcriptomics
+organisms:
+- Mus musculus
+tissue: 一次運動野
+design: マウスの一次運動野の MERFISH。254 遺伝子を 64 切片の 276,556 細胞で測ったもの。元のデータは Zhang ほか（Nature 2021）で、ENVI の著者がチュートリアル用に整えたファイルを使う。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2027-01-01'
+review:
+  state: pending
