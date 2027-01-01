@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { sdeLab } from '../../lib/site';
 import { i18n, langPaths } from '../../lib/i18n';
 export function getStaticPaths() {
   return langPaths();
 }
-const { t } = i18n(Astro.url);
+const { lang, t } = i18n(Astro.url);
 const sections: { id: string; title: string; body: string[] }[] = [
   { id: 'use', title: t('Using this site', 'このサイトの利用'), body: [
     t('This site is free and needs no account. It is provided for research and education.', 'このサイトは無料で、会員登録なしで使えます。研究と教育のために提供しています。'),
@@ -28,5 +29,5 @@ const sections: { id: string; title: string; body: string[] }[] = [
 <Base title={t('Terms and privacy', '利用条件とプライバシー')} description={t('Terms of use, disclaimer, handling of figures and licenses, and privacy at scFigures.', 'scFigures の利用条件、免責、図とライセンスの扱い、プライバシー。')}>
   <header class="page-head" style="padding-top:2rem"><h1>{t('Terms and privacy', '利用条件とプライバシー')}</h1></header>
   {sections.map((s) => <section class="block" id={s.id}><h2>{s.title}</h2>{s.body.map((x) => <p class="prose" style="margin-top:.6rem">{x}</p>)}</section>)}
-  <section class="block" id="contact"><h2>{t('Contact', 'お問い合わせ')}</h2><p class="prose" style="margin-top:.6rem">{t('For errors, requests about figures or rights, or other questions, use the ', '誤りの指摘、図や権利についての申し出、その他の質問は、')}<a href="https://sde-lab.com/contact/">{t('SDE Lab contact form', 'SDE Lab の問い合わせフォーム')}</a>{t('.', 'からお送りください。')}</p></section>
+  <section class="block" id="contact"><h2>{t('Contact', 'お問い合わせ')}</h2><p class="prose" style="margin-top:.6rem">{t('For errors, requests about figures or rights, or other questions, use the ', '誤りの指摘、図や権利についての申し出、その他の質問は、')}<a href={sdeLab(lang, 'contact/')}>{t('SDE Lab contact form', 'SDE Lab の問い合わせフォーム')}</a>{t('.', 'からお送りください。')}</p></section>
 </Base>

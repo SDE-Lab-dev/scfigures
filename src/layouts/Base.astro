@@ -7,7 +7,7 @@ import '../styles/global.css';
 import Lightbox from '../components/Lightbox.astro';
 import { i18n, LANGS } from '../lib/i18n';
 import { RELEASED } from '../lib/release';
-import { PROFILE, REPO } from '../lib/site';
+import { REPO, profile, sdeLab } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -38,7 +38,7 @@ const foot: [string, [string, string][]][] = [
     [L('/about/#data'), t('Machine-readable data', '機械可読データ')],
     [REPO, 'GitHub'],
     [`${REPO}/blob/main/${t('CONTRIBUTING.md', 'CONTRIBUTING.ja.md')}`, t('How to contribute', '開発に参加する')],
-    ['https://sde-lab.com/contact/', t('Contact and corrections', 'お問い合わせ・訂正の連絡')],
+    [sdeLab(lang, 'contact/'), t('Contact and corrections', 'お問い合わせ・訂正の連絡')],
   ]],
   [t('Policies', '規約など'), [
     [L('/terms/'), t('Terms and disclaimer', '利用条件と免責')],
@@ -136,7 +136,7 @@ const gaText = {
           <div class="foot-brand">
             <a class="brand" href={L('/')}>scFigures</a>
             <p class="muted">{t('Make figures similar to those in single-cell RNA-seq papers, from public data and code.', 'シングルセルRNA-seq の論文と似た図を、公開データとコードで作る。')}</p>
-            <p>Developed by <a href={PROFILE} data-profile="footer">Tatsuya Koreeda</a><br />Powered by <a href="https://sde-lab.com/">SDE Lab</a></p>
+            <p>Developed by <a href={profile(lang)} data-profile="footer">Tatsuya Koreeda</a><br />Powered by <a href={sdeLab(lang)}>SDE Lab</a></p>
           </div>
           {foot.map(([title, links]) => (
             <nav aria-label={title}>
