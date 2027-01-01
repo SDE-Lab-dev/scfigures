@@ -179,6 +179,7 @@ test('figure pages list the data, steps and code', () => {
       const block = h.slice(at, h.indexOf('</section>', at)).replaceAll('&#39;', "'").replaceAll('&quot;', '"');
       for (const i of w.inputs) assert.ok(block.includes(`href="${i.url}"`) && block.includes(i.file), `${p}: ${i.file}`);
       for (const s of w.steps) assert.ok(block.includes(l ? s.title : english.get(s.title)), `${p}: ${s.title}`);
+      assert.ok(block.includes(v.run.aiModel === 'none' ? (l ? 'なし' : 'None') : v.run.aiModel), `${p}: AI model`);
       // The code really uses every listed file
       for (const i of w.inputs) assert.ok(w.steps.some((s) => s.code.includes(i.file.replace(/^(GSE\d+|\d+_\d+_\d+)_/, ''))), `${w.id}: the code does not use ${i.file}`);
     }

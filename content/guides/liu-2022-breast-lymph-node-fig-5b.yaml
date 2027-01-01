@@ -10,6 +10,7 @@ image:
   alt: 公開データから描いたドットプロット。11 の集団それぞれで、4 個ずつのマーカー遺伝子の多くが最も高く発現している。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
   - name: Python

@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いたヒートマップ。4 つの条件の酵母 844 細胞を横に並べ、108 の遺伝子の発現を紫、黒、黄の色で示している。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
   - name: R

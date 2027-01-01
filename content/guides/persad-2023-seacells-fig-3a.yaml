@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いた 6 枚の散布図。上の段のメタセルでは、発現が高いほどピークも開いている。下の段の 1 細胞では、多くの点が値 0 の軸の上に並び、関係が見えにくい。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

@@ -12,6 +12,7 @@ image:
   alt: 公開データから描いた UMAP。肝臓、膵臓、大腸などの細胞は臓器ごとにまとまり、中央付近では心臓、肺、腎臓などの細胞の一部が混ざって集まる。
 run:
   date: '2027-01-01'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

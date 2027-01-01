@@ -195,11 +195,34 @@ blockquote footer { color: var(--ink-2); font-size: 0.82rem; margin-top: 0.3rem;
 .claims li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; align-items: start; }
 .step { display: grid; gap: 0.6rem; padding: 1.5rem 0; border-top: 1px solid var(--line-soft); min-width: 0; }
 .step pre { margin: 0; padding: 1rem 1.1rem; border-radius: 8px; border: 1px solid var(--line); overflow-x: auto; font: 0.86rem/1.65 var(--mono); background: var(--wash) !important; }
-.rep-h { font-size: 1.05rem; margin: 2rem 0 0.6rem; }
+.rep-h { font-size: 1.375rem; margin: 3rem 0 0.5rem; }
+/* Figure pages: each section starts with a rule and a large heading, so the levels are easy to tell apart */
+.figpage section.block { margin-top: 4.5rem; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+.figpage section.block > h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); letter-spacing: -0.01em; }
+.figpage .notice h3 { font-size: 1.25rem; }
+.figpage .page-head { border-bottom: 0; padding-bottom: 0; }
+.figpage .table { font-size: 0.95rem; }
 .file { font-family: var(--mono); font-size: 0.88rem; font-weight: 500; overflow-wrap: anywhere; }
-.rep-steps { margin: 0; padding-left: 1.4rem; display: grid; gap: 1rem; }
-.rep-steps li { min-width: 0; }
-.rep-steps details { margin-top: 0.3rem; }
+/* Facts of the run in one row */
+.run { display: flex; flex-wrap: wrap; gap: 0.75rem 2.75rem; margin: 1.5rem 0 0; padding: 0.9rem 0; border-block: 1px solid var(--line); }
+.run dt { font-size: 0.8rem; color: var(--ink-2); }
+.run dd { margin: 0; font-size: 1.1rem; font-weight: 600; }
+/* Steps: one row each. The whole row opens its code */
+.steps-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-bottom: 0.6rem; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; border-top: 1px solid var(--line); }
+.steps li { counter-increment: step; border-bottom: 1px solid var(--line-soft); }
+.steps summary { display: flex; align-items: center; gap: 1rem; width: auto; padding: 1.15rem 0.5rem; color: var(--ink); font-size: 1.1rem; list-style: none; }
+.steps summary::-webkit-details-marker { display: none; }
+.steps summary::before { content: counter(step); flex: none; align-self: start; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--blue-wash); color: var(--blue); font-size: 0.875rem; font-weight: 600; line-height: 1.7rem; text-align: center; }
+.steps summary:hover { background: var(--wash); }
+.step-text { display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
+.step-text .small { color: var(--ink-2); }
+.step-code { flex: none; display: flex; align-items: center; gap: 0.5rem; color: var(--blue); font-weight: 600; }
+.step-code::after { content: ''; width: 0.5rem; height: 0.5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+[open] > summary .step-code::after { transform: translateY(2px) rotate(225deg); }
+.step-body { display: grid; gap: 0.7rem; padding: 0 0.5rem 1.25rem 3.2rem; }
+.step-body > * { min-width: 0; }
+.step-body pre { margin: 0; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font: 0.86rem/1.65 var(--mono); background: var(--wash) !important; }
 .caution { font-size: 0.92rem; color: var(--amber); }
 
 /* 404 */
@@ -216,6 +239,9 @@ blockquote footer { color: var(--ink-2); font-size: 0.82rem; margin-top: 0.3rem;
   .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .facts dd { margin-bottom: 0.7rem; }
   .claims li { grid-template-columns: 1fr; gap: 0.3rem; }
+  .steps summary { padding-inline: 0; gap: 0.75rem; }
+  .step-body { padding-inline: 0; }
+  .run { display: grid; grid-template-columns: 1fr 1fr; }
   .filters label { flex: 1 1 8.5rem; min-width: 0; }
   .filters select { width: 100%; }
   /* Wide tables become stacked rows on narrow screens */

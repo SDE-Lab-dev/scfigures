@@ -9,6 +9,7 @@ image:
   alt: 公開データから描いた UMAP。左側の近位尿細管の細胞の大きな集団が濃い赤で、ほかの集団にも薄い赤の細胞が混じる。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '42'
   environment:
   - name: R

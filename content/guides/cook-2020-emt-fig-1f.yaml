@@ -10,6 +10,7 @@ image:
   alt: 公開データから描いた 12 枚の曲線。どの条件でも、上皮間葉転換の遺伝子は順位の上位に集まり、曲線は左側で最大になる。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: R

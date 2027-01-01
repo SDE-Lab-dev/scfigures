@@ -10,6 +10,7 @@ image:
   alt: 公開データから描いた散布図。Smim1 と Hba-x のどちらも、Erythroid3 の細胞でスプライス前の RNA が急に増える。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

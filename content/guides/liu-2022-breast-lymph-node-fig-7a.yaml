@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いたヒートマップ。Malignant の細胞では患者ごとに染色体の増減が違い、患者 2 では 1 番の一部が増え、3 番の一部が減っている。Non-malignant の細胞では増減が弱い。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

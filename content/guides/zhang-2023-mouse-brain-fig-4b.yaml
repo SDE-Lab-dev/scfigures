@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いたマウスの脳の 5 切片。左から嗅球、線条体、視床と海馬、中脳、小脳と延髄を含み、領域ごとに色が分かれている。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

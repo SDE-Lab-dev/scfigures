@@ -11,6 +11,7 @@ image:
   alt: 公開されている座標から描いた UMAP。乳がんの原発巣とリンパ節転移の細胞を 40 のクラスターで色分けし、番号と凡例をつけている。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

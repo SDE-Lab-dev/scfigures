@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いた成体サンゴの細胞の二次元投影。胃層、表皮、神経細胞、共生藻を宿す細胞、造骨細胞、腺細胞などの 12 種類で色分けしている。
 run:
   date: 2026-12-30
+  aiModel: Claude Opus 5.6
   seed: "42"
   environment:
     - name: R

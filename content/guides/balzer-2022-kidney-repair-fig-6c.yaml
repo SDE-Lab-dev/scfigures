@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いた遺伝子の木。右側に、なだらかに下がる大きな枝があり、下の帯は青緑。左側は灰色の遺伝子が多い。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 123, 12345
   environment:
   - name: R

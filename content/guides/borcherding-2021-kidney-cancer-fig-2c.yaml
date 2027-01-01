@@ -10,6 +10,7 @@ image:
   alt: 公開データから描いたヒートマップ。同じ患者の血液と腫瘍の間でだけクローンが共通し、CD8 T 細胞のほうが CD4 T 細胞より値が大きい。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

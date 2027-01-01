@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いた 6 枚の切片の図。3 つの遺伝子とも、切片の縁と網目状の部分で赤く、その間の丸い部分は灰色。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
   - name: Python

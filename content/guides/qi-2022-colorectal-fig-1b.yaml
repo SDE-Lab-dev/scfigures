@@ -10,6 +10,7 @@ image:
   alt: 公開データから描いた UMAP。正常粘膜と腫瘍のそれぞれで、上皮細胞、T 細胞・ILC、B 細胞、形質細胞、骨髄系細胞、肥満細胞、間葉系細胞、内皮細胞、グリア細胞の 9 種類が分かれている。
 run:
   date: 2026-12-30
+  aiModel: Claude Opus 5.6
   seed: "42"
   environment:
     - name: R

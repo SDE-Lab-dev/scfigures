@@ -66,7 +66,7 @@ function render(g, step) {
       : []),
     `## Steps\n\n${steps.join('\n\n')}`,
     ...(step === undefined && g.tips.length ? [`## Tips for other data\n\n${list(g.tips)}`] : []),
-    `## About this code\n\n${g.origin}\nLicense: ${g.codeLicense}`,
+    `## About this code\n\n${g.origin}${g.aiModel ? `\nAI model: ${g.aiModel}` : ''}\nLicense: ${g.codeLicense}`,
   ].join('\n\n');
 }
 

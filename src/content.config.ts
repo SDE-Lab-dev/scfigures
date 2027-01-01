@@ -231,6 +231,8 @@ const guides = defineCollection({
       run: z
         .object({
           date: isoDate,
+          /** AI model that wrote and ran the code, such as Claude Opus 5.6. Write none if no AI was used. */
+          aiModel: z.string().min(1),
           seed: z.string(),
           environment: z.array(z.object({ name: z.string(), version: z.string() }).strict()).min(1),
         })

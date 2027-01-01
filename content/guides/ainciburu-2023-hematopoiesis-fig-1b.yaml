@@ -11,6 +11,7 @@ image:
   alt: 公開されている座標から描いた UMAP。若い人と高齢者の骨髄の造血細胞を左右に並べ、細胞種で色分けしている。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: '0'
   environment:
   - name: Python

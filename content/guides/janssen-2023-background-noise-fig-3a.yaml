@@ -9,6 +9,7 @@ image:
   alt: 公開データから描いた曲線。1 万 7 千番目あたりまでの、UMI 数の多い液滴が細胞、4 万番目から 7 万 5 千番目の平らな部分が空の液滴として色分けされている。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
   - name: R

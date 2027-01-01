@@ -11,6 +11,7 @@ image:
   alt: 公開データから描いたヒートマップ。12 の細胞の種類の行に、黄色の帯が左上から右下へ階段状に並ぶ。PST の帯が一番広く、LOH の帯はほとんど見えない。
 run:
   date: '2026-12-31'
+  aiModel: Claude Opus 5.6
   seed: 使わない
   environment:
   - name: R
