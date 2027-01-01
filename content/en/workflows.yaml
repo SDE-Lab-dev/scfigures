@@ -920,3 +920,37 @@ p 値は多重検定の補正をしていない。弧は結びつきの候補で
 点が少ない範囲では、線の形は当てはめ方に左右される。: Where there are few points, the shape of the lines depends on the fitting method.
 遺伝子の開き具合の変化を、分化の順に線で描く: Drawing changes in gene accessibility along differentiation
 骨髄の CD34 陽性細胞のマルチオームデータで、赤血球への分化に沿って開く遺伝子と閉じる遺伝子を探す。: Find genes that open and close during erythroid differentiation in multiome data of CD34+ bone marrow cells.
+ピークの行列、細胞の種類、遺伝子の位置を取得する: Download peak matrices, cell types and gene positions
+GEO から 5 人分のピークと細胞の行列を、CELLxGENE から著者がつけた細胞の種類を、UCSC から GENCODE の遺伝子の表を取得する。: Download the matrices of peaks and cells for five donors from GEO, the cell types assigned by the authors from CELLxGENE, and the GENCODE gene table from UCSC.
+5 人のピークを共通の領域にまとめる: Merge peaks of five donors into shared regions
+ピークの位置は人ごとに違うため、重なるピークを 1 つの領域にまとめ、領域ごとにカウントを足す。: Peak positions differ between donors, so overlapping peaks are merged into one region and their counts are summed.
+まとめると領域が長くなる。断片のファイルがあれば、共通のピークで数え直すほうが正確になる。: Merged regions are longer than the original peaks. If fragment files are available, counting again over shared peaks is more accurate.
+細胞の種類を付けて TF-IDF で補正する: Add cell types and apply TF-IDF
+バーコードと人の番号で細胞の種類を対応させ、27,034 細胞を残す。カウントは、細胞ごとの総数と領域ごとの頻度で補正する。: Match cell types by barcode and donor, keeping 27,034 cells. Counts are adjusted for the total in each cell and the frequency of each region.
+同じバーコードが別の人にも出てくるので、人の番号と組み合わせて対応させる。: The same barcode can appear in different donors, so match it together with the donor number.
+細胞の種類ごとに開いている領域を選ぶ: Select regions more open in each cell type
+1 種類の細胞とほかの全細胞を比べ、対数変化量が 0.25 を超え、どちらかの 20% 以上の細胞で開いている領域を、順位和検定で調べる。: Compare each cell type with all other cells. Regions with a log fold change above 0.25 that are open in at least 20% of cells in either group are tested with the rank-sum test.
+細胞を 1 つずつ標本として扱うため、数の多い細胞ほど有意な領域が増える。群の間で領域の数は比べない。: Each cell is treated as a sample, so cell types with more cells give more significant regions. Do not compare the number of regions between cell types.
+領域がゲノムのどこにあるかを決める: Assign each region to a genomic location
+転写開始点からの距離と、エクソンやイントロンとの重なりを調べる。複数に当てはまるときは、プロモーター、UTR、エクソン、イントロンの順で優先する。: Check the distance to transcription start sites and the overlap with exons and introns. When several apply, promoters come first, followed by UTRs, exons and introns.
+遺伝子の表で割合が大きく変わる。転写産物の少ない RefSeq の表を使うと、PCT のプロモーター（1 kb 以内）は 36% から 19% に下がった。: The shares depend strongly on the gene table. With the RefSeq table, which has fewer transcripts, promoters (within 1 kb) in PCT fell from 36% to 19%.
+割合を積み上げ棒グラフで描く: Draw the shares as stacked bars
+細胞の種類を原著と同じ順に並べ、位置ごとの割合を 100% になるように積み上げる。: List the cell types in the same order as the paper, and stack the shares so that they add up to 100%.
+割合だけでは領域の数がわからない。ここでは 102（PODO）から 2,489（PCT）まで差がある。: Shares do not show the number of regions, which ranges from 102 (PODO) to 2,489 (PCT) here.
+1 人目のピークと細胞の行列: Matrix of peaks and cells, donor 1
+約 74 MB: About 74 MB
+2 人目のピークと細胞の行列: Matrix of peaks and cells, donor 2
+約 62 MB: About 62 MB
+3 人目のピークと細胞の行列: Matrix of peaks and cells, donor 3
+約 122 MB: About 122 MB
+4 人目のピークと細胞の行列: Matrix of peaks and cells, donor 4
+約 83 MB: About 83 MB
+5 人目のピークと細胞の行列: Matrix of peaks and cells, donor 5
+約 86 MB: About 86 MB
+著者がつけた細胞の種類（CELLxGENE）: Cell types assigned by the authors (CELLxGENE)
+約 683 MB: About 683 MB
+遺伝子の位置（GENCODE V32、hg38）: Gene positions (GENCODE V32, hg38)
+細胞ごとに開いている領域を、ゲノム上の位置で分けて棒グラフにする: Classifying open regions of each cell type by genomic location
+ヒトの腎臓のシングル核 ATAC-seq から、細胞の種類ごとに開いている領域を選び、プロモーターやイントロンなどに分けて割合を比べる。: Select regions more open in each cell type from single-nucleus ATAC-seq of the human kidney, assign them to promoters, introns and so on, and compare the shares.
+? 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、anndata 0.10.9、numpy 1.26.4、pandas 3.0.6、scipy 1.13.1、h5py 3.16.0、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+: The versions used are recorded (Python 3.11.8, scanpy 1.10.4, anndata 0.10.9, numpy 1.26.4, pandas 3.0.6, scipy 1.13.1, h5py 3.16.0, matplotlib 3.9.4), but a pinned environment is not yet provided.

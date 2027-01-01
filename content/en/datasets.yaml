@@ -53,3 +53,6 @@ IPF の患者 3 人と対照 4 人の肺、合わせて 11 切片の Visium。: 
 中脳: Midbrain
 マウスの中脳を通る 7 枚の切片。500 遺伝子を MERFISH で測り、細胞ごとの数と位置の表がある。: Seven sections through the mouse midbrain. 500 genes were measured with MERFISH, with tables of counts and positions for each cell.
 CC BY 4.0。データ本体は再配布しない。: CC BY 4.0. The data are not redistributed here.
+腎皮質: Kidney cortex
+成人 5 人の腎皮質のシングル核 ATAC-seq とシングル核 RNA-seq。ピークと細胞の行列が人ごとにある。著者がつけた細胞の種類は CELLxGENE で公開されている。: Single-nucleus ATAC-seq and RNA-seq of kidney cortex from five adults, with a matrix of peaks and cells for each donor. The cell types assigned by the authors are available in CELLxGENE.
+GEO の公開データ。データ本体は再配布しない。: Public data in GEO. The data are not redistributed here.

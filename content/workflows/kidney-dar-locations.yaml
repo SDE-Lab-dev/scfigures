@@ -1,0 +1,213 @@
+title: 細胞ごとに開いている領域を、ゲノム上の位置で分けて棒グラフにする
+summary: ヒトの腎臓のシングル核 ATAC-seq から、細胞の種類ごとに開いている領域を選び、プロモーターやイントロンなどに分けて割合を比べる。
+language: python
+methods:
+- chromatin-accessibility
+dataset: gse151302
+tools:
+- scanpy
+inputs:
+- file: GSM4572187_Control1_filtered_peak_bc_matrix.h5
+  contents: 1 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572187/suppl/GSM4572187_Control1_filtered_peak_bc_matrix.h5
+  size: 約 74 MB
+- file: GSM4572188_Control2_filtered_peak_bc_matrix.h5
+  contents: 2 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572188/suppl/GSM4572188_Control2_filtered_peak_bc_matrix.h5
+  size: 約 62 MB
+- file: GSM4572189_Control3_filtered_peak_bc_matrix.h5
+  contents: 3 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572189/suppl/GSM4572189_Control3_filtered_peak_bc_matrix.h5
+  size: 約 122 MB
+- file: GSM4572190_Control4_filtered_peak_bc_matrix.h5
+  contents: 4 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572190/suppl/GSM4572190_Control4_filtered_peak_bc_matrix.h5
+  size: 約 83 MB
+- file: GSM4572191_Control5_filtered_peak_bc_matrix.h5
+  contents: 5 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572191/suppl/GSM4572191_Control5_filtered_peak_bc_matrix.h5
+  size: 約 86 MB
+- file: muto2021-atac.h5ad
+  contents: 著者がつけた細胞の種類（CELLxGENE）
+  url: https://datasets.cellxgene.cziscience.com/01a8c684-c327-47a2-ba8c-adb0892c4c76.h5ad
+  size: 約 683 MB
+- file: wgEncodeGencodeCompV32.txt.gz
+  contents: 遺伝子の位置（GENCODE V32、hg38）
+  url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/wgEncodeGencodeCompV32.txt.gz
+  size: 約 10 MB
+setup: pip install scanpy h5py matplotlib
+run: python kidney-dar-locations.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: ピークの行列、細胞の種類、遺伝子の位置を取得する
+  description: GEO から 5 人分のピークと細胞の行列を、CELLxGENE から著者がつけた細胞の種類を、UCSC から GENCODE の遺伝子の表を取得する。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    donors = {
+        1: "GSM4572187_Control1_filtered_peak_bc_matrix.h5",
+        2: "GSM4572188_Control2_filtered_peak_bc_matrix.h5",
+        3: "GSM4572189_Control3_filtered_peak_bc_matrix.h5",
+        4: "GSM4572190_Control4_filtered_peak_bc_matrix.h5",
+        5: "GSM4572191_Control5_filtered_peak_bc_matrix.h5",
+    }
+    files = {name: f"https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/{name[:10]}/suppl/{name}" for name in donors.values()}
+    files["muto2021-atac.h5ad"] = "https://datasets.cellxgene.cziscience.com/01a8c684-c327-47a2-ba8c-adb0892c4c76.h5ad"
+    files["wgEncodeGencodeCompV32.txt.gz"] = "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/wgEncodeGencodeCompV32.txt.gz"
+    for name, url in files.items():
+        if not Path(name).exists():
+            urlretrieve(url, name)
+  caution: ピークと遺伝子の位置は、同じゲノムの版（hg38）でそろえる。
+- title: 5 人のピークを共通の領域にまとめる
+  description: ピークの位置は人ごとに違うため、重なるピークを 1 つの領域にまとめ、領域ごとにカウントを足す。
+  code: |-
+    import h5py
+    import numpy as np
+    import pandas as pd
+    import scanpy as sc
+    from scipy.sparse import csc_matrix, csr_matrix, vstack
+
+    def load(i):
+        with h5py.File(donors[i]) as f:
+            m = f["matrix"]
+            x = csc_matrix((m["data"][:], m["indices"][:], m["indptr"][:]), shape=m["shape"][:])
+            peaks = pd.Series(m["features"]["id" if "id" in m["features"] else "name"][:].astype(str))
+            cells = pd.Series(m["barcodes"][:].astype(str)).str.split("-").str[0]
+        pos = peaks.str.extract(r"(.+):(\d+)-(\d+)")
+        return x, pd.DataFrame({"chrom": pos[0], "start": pos[1].astype(int), "end": pos[2].astype(int)}), cells
+
+
+    parts = [load(i) for i in range(1, 6)]
+    p = pd.concat([x[1] for x in parts], keys=range(5), names=["donor", "row"]).reset_index()
+    p = p[p["chrom"].isin([f"chr{c}" for c in [*range(1, 23), "X"]])].sort_values(["chrom", "start"])
+    far = p.groupby("chrom")["end"].cummax().groupby(p["chrom"]).shift(fill_value=-1)
+    p["region"] = (p["start"] > far).cumsum() - 1
+    region = p.groupby("region").agg(chrom=("chrom", "first"), start=("start", "min"), end=("end", "max"))
+    rows = []
+    for d, (x, _, _) in enumerate(parts):
+        q = p[p["donor"] == d]
+        to = csr_matrix((np.ones(len(q), np.float32), (q["region"], q["row"])), shape=(len(region), x.shape[0]))
+        rows.append((to @ x).T.tocsr())
+    ad = sc.AnnData(vstack(rows).tocsr(), var=region.set_index(region["chrom"] + ":" + region["start"].astype(str) + "-" + region["end"].astype(str)))
+    ad.obs_names = [f"{i}_{b}" for i, x in enumerate(parts, 1) for b in x[2]]
+    print(ad.n_vars, "regions,", ad.n_obs, "cells")
+  caution: まとめると領域が長くなる。断片のファイルがあれば、共通のピークで数え直すほうが正確になる。
+- title: 細胞の種類を付けて TF-IDF で補正する
+  description: バーコードと人の番号で細胞の種類を対応させ、27,034 細胞を残す。カウントは、細胞ごとの総数と領域ごとの頻度で補正する。
+  code: |-
+    with h5py.File("muto2021-atac.h5ad") as f:
+        o = f["obs"]
+        cat = lambda c: o[c]["categories"][:].astype(str)[o[c]["codes"][:]]
+        bc = pd.Series(o[o.attrs["_index"]][:].astype(str)).str.split("-").str[0]
+        note = pd.Series(cat("author_cell_type"), index=pd.Series(cat("donor_id")).str[-1] + "_" + bc)
+    ORDER = ["PCT", "PST", "PT_VCAM1", "PEC", "TAL", "DCT", "CNT", "PC", "ICA", "ICB", "PODO", "ENDO", "MES_FIB", "LEUK"]
+    ad = ad[ad.obs_names.isin(note.index)].copy()
+    ad.obs["cell_type"] = pd.Categorical(note[ad.obs_names], ORDER)
+    print(len(note), "annotated cells,", ad.n_obs, "matched")
+    print(ad.obs["cell_type"].value_counts()[ORDER].to_dict())
+
+    idf = ad.n_obs / np.asarray(ad.X.sum(axis=0)).ravel().clip(1)
+    ad.X = ad.X.multiply(1 / np.asarray(ad.X.sum(axis=1))).multiply(idf * 1e4).tocsr().astype(np.float32)
+    ad.X.data = np.log1p(ad.X.data)
+  caution: 同じバーコードが別の人にも出てくるので、人の番号と組み合わせて対応させる。
+- title: 細胞の種類ごとに開いている領域を選ぶ
+  description: 1 種類の細胞とほかの全細胞を比べ、対数変化量が 0.25 を超え、どちらかの 20% 以上の細胞で開いている領域を、順位和検定で調べる。
+  code: |-
+    dar = {}
+    for c in ORDER:
+        k = (ad.obs["cell_type"] == c).to_numpy()
+        a, b = ad.X[k], ad.X[~k]
+        share = np.maximum(a.getnnz(axis=0) / k.sum(), b.getnnz(axis=0) / (~k).sum())
+        mean = lambda x: np.log(np.asarray(x.expm1().mean(axis=0)).ravel() + 1)
+        keep = (share >= 0.2) & (mean(a) - mean(b) > 0.25)
+        s = ad[:, keep].copy()
+        s.obs["in"] = pd.Categorical(np.where(k, "yes", "no"))
+        sc.tl.rank_genes_groups(s, "in", groups=["yes"], reference="no", method="wilcoxon")
+        t = sc.get.rank_genes_groups_df(s, "yes")
+        dar[c] = t.loc[(t["pvals"] * ad.n_vars < 0.05) & (t["scores"] > 0), "names"].tolist()
+        print(c, int(keep.sum()), len(dar[c]), flush=True)
+  caution: 細胞を 1 つずつ標本として扱うため、数の多い細胞ほど有意な領域が増える。群の間で領域の数は比べない。
+- title: 領域がゲノムのどこにあるかを決める
+  description: 転写開始点からの距離と、エクソンやイントロンとの重なりを調べる。複数に当てはまるときは、プロモーター、UTR、エクソン、イントロンの順で優先する。
+  code: |-
+    g = pd.read_csv("wgEncodeGencodeCompV32.txt.gz", sep="\t", header=None, usecols=[2, 3, 4, 5, 6, 7, 9, 10, 12],
+                    names=["bin", "tx", "chrom", "strand", "s", "e", "cs", "ce", "n", "es", "ee", "x", "gene", "y", "z", "w"])
+    g = g[g["chrom"].isin(ad.var["chrom"].unique())]
+    part = {k: [] for k in ["5' UTR", "3' UTR", "1st exon", "Other exon", "1st intron", "Other intron", "Downstream (≤300 bp)"]}
+    for c, plus, s, e, cs, ce, es, ee in zip(g["chrom"], g["strand"] == "+", g["s"], g["e"], g["cs"], g["ce"], g["es"], g["ee"]):
+        ex = [(int(a), int(b)) for a, b in zip(es.split(",")[:-1], ee.split(",")[:-1])]
+        it = [(a[1], b[0]) for a, b in zip(ex, ex[1:])]
+        if cs < ce:
+            left = [(a, min(b, cs)) for a, b in ex if a < cs]
+            right = [(max(a, ce), b) for a, b in ex if b > ce]
+            part["5' UTR"] += [(c, *x) for x in (left if plus else right)]
+            part["3' UTR"] += [(c, *x) for x in (right if plus else left)]
+        if not plus:
+            ex, it = ex[::-1], it[::-1]
+        part["1st exon"] += [(c, *ex[0])]
+        part["Other exon"] += [(c, *x) for x in ex[1:]]
+        part["1st intron"] += [(c, *x) for x in it[:1]]
+        part["Other intron"] += [(c, *x) for x in it[1:]]
+        part["Downstream (≤300 bp)"] += [(c, e, e + 300) if plus else (c, s - 300, s)]
+
+
+    def hit(regions, spans):
+        out = np.zeros(len(regions), bool)
+        spans = pd.DataFrame(spans, columns=["chrom", "s", "e"])
+        for c, t in spans.groupby("chrom"):
+            k = (regions["chrom"] == c).to_numpy()
+            out[k] = np.searchsorted(np.sort(t["s"]), regions["end"][k], "left") > np.searchsorted(np.sort(t["e"]), regions["start"][k], "right")
+        return out
+
+
+    use = ad.var.loc[sorted(set().union(*dar.values()))]
+    tss = pd.DataFrame({"chrom": g["chrom"], "t": np.where(g["strand"] == "+", g["s"], g["e"])})
+    near = np.full(len(use), np.inf)
+    for c, t in tss.groupby("chrom"):
+        k = (use["chrom"] == c).to_numpy()
+        t = np.sort(t["t"].unique())
+        s, e = use["start"][k].to_numpy(), use["end"][k].to_numpy()
+        i = np.searchsorted(t, s)
+        after = np.where(i < len(t), np.maximum(t[i.clip(max=len(t) - 1)] - e, 0), np.inf)
+        before = np.where(i > 0, s - t[(i - 1).clip(0)], np.inf)
+        near[k] = np.minimum(after, before)
+    label = np.full(len(use), "Distal intergenic", object)
+    rules = [("Promoter (≤1 kb)", near <= 1000), ("Promoter (1–2 kb)", near <= 2000), ("Promoter (2–3 kb)", near <= 3000)]
+    rules += [(k, hit(use, v)) for k, v in part.items()]
+    for k, m in rules[::-1]:
+        label[m] = k
+    label = pd.Series(label, index=use.index)
+    NAMES = [k for k, _ in rules] + ["Distal intergenic"]
+    tab = pd.DataFrame({c: label[dar[c]].value_counts(normalize=True) for c in ORDER}).reindex(NAMES).fillna(0) * 100
+    print(tab.round(1).to_string())
+    print(len(use), "regions in total")
+  caution: 遺伝子の表で割合が大きく変わる。転写産物の少ない RefSeq の表を使うと、PCT のプロモーター（1 kb 以内）は 36% から 19% に下がった。
+- title: 割合を積み上げ棒グラフで描く
+  description: 細胞の種類を原著と同じ順に並べ、位置ごとの割合を 100% になるように積み上げる。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    COL = ["#a6cee3", "#1f78b4", "#b2df8a", "#33a02c", "#fb9a99", "#e31a1c", "#fdbf6f", "#ff7f00", "#cab2d6", "#6a3d9a", "#b15928"]
+    plt.rcParams.update({"font.size": 13, "font.family": "Arial"})
+    fig, ax = plt.subplots(figsize=(9.6, 6.4))
+    y, left = np.arange(len(ORDER)), np.zeros(len(ORDER))
+    for k, c in zip(NAMES, COL):
+        ax.barh(y, tab.loc[k], left=left, height=0.88, color=c, label=k)
+        left += tab.loc[k].to_numpy()
+    ax.set_yticks(y, ORDER)
+    ax.invert_yaxis()
+    ax.margins(y=0.02)
+    ax.set(xlim=(0, 100), xlabel="Differentially accessible regions (%)")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=12)
+    fig.savefig("kidney-dar-locations.png", dpi=200, bbox_inches="tight")
+  caution: 割合だけでは領域の数がわからない。ここでは 102（PODO）から 2,489（PCT）まで差がある。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、anndata 0.10.9、numpy 1.26.4、pandas 3.0.6、scipy 1.13.1、h5py 3.16.0、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending
