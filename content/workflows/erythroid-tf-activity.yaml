@@ -1,0 +1,188 @@
+title: scATAC-seq と発現から転写因子の活性を推定する
+summary: 骨髄の CD34 陽性細胞で、遺伝子に結びつくピークのモチーフから発現を予測し、赤血球への分化で働く転写因子を調べる。
+language: python
+methods:
+- chromatin-accessibility
+dataset: gse200046
+tools:
+- scanpy
+inputs:
+- file: GSE200046_cd34_multiome_rna.h5ad.gz
+  contents: 6,881 細胞の遺伝子発現と細胞の種類
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/GSE200046_cd34_multiome_rna.h5ad.gz
+  size: 約 400 MB
+- file: GSE200046_cd34_multiome_atac.h5ad.gz
+  contents: 同じ細胞の 246,113 ピークのカウントとメタセルの番号
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/GSE200046_cd34_multiome_atac.h5ad.gz
+  size: 約 487 MB
+- file: refGene.txt.gz
+  contents: 遺伝子の位置（hg38）
+  url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz
+  size: 約 9 MB
+- file: pwm_ad.h5ad
+  contents: 246,113 ピークの 729 転写因子のモチーフのスコア
+  url: https://dp-lab-data-public.s3.amazonaws.com/SEACells-multiome/pwm_ad.h5ad
+  size: 約 78 MB
+setup: pip install anndata scanpy pandas scipy scikit-learn matplotlib
+run: python erythroid-tf-activity.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データ、遺伝子の位置、モチーフの表を取得する
+  description: GEO から発現とピークのファイル、UCSC から遺伝子の位置、著者の公開場所からピークごとのモチーフのスコアを取得する。
+  code: |-
+    import gzip
+    import shutil
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    base = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/"
+    for name in ["GSE200046_cd34_multiome_rna.h5ad.gz", "GSE200046_cd34_multiome_atac.h5ad.gz"]:
+        if not Path(name).exists():
+            urlretrieve(base + name, name)
+        if not Path(name.removesuffix(".gz")).exists():
+            with gzip.open(name) as packed, open(name.removesuffix(".gz"), "wb") as plain:
+                shutil.copyfileobj(packed, plain)
+    if not Path("refGene.txt.gz").exists():
+        urlretrieve("https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz", "refGene.txt.gz")
+    if not Path("pwm_ad.h5ad").exists():
+        urlretrieve("https://dp-lab-data-public.s3.amazonaws.com/SEACells-multiome/pwm_ad.h5ad", "pwm_ad.h5ad")
+  caution: モチーフの表は、このデータのピークに対して計算されたもの。別のデータでは、ピークの配列からモチーフを探し直す。
+- title: メタセルごとに集計し、順位にする
+  description: ファイルに入っているメタセルの番号でカウントを足し合わせ、発現とピークを順位に変える。
+  code: |-
+    import anndata as ad
+    import numpy as np
+    import pandas as pd
+    from scipy import sparse
+    from scipy.stats import rankdata
+
+    rna = ad.read_h5ad("GSE200046_cd34_multiome_rna.h5ad")
+    atac = ad.read_h5ad("GSE200046_cd34_multiome_atac.h5ad")
+    metacell, names = pd.factorize(atac.obs["SEACell"].astype(str))
+    members = sparse.csr_matrix((np.ones(atac.n_obs), (metacell, np.arange(atac.n_obs))))
+    rna_counts = (members @ rna.raw.X).toarray()
+    atac_counts = (members @ atac.raw.X).toarray().astype("float32")
+
+    def ranks(counts):
+        rank = rankdata(counts / counts.sum(axis=1, keepdims=True), axis=0).astype("float32")
+        rank -= rank.mean(axis=0)
+        return rank / np.maximum(np.linalg.norm(rank, axis=0), 1e-9)
+
+    rna_rank, atac_rank = ranks(rna_counts), ranks(atac_counts)
+    print(len(names), "metacells,", rna.n_vars, "genes,", atac.n_vars, "peaks")
+  caution: 先に順位を標準化しておくと、順位相関を行列の掛け算だけで計算できる。
+- title: 遺伝子と結びつくピークを決める
+  description: 遺伝子の前後 100 kb のピークと発現の相関を、GC 含量と読まれた数が似た 100 個のピークと比べる。結びつくピークが 5 個以上ある遺伝子を残す。
+  code: |-
+    genes = pd.read_csv("refGene.txt.gz", sep="\t", header=None, usecols=[2, 4, 5, 12])
+    genes.columns = ["chrom", "start", "end", "gene"]
+    genes = genes[genes["chrom"].isin(atac.var["seqnames"].unique())]
+    genes = genes.assign(length=genes["end"] - genes["start"]).sort_values("length").drop_duplicates("gene", keep="last").set_index("gene")
+
+    rng = np.random.default_rng(0)
+    depth = np.log10(atac_counts.sum(axis=0))
+    gc_bin = np.digitize(atac.var["GC"], np.linspace(0, 1, 50))
+    depth_bin = np.digitize(depth, np.linspace(depth.min(), depth.max(), 50))
+    group = gc_bin * 100 + depth_bin
+    background = {
+        g: rng.choice(i, 100, replace=len(i) < 100) for g, i in pd.Series(np.arange(len(group))).groupby(group).indices.items()
+    }
+    position = {c: np.flatnonzero(atac.var["seqnames"] == c) for c in atac.var["seqnames"].unique()}
+    starts, ends = atac.var["start"].to_numpy(), atac.var["end"].to_numpy()
+    linked = {}
+    for j, gene in enumerate(rna.var_names):
+        if gene not in genes.index:
+            continue
+        chrom, start, end = genes.loc[gene, ["chrom", "start", "end"]]
+        near = position[chrom]
+        near = near[(ends[near] > start - 100_000) & (starts[near] < end + 100_000)]
+        if len(near) < 5:
+            continue
+        correlation = rna_rank[:, j] @ atac_rank[:, near]
+        random = np.stack([background[g] for g in group[near]])
+        expected = (rna_rank[:, j] @ atac_rank[:, random.ravel()]).reshape(random.shape)
+        z = (correlation - expected.mean(axis=1)) / expected.std(axis=1)
+        linked[gene] = near[(z > 1.2816) & (correlation > 0.1)], correlation[(z > 1.2816) & (correlation > 0.1)]
+    linked = {gene: link for gene, link in linked.items() if len(link[0]) >= 5}
+    print(len(linked), "genes with 5 or more linked peaks")
+  caution: 結びつくピークが少ない遺伝子を入れると、モチーフの行列がほとんど 0 になる。
+- title: 赤血球系で変わる遺伝子を選び、発現をなめらかにする
+  description: 造血幹細胞（HSC）、MEP、赤血球系（Ery）で高い遺伝子を選ぶ。メタセルを擬似時間の順に並べ、発現の変化をなめらかな曲線に直す。
+  code: |-
+    import scanpy as sc
+    from scipy.interpolate import make_smoothing_spline
+
+    stages = ["HSC", "MEP", "Ery"]
+    cells = ad.AnnData(rna.raw.X, obs=rna.obs[["celltype"]], var=pd.DataFrame(index=rna.var_names))
+    sc.pp.normalize_total(cells)
+    sc.pp.log1p(cells)
+    sc.tl.rank_genes_groups(cells, "celltype", groups=stages, method="t-test_overestim_var")
+    changed = sc.get.rank_genes_groups_df(cells, stages, pval_cutoff=0.01, log2fc_min=np.log2(1.5))["names"]
+    genes_used = sorted(set(changed) & set(linked))
+
+    cell_type = pd.crosstab(metacell, rna.obs["celltype"].to_numpy()).idxmax(axis=1)
+    pseudotime = rna.obs["palantir_pseudotime"].groupby(metacell).mean()
+    order = pseudotime[cell_type.isin(stages)].sort_values().index.to_numpy()
+    depth = rna_counts.sum(axis=1, keepdims=True)
+    expression = pd.DataFrame(np.log1p(rna_counts / depth * np.median(depth)), columns=rna.var_names)
+    smooth = [make_smoothing_spline(pseudotime[order], expression.loc[order, gene])(pseudotime[order]) for gene in genes_used]
+    target = pd.DataFrame(smooth, index=genes_used, columns=order)
+    target = target.sub(target.mean(axis=1), axis=0).div(target.std(axis=1), axis=0)
+    print(target.shape[0], "genes,", target.shape[1], "metacells")
+  caution: 発現は遺伝子ごとに標準化する。そのため、この後の活性は 3 つの段階の中での相対的な値になる。
+- title: 遺伝子と転写因子の行列を作る
+  description: 遺伝子ごとに、結びつくピークのモチーフのスコアを相関で重みづけして平均する。転写因子は、3 つの段階のどれかで発現が高いものに絞る。
+  code: |-
+    motifs = ad.read_h5ad("pwm_ad.h5ad")
+    assert (motifs.obs_names == atac.var_names).all()
+    factor_z = expression[[f for f in motifs.var_names if f in rna.var_names]]
+    factor_z = (factor_z - factor_z.mean()) / factor_z.std()
+    factors = factor_z.columns[(factor_z.groupby(cell_type).mean().loc[stages] > 0.5).any()]
+    scores = motifs[:, factors].X.tocsr()
+    matrix = np.stack([weight @ scores[peaks] / weight.sum() for peaks, weight in (linked[gene] for gene in genes_used)])
+    matrix = (matrix - matrix.mean(axis=0)) / np.maximum(matrix.std(axis=0), 1e-9)
+    print(len(factors), "transcription factors")
+  caution: 似たモチーフをもつ因子は区別しにくい。発現していない因子は、先に除いておく。
+- title: Lasso 回帰で活性を推定する
+  description: メタセルごとに、行列から発現を予測する。因子を 1 つ除いたときに予測の誤差が増えた量に、係数の符号を付けて活性とする。
+  code: |-
+    from sklearn.linear_model import LassoCV
+
+    activity = pd.DataFrame(0.0, index=factors, columns=order)
+    for m in order:
+        y = target[m].to_numpy()
+        model = LassoCV(cv=10, max_iter=10000, random_state=0).fit(matrix, y)
+        residual = y - model.predict(matrix)
+        without = residual[:, None] + matrix * model.coef_
+        activity[m] = ((without**2).mean(axis=0) - (residual**2).mean()) * np.sign(model.coef_)
+    print(activity.abs().sum(axis=1).nlargest(15).round(3).to_string())
+  caution: 似たモチーフの因子が複数あると、Lasso はその中の一部だけを選ぶことがある。活性が 0 でも、働いていないとは限らない。
+- title: ヒートマップを描く
+  description: 原著と同じ 5 つの因子について、擬似時間の順に活性を並べる。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    shown = ["FLI1", "ELF1", "GATA1", "GATA2", "KLF1"]
+    print(activity.reindex(shown).T.groupby(cell_type[order]).mean().T.round(4).to_string())
+    colors = {"HSC": "#e377b4", "MEP": "#8bc34a", "Ery": "#2e9e4f"}
+    figure, axes = plt.subplots(3, 1, figsize=(10, 4), height_ratios=[1, 1, 12], sharex=True)
+    axes[0].imshow([[plt.matplotlib.colors.to_rgb(colors[cell_type[m]]) for m in order]], aspect="auto")
+    axes[1].imshow([pseudotime[order]], aspect="auto", cmap="plasma")
+    image = axes[2].imshow(activity.reindex(shown), aspect="auto", cmap="RdBu_r", vmin=-0.01, vmax=0.01)
+    axes[0].set_yticks([0], ["Stage"], fontsize=11)
+    axes[1].set_yticks([0], ["Pseudotime"], fontsize=11)
+    axes[2].set_yticks(range(len(shown)), shown, fontsize=12)
+    axes[2].set_xticks([])
+    axes[2].set_xlabel("Metacells", fontsize=12)
+    axes[0].legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in colors.values()], colors, ncols=3, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1), fontsize=11)
+    figure.colorbar(image, ax=axes, label="TF activity", pad=0.02)
+    figure.savefig("tf_activity.png", dpi=170, bbox_inches="tight")
+  caution: 色の範囲は ±0.01 に区切っているため、それを超える値は同じ色になる。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、anndata 0.10.9、scanpy 1.10.4、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

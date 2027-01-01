@@ -87,3 +87,5 @@ CosMx で測った肝内胆管がんの切片で、細胞を 1 つずつ種類�
 細胞の種類ごとに、推定された量が 8 つのニッチへどう分かれるかを割合（%）で示したヒートマップ。: Heatmap showing how the estimated abundance of each cell type is divided among eight niches, as percentages.
 線条体の中で少しずつ変わる遺伝子発現: Gradual change of gene expression across the striatum
 線条体の D1 ニューロンを分類（左）と発現の第 1 主成分（中央）で色分けし、第 1 主成分と脳の中の位置の関係を散布図（右）で示した図。: D1 neurons in the striatum colored by class (left) and by the first principal component of expression (middle), with a scatter plot of this component against position in the brain (right).
+赤血球への分化で働く転写因子: Transcription factor activity in erythroid differentiation
+発現とピークの結びつきから推定した転写因子の活性を、造血幹細胞から赤血球系へ並べたメタセルごとに示したヒートマップ。: Heatmap of transcription factor activity inferred from links between expression and peaks, for metacells ordered from hematopoietic stem cells to erythroid cells.
