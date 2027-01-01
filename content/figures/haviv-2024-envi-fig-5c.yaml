@@ -1,0 +1,18 @@
+paper: haviv-2024-envi
+label: Fig. 5c
+heading: 大脳皮質の介在ニューロンの深さを、まわりの環境から表す
+plotType: spatial
+description: マウスの運動野の MERFISH で、ソマトスタチン（Sst）を発現する介在ニューロンを三角で示し、まわりの環境から求めた皮質の深さ（pseudo-depth）で色分けした図。
+datasets:
+- merfish-mouse-motor-cortex
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11445396/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41587-024-02193-4/MediaObjects/41587_2024_2193_Fig5_HTML.png
+  panel:
+  - 36.8
+  - 29.6
+  - 71.5
+  - 66.6
+review:
+  state: pending

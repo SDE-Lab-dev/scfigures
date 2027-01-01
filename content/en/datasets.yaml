@@ -60,3 +60,5 @@ GEO の公開データ。データ本体は再配布しない。: Public data in
 BRCA1 を欠くマウスの乳腺腫瘍の Visium の切片。このサイトの図では、治療前、TAC またはシスプラチンの投与から 7 日、12 日、約 30 日の 25 切片を使う。: 'Visium sections of mouse mammary tumors lacking BRCA1. Figures on this site use 25 sections: before treatment, and 7, 12 and about 30 days after TAC or cisplatin.'
 胚: Embryo
 器官ができる時期のマウスの胚 3 個の seqFISH。351 遺伝子を 57,536 細胞で測ったもの。このサイトの図では 1 個目の胚を使う。: seqFISH of three mouse embryos during organogenesis, with 351 genes measured in 57,536 cells. Figures on this site use the first embryo.
+一次運動野: Primary motor cortex
+マウスの一次運動野の MERFISH。254 遺伝子を 64 切片の 276,556 細胞で測ったもの。元のデータは Zhang ほか（Nature 2021）で、ENVI の著者がチュートリアル用に整えたファイルを使う。: MERFISH of the mouse primary motor cortex, with 254 genes in 276,556 cells from 64 sections. The data are from Zhang et al. (Nature 2021), and the file prepared by the ENVI authors for their tutorial is used.

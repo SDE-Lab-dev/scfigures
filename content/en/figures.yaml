@@ -107,3 +107,5 @@ GATA2 遺伝子の周りで開いている領域を 3 種類の細胞で並べ�
 マウスの乳腺腫瘍の切片で、増殖、上皮間葉転換（EMT）、低酸素のニッチのスコアを、治療前、治療後に残った時期、再発した時期で並べた図。: Scores of proliferative, epithelial-mesenchymal transition (EMT) and hypoxic niches in mouse mammary tumor sections, before treatment, while residual and after recurrence.
 胚の脊髄で、頭側から尾側へ変わるニッチ: Niches changing from head to tail in the embryonic spinal cord
 マウスの胚の seqFISH で、脊髄の細胞と神経中胚葉前駆細胞（NMP）を、まわりの環境の違いを表す値（COVET の拡散成分）で色分けした図。: seqFISH of a mouse embryo, with spinal cord cells and neuromesodermal progenitors (NMP) colored by a value that describes differences in their surroundings (a diffusion component of COVET).
+大脳皮質の介在ニューロンの深さを、まわりの環境から表す: Depth of cortical interneurons from their surroundings
+マウスの運動野の MERFISH で、ソマトスタチン（Sst）を発現する介在ニューロンを三角で示し、まわりの環境から求めた皮質の深さ（pseudo-depth）で色分けした図。: MERFISH of the mouse motor cortex, with interneurons expressing somatostatin (Sst) shown as triangles, colored by cortical depth estimated from their surroundings (pseudo-depth).

@@ -31,6 +31,7 @@ organisms:
 tissue: 胚、脳
 datasets:
 - seqfish-mouse-embryo
+- merfish-mouse-motor-cortex
 code:
   state: open
   url: https://github.com/dpeerlab/ENVI
