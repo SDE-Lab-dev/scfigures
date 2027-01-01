@@ -134,8 +134,6 @@ LSI の反復: LSI iterations
 測った遺伝子の数: Number of genes measured
 ? 似た状態の細胞を SEACells でメタセルにまとめた。遺伝子ごとに前後 100 kb にあるピークを選び、メタセルごとの発現と開き具合の相関を計算した。遺伝子ごとに、相関するピークのうち開いているものの割合を求め、分化の順に比べた。結びつくピークのモチーフから発現を予測する Lasso 回帰を行い、転写因子の活性を推定した。遺伝子ごとの開き具合の推移は、一般化加法モデルで擬似時間に沿ってなめらかにした。
 : Cells in similar states were grouped into metacells with SEACells. For each gene, peaks within 100 kb on either side were selected, and the correlation between expression and accessibility was calculated across metacells. For each gene, the fraction of correlated peaks that are open was calculated and compared along differentiation. Lasso regression was used to predict expression from motifs in the linked peaks and infer transcription factor activity. The trend in accessibility of each gene was smoothed along pseudotime with generalized additive models.
-腎臓の細胞の種類ごとに、特徴的に開いている領域と、それがゲノムのどこにあるかを調べるため。: To find regions that are more open in each kidney cell type and where they are in the genome.
-Signac の FindMarkers で、細胞の種類ごとに開いている領域を選んだ。それぞれの領域を、転写開始点から 3 kb 以内のプロモーター、エクソン、イントロン、遺伝子の間などに分けた。: Regions more open in each cell type were selected with FindMarkers in Signac. Each region was assigned to a promoter within 3 kb of a transcription start site, an exon, an intron, a region between genes, and so on.
 対数変化量の下限: Minimum log fold change
 領域が開いている細胞の割合の下限: Minimum share of cells with the region open
 腫瘍の中のニッチが、治療の前、薬のあとに残った時期、再発した時期でどう変わるかを調べるため。: To examine how niches in the tumor change before treatment, while residual after drugs, and after recurrence.
@@ -144,3 +142,6 @@ Signac の FindMarkers で、細胞の種類ごとに開いている領域を選
 COVET に使う近くの細胞の数: Number of nearby cells for COVET
 脊髄の細胞や大脳皮質の介在ニューロンで、まわりの環境が位置とともに連続して変わる様子を捉えるため。: To capture how the surroundings of spinal cord cells and cortical interneurons change continuously with position.
 近くの 8 細胞での遺伝子発現の共分散（COVET）を細胞ごとに求めた。空間データの COVET と、ENVI でシングルセル RNA-seq から推定した COVET を合わせ、その近さから拡散成分を計算した。: The covariance of gene expression in the 8 nearest cells (COVET) was computed for each cell. Diffusion components were calculated from the similarity of COVET matrices, combining those of spatial data with those predicted by ENVI for single-cell RNA-seq.
+腎臓の細胞の種類ごとに、特徴的に開いている領域とそのゲノム上の位置、はたらいている転写因子を調べるため。: To find regions that are more open in each kidney cell type, where they are in the genome, and which transcription factors are active.
+? Signac の FindMarkers で、細胞の種類ごとに開いている領域を選んだ。それぞれの領域を、転写開始点から 3 kb 以内のプロモーター、エクソン、イントロン、遺伝子の間などに分けた。転写因子の活性は、JASPAR2018 のモチーフを使って chromVAR で求め、細胞の種類ごとに平均した。
+: Regions more open in each cell type were selected with FindMarkers in Signac. Each region was assigned to promoters within 3 kb of the transcription start site, exons, introns, intergenic regions and others. Transcription factor activity was calculated by chromVAR with JASPAR2018 motifs and averaged for each cell type.

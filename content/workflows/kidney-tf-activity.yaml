@@ -1,0 +1,162 @@
+title: 細胞ごとにはたらく転写因子を、領域の開き具合から調べる
+summary: ヒトの腎臓のシングル核 ATAC-seq で、転写因子のモチーフを含む領域の開き具合を chromVAR で求め、14 種類の細胞で比べる。
+language: r
+methods:
+- chromatin-accessibility
+dataset: gse151302
+tools:
+- chromvar
+- motifmatchr
+inputs:
+- file: GSM4572187_Control1_filtered_peak_bc_matrix.h5
+  contents: 1 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572187/suppl/GSM4572187_Control1_filtered_peak_bc_matrix.h5
+  size: 約 74 MB
+- file: GSM4572188_Control2_filtered_peak_bc_matrix.h5
+  contents: 2 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572188/suppl/GSM4572188_Control2_filtered_peak_bc_matrix.h5
+  size: 約 62 MB
+- file: GSM4572189_Control3_filtered_peak_bc_matrix.h5
+  contents: 3 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572189/suppl/GSM4572189_Control3_filtered_peak_bc_matrix.h5
+  size: 約 122 MB
+- file: GSM4572190_Control4_filtered_peak_bc_matrix.h5
+  contents: 4 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572190/suppl/GSM4572190_Control4_filtered_peak_bc_matrix.h5
+  size: 約 83 MB
+- file: GSM4572191_Control5_filtered_peak_bc_matrix.h5
+  contents: 5 人目のピークと細胞の行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/GSM4572191/suppl/GSM4572191_Control5_filtered_peak_bc_matrix.h5
+  size: 約 86 MB
+- file: muto2021-atac.h5ad
+  contents: 著者がつけた細胞の種類（CELLxGENE）
+  url: https://datasets.cellxgene.cziscience.com/01a8c684-c327-47a2-ba8c-adb0892c4c76.h5ad
+  size: 約 683 MB
+- file: hg38.2bit
+  contents: ヒトゲノム hg38 の配列（UCSC）
+  url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit
+  size: 約 835 MB
+setup: Rscript -e 'install.packages(c("BiocManager", "pheatmap")); BiocManager::install(c("chromVAR", "motifmatchr", "TFBSTools", "JASPAR2018", "rtracklayer", "rhdf5"))'
+run: Rscript kidney-tf-activity.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した（約 2 時間 30 分）。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: ピークの行列、細胞の種類、ゲノム配列を取得する
+  description: GEO から 5 人分のピークと細胞の行列を、CELLxGENE から著者がつけた細胞の種類を、UCSC からヒトゲノム（hg38）の配列を取得する。
+  code: |-
+    options(timeout = 7200)
+    donors <- c(
+      "GSM4572187_Control1_filtered_peak_bc_matrix.h5",
+      "GSM4572188_Control2_filtered_peak_bc_matrix.h5",
+      "GSM4572189_Control3_filtered_peak_bc_matrix.h5",
+      "GSM4572190_Control4_filtered_peak_bc_matrix.h5",
+      "GSM4572191_Control5_filtered_peak_bc_matrix.h5"
+    )
+    urls <- c(
+      setNames(paste0("https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4572nnn/", substr(donors, 1, 10), "/suppl/", donors), donors),
+      "muto2021-atac.h5ad" = "https://datasets.cellxgene.cziscience.com/01a8c684-c327-47a2-ba8c-adb0892c4c76.h5ad",
+      "hg38.2bit" = "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit"
+    )
+    for (file in names(urls)) if (!file.exists(file)) download.file(urls[file], file, mode = "wb")
+  caution: 合わせて約 1.9 GB になる。途中で切れたファイルが残っていると、次の実行で読めずに止まる。
+- title: 細胞の種類を読む
+  description: CELLxGENE のファイルから、人の番号とバーコードを組み合わせた名前ごとに、著者がつけた細胞の種類を読む。
+  code: |-
+    suppressPackageStartupMessages({
+      library(rhdf5)
+      library(Matrix)
+      library(GenomicRanges)
+    })
+
+    obs <- h5read("muto2021-atac.h5ad", "obs")
+    text <- function(x) as.character(x$categories)[x$codes + 1]
+    donor <- text(obs$donor_id)
+    type <- text(obs$author_cell_type)
+    names(type) <- paste0(substring(donor, nchar(donor)), "_", sub("-.*", "", obs[["_index"]]))
+    order <- c("PCT", "PST", "PT_VCAM1", "PEC", "TAL", "DCT", "CNT", "PC", "ICA", "ICB", "PODO", "ENDO", "MES_FIB", "LEUK")
+  caution: 同じバーコードが別の人にも出てくるので、人の番号を付けて区別する。
+- title: 5 人のピークを共通の領域にまとめる
+  description: 重なるピークを 1 つの領域にまとめてカウントを足し、27,034 細胞の 1% 以上で開いている 99,813 領域を残す。
+  code: |-
+    peaks <- lapply(donors, function(file) {
+      features <- h5read(file, "matrix/features")
+      GRanges(as.character(if (is.null(features$id)) features$name else features$id))
+    })
+    regions <- reduce(do.call(c, peaks))
+    regions <- regions[as.character(seqnames(regions)) %in% paste0("chr", c(1:22, "X"))]
+
+    load <- function(i) {
+      m <- h5read(donors[i], "matrix", bit64conversion = "double")
+      x <- sparseMatrix(i = m$indices, p = m$indptr, x = as.numeric(m$data), dims = m$shape, index1 = FALSE)
+      colnames(x) <- paste0(i, "_", sub("-.*", "", m$barcodes))
+      rm(m)
+      x <- x[, colnames(x) %in% names(type)]
+      hit <- findOverlaps(peaks[[i]], regions)
+      sparseMatrix(i = subjectHits(hit), j = queryHits(hit), x = 1, dims = c(length(regions), nrow(x))) %*% x
+    }
+    counts <- load(1)
+    for (i in 2:5) {
+      counts <- cbind(counts, load(i))
+      invisible(gc())
+    }
+    type <- factor(type[colnames(counts)], order)
+    open <- rowSums(counts > 0) >= 0.01 * ncol(counts)
+    counts <- counts[open, ]
+    regions <- regions[open]
+    invisible(gc())
+    print(dim(counts))
+    print(table(type))
+  caution: 1 人ずつ読み、使う細胞だけを残してから結合する。5 人分をまとめて読むと、メモリが 13 GB を超えた。
+- title: 転写因子のモチーフを含む領域を探す
+  description: JASPAR2018 にあるヒトの 452 モチーフを、各領域の配列と照合する。
+  code: |-
+    suppressPackageStartupMessages({
+      library(rtracklayer)
+      library(Biostrings)
+      library(TFBSTools)
+      library(JASPAR2018)
+      library(motifmatchr)
+    })
+
+    motifs <- getMatrixSet(JASPAR2018, list(species = 9606, all_versions = FALSE))
+    sequence <- import(TwoBitFile("hg38.2bit"), which = regions)
+    found <- motifMatches(matchMotifs(motifs, sequence, genome = NULL, bg = "subject", p.cutoff = 5e-5))
+    print(dim(found))
+  caution: 似た配列に結合する転写因子はモチーフも似ていて、同じ領域に当たる。図だけでは、どの因子がはたらいているかを分けられない。
+- title: chromVAR で転写因子の活性を求める
+  description: モチーフを含む領域の開き具合が、GC 含量と平均の開き具合が近い領域と比べてどれだけ高いかを細胞ごとに求め、細胞の種類ごとに平均する。
+  code: |-
+    suppressPackageStartupMessages({
+      library(chromVAR)
+      library(SummarizedExperiment)
+    })
+
+    BiocParallel::register(BiocParallel::SerialParam())
+    experiment <- SummarizedExperiment(list(counts = counts), rowRanges = regions)
+    rowData(experiment)$bias <- letterFrequency(sequence, "GC", as.prob = TRUE)[, 1]
+    set.seed(1234)
+    activity <- deviationScores(computeDeviations(experiment, annotations = found))
+    average <- sapply(order, function(t) rowMeans(activity[, type == t], na.rm = TRUE))
+    rownames(average) <- make.unique(name(motifs))
+  caution: 並列にせず 1 つずつ計算したため、全体で約 2 時間 30 分 かかった。並列にすると速くなるが、メモリも増える。
+- title: ヒートマップを描く
+  description: 活性が最も高い細胞の種類の順に転写因子を並べ、行ごとに z スコアにして色で塗る。
+  code: |-
+    average <- average[rowSums(is.na(average)) == 0, ]
+    average <- average[base::order(max.col(average, "first"), -apply(average, 1, max)), ]
+    table <- t(scale(t(average)))
+    print(dim(table))
+    print(tapply(rownames(table), order[max.col(table, "first")], function(x) head(x, 6)))
+    colors <- colorRampPalette(c("#053061", "#2166ac", "#4393c3", "#92c5de", "#f7f7f7", "#f4a582", "#d6604d", "#b2182b", "#67001f"))(100)
+    pheatmap::pheatmap(table,
+      cluster_rows = FALSE, cluster_cols = FALSE, show_rownames = FALSE, color = colors, breaks = seq(-3.5, 3.5, length.out = 101),
+      border_color = NA, fontsize = 13, filename = "kidney-tf-heatmap.png", width = 6, height = 7.5
+    )
+  caution: z スコアは行の中での相対的な高さを表す。違う転写因子の間で、色から活性の強さを比べることはできない。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、chromVAR 1.28.0、motifmatchr 1.28.0、TFBSTools 1.44.0、JASPAR2018 1.1.1、rtracklayer 1.66.0、rhdf5 2.50.2、Matrix 1.7.2、pheatmap 1.0.13）、固定した環境はまだ提供していない。
+review:
+  state: pending

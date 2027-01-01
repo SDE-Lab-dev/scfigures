@@ -1,8 +1,9 @@
 paper: muto-2021-human-kidney
 method: chromatin-accessibility
-tools: []
-purpose: 腎臓の細胞の種類ごとに、特徴的に開いている領域と、それがゲノムのどこにあるかを調べるため。
-procedure: Signac の FindMarkers で、細胞の種類ごとに開いている領域を選んだ。それぞれの領域を、転写開始点から 3 kb 以内のプロモーター、エクソン、イントロン、遺伝子の間などに分けた。
+tools:
+- chromvar
+purpose: 腎臓の細胞の種類ごとに、特徴的に開いている領域とそのゲノム上の位置、はたらいている転写因子を調べるため。
+procedure: Signac の FindMarkers で、細胞の種類ごとに開いている領域を選んだ。それぞれの領域を、転写開始点から 3 kb 以内のプロモーター、エクソン、イントロン、遺伝子の間などに分けた。転写因子の活性は、JASPAR2018 のモチーフを使って chromVAR で求め、細胞の種類ごとに平均した。
 parameters:
 - name: 対数変化量の下限
   value: '0.25'
@@ -11,6 +12,7 @@ parameters:
 figures:
 - muto-2021-human-kidney-fig-2a
 - muto-2021-human-kidney-fig-2b
+- muto-2021-human-kidney-fig-3a
 evidence:
 - section: Methods
   quote: FindMarkers function using a log-fold-change threshold of 0.25 for peaks present in at least 20% of cells (FDR < 0.05)
@@ -18,6 +20,10 @@ evidence:
   quote: the majority of DAR were located in a promoter region within 3 kb of the nearest transcriptional start site
 - section: Figure 2
   quote: Heatmap of average number of Tn5 cut sites within a differentially accessible region (DAR) for each cell type
+- section: Methods
+  quote: Transcription factor activity was estimated using the final snATAC-seq library and chromVAR v1.6.0
+- section: Figure 3
+  quote: Heatmap of average chromVAR motif activity for each cell type
 extractedBy: ai
 extractedAt: '2027-01-01'
 review:

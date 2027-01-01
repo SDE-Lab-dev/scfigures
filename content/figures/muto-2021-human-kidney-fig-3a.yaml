@@ -1,0 +1,18 @@
+paper: muto-2021-human-kidney
+label: Fig. 3a
+heading: 腎臓の細胞ごとの転写因子の活性
+plotType: heatmap
+description: 腎臓の 14 種類の細胞で、転写因子のモチーフを含む領域の開き具合（chromVAR の活性）を行に並べ、平均を色で示した図。
+datasets:
+- gse151302
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8044133/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-22368-w/MediaObjects/41467_2021_22368_Fig3_HTML.png
+  panel:
+  - 0
+  - 0
+  - 29.4
+  - 32.2
+review:
+  state: pending
