@@ -9,12 +9,15 @@ parameters:
 - name: 領域が開いている細胞の割合の下限
   value: 20%
 figures:
+- muto-2021-human-kidney-fig-2a
 - muto-2021-human-kidney-fig-2b
 evidence:
 - section: Methods
   quote: FindMarkers function using a log-fold-change threshold of 0.25 for peaks present in at least 20% of cells (FDR < 0.05)
 - section: Results
   quote: the majority of DAR were located in a promoter region within 3 kb of the nearest transcriptional start site
+- section: Figure 2
+  quote: Heatmap of average number of Tn5 cut sites within a differentially accessible region (DAR) for each cell type
 extractedBy: ai
 extractedAt: '2027-01-01'
 review:
