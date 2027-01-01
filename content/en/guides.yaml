@@ -331,3 +331,9 @@ GEO にある骨髄の CD34 陽性細胞のデータから、GATA2 の周りで�
 発現と正の相関があるピークだけを弧で結び、12 本になった。比べるピークの選び方に乱数を使うため、境目のピークは乱数で変わる。: Only peaks positively correlated with expression are connected, giving 12 arcs. Comparison peaks are chosen at random, so peaks near the cutoff can change with the random seed.
 ? 公開データから描いた GATA2 の周りの図。3 種類の細胞の開いた領域が棒で並び、その下で 12 本の弧が GATA2 の転写開始点と離れた領域を結ぶ。転写開始点の左側の 1 か所は、HSC ではほとんど閉じていて、MEP と Ery で開く。
 : GATA2 region drawn from public data. Bars show open regions in three cell types, and below them 12 arcs connect the GATA2 transcription start site to other regions. One region to the left of the start site is nearly closed in HSC and open in MEP and Ery.
+GEO にある骨髄の CD34 陽性細胞のデータから、遺伝子ごとの開き具合を計算し、赤血球への分化に沿った変化を線で描く。: Use data from CD34+ bone marrow cells in GEO to calculate the accessibility of each gene and draw its change along erythroid differentiation.
+開く遺伝子と閉じる遺伝子を分ける基準は、原著の本文と方法で確認できなかった。こちらは始めと終わりの差が 0.2 を超えるものとし、608 と 308 の遺伝子になった。: The criterion for opening and closing genes was not found in the main text or methods of the paper. Here, genes whose start and end differ by more than 0.2 are used, giving 608 and 308 genes.
+開く遺伝子の始めの値は、原著ではおよそ 0.3 以上、こちらでは 0.1 前後から広がる。開いたピークの決め方と、遺伝子の選び方の違いによると考えられる。: Opening genes start at about 0.3 or higher in the paper, and spread from about 0.1 here. This is probably due to differences in how open peaks are called and how genes are selected.
+原著は一般化加法モデルを使っている。こちらはスプラインとリッジ回帰を使った。: The paper uses generalized additive models. Here, splines with ridge regression are used.
+原著の右側にある、遺伝子セットと転写因子モチーフの結果は描いていない。: Results for gene sets and transcription factor motifs on the right of the panel in the paper are not drawn.
+公開データから描いた線の図。橙の 608 遺伝子は分化に沿って開き具合が上がり、青の 308 遺伝子は下がる。下に HSC、MEP、Ery のメタセルの点が並ぶ。: Line plot drawn from public data. Accessibility rises along differentiation for 608 genes in orange and falls for 308 genes in blue. Points for HSC, MEP and Ery metacells are shown at the bottom.

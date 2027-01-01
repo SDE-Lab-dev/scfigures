@@ -1,0 +1,35 @@
+figure: persad-2023-seacells-fig-5e
+workflow: erythroid-accessibility-trends
+dataset: gse200046
+intro: GEO にある骨髄の CD34 陽性細胞のデータから、遺伝子ごとの開き具合を計算し、赤血球への分化に沿った変化を線で描く。
+differences:
+- 開く遺伝子と閉じる遺伝子を分ける基準は、原著の本文と方法で確認できなかった。こちらは始めと終わりの差が 0.2 を超えるものとし、608 と 308 の遺伝子になった。
+- 開く遺伝子の始めの値は、原著ではおよそ 0.3 以上、こちらでは 0.1 前後から広がる。開いたピークの決め方と、遺伝子の選び方の違いによると考えられる。
+- 原著は一般化加法モデルを使っている。こちらはスプラインとリッジ回帰を使った。
+- 原著の右側にある、遺伝子セットと転写因子モチーフの結果は描いていない。
+image:
+  src: /made/persad-2023-seacells-fig-5e.webp
+  alt: 公開データから描いた線の図。橙の 608 遺伝子は分化に沿って開き具合が上がり、青の 308 遺伝子は下がる。下に HSC、MEP、Ery のメタセルの点が並ぶ。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: anndata
+    version: 0.10.9
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: scipy
+    version: 1.13.1
+  - name: scikit-learn
+    version: 1.5.2
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending

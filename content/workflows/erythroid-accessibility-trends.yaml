@@ -1,0 +1,170 @@
+title: 遺伝子の開き具合の変化を、分化の順に線で描く
+summary: 骨髄の CD34 陽性細胞のマルチオームデータで、赤血球への分化に沿って開く遺伝子と閉じる遺伝子を探す。
+language: python
+methods:
+- chromatin-accessibility
+dataset: gse200046
+tools: []
+inputs:
+- file: GSE200046_cd34_multiome_rna.h5ad.gz
+  contents: 6,881 細胞の遺伝子発現と細胞の種類
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/GSE200046_cd34_multiome_rna.h5ad.gz
+  size: 約 400 MB
+- file: GSE200046_cd34_multiome_atac.h5ad.gz
+  contents: 同じ細胞の 246,113 ピークのカウントとメタセルの番号
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/GSE200046_cd34_multiome_atac.h5ad.gz
+  size: 約 487 MB
+- file: refGene.txt.gz
+  contents: 遺伝子の位置（hg38）
+  url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz
+  size: 約 9 MB
+setup: pip install anndata pandas scipy scikit-learn matplotlib
+run: python erythroid-accessibility-trends.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: データと遺伝子の位置を取得する
+  description: GEO から CD34 陽性細胞の発現とピークのファイルを、UCSC から遺伝子の位置の表を取得する。
+  code: |-
+    import gzip
+    import shutil
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    base = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200046/suppl/"
+    for name in ["GSE200046_cd34_multiome_rna.h5ad.gz", "GSE200046_cd34_multiome_atac.h5ad.gz"]:
+        if not Path(name).exists():
+            urlretrieve(base + name, name)
+        if not Path(name.removesuffix(".gz")).exists():
+            with gzip.open(name) as packed, open(name.removesuffix(".gz"), "wb") as plain:
+                shutil.copyfileobj(packed, plain)
+    if not Path("refGene.txt.gz").exists():
+        urlretrieve("https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz", "refGene.txt.gz")
+  caution: ピークと遺伝子の位置は、同じゲノムの版（hg38）でそろえる。
+- title: メタセルごとに集計し、順位にする
+  description: ファイルに入っているメタセルの番号でカウントを足し合わせ、発現とピークを順位に変える。
+  code: |-
+    import anndata as ad
+    import numpy as np
+    import pandas as pd
+    from scipy import sparse
+    from scipy.stats import rankdata
+
+    rna = ad.read_h5ad("GSE200046_cd34_multiome_rna.h5ad")
+    atac = ad.read_h5ad("GSE200046_cd34_multiome_atac.h5ad")
+    metacell, names = pd.factorize(atac.obs["SEACell"].astype(str))
+    members = sparse.csr_matrix((np.ones(atac.n_obs), (metacell, np.arange(atac.n_obs))))
+    rna_counts = (members @ rna.raw.X).toarray()
+    atac_counts = (members @ atac.raw.X).toarray().astype("float32")
+
+    def ranks(counts):
+        rank = rankdata(counts / counts.sum(axis=1, keepdims=True), axis=0).astype("float32")
+        rank -= rank.mean(axis=0)
+        return rank / np.maximum(np.linalg.norm(rank, axis=0), 1e-9)
+
+    rna_rank, atac_rank = ranks(rna_counts), ranks(atac_counts)
+    print(len(names), "metacells,", rna.n_vars, "genes,", atac.n_vars, "peaks")
+  caution: 先に順位を標準化しておくと、順位相関を行列の掛け算だけで計算できる。
+- title: 遺伝子と結びつくピークを決める
+  description: 遺伝子の前後 100 kb のピークと発現の相関を、GC 含量と読まれた数が似た 100 個のピークと比べる。結びつくピークが 10 個以上ある遺伝子を残す。
+  code: |-
+    genes = pd.read_csv("refGene.txt.gz", sep="\t", header=None, usecols=[2, 4, 5, 12])
+    genes.columns = ["chrom", "start", "end", "gene"]
+    genes = genes[genes["chrom"].isin(atac.var["seqnames"].unique())]
+    genes = genes.assign(length=genes["end"] - genes["start"]).sort_values("length").drop_duplicates("gene", keep="last").set_index("gene")
+
+    rng = np.random.default_rng(0)
+    depth = np.log10(atac_counts.sum(axis=0))
+    gc_bin = np.digitize(atac.var["GC"], np.linspace(0, 1, 50))
+    depth_bin = np.digitize(depth, np.linspace(depth.min(), depth.max(), 50))
+    group = gc_bin * 100 + depth_bin
+    background = {
+        g: rng.choice(i, 100, replace=len(i) < 100) for g, i in pd.Series(np.arange(len(group))).groupby(group).indices.items()
+    }
+    position = {c: np.flatnonzero(atac.var["seqnames"] == c) for c in atac.var["seqnames"].unique()}
+    starts, ends = atac.var["start"].to_numpy(), atac.var["end"].to_numpy()
+    linked = {}
+    for j, gene in enumerate(rna.var_names):
+        if gene not in genes.index:
+            continue
+        chrom, start, end = genes.loc[gene, ["chrom", "start", "end"]]
+        near = position[chrom]
+        near = near[(ends[near] > start - 100_000) & (starts[near] < end + 100_000)]
+        if len(near) < 10:
+            continue
+        correlation = rna_rank[:, j] @ atac_rank[:, near]
+        random = np.stack([background[g] for g in group[near]])
+        expected = (rna_rank[:, j] @ atac_rank[:, random.ravel()]).reshape(random.shape)
+        z = (correlation - expected.mean(axis=1)) / expected.std(axis=1)
+        linked[gene] = near[(z > 1.2816) & (correlation > 0.1)]  # one-sided p < 0.1
+    regulated = {gene: peaks for gene, peaks in linked.items() if len(peaks) > 9}
+    print(len(linked), "genes tested,", len(regulated), "with 10 or more linked peaks")
+  caution: 比較するピークは無作為に選ぶ。乱数の種を変えると、残る遺伝子の数が少し変わる。
+- title: 開いているピークの割合を求める
+  description: 近い 3 つのメタセルを合わせて読まれた数をそろえ、ポアソン分布で開いているピークを決める。遺伝子ごとに、結びつくピークのうち開いている割合を計算する。
+  code: |-
+    from scipy.stats import poisson
+    from sklearn.neighbors import NearestNeighbors
+
+    svd = pd.DataFrame(atac.obsm["X_svd"]).groupby(metacell).mean().to_numpy()
+    neighbors = NearestNeighbors(n_neighbors=3).fit(svd).kneighbors(svd, return_distance=False)
+    total = int(atac_counts.sum(axis=1).max())
+    is_open = np.zeros(atac_counts.shape, dtype=bool)
+    for m, near in enumerate(neighbors):
+        pooled = atac_counts[near].sum(axis=0).astype(float)
+        pooled = rng.multinomial(total, pooled / pooled.sum())
+        expected = 147 * total / (atac.n_vars * 5000)
+        is_open[m] = pooled >= poisson.ppf(1 - 0.01 / (pooled > 0).sum(), expected)
+    accessibility = np.column_stack([is_open[:, peaks].mean(axis=1) for peaks in regulated.values()])
+
+    cell_type = pd.crosstab(metacell, atac.obs["celltype"].to_numpy()).idxmax(axis=1).to_numpy()
+    pseudotime = rna.obs["palantir_pseudotime"].groupby(metacell).mean().to_numpy()
+  caution: 読まれた数をそろえないと、数の多いメタセルほど開いたピークが多く見える。
+- title: 遺伝子ごとの推移をなめらかにする
+  description: 造血幹細胞（HSC）、MEP、赤血球系（Ery）のメタセルを擬似時間の順に並べ、遺伝子ごとにスプラインを当てはめる。始めと終わりの差が 0.2 を超える遺伝子を、開く遺伝子と閉じる遺伝子に分ける。
+  code: |-
+    from sklearn.linear_model import RidgeCV
+    from sklearn.preprocessing import SplineTransformer
+
+    stages = {"HSC": "#e377b4", "MEP": "#8bc34a", "Ery": "#2e9e4f"}
+    lineage = np.flatnonzero(np.isin(cell_type, list(stages)))
+    time = pseudotime[lineage]
+    time = (time - time.min()) / (time.max() - time.min())
+    grid = np.linspace(0, 1, 100)
+    spline = SplineTransformer(n_knots=4, degree=3).fit([[0], [1]])
+    model = RidgeCV(np.logspace(-2, 2, 9)).fit(spline.transform(time[:, None]), accessibility[lineage])
+    trend = model.predict(spline.transform(grid[:, None]))
+    change = trend[-1] - trend[0]
+    opening, closing = change > 0.2, change < -0.2
+    print(len(lineage), "metacells,", opening.sum(), "opening and", closing.sum(), "closing genes")
+    names = np.array(list(regulated))
+    print("largest gains:", ", ".join(names[np.argsort(-change)[:12]]))
+    print("largest losses:", ", ".join(names[np.argsort(change)[:12]]))
+  caution: 変化の大きさで遺伝子を選んでいるので、2 つの群が分かれて見えるのは当然の結果になる。群の大きさと、含まれる遺伝子に注目する。
+- title: 開く遺伝子と閉じる遺伝子を線で描く
+  description: 遺伝子を 1 本の線とし、開く遺伝子を橙、閉じる遺伝子を青で描く。下の点は、メタセルの擬似時間と細胞の種類を示す。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    figure, axis = plt.subplots(figsize=(9, 5))
+    for genes_shown, color in [(closing, "#4472c4"), (opening, "#e07b4f")]:
+        axis.plot(grid, trend[:, genes_shown], color=color, linewidth=0.6, alpha=0.5)
+    axis.scatter(time, np.full(len(time), -0.05), color=[stages[t] for t in cell_type[lineage]], s=45, clip_on=False, zorder=3)
+    axis.text(0.02, 1.0, f"Opening genes (n = {opening.sum()})", color="#d2622f", fontsize=13)
+    axis.text(0.02, 0.93, f"Closing genes (n = {closing.sum()})", color="#4472c4", fontsize=13)
+    handles = [plt.Line2D([], [], marker="o", linestyle="", color=c) for c in stages.values()]
+    axis.legend(handles, stages, loc="center left", bbox_to_anchor=(1.01, 0.1), frameon=False, fontsize=12)
+    axis.set_ylim(-0.1, 1.06)
+    axis.set_xlabel("Pseudotime", fontsize=13)
+    axis.set_ylabel("Gene accessibility", fontsize=13)
+    axis.spines[["top", "right"]].set_visible(False)
+    figure.tight_layout()
+    figure.savefig("trends.png", dpi=170)
+  caution: 点が少ない範囲では、線の形は当てはめ方に左右される。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending
