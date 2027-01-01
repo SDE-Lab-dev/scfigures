@@ -1,0 +1,34 @@
+figure: zhang-2023-mouse-brain-fig-5b
+workflow: striatum-expression-gradient
+dataset: zhuang-abca-1
+intro: Allen Brain Cell Atlas にあるマウスの脳の MERFISH データから、線条体の D1 ニューロンの発現が、場所とともに少しずつ変わる様子を描く。
+differences:
+- 第 1 主成分と位置の相関係数は 0.67 で、原著の 0.85 より低い。前と中央の範囲では 0.77 と 0.81、後ろの範囲では 0.14 だった。原著がどの範囲の細胞を使ったかは書かれていないため、すべての細胞を使った。
+- 背外側から腹内側への位置の計算式は、論文に書かれていない。背腹と内外の座標を同じ重みで合わせた。
+- 原著と同じ切片かどうかは確認できていない。脳の領域の境界線は描いていない。
+image:
+  src: /made/zhang-2023-mouse-brain-fig-5b.webp
+  alt: 公開データから描いた 3 つの図。左は切片の上の D1 ニューロンの分類。中央は第 1 主成分で、背外側の紫から腹内側の黄へ少しずつ変わる。右は第 1 主成分と位置の散布図で、右上がりに分布する。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: h5py
+    version: 3.16.0
+  - name: scikit-learn
+    version: 1.5.2
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: 全体の相関が低いときは、範囲を分けて計算する。一部だけ勾配の向きが違う場所があると、全体の値は下がる。
+  origin: ai
+review:
+  state: pending

@@ -107,7 +107,6 @@ Seurat の vst で求めた分散の順に遺伝子を並べ、MSigDB の hallma
 ? 細胞の種類のすべての組で、ピークごとに Fisher の正確検定をした。すべての組で有意なピークを、その細胞の種類に特異的とした。選んだピークに多いモチーフは、HOMER で調べた。転写因子ごとの開き具合の変化は、chromVAR で細胞ごとに求めた。
 : Fisher exact tests were run for each peak between all pairs of cell types. Peaks significant in all pairs were defined as specific to the cell type. HOMER was used to find motifs enriched in the selected peaks. Changes in accessibility for each transcription factor were calculated per cell with chromVAR.
 細胞の種類の並び方から、脳の領域を決めるため。: To define brain regions from the arrangement of cell types.
-細胞ごとに、近くの 50 細胞の種類を距離で重みづけして数え、その構成が似た細胞を Leiden 法でまとめた。境界のはっきりしないクラスターは、手作業でまとめた。: For each cell, the types of the 50 nearest cells were counted with distance weights, and cells with similar compositions were grouped with the Leiden method. Clusters without clear boundaries were merged by hand.
 近くにいることで影響し合う細胞の種類の組を、脳の領域ごとに推定するため。: To infer pairs of cell types that may interact through proximity in each brain region.
 細胞の中心が決めた距離より近い組を数え、細胞の位置を 100 µm 以内でランダムに動かしたときの数と比べた。近い組が多かった種類の組について、リガンドと受容体の発現も調べた。: Pairs of cells with centers closer than a set distance were counted and compared with counts after randomly shifting cells within 100 µm. Ligand and receptor expression was then examined in the enriched pairs.
 位置を動かした回数: Number of randomizations
@@ -124,3 +123,5 @@ CosMx の 1000 遺伝子のパネルで組織の切片を測定し、細胞ご�
 組織の中で、どの領域がミッドカインの信号を出し、どちらへ向かうかを調べるため。: To examine which regions of the tissue send midkine signals and where the signals go.
 CellChatDB の分泌型のリガンドと受容体の組を使い、COMMOT でスポットの間の信号の量を推定した。その結果から、信号の向きと受け取る量を求めた。: Secreted ligand–receptor pairs in CellChatDB were used to infer the amount of signaling between spots with COMMOT. The direction of signaling and the received amount were then calculated.
 似た状態の細胞を SEACells でメタセルにまとめた。遺伝子ごとに前後 100 kb にあるピークを選び、メタセルごとの発現と開き具合の相関を計算した。遺伝子ごとに、相関するピークのうち開いているものの割合を求め、分化の順に比べた。: Cells in similar states were grouped into metacells with SEACells. For each gene, peaks within 100 kb on either side were selected, and the correlation between expression and accessibility was calculated across metacells. For each gene, the fraction of correlated peaks that are open was calculated and compared along differentiation.
+? 細胞ごとに、近くの 50 細胞の種類を距離で重みづけして数え、その構成が似た細胞を Leiden 法でまとめた。境界のはっきりしないクラスターは、手作業でまとめた。同じ種類の細胞の中で発現が少しずつ変わる様子は、主成分分析の第 1 主成分などを切片の上に示して調べた。
+: For each cell, the types of the 50 nearest cells were counted with distance weights, and cells with similar compositions were grouped with the Leiden method. Clusters without clear boundaries were merged by hand. Gradual changes in expression within a cell type were examined by showing values such as the first principal component on the sections.

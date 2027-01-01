@@ -85,3 +85,5 @@ CosMx で測った肝内胆管がんの切片で、細胞を 1 つずつ種類�
 遺伝子と結びつくピークのうち開いている割合の分布を、メタセルごとに 1 本の線で描き、細胞の段階（上）と擬似時間（下）で色分けした図。: Distribution of the fraction of open peaks linked to each gene, with one line per metacell, colored by stage (top) and pseudotime (bottom).
 肺のニッチごとの細胞の構成: Cell composition of lung niches
 細胞の種類ごとに、推定された量が 8 つのニッチへどう分かれるかを割合（%）で示したヒートマップ。: Heatmap showing how the estimated abundance of each cell type is divided among eight niches, as percentages.
+線条体の中で少しずつ変わる遺伝子発現: Gradual change of gene expression across the striatum
+線条体の D1 ニューロンを分類（左）と発現の第 1 主成分（中央）で色分けし、第 1 主成分と脳の中の位置の関係を散布図（右）で示した図。: D1 neurons in the striatum colored by class (left) and by the first principal component of expression (middle), with a scatter plot of this component against position in the brain (right).

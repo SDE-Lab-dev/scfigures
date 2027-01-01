@@ -3,15 +3,18 @@ method: spatial-transcriptomics
 tools:
 - scanpy
 purpose: 細胞の種類の並び方から、脳の領域を決めるため。
-procedure: 細胞ごとに、近くの 50 細胞の種類を距離で重みづけして数え、その構成が似た細胞を Leiden 法でまとめた。境界のはっきりしないクラスターは、手作業でまとめた。
+procedure: 細胞ごとに、近くの 50 細胞の種類を距離で重みづけして数え、その構成が似た細胞を Leiden 法でまとめた。境界のはっきりしないクラスターは、手作業でまとめた。同じ種類の細胞の中で発現が少しずつ変わる様子は、主成分分析の第 1 主成分などを切片の上に示して調べた。
 parameters:
 - name: spatial neighbors
   value: '50'
 figures:
 - zhang-2023-mouse-brain-fig-4b
+- zhang-2023-mouse-brain-fig-5b
 evidence:
 - section: Methods
   quote: finding the 50 spatially nearest neighbours for each cell
+- section: Methods
+  quote: spatial gradients were visualized by representing gene expression profiles of the cells using either PC1 or the pseudotime value of individual cells on the spatial maps
 extractedBy: ai
 extractedAt: '2026-12-31'
 review:
