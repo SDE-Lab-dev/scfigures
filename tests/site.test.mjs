@@ -152,11 +152,13 @@ test('English pages have no Japanese, and Japanese pages link to Japanese pages'
 });
 
 test('the developer is named in the footer, on About and on figure pages, with one link target', () => {
-  const PROFILE = 'https://sde-lab.com/profile/';
-  const places = (h) => [...h.matchAll(/<a [^>]*data-profile="([^"]+)"[^>]*>/g)].map(([tag, place]) => { assert.ok(tag.includes(`href="${PROFILE}"`), tag); return place; }).sort();
+  const places = (h, PROFILE) => [...h.matchAll(/<a [^>]*data-profile="([^"]+)"[^>]*>/g)].map(([tag, place]) => { assert.ok(tag.includes(`href="${PROFILE}"`), tag); return place; }).sort();
   for (const { f, html: h } of pages) {
     const want = /^(ja\/)?about\//.test(f) ? ['about', 'footer'] : /^(ja\/)?figures\//.test(f) ? ['figure', 'footer'] : ['footer'];
-    assert.deepEqual(places(h), want, f);
+    const PROFILE = `https://sde-lab.com/${f.startsWith('ja/') ? '' : 'en/'}profile/`;
+    assert.deepEqual(places(h, PROFILE), want, f);
+    // Every link to the SDE Lab website goes to the language of the page
+    for (const [, u] of h.matchAll(/<a [^>]*?href="https:\/\/sde-lab\.com\/([^"]*)"/g)) assert.equal(u.startsWith('en/'), !f.startsWith('ja/'), `${f} -> ${u}`);
     assert.equal(h.split(PROFILE).length - 1, want.length, `${f}: a profile link without data-profile`);
   }
 });
