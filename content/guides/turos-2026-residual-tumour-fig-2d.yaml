@@ -1,0 +1,46 @@
+figure: turos-2026-residual-tumour-fig-2d
+workflow: tumor-niches
+dataset: gse299631
+intro: GEO にあるマウスの乳腺腫瘍の 25 切片からニッチを求め、増殖、EMT、低酸素のスコアを、治療前から再発までの 7 切片に描く。
+differences:
+- 原著は病理の注釈で選んだ 45,543 スポットを使っている。この注釈は GEO にないため、こちらは壊死した部分なども含む 63,556 スポットを使った。シスプラチンの 7 日後と TAC の約 30 日後で、原著では空いている中央にも点がある。
+- シスプラチンの 7 日後の切片では、増殖のスコアが原著より広い範囲で高い。
+- ニッチの番号は原著と違うため、目印の遺伝子で対応させた。増殖のニッチは、ほかのニッチとの差が小さい。
+- 原著の下側にある、組織の染色画像と重ねた拡大図は描いていない。
+image:
+  src: /made/turos-2026-residual-tumour-fig-2d.webp
+  alt: 公開データから描いた 3 行 7 列の切片の図。増殖のスコアは治療前と約 30 日後で高く、TAC の 12 日後では低い。低酸素は治療前と TAC の約 30 日後で高い。
+run:
+  date: '2027-01-01'
+  aiModel: Claude Opus 5.6
+  seed: '42'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: chrysalis-st
+    version: 0.2.0
+  - name: archetypes
+    version: 0.4.2
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: harmonypy
+    version: 0.0.10
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 2.3.3
+  - name: scipy
+    version: 1.11.4
+  - name: scikit-learn
+    version: 1.5.2
+  - name: joblib
+    version: 1.6.0
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending

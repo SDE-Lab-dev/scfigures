@@ -1,0 +1,41 @@
+title: Spatiotemporal organisation of residual disease in mouse and human BRCA1-deficient mammary tumours and breast cancer
+doi: 10.1038/s41467-026-74125-6
+pmcid: PMC13408813
+pmid: '42277016'
+authors:
+- Túrós D
+- Decollogny M
+- Moyseos A
+- Chanfon A
+- Siffert M
+- Bousmar J
+- Romanens L
+- Tille J-C
+- Tredan O
+- Labidi-Galy I
+- Valdeolivas A
+- Rottenberg S
+journal: Nature communications
+publishedAt: '2026-06-11'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: 乳がんの治療後に残る腫瘍のニッチ
+summary: BRCA1 を欠くマウスの乳腺腫瘍で、治療の前、薬のあとに残った時期、再発した時期の組織を空間トランスクリプトームで調べた。増殖、上皮間葉転換、低酸素などのニッチが、時期によってどう変わるかを示している。ヒトの乳がんの組織も調べた。
+topics:
+- 乳がん
+- 治療後に残る腫瘍
+organisms:
+- Mus musculus
+- Homo sapiens
+tissue: 乳腺腫瘍
+datasets:
+- gse299631
+code:
+  state: open
+  url: https://github.com/rottenberglab/residual-disease
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299631
+review:
+  state: pending

@@ -1,0 +1,18 @@
+paper: turos-2026-residual-tumour
+label: Fig. 2d
+heading: 乳がんの治療前後で変わる腫瘍のニッチ
+plotType: spatial
+description: マウスの乳腺腫瘍の切片で、増殖、上皮間葉転換（EMT）、低酸素のニッチのスコアを、治療前、治療後に残った時期、再発した時期で並べた図。
+datasets:
+- gse299631
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13408813/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-026-74125-6/MediaObjects/41467_2026_74125_Fig2_HTML.png
+  panel:
+  - 0
+  - 48.2
+  - 79.6
+  - 79.3
+review:
+  state: pending

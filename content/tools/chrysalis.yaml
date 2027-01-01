@@ -1,0 +1,8 @@
+name: Chrysalis
+language:
+- Python
+repository: https://github.com/rockdeme/chrysalis
+license: BSD-3-Clause
+description: 空間トランスクリプトームのデータから、組織の中の区画（ニッチ）と、それぞれで発現する遺伝子を求める Python パッケージ。
+review:
+  state: pending

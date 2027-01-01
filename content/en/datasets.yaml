@@ -56,3 +56,5 @@ CC BY 4.0。データ本体は再配布しない。: CC BY 4.0. The data are not
 腎皮質: Kidney cortex
 成人 5 人の腎皮質のシングル核 ATAC-seq とシングル核 RNA-seq。ピークと細胞の行列が人ごとにある。著者がつけた細胞の種類は CELLxGENE で公開されている。: Single-nucleus ATAC-seq and RNA-seq of kidney cortex from five adults, with a matrix of peaks and cells for each donor. The cell types assigned by the authors are available in CELLxGENE.
 GEO の公開データ。データ本体は再配布しない。: Public data in GEO. The data are not redistributed here.
+乳腺腫瘍: Mammary tumor
+BRCA1 を欠くマウスの乳腺腫瘍の Visium の切片。このサイトの図では、治療前、TAC またはシスプラチンの投与から 7 日、12 日、約 30 日の 25 切片を使う。: 'Visium sections of mouse mammary tumors lacking BRCA1. Figures on this site use 25 sections: before treatment, and 7, 12 and about 30 days after TAC or cisplatin.'

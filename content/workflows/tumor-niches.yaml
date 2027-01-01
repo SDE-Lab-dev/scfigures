@@ -1,0 +1,155 @@
+title: 複数の Visium 切片から共通のニッチを求め、切片の上に描く
+summary: マウスの乳腺腫瘍の 25 切片を統合して 13 のニッチに分け、治療前から再発までの 7 切片で、増殖、EMT、低酸素のニッチの位置を比べる。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: gse299631
+tools:
+- chrysalis
+- scanpy
+inputs:
+- file: GSE299631_RAW.tar
+  contents: 切片ごとのカウント行列、遺伝子、バーコード、位置
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299631/suppl/GSE299631_RAW.tar
+  size: 約 2.6 GB
+setup: pip install chrysalis-st==0.2.0 archetypes==0.4.2 harmonypy==0.0.10 scipy==1.11.4 numpy==1.26.4 scanpy==1.10.4 anndata==0.10.9 pandas==2.3.3 matplotlib==3.9.4
+run: python tumor-niches.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した（約 50 分）。ページの図は、この実行で作ったもの。データは、同じ GEO の登録から切片ごとに取得済みのファイルを使い、まとめのファイルの取得と展開は試していない。
+codeLicense: MIT
+steps:
+- title: Visium のデータを取得する
+  description: GEO から全切片の発現と位置のファイルをまとめて取得し、展開する。
+  code: |-
+    import tarfile
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    folder = Path("GSE299631")
+    if not folder.exists():
+        if not Path("GSE299631_RAW.tar").exists():
+            urlretrieve("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299631/suppl/GSE299631_RAW.tar", "GSE299631_RAW.tar")
+        with tarfile.open("GSE299631_RAW.tar") as packed:
+            packed.extractall(folder, filter="data")
+  caution: まとめのファイルは約 2.6 GB ある。
+- title: 切片ごとに質の低いスポットを除き、変動遺伝子を選ぶ
+  description: 論文の補足データにある切片ごとのしきい値でスポットを除き、発現をそろえて、空間的に変動する遺伝子を選ぶ。25 切片で 63,556 スポットが残る。
+  code: |-
+    import chrysalis as ch
+    import numpy as np
+    import pandas as pd
+    import scanpy as sc
+    from joblib import Parallel, delayed
+    from scipy.io import mmread
+
+    # GEO sample: minimum counts, maximum counts, minimum genes (Supplementary Data 13 of the paper)
+    samples = {
+        "GSM9042305": (500, 46000, 0), "GSM9042306": (500, 60000, 1500), "GSM9042307": (500, 55000, 0),
+        "GSM9042310": (0, 30000, 0), "GSM9042311": (0, 80000, 0), "GSM9042312": (250, 0, 2000),
+        "GSM9042313": (500, 50000, 0), "GSM9042314": (0, 30000, 0), "GSM9042315": (0, 0, 0),
+        "GSM9042316": (0, 60000, 0), "GSM9042317": (0, 50000, 0), "GSM9042318": (0, 50000, 1000),
+        "GSM9042319": (100, 0, 0), "GSM9042320": (0, 74000, 1000), "GSM9042321": (1000, 130000, 0),
+        "GSM9042322": (1000, 0, 0), "GSM9042323": (3000, 140000, 0), "GSM9042324": (500, 0, 0),
+        "GSM9042325": (0, 145000, 0), "GSM9042326": (0, 70000, 1500), "GSM9042327": (0, 120000, 1800),
+        "GSM9042328": (0, 180000, 2500), "GSM9042329": (700, 20000, 0), "GSM9042333": (0, 32000, 300),
+        "GSM9042336": (0, 55000, 1000),
+    }
+
+
+    def load(sample):
+        low, high, genes = samples[sample]
+        prefix = str(next(folder.glob(f"{sample}_*_matrix.mtx.gz"))).removesuffix("matrix.mtx.gz")
+        spots = pd.read_csv(prefix + "barcodes.tsv.gz", header=None)[0].astype(str).to_numpy()
+        names = pd.read_csv(prefix + "features.tsv.gz", sep="\t", header=None)
+        ad = sc.AnnData(
+            mmread(prefix + "matrix.mtx.gz").T.tocsr().astype(np.float32),
+            obs=pd.DataFrame(index=spots),
+            var=pd.DataFrame({"gene_symbols": names[1].astype(str).to_numpy()}, index=names[0].astype(str).to_numpy()),
+        )
+        place = pd.read_csv(prefix + "tissue_positions_list.csv.gz", header=None, index_col=0).loc[spots]
+        ad.obsm["spatial"] = place[[5, 4]].to_numpy(float)
+        sc.pp.filter_genes(ad, min_cells=10)
+        sc.pp.filter_cells(ad, min_genes=max(genes, 1))
+        counts = np.asarray(ad.X.sum(axis=1)).ravel()
+        ad = ad[(counts >= low) & (counts <= (high or np.inf))].copy()
+        sc.pp.normalize_total(ad, target_sum=1e4, exclude_highly_expressed=True)
+        sc.pp.log1p(ad)
+        ch.detect_svgs(ad, min_morans=0.025, min_spots=0.05)
+        return ad
+
+
+    sections = Parallel(n_jobs=3)(delayed(load)(s) for s in samples)
+    print(len(sections), "sections,", sum(s.n_obs for s in sections), "spots", flush=True)
+  caution: この段階に最も時間がかかる。3 つの処理を同時に動かして 40 分ほどかかった。
+- title: 25 切片を統合する
+  description: 切片をつなげて主成分を求め、切片の間のずれを Harmony で補正する。
+  code: |-
+    ad = ch.integrate_adatas(sections, sample_names=list(samples), sample_col="sample")
+    del sections
+    print(int(ad.var["spatially_variable"].sum()), "spatially variable genes", flush=True)
+    ch.pca(ad, n_pcs=50)
+    ch.harmony_integration(ad, "sample", random_state=42, block_size=0.05)
+  caution: Chrysalis 0.2.0 は harmonypy 0.0.10 で動かした。harmonypy 2 では行列の向きが合わず、エラーになる。
+- title: ニッチを求め、目印の遺伝子で名前を付ける
+  description: 20 個の主成分から 13 個のニッチを求める。論文の図 2b にある目印の遺伝子の重みが最も高いものを、増殖、EMT、低酸素のニッチとする。
+  code: |-
+    ch.aa(ad, n_pcs=20, n_archetypes=13)
+    symbols = ad.var.loc[ad.var["spatially_variable"], "gene_symbols"]
+    weights = pd.DataFrame(ad.uns["chr_aa"]["loadings"].T, index=symbols)
+    weights = (weights - weights.mean()) / weights.std()
+    markers = {
+        "Proliferative": ["Ccne1", "Pclaf", "Dbf4", "Pprc1", "Dhfr", "Ncl"],
+        "EMT": ["Wfdc2", "Lypd3", "Ppl", "Kcnq1", "Calml3"],
+        "Hypoxic": ["Egln1", "Slc2a3", "Pgf", "Vegfa", "Gys1"],
+    }
+    score = pd.DataFrame({name: weights[weights.index.isin(genes)].mean() for name, genes in markers.items()})
+    niche = score.idxmax()
+    print(score.round(2).to_string())
+    print(niche.to_dict(), flush=True)
+  caution: ニッチの番号と分かれ方は、パッケージの版で変わることがある。SciPy 1.12 以降では、この計算に約 30 GB のメモリを使おうとするため、1.11.4 を使った。
+- title: ニッチのスコアを切片の上に描く
+  description: 論文と同じ 7 切片を選び、ニッチごとに色を変えて、スポットの位置にスコアを塗る。
+  code: |-
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+
+    shown = {
+        "GSM9042324": "Primary", "GSM9042321": "TAC\n7 dpt", "GSM9042322": "TAC\n12 dpt", "GSM9042323": "TAC\n~30 dpt",
+        "GSM9042326": "Cisplatin\n7 dpt", "GSM9042315": "Cisplatin\n12 dpt", "GSM9042328": "Cisplatin\n~30 dpt",
+    }
+    colors = {"Proliferative": "#5bb5dc", "EMT": "#dba45a", "Hypoxic": "#57dc92"}
+    plt.rcParams.update({"font.size": 13, "font.family": "Arial"})
+    fig, axes = plt.subplots(3, 7, figsize=(15.5, 6.6), layout="constrained")
+    section = ad.obs["sample"].astype(str).to_numpy()
+    for row, (name, k) in zip(axes, niche.items()):
+        value = ad.obsm["chr_aa"][:, k]
+        top = np.quantile(value[np.isin(section, list(shown))], 0.995)
+        cmap = LinearSegmentedColormap.from_list(name, ["#1e1e1e", colors[name]])
+        for ax, (sample, title) in zip(row, shown.items()):
+            here = section == sample
+            x, y = ad.obsm["spatial"][here].T
+            gap = np.sort(np.hypot(x - x[len(x) // 2], y - y[len(y) // 2]))[1]
+            half = max(np.ptp(x), np.ptp(y)) / 2 + gap
+            cx, cy = (x.min() + x.max()) / 2, (y.min() + y.max()) / 2
+            ax.set(xlim=(cx - half, cx + half), ylim=(cy + half, cy - half), aspect="equal")
+            ax.axis("off")
+            fig.canvas.draw()
+            width = ax.transData.transform([[0, 0], [gap, 0]])[:, 0]
+            size = ((width[1] - width[0]) * 72 / fig.dpi * 1.3) ** 2
+            dots = ax.scatter(x, y, c=value[here], s=size, marker="h", lw=0, cmap=cmap, vmin=0, vmax=top, rasterized=True)
+            if ax in axes[0]:
+                ax.set_title(title, fontsize=13)
+        row[0].text(-0.12, 0.5, name, rotation=90, ha="center", va="center", transform=row[0].transAxes, fontsize=14)
+        bar = fig.colorbar(dots, ax=row, shrink=0.6, aspect=12, pad=0.01, ticks=[0, top])
+        bar.ax.set_yticklabels(["min", "max"])
+        bar.set_label("Score", labelpad=-18)
+    fig.savefig("tumor-niches.png", dpi=200, bbox_inches="tight")
+  caution: 色の上限はニッチごとに 7 切片で共通にした。切片の大きさは、枠に合わせて変えている。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、chrysalis-st 0.2.0、archetypes 0.4.2、scanpy 1.10.4、anndata 0.10.9、harmonypy 0.0.10、numpy 1.26.4、pandas 2.3.3、scipy 1.11.4、scikit-learn 1.5.2、joblib 1.6.0、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

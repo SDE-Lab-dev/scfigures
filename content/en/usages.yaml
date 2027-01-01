@@ -138,3 +138,6 @@ LSI の反復: LSI iterations
 Signac の FindMarkers で、細胞の種類ごとに開いている領域を選んだ。それぞれの領域を、転写開始点から 3 kb 以内のプロモーター、エクソン、イントロン、遺伝子の間などに分けた。: Regions more open in each cell type were selected with FindMarkers in Signac. Each region was assigned to a promoter within 3 kb of a transcription start site, an exon, an intron, a region between genes, and so on.
 対数変化量の下限: Minimum log fold change
 領域が開いている細胞の割合の下限: Minimum share of cells with the region open
+腫瘍の中のニッチが、治療の前、薬のあとに残った時期、再発した時期でどう変わるかを調べるため。: To examine how niches in the tumor change before treatment, while residual after drugs, and after recurrence.
+25 切片の空間的な発現を共通の低次元の空間にまとめ、Chrysalis でニッチに分けた。ニッチごとのスコアを切片の上に描き、時期の間で比べた。: Spatial expression in 25 sections was integrated into a shared low-dimensional space and divided into niches with Chrysalis. The score of each niche was drawn on the sections and compared between time points.
+切片の数: Number of sections
