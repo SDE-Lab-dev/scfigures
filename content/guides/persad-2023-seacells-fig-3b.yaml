@@ -1,0 +1,32 @@
+figure: persad-2023-seacells-fig-3b
+workflow: gata2-locus-links
+dataset: gse200046
+intro: GEO にある骨髄の CD34 陽性細胞のデータから、GATA2 の周りで開いている領域と、発現と相関する領域への弧を描く。
+differences:
+- 原著は断片の位置から連続した波形を描いている。こちらは公開されているピークごとのカウントを使い、ピークの位置に棒で描いた。
+- 原著の上段（ヌクレオソームのない短い断片）に当たる図だけを描いた。すべての断片を使った下段は描いていない。
+- 発現と正の相関があるピークだけを弧で結び、12 本になった。比べるピークの選び方に乱数を使うため、境目のピークは乱数で変わる。
+image:
+  src: /made/persad-2023-seacells-fig-3b.webp
+  alt: 公開データから描いた GATA2 の周りの図。3 種類の細胞の開いた領域が棒で並び、その下で 12 本の弧が GATA2 の転写開始点と離れた領域を結ぶ。転写開始点の左側の 1 か所は、HSC ではほとんど閉じていて、MEP と Ery で開く。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: anndata
+    version: 0.10.9
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: scipy
+    version: 1.13.1
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending

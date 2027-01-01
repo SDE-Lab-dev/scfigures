@@ -325,3 +325,9 @@ Zenodo にあるマウスの中脳の MERFISH データから神経細胞を選�
 細胞を除く基準の数値は原著の本文で確認できなかったため、転写産物 40 以上、体積 100 µm³ 超で中央値の 3 倍未満とした。: The cutoffs for removing cells were not found in the main text of the paper. Here, cells have at least 40 transcripts and a volume above 100 µm³ and below three times the median.
 切片の左右が原著と逆になっている。公開されている座標をそのまま使い、回転だけをした。: Left and right are reversed compared with the paper. The published coordinates are used as they are, with rotation only.
 公開データから描いた 3 枚の脳の切片。灰色の神経細胞の中で、中脳の腹側に Th の高い赤い細胞が左右に広がって並ぶ。: Three brain sections drawn from public data. Among neurons in gray, red cells with high Th extend to the left and right in the ventral midbrain.
+GEO にある骨髄の CD34 陽性細胞のデータから、GATA2 の周りで開いている領域と、発現と相関する領域への弧を描く。: Use data from CD34+ bone marrow cells in GEO to draw open regions around GATA2, with arcs to regions correlated with its expression.
+原著は断片の位置から連続した波形を描いている。こちらは公開されているピークごとのカウントを使い、ピークの位置に棒で描いた。: The paper draws continuous coverage from fragment positions. Here, published counts for each peak are drawn as bars at the peak positions.
+原著の上段（ヌクレオソームのない短い断片）に当たる図だけを描いた。すべての断片を使った下段は描いていない。: Only the figure corresponding to the upper half of the panel, based on short nucleosome-free fragments, is drawn. The lower half, based on all fragments, is not.
+発現と正の相関があるピークだけを弧で結び、12 本になった。比べるピークの選び方に乱数を使うため、境目のピークは乱数で変わる。: Only peaks positively correlated with expression are connected, giving 12 arcs. Comparison peaks are chosen at random, so peaks near the cutoff can change with the random seed.
+? 公開データから描いた GATA2 の周りの図。3 種類の細胞の開いた領域が棒で並び、その下で 12 本の弧が GATA2 の転写開始点と離れた領域を結ぶ。転写開始点の左側の 1 か所は、HSC ではほとんど閉じていて、MEP と Ery で開く。
+: GATA2 region drawn from public data. Bars show open regions in three cell types, and below them 12 arcs connect the GATA2 transcription start site to other regions. One region to the left of the start site is nearly closed in HSC and open in MEP and Ery.

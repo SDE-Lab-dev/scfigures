@@ -11,6 +11,7 @@ figures:
 - persad-2023-seacells-fig-3a
 - persad-2023-seacells-fig-5d
 - persad-2023-seacells-fig-3e
+- persad-2023-seacells-fig-3b
 evidence:
 - section: Results
   quote: we computed correlations between gene expression and accessibility of each NFR peak within ±100 kb of each gene

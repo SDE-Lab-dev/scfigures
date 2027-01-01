@@ -895,3 +895,20 @@ MERFISH の切片で、神経細胞の遺伝子発現を位置に重ねて描く
 約 22 MB: About 22 MB
 約 151 MB: About 151 MB
 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scanpy 1.10.4, anndata 0.10.9, pandas 3.0.6, numpy 1.26.4, matplotlib 3.9.4), but a pinned environment is not yet provided.
+遺伝子発現、ピーク、遺伝子の位置を取得する: Download expression, peaks and gene positions
+GEO から、同じ細胞で測った遺伝子発現とピークのデータを、UCSC から遺伝子の位置の表を取得する。: Download expression and peak data measured in the same cells from GEO, and a table of gene positions from UCSC.
+遺伝子の位置は、ピークと同じゲノムの版（hg38）でそろえる。: Gene positions must use the same genome version as the peaks (hg38).
+メタセルごとに合計し、順位に直す: Sum by metacell and convert to ranks
+著者が付けたメタセルごとに発現とピークのカウントを足し、メタセルの間の順位に直す。順位の積の和が、スピアマンの相関になる。: Sum expression and peak counts for each metacell assigned by the authors, and convert them to ranks across metacells. The sum of products of ranks gives the Spearman correlation.
+細胞のまま計算すると、0 が多すぎて相関がほとんど見えない。: At the level of single cells, zeros dominate and correlations are barely visible.
+GATA2 の発現と相関するピークを選ぶ: Select peaks correlated with GATA2 expression
+遺伝子の前後 100 kb にあるピークで相関を計算し、GC 含量と深さが近い 100 ピークの相関と比べて p 値を求める。: Calculate correlations for peaks within 100 kb of the gene, and obtain a p-value by comparison with 100 peaks of similar GC content and depth.
+p 値は多重検定の補正をしていない。弧は結びつきの候補で、調節していることの証明ではない。: The p-values are not corrected for multiple testing. Arcs are candidate links, not proof of regulation.
+開き具合、弧、遺伝子の構造を並べて描く: Draw accessibility, arcs and the gene structure
+細胞の種類ごとにピークのカウントを合計で割って棒で描き、選んだピークと転写開始点を、相関の強さで色を付けた弧で結ぶ。: Divide peak counts by the total for each cell type and draw them as bars, and connect selected peaks to the transcription start site with arcs colored by correlation.
+縦軸の範囲は 3 種類の細胞でそろえる。そろえないと、高さを比べられない。: Use the same vertical range for the three cell types. Otherwise, heights cannot be compared.
+遺伝子の周りの開いた領域と、発現との結びつきをゲノム上に描く: Drawing open regions around a gene and their links to expression along the genome
+骨髄の CD34 陽性細胞のマルチオームデータで、GATA2 の発現と相関するピークを探し、弧で結んで示す。: Find peaks correlated with GATA2 expression in multiome data of CD34+ bone marrow cells, and show them connected by arcs.
+遺伝子発現のカウント、細胞の種類、メタセル: Gene expression counts, cell types and metacells
+ピークのカウントと位置、メタセル: Peak counts and positions, and metacells
+遺伝子の位置とエクソン（hg38）: Gene positions and exons (hg38)
