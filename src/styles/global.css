@@ -43,6 +43,7 @@ section.block { margin-top: 3.25rem; }
 .site-head { position: sticky; top: 0; z-index: 10; background: #fffffff2; border-bottom: 1px solid var(--line); }
 .site-head .wrap { display: flex; align-items: center; gap: 0.25rem 2rem; min-height: 3.75rem; }
 .brand { font-weight: 600; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand svg { display: block; height: 32px; width: auto; }
 .site-head nav { display: flex; gap: 1.6rem; align-self: stretch; overflow-x: auto; scrollbar-width: none; }
 .site-head nav a { display: flex; align-items: center; color: var(--ink); text-decoration: none; white-space: nowrap; font-size: 0.95rem; border-block: 3px solid transparent; }
 .site-head nav a:hover { color: var(--blue); }
