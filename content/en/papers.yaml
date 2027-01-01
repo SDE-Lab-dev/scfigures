@@ -126,3 +126,8 @@ T 細胞受容体: T cell receptor
 BRCA1 を欠くマウスの乳腺腫瘍で、治療の前、薬のあとに残った時期、再発した時期の組織を空間トランスクリプトームで調べた。増殖、上皮間葉転換、低酸素などのニッチが、時期によってどう変わるかを示している。ヒトの乳がんの組織も調べた。: Mouse mammary tumors lacking BRCA1 were examined with spatial transcriptomics before treatment, while residual after drugs, and after recurrence. The study shows how niches such as proliferative, epithelial-mesenchymal transition and hypoxic change over time. Human breast cancer tissue was also examined.
 治療後に残る腫瘍: Residual tumors
 乳腺腫瘍: Mammary tumor
+遺伝子の共分散で細胞のニッチを表す: Describing cellular niches by gene covariance
+近くにある細胞での遺伝子発現の共分散を使って、細胞のまわりの環境（ニッチ）を表す COVET と、空間データとシングルセル RNA-seq を統合する ENVI を提案した論文。マウスの胚や脳のデータで使い方を示している。: This paper presents COVET, which describes the surroundings (niche) of a cell by the covariance of gene expression in nearby cells, and ENVI, which integrates spatial data with single-cell RNA-seq. They are shown with data from mouse embryos and brain.
+マウスの胚: Mouse embryo
+空間のニッチ: Spatial niches
+胚、脳: Embryo, brain

@@ -985,3 +985,25 @@ Chrysalis 0.2.0 は harmonypy 0.0.10 で動かした。harmonypy 2 では行列�
 2027-01-01 に、掲載コードをそのまま最後まで実行した（約 50 分）。ページの図は、この実行で作ったもの。データは、同じ GEO の登録から切片ごとに取得済みのファイルを使い、まとめのファイルの取得と展開は試していない。: The code on this page was run as is to the end on 2027-01-01 (about 50 minutes). The figure on the page was made in this run. It used files already downloaded for each section from the same GEO record, so downloading and unpacking the archive was not tested.
 ? 実行した版は記録したが（Python 3.11.8、chrysalis-st 0.2.0、archetypes 0.4.2、scanpy 1.10.4、anndata 0.10.9、harmonypy 0.0.10、numpy 1.26.4、pandas 2.3.3、scipy 1.11.4、scikit-learn 1.5.2、joblib 1.6.0、matplotlib 3.9.4）、固定した環境はまだ提供していない。
 : The versions used are recorded (Python 3.11.8, chrysalis-st 0.2.0, archetypes 0.4.2, scanpy 1.10.4, anndata 0.10.9, harmonypy 0.0.10, numpy 1.26.4, pandas 2.3.3, scipy 1.11.4, scikit-learn 1.5.2, joblib 1.6.0, matplotlib 3.9.4), but a pinned environment is not yet provided.
+マウスの胚の seqFISH のデータを取得する: Download seqFISH data of mouse embryos
+遺伝子のカウントと、細胞の位置や種類の表を、著者の配布ページから取得する。: Download the gene counts and the table of cell positions and types from the page provided by the authors.
+配布ページには 5 GB 近いファイルもあるが、この図に要るのは 2 つだけで、合わせて約 35 MB。: The page also has a file of nearly 5 GB, but this figure needs only two files, about 35 MB in total.
+1 個目の胚を選び、脊髄の細胞を決める: Select the first embryo and its spinal cord cells
+総カウントが 600 を超える細胞を除き、著者がつけた種類が脊髄（Spinal cord）と NMP の 2,708 細胞を選ぶ。: Remove cells with a total count above 600, and select the 2,708 cells that the authors labeled as spinal cord or NMP.
+データには深さの違う 2 つの面の細胞が入っている。ここでは分けずに、平面の位置だけで近さを決める。: The data contain cells from two planes at different depths. Here they are not separated, and distance is measured only within the plane.
+まわりの 8 細胞から COVET を求める: Compute COVET from the 8 surrounding cells
+変動の大きい 64 遺伝子を選ぶ。脊髄の細胞ごとに、近くの 8 細胞での発現を胚全体の平均からの差にして共分散を求め、行列の平方根をとる。: Select 64 highly variable genes. For each spinal cord cell, compute the covariance of expression in the 8 nearest cells, as differences from the mean of the whole embryo, and take the matrix square root.
+胚全体の平均からの差を使うことで、細胞どうしの COVET を比べられるようになる。8 細胞だけの平均を引くと、発現の高さの違いが消える。: Using differences from the mean of the whole embryo makes COVET comparable between cells. Subtracting the mean of the 8 cells would remove differences in expression level.
+COVET の近さから拡散成分を求める: Compute diffusion components from COVET similarity
+COVET の近い細胞を 30 個ずつつないだグラフを作り、その 2 番目の固有ベクトルを最初の拡散成分とする。: Connect each cell to the 30 cells with the most similar COVET, and use the second eigenvector of this graph as the first diffusion component.
+固有ベクトルの向きに意味はない。尾側で高い Hoxb9 と同じ向きにそろえ、上下 2% を端の色にまとめた。: The sign of an eigenvector has no meaning. It was set to agree with Hoxb9, which is higher toward the tail, and the top and bottom 2% were given the end colors.
+胚の上に描く: Draw on the embryo
+全細胞を薄い色で置き、その上に脊髄の細胞を拡散成分の色で重ねる。: Draw all cells in a light color, and place spinal cord cells on top, colored by the diffusion component.
+離れた場所にも脊髄と分類された細胞が少しある。分類の誤りの可能性があるため、連続した帯の部分を読む。: A few cells labeled as spinal cord are far from it. They may be misclassified, so read the continuous band.
+まわりの細胞の共分散から、ニッチの連続した変化を描く: Drawing continuous change of niches from covariance in surrounding cells
+マウスの胚の seqFISH から、細胞のまわりの遺伝子発現の共分散（COVET）を求め、脊髄で頭側から尾側へ変わる様子を描く。: Compute the covariance of gene expression around each cell (COVET) from seqFISH of a mouse embryo, and draw how it changes from head to tail in the spinal cord.
+遺伝子と細胞のカウント行列: Count matrix of genes and cells
+細胞の位置、胚の番号、細胞の種類: Cell positions, embryo and cell types
+約 27 MB: About 27 MB
+2027-01-01 に、掲載コードをそのまま最後まで実行した（約 1 分）。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: The code on this page was run as is to the end on 2027-01-01 (about one minute). The figure on the page was made in this run (using files already downloaded).
+実行した版は記録したが（R 4.4.3、Matrix 1.7.2、Seurat 4.3.0、RANN 2.6.2、RSpectra 0.16.2、ggplot2 3.5.1）、固定した環境はまだ提供していない。: The versions used are recorded (R 4.4.3, Matrix 1.7.2, Seurat 4.3.0, RANN 2.6.2, RSpectra 0.16.2, ggplot2 3.5.1), but a pinned environment is not yet provided.

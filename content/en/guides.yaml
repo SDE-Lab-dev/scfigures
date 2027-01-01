@@ -354,3 +354,9 @@ GEO にあるマウスの乳腺腫瘍の 25 切片からニッチを求め、増
 ニッチの番号は原著と違うため、目印の遺伝子で対応させた。増殖のニッチは、ほかのニッチとの差が小さい。: Niche numbers differ from the paper, so niches were matched by marker genes. The proliferative niche differs less clearly from the others.
 原著の下側にある、組織の染色画像と重ねた拡大図は描いていない。: Enlarged views over stained tissue images, in the lower part of the original panel, are not drawn.
 公開データから描いた 3 行 7 列の切片の図。増殖のスコアは治療前と約 30 日後で高く、TAC の 12 日後では低い。低酸素は治療前と TAC の約 30 日後で高い。: Sections drawn from public data in three rows and seven columns. The proliferative score is high before treatment and after about 30 days, and low 12 days after TAC. The hypoxic score is high before treatment and about 30 days after TAC.
+公開されているマウスの胚の seqFISH から、細胞のまわりの環境を表す COVET を計算し、脊髄での連続した変化を胚の上に描く。: Compute COVET, which describes the surroundings of cells, from public seqFISH data of a mouse embryo, and draw its continuous change along the spinal cord.
+原著は、ENVI でシングルセル RNA-seq から推定した COVET も合わせて拡散成分を求めている。こちらは seqFISH だけで求めた。: The paper computes diffusion components together with COVET predicted by ENVI for single-cell RNA-seq. Here, only seqFISH was used.
+色が紫から黄に切り替わる位置が、原著より頭側に寄っている。下側の帯の右半分が、原著では赤紫から橙、こちらでは黄色に近い。: The change from purple to yellow is closer to the head than in the paper. The right half of the lower band is magenta to orange in the paper, but closer to yellow here.
+64 遺伝子の選び方は原著のコードと同じ方法ではなく、Seurat の変動遺伝子の順位を使った。: The 64 genes were selected by the Seurat ranking of variable genes, not by the method in the code of the paper.
+原著にある相関係数（r）は計算していない。: The correlation coefficient (r) in the paper was not calculated.
+公開データから描いたマウスの胚の図。脊髄の細胞の色が、左の頭側の紫から、右の尾側の黄色へ連続して変わる。: Mouse embryo drawn from public data. The color of spinal cord cells changes continuously from purple at the head side on the left to yellow at the tail side on the right.

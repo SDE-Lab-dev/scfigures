@@ -105,3 +105,5 @@ GATA2 遺伝子の周りで開いている領域を 3 種類の細胞で並べ�
 腎臓の 14 種類の細胞で、それぞれに特徴的に開いている領域を行に並べ、開き具合の平均を色で示した図。: Regions that are more open in each of 14 kidney cell types, shown as rows, with color for mean accessibility.
 乳がんの治療前後で変わる腫瘍のニッチ: Tumor niches before and after breast cancer treatment
 マウスの乳腺腫瘍の切片で、増殖、上皮間葉転換（EMT）、低酸素のニッチのスコアを、治療前、治療後に残った時期、再発した時期で並べた図。: Scores of proliferative, epithelial-mesenchymal transition (EMT) and hypoxic niches in mouse mammary tumor sections, before treatment, while residual and after recurrence.
+胚の脊髄で、頭側から尾側へ変わるニッチ: Niches changing from head to tail in the embryonic spinal cord
+マウスの胚の seqFISH で、脊髄の細胞と神経中胚葉前駆細胞（NMP）を、まわりの環境の違いを表す値（COVET の拡散成分）で色分けした図。: seqFISH of a mouse embryo, with spinal cord cells and neuromesodermal progenitors (NMP) colored by a value that describes differences in their surroundings (a diffusion component of COVET).

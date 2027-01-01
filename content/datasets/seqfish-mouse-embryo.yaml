@@ -1,0 +1,14 @@
+accession: SpatialMouseAtlas2020
+repository: CRUK Cambridge Institute
+title: Integration of spatial and single-cell transcriptomic data elucidates mouse organogenesis
+url: https://content.cruk.cam.ac.uk/jmlab/SpatialMouseAtlas2020/
+dataType: spatial transcriptomics
+organisms:
+- Mus musculus
+tissue: 胚
+design: 器官ができる時期のマウスの胚 3 個の seqFISH。351 遺伝子を 57,536 細胞で測ったもの。このサイトの図では 1 個目の胚を使う。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2027-01-01'
+review:
+  state: pending
