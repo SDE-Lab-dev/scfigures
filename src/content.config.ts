@@ -70,6 +70,7 @@ const methods = defineCollection({
       heading: z.string(),
       aliases: z.array(z.string()).default([]),
       category: z.enum(['前処理・統合', '細胞集団の同定', '状態変化の推定', '制御と相互作用', '群間比較']),
+      /** Position in the list of methods. Visually striking, advanced analyses come first, basic steps last. */
       order: z.number(),
       tagline: z.string(),
       /** Figure that represents the method in lists. Choose one registered in a usage of this method. */

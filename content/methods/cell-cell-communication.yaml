@@ -5,7 +5,7 @@ aliases:
   - ligand-receptor
   - リガンド・受容体解析
 category: 制御と相互作用
-order: 90
+order: 60
 tagline: リガンドと受容体の発現から、細胞種どうしの情報伝達の候補を挙げる。
 figure: lu-2022-hcc-fig-6a
 principle: 既知のリガンドと受容体の組をデータベースから引き、送り手と受け手の細胞種での発現を組み合わせて点数化する。受け手の標的遺伝子の変化まで使う手法もある。

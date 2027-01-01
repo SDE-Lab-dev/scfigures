@@ -5,7 +5,7 @@ aliases:
 - 細胞種同定
 - label transfer
 category: 細胞集団の同定
-order: 35
+order: 160
 tagline: クラスターや細胞に、細胞型の名前を付ける。
 figure: borcherding-2021-kidney-cancer-fig-1d
 principle: 既知のマーカー遺伝子の発現で判断する方法と、細胞型のわかっている参照データと比べて自動で割り当てる方法がある。両方を組み合わせて確かめることが多い。

@@ -7,7 +7,7 @@ aliases:
   - Leiden
   - 次元削減
 category: 細胞集団の同定
-order: 20
+order: 10
 tagline: 似た細胞をまとまりに分け、二次元の図に示す。
 figure: balzer-2022-kidney-repair-fig-1g
 principle: 変動の大きい遺伝子で主成分分析を行い、近傍グラフをつくってクラスターに分ける。UMAP や t-SNE は、その近傍関係を二次元に描くために使う。
