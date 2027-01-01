@@ -1028,3 +1028,25 @@ MERFISH の発現、細胞の位置と種類: MERFISH expression, cell positions
 約 600 MB: About 600 MB
 2027-01-01 に、掲載コードをそのまま最後まで実行した（約 20 秒）。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: The code on this page was run as is to the end on 2027-01-01 (about 20 seconds). The figure on the page was made in this run (using files already downloaded).
 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, scanpy 1.10.4, numpy 1.26.4, scipy 1.13.1, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.
+ピークの行列、細胞の種類、ゲノム配列を取得する: Download peak matrices, cell types and the genome sequence
+GEO から 5 人分のピークと細胞の行列を、CELLxGENE から著者がつけた細胞の種類を、UCSC からヒトゲノム（hg38）の配列を取得する。: Download the matrices of peaks and cells for five donors from GEO, cell types assigned by the authors from CELLxGENE, and the human genome sequence (hg38) from UCSC.
+合わせて約 1.9 GB になる。途中で切れたファイルが残っていると、次の実行で読めずに止まる。: The files total about 1.9 GB. If a partly downloaded file remains, the next run stops because it cannot be read.
+細胞の種類を読む: Read cell types
+CELLxGENE のファイルから、人の番号とバーコードを組み合わせた名前ごとに、著者がつけた細胞の種類を読む。: Read the cell types assigned by the authors from the CELLxGENE file, using names that combine donor number and barcode.
+同じバーコードが別の人にも出てくるので、人の番号を付けて区別する。: The same barcode can appear in different donors, so donor numbers are added to tell them apart.
+重なるピークを 1 つの領域にまとめてカウントを足し、27,034 細胞の 1% 以上で開いている 99,813 領域を残す。: Merge overlapping peaks into one region and sum their counts, then keep 99,813 regions that are open in at least 1% of the 27,034 cells.
+1 人ずつ読み、使う細胞だけを残してから結合する。5 人分をまとめて読むと、メモリが 13 GB を超えた。: Read one donor at a time and keep only the cells used before combining. Reading all five at once took more than 13 GB of memory.
+転写因子のモチーフを含む領域を探す: Find regions containing transcription factor motifs
+JASPAR2018 にあるヒトの 452 モチーフを、各領域の配列と照合する。: Match 452 human motifs in JASPAR2018 to the sequence of each region.
+似た配列に結合する転写因子はモチーフも似ていて、同じ領域に当たる。図だけでは、どの因子がはたらいているかを分けられない。: Transcription factors that bind similar sequences have similar motifs and match the same regions. The figure alone cannot tell which factor is active.
+モチーフを含む領域の開き具合が、GC 含量と平均の開き具合が近い領域と比べてどれだけ高いかを細胞ごとに求め、細胞の種類ごとに平均する。: For each cell, calculate how much more open the regions with a motif are than regions with similar GC content and mean accessibility, then average by cell type.
+並列にせず 1 つずつ計算したため、全体で約 2 時間 30 分 かかった。並列にすると速くなるが、メモリも増える。: It was run without parallel processing and took about two and a half hours. Parallel processing is faster but uses more memory.
+活性が最も高い細胞の種類の順に転写因子を並べ、行ごとに z スコアにして色で塗る。: Order transcription factors by the cell type with the highest activity, and color the z-scores calculated for each row.
+z スコアは行の中での相対的な高さを表す。違う転写因子の間で、色から活性の強さを比べることはできない。: A z-score shows relative height within a row. Colors cannot be used to compare the strength of activity between transcription factors.
+ヒトゲノム hg38 の配列（UCSC）: Sequence of the human genome hg38 (UCSC)
+約 835 MB: About 835 MB
+細胞ごとにはたらく転写因子を、領域の開き具合から調べる: Estimating active transcription factors in each cell type from accessibility
+ヒトの腎臓のシングル核 ATAC-seq で、転写因子のモチーフを含む領域の開き具合を chromVAR で求め、14 種類の細胞で比べる。: Calculate the accessibility of regions containing transcription factor motifs with chromVAR from single-nucleus ATAC-seq of the human kidney, and compare 14 cell types.
+2027-01-01 に、掲載コードをそのまま最後まで実行した（約 2 時間 30 分）。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。: The code on this page was run as is to the end on 2027-01-01 (about two and a half hours). The figure on the page was made in this run (using files already downloaded).
+? 実行した版は記録したが（R 4.4.3、chromVAR 1.28.0、motifmatchr 1.28.0、TFBSTools 1.44.0、JASPAR2018 1.1.1、rtracklayer 1.66.0、rhdf5 2.50.2、Matrix 1.7.2、pheatmap 1.0.13）、固定した環境はまだ提供していない。
+: The versions used are recorded (R 4.4.3, chromVAR 1.28.0, motifmatchr 1.28.0, TFBSTools 1.44.0, JASPAR2018 1.1.1, rtracklayer 1.66.0, rhdf5 2.50.2, Matrix 1.7.2, pheatmap 1.0.13), but a pinned environment is not yet provided.

@@ -1,0 +1,40 @@
+figure: muto-2021-human-kidney-fig-3a
+workflow: kidney-tf-activity
+dataset: gse151302
+intro: GEO にある 5 人の腎臓のシングル核 ATAC-seq から、転写因子の活性を chromVAR で求め、14 種類の細胞での平均をヒートマップで描く。
+differences:
+- 原著は、検定で差のあった転写因子だけを並べている。こちらは検定をせず、452 モチーフをすべて並べたため、細胞の種類による差が小さい行も入っている。
+- 原著は 5 人のデータを Cell Ranger でまとめて共通のピークを決めている。こちらは人ごとのピークのうち、重なるものを 1 つの領域にまとめ、1% 以上の細胞で開いている領域に限った。
+- 原著では DCT で最も高い転写因子が多い。こちらでは TAL と DCT に分かれ、PCT と PST の行も多い。
+- chromVAR の版が違う（原著 1.6.0、こちら 1.28.0）。
+image:
+  src: /made/muto-2021-human-kidney-fig-3a.webp
+  alt: 公開データから描いたヒートマップ。14 種類の細胞を列、転写因子を行に並べ、活性の高い赤いまとまりが左上から右下へ並ぶ。
+run:
+  date: '2027-01-01'
+  aiModel: Claude Opus 5.6
+  seed: '1234'
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: chromVAR
+    version: 1.28.0
+  - name: motifmatchr
+    version: 1.28.0
+  - name: TFBSTools
+    version: 1.44.0
+  - name: JASPAR2018
+    version: 1.1.1
+  - name: rtracklayer
+    version: 1.66.0
+  - name: rhdf5
+    version: 2.50.2
+  - name: Matrix
+    version: 1.7.2
+  - name: pheatmap
+    version: 1.0.13
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending
