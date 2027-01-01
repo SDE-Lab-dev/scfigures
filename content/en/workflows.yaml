@@ -794,3 +794,25 @@ Visium で測った肺の 11 切片で、細胞の種類ごとの量がどのニ
 57,787 スポットのニッチの名前と細胞の量の推定値など: Niche labels, estimated cell abundance and other data for 57,787 spots
 ? 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、h5py 3.16.0、fsspec 2026.9.0、aiohttp 3.14.5、matplotlib 3.9.4）、固定した環境はまだ提供していない。
 : The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, h5py 3.16.0, fsspec 2026.9.0, aiohttp 3.14.5, matplotlib 3.9.4), but a pinned environment is not yet provided.
+細胞の表と発現量を取得する: Download the cell tables and expression
+Allen Brain Cell Atlas から、細胞の分類、標準的な脳の座標、発現量の 3 つのファイルを取得する。: 'Download three files from the Allen Brain Cell Atlas: cell classes, coordinates in the standard brain, and expression.'
+合計で約 3.2 GB ある。: The files total about 3.2 GB.
+線条体の D1 ニューロンを選ぶ: Select D1 neurons in the striatum
+D1 ニューロンのうち、分類の信頼度が 0.8 より高い細胞を選び、標準的な脳の座標を付ける。: Select D1 neurons with a classification confidence above 0.8, and add coordinates in the standard brain.
+細胞の番号は桁が多いので、文字列として読む。数値で読むと、別の細胞と区別できなくなる。: Cell labels have many digits, so read them as strings. Read as numbers, different cells can no longer be told apart.
+選んだ細胞の発現量だけを読む: Read expression for the selected cells only
+約 417 万細胞の表を少しずつ読み、選んだ細胞の 1,122 遺伝子の値だけを残す。: Read the table of about 4.17 million cells in parts, and keep the values of 1,122 genes for the selected cells only.
+表を一度に読むと、メモリが約 19 GB 必要になる。: Reading the whole table at once needs about 19 GB of memory.
+第 1 主成分と位置の関係を調べる: Compare the first principal component with position
+発現量の主成分分析をして、第 1 主成分と、背外側から腹内側へ向かう位置の相関を求める。前・中央・後ろの範囲ごとの相関も出す。: Run principal component analysis on expression, and calculate the correlation between the first component and position from dorsolateral to ventromedial. Correlations are also shown for the front, middle and back.
+主成分の正負に意味はない。ここでは、位置と正の相関になる向きにそろえた。: The sign of a principal component has no meaning. Here it is set to correlate positively with position.
+切片の図と散布図を描く: Draw the section maps and scatter plot
+1 枚の切片に分類と第 1 主成分を色で示し、すべての D1 ニューロンで位置との関係を散布図にする。: Show class and the first component as colors on one section, and plot all D1 neurons against position.
+切片の図は 1 枚分だが、散布図と相関係数は 48 切片の細胞をすべて使っている。: The maps show one section, while the scatter plot and correlation use all cells from 48 sections.
+組織の中で少しずつ変わる遺伝子発現を調べる: Finding gradual changes of gene expression in tissue
+MERFISH で測ったマウスの脳で、線条体の D1 ニューロンの発現を主成分分析し、脳の中の位置と比べる。: Run principal component analysis on D1 neurons in the striatum of a mouse brain measured with MERFISH, and compare it with position in the brain.
+細胞の座標と分類: Cell positions and classes
+標準的な脳の座標: Coordinates in the standard brain
+約 417 万細胞の 1,122 遺伝子の発現量: Expression of 1,122 genes in about 4.17 million cells
+約 2.1 GB: About 2.1 GB
+実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、h5py 3.16.0、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, h5py 3.16.0, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.

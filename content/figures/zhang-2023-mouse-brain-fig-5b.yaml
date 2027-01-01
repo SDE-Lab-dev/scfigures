@@ -1,0 +1,18 @@
+paper: zhang-2023-mouse-brain
+label: Fig. 5b
+heading: 線条体の中で少しずつ変わる遺伝子発現
+plotType: spatial
+description: 線条体の D1 ニューロンを分類（左）と発現の第 1 主成分（中央）で色分けし、第 1 主成分と脳の中の位置の関係を散布図（右）で示した図。
+datasets:
+- zhuang-abca-1
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10719103/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06808-9/MediaObjects/41586_2023_6808_Fig5_HTML.png
+  panel:
+  - 0
+  - 20.3
+  - 48.25
+  - 43
+review:
+  state: pending
