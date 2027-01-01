@@ -126,3 +126,7 @@ CellChatDB の分泌型のリガンドと受容体の組を使い、COMMOT で�
 : For each cell, the types of the 50 nearest cells were counted with distance weights, and cells with similar compositions were grouped with the Leiden method. Clusters without clear boundaries were merged by hand. Gradual changes in expression within a cell type were examined by showing values such as the first principal component on the sections.
 ? 似た状態の細胞を SEACells でメタセルにまとめた。遺伝子ごとに前後 100 kb にあるピークを選び、メタセルごとの発現と開き具合の相関を計算した。遺伝子ごとに、相関するピークのうち開いているものの割合を求め、分化の順に比べた。結びつくピークのモチーフから発現を予測する Lasso 回帰を行い、転写因子の活性を推定した。
 : Cells in similar states were grouped into metacells with SEACells. For each gene, peaks within 100 kb on either side were selected, and the correlation between expression and accessibility was calculated across metacells. For each gene, the fraction of correlated peaks that are open was calculated and compared along differentiation. Lasso regression was used to predict expression from motifs in the linked peaks and infer transcription factor activity.
+9 つの臓器の細胞を、クロマチンの開き具合だけで分けるため。: To separate cells from nine organs by chromatin accessibility alone.
+ゲノムを 5 kb ごとに区切って細胞ごとに数え、ArchR の反復 LSI で次元を減らした。Harmony でバッチ補正をしたあと、クラスタリングと UMAP を行った。: Counts were made for each cell in 5 kb windows across the genome, and dimensions were reduced with iterative LSI in ArchR. After batch correction with Harmony, clustering and UMAP were performed.
+LSI の反復: LSI iterations
+使う領域の数: Number of variable features

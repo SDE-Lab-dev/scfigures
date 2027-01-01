@@ -111,3 +111,8 @@ T 細胞受容体: T cell receptor
 リガンドと受容体の組み合わせの競合と、信号が届く距離を考えて、組織の中の細胞間コミュニケーションを推定する COMMOT を開発した。: COMMOT was developed to infer cell–cell communication in tissue, taking into account competition between ligands and receptors and the distance signals can travel.
 細胞間コミュニケーション: Cell–cell communication
 乳がん、脳など: Breast cancer, brain and others
+マウスの 9 つの臓器のクロマチンの開き具合: Chromatin accessibility in nine mouse organs
+マウスの 9 つの臓器の凍結組織をシングルセル ATAC-seq で調べ、臓器と細胞の種類ごとに開いている領域を比べた。: Frozen tissue from nine mouse organs was profiled by single-cell ATAC-seq, and open chromatin regions were compared between organs and cell types.
+クロマチンの開き具合: Chromatin accessibility
+間質の細胞: Stromal cells
+脳、心臓、肺、肝臓、腎臓、膵臓、脾臓、小腸、大腸: Brain, heart, lung, liver, kidney, pancreas, spleen, small intestine and large intestine

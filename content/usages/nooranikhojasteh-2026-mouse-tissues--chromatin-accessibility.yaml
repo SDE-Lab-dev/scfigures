@@ -1,0 +1,26 @@
+paper: nooranikhojasteh-2026-mouse-tissues
+method: chromatin-accessibility
+tools:
+- harmony
+purpose: 9 つの臓器の細胞を、クロマチンの開き具合だけで分けるため。
+procedure: ゲノムを 5 kb ごとに区切って細胞ごとに数え、ArchR の反復 LSI で次元を減らした。Harmony でバッチ補正をしたあと、クラスタリングと UMAP を行った。
+parameters:
+- name: LSI の反復
+  value: '4'
+- name: 使う領域の数
+  value: 65,000
+- name: UMAP nNeighbors
+  value: '40'
+- name: UMAP minDist
+  value: '0.5'
+figures:
+- nooranikhojasteh-2026-mouse-tissues-fig-1c
+evidence:
+- section: Methods
+  quote: iterative Latent Semantic Indexing (LSI) was employed for dimensionality reduction
+- section: Methods
+  quote: Batch correction was performed using the Harmony algorithm implemented in ArchR
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending

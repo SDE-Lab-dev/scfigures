@@ -1,0 +1,14 @@
+accession: GSE286329
+repository: GEO
+title: Chromatin accessibility landscapes define stromal cell identities across tissues
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE286329
+dataType: scATAC-seq
+organisms:
+- Mus musculus
+tissue: 脳、心臓、肺、肝臓、腎臓、膵臓、脾臓、小腸、大腸
+design: 成体のマウスの 9 つの臓器。臓器ごとに、ピークと細胞のカウント行列がある。
+access: open
+terms: データ本体は再配布しない。取得元の利用条件に従う。
+retrievedAt: '2027-01-01'
+review:
+  state: pending

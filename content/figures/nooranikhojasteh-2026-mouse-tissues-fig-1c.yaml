@@ -1,0 +1,18 @@
+paper: nooranikhojasteh-2026-mouse-tissues
+label: Fig. 1C
+heading: 9 つの臓器のクロマチンの UMAP
+plotType: embedding
+description: クロマチンの開き具合が似た細胞を近くに置き、採った臓器で塗り分けた UMAP。
+datasets:
+- gse286329
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13043806/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-026-09720-w/MediaObjects/42003_2026_9720_Fig1_HTML.png
+  panel:
+  - 30.5
+  - 18.5
+  - 68.5
+  - 49
+review:
+  state: pending

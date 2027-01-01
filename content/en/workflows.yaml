@@ -850,3 +850,23 @@ Allen Brain Cell Atlas から細胞の座標と分類の表を取得し、第三
 連続した切片で、組織の構造に沿った細胞の並びを見る: Viewing how cells line a tissue structure across consecutive sections
 MERFISH で測ったマウスの脳の 7 切片で、第三脳室の壁に並ぶ上衣細胞とタニサイトを描く。: Draw ependymal cells and tanycytes along the wall of the third ventricle in seven sections of a mouse brain measured with MERFISH.
 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, matplotlib 3.9.4), but a pinned environment is not yet provided.
+9 つの臓器のデータを取得する: Download data for nine organs
+GEO から、臓器ごとのピークの位置とカウント行列をまとめたファイルを取得して展開する。: Download and extract the GEO archive of peak positions and count matrices for each organ.
+ピークは臓器ごとに別々に決められているので、行列をそのままつなぐことはできない。: Peaks were called separately for each organ, so the matrices cannot be joined as they are.
+共通の 5 kb の区画に数え直す: Recount in shared 5 kb windows
+ピークの中央がどの区画に入るかを調べ、区画ごとにカウントを足す。9 つの臓器すべてにピークがある区画だけを残し、1 つの行列にまとめる。: Assign each peak to the window containing its center and sum counts within windows. Keep only windows with a peak in all nine organs, and combine the cells into one matrix.
+一部の臓器にしかピークがない区画を残すと、ほかの臓器の値がすべて 0 になり、臓器の違いが実際より大きく見える。: If windows with a peak in only some organs are kept, all values in the other organs are 0, and differences between organs look larger than they are.
+TF-IDF と LSI で次元を減らす: Reduce dimensions with TF-IDF and LSI
+開いているかどうかの 0 と 1 に直し、区画を TF-IDF で重みづけして、特異値分解で 30 次元にする。: Convert counts to open or closed, weight the windows by TF-IDF, and reduce them to 30 dimensions by singular value decomposition.
+最初の成分は、細胞ごとに読まれた量とほぼ同じ動きをすることが多い。読まれた量との相関が 0.75 以上の成分は除く。: The first component often follows the sequencing depth of each cell. Components with a correlation of 0.75 or higher with depth are removed.
+残した成分から、論文と同じ設定（近傍 40、最小距離 0.5、コサイン距離）で UMAP を計算する。: Compute the UMAP from the remaining components with the settings in the paper (40 neighbors, minimum distance 0.5, cosine distance).
+島どうしの距離や島の大きさは、違いの大きさをそのまま表すものではない。: Distances between islands and their sizes do not directly show how different the cells are.
+臓器ごとに塗り分ける: Color by organ
+細胞を無作為な順に描き、臓器の名前を細胞の中央に置く。: Draw cells in random order and place each organ name at the center of its cells.
+臓器の順に描くと、あとから描いた臓器が上に重なり、混ざっている部分が見えなくなる。: If cells are drawn organ by organ, later organs cover earlier ones and hide mixed areas.
+シングルセル ATAC-seq の複数の試料を、LSI と UMAP で 1 枚にまとめる: Combining several single-cell ATAC-seq samples in one plot with LSI and UMAP
+ピークが別々に決められた 9 つの臓器のデータを共通の区画に数え直し、クロマチンの開き具合で細胞を並べる。: Recount data from nine organs with separately called peaks in shared windows, and arrange cells by chromatin accessibility.
+9 つの臓器のピークの位置、細胞のバーコード、カウント行列: Peak positions, cell barcodes and count matrices for nine organs
+約 866 MB: About 866 MB
+? 実行した版は記録したが（Python 3.11.8、umap-learn 0.5.7、numpy 1.26.4、pandas 3.0.6、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+: The versions used are recorded (Python 3.11.8, umap-learn 0.5.7, numpy 1.26.4, pandas 3.0.6, scipy 1.13.1, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.

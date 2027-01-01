@@ -1,0 +1,35 @@
+figure: nooranikhojasteh-2026-mouse-tissues-fig-1c
+workflow: mouse-organs-scatac-lsi
+dataset: gse286329
+intro: GEO にあるマウスの 9 つの臓器のシングルセル ATAC-seq データから、クロマチンの開き具合が似た細胞を近くに置いた UMAP を描く。
+differences:
+- 原著はゲノム全体を 5 kb ごとに区切って数えている。こちらは公開されているピークのカウントを使い、9 つの臓器すべてにピークがある 12,957 区画だけで計算した。
+- 原著は ArchR の反復 LSI と Harmony を使っている。こちらは LSI を 1 回だけ行い、Harmony は使っていない。臓器をバッチとして Harmony で補正すると、臓器の違いまで消えたため。
+- 細胞を選ぶ基準が違い、原著の 51,248 細胞に対して、こちらはカウントの合計が 1,000 以上の 47,764 細胞を使った。
+- 島の並び方と向きは原著と違う。
+image:
+  src: /made/nooranikhojasteh-2026-mouse-tissues-fig-1c.webp
+  alt: 公開データから描いた UMAP。肝臓、膵臓、大腸などの細胞は臓器ごとにまとまり、中央付近では心臓、肺、腎臓などの細胞の一部が混ざって集まる。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: umap-learn
+    version: 0.5.7
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: scipy
+    version: 1.13.1
+  - name: scikit-learn
+    version: 1.5.2
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending
