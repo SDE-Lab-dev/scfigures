@@ -57,4 +57,4 @@ scFigures の DOI は <https://doi.org/10.5281/zenodo.25824198> で、いつも�
 
 ---
 
-[是枝 達也](https://sde-lab.com/profile/)（[SDE Lab](https://sde-lab.com/)）が作っています。
+[是枝 達也](https://sde-lab.com/profile/)（[SDE Lab](https://sde-lab.com/github)）が作っています。
