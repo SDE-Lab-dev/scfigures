@@ -1,0 +1,14 @@
+accession: GSE151302
+repository: GEO
+title: Single cell transcriptional and chromatin accessibility profiling redefine cellular heterogeneity in the adult human kidney
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151302
+dataType: scRNA-seq + snATAC-seq
+organisms:
+- Homo sapiens
+tissue: 腎皮質
+design: 成人 5 人の腎皮質のシングル核 ATAC-seq とシングル核 RNA-seq。ピークと細胞の行列が人ごとにある。著者がつけた細胞の種類は CELLxGENE で公開されている。
+access: open
+terms: GEO の公開データ。データ本体は再配布しない。
+retrievedAt: '2027-01-01'
+review:
+  state: pending

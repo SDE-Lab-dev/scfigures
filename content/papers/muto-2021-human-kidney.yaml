@@ -1,0 +1,35 @@
+title: Single cell transcriptional and chromatin accessibility profiling redefine cellular heterogeneity in the adult human kidney
+doi: 10.1038/s41467-021-22368-w
+pmcid: PMC8044133
+pmid: '33850129'
+authors:
+- Muto Y
+- Wilson PC
+- Ledru N
+- Wu H
+- Dimke H
+- Waikar SS
+- Humphreys BD
+journal: Nature communications
+publishedAt: '2021-04-13'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: ヒトの腎臓の遺伝子発現と開いた領域
+summary: 成人 5 人の腎皮質をシングル核 RNA-seq とシングル核 ATAC-seq で調べ、細胞の種類ごとに開いている領域と転写因子を示した。近位尿細管の中で、VCAM1 を発現する細胞の集団も調べている。
+topics:
+- 腎臓
+- 転写因子
+organisms:
+- Homo sapiens
+tissue: 腎皮質
+datasets:
+- gse151302
+code:
+  state: open
+  url: https://github.com/p4rkerw/Muto_Wilson_NComm_2020
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151302
+review:
+  state: pending

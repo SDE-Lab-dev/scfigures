@@ -1,0 +1,18 @@
+paper: muto-2021-human-kidney
+label: Fig. 2b
+heading: 腎臓の細胞ごとに開く領域のゲノム上の位置
+plotType: barplot
+description: 腎臓の 14 種類の細胞で、それぞれに特徴的に開いている領域が、プロモーター、エクソン、イントロン、遺伝子の間のどこにあるかを割合で示した図。
+datasets:
+- gse151302
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8044133/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-22368-w/MediaObjects/41467_2021_22368_Fig2_HTML.png
+  panel:
+  - 0
+  - 57
+  - 62
+  - 100
+review:
+  state: pending
