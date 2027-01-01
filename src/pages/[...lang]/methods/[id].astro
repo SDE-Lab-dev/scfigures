@@ -33,7 +33,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
   description={t(`${m.tagline} Purpose, use, settings and evidence from ${rows.length} papers that used it.`, `${m.tagline}${m.heading}を実際に採用した論文 ${rows.length} 本の目的、使い方、設定、根拠をまとめています。`)}
   jsonLd={{ '@type': 'CollectionPage', name: t(`Papers using ${m.heading}`, `${m.heading}の採用論文`), url, inLanguage: lang, about: { '@type': 'DefinedTerm', name: m.name, alternateName: uniq([m.heading, ...m.aliases]), description: m.tagline }, hasPart: rows.map((r) => ({ '@type': 'ScholarlyArticle', name: r.p.data.title, sameAs: `https://doi.org/${r.p.data.doi}` })) }}
 >
-  <p class="crumb"><a href={`${L('/')}?method=${encodeURIComponent(m.heading)}`}>{t('Figures', 'Figure')}</a>{t(' / ', ' ／ ')}{m.category}</p>
+  <p class="crumb"><a href={`${L('/')}?method=${encodeURIComponent(m.heading)}`}>{t('Figures', 'Figures')}</a>{t(' / ', ' ／ ')}{m.category}</p>
   <header class="page-head">
     <h1>{m.heading}</h1>
     {m.name !== m.heading && <p class="en" lang="en">{m.name}</p>}

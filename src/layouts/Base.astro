@@ -21,14 +21,14 @@ const { lang, t, L, bare, paths } = i18n(Astro.url);
 const full = title ? `${title} | scFigures` : t('scFigures | Make figures like those in single-cell RNA-seq papers', 'scFigures | シングルセルRNA-seq論文のような図を、自分で作る');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const nav = [
-  ['/', t('Figures', 'Figure')],
+  ['/', t('Figures', 'Figures')],
   ['/about/', t('About', '概要')],
 ];
 // There is one 404 page for all languages
 const page = bare.startsWith('/404') ? { en: '/', ja: '/ja/' } : paths;
 const foot: [string, [string, string][]][] = [
   [t('Browse', '探す'), [
-    [L('/'), t('Figures', 'Figure')],
+    [L('/'), t('Figures', 'Figures')],
     [L('/datasets/'), t('Datasets', 'データセット')],
     [L('/tools/'), t('Tools', 'ツール')],
   ]],
