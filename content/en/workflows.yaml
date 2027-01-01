@@ -912,3 +912,11 @@ p 値は多重検定の補正をしていない。弧は結びつきの候補で
 遺伝子発現のカウント、細胞の種類、メタセル: Gene expression counts, cell types and metacells
 ピークのカウントと位置、メタセル: Peak counts and positions, and metacells
 遺伝子の位置とエクソン（hg38）: Gene positions and exons (hg38)
+遺伝子ごとの推移をなめらかにする: Smooth the trend of each gene
+造血幹細胞（HSC）、MEP、赤血球系（Ery）のメタセルを擬似時間の順に並べ、遺伝子ごとにスプラインを当てはめる。始めと終わりの差が 0.2 を超える遺伝子を、開く遺伝子と閉じる遺伝子に分ける。: Order HSC, MEP and erythroid (Ery) metacells by pseudotime and fit a spline to each gene. Genes whose start and end differ by more than 0.2 are divided into opening and closing genes.
+変化の大きさで遺伝子を選んでいるので、2 つの群が分かれて見えるのは当然の結果になる。群の大きさと、含まれる遺伝子に注目する。: Genes are selected by the size of the change, so the separation of the two groups is expected. Look at the size of each group and the genes in it.
+開く遺伝子と閉じる遺伝子を線で描く: Draw opening and closing genes as lines
+遺伝子を 1 本の線とし、開く遺伝子を橙、閉じる遺伝子を青で描く。下の点は、メタセルの擬似時間と細胞の種類を示す。: Draw each gene as a line, with opening genes in orange and closing genes in blue. Points at the bottom show the pseudotime and cell type of metacells.
+点が少ない範囲では、線の形は当てはめ方に左右される。: Where there are few points, the shape of the lines depends on the fitting method.
+遺伝子の開き具合の変化を、分化の順に線で描く: Drawing changes in gene accessibility along differentiation
+骨髄の CD34 陽性細胞のマルチオームデータで、赤血球への分化に沿って開く遺伝子と閉じる遺伝子を探す。: Find genes that open and close during erythroid differentiation in multiome data of CD34+ bone marrow cells.

@@ -1,0 +1,18 @@
+paper: persad-2023-seacells
+label: Fig. 5e
+heading: 赤血球への分化で開く遺伝子と閉じる遺伝子
+plotType: trajectory
+description: 遺伝子ごとの開き具合が、造血幹細胞から赤血球系の細胞への分化に沿ってどう変わるかを線で示した図。
+datasets:
+- gse200046
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10713451/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41587-023-01716-9/MediaObjects/41587_2023_1716_Fig5_HTML.png
+  panel:
+  - 0
+  - 81.8
+  - 61.2
+  - 100
+review:
+  state: pending
