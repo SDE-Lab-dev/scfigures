@@ -7,7 +7,7 @@ import '../styles/global.css';
 import Lightbox from '../components/Lightbox.astro';
 import { i18n, LANGS } from '../lib/i18n';
 import { RELEASED } from '../lib/release';
-import { REPO } from '../lib/site';
+import { PROFILE, REPO } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -50,6 +50,7 @@ const foot: [string, [string, string][]][] = [
 const isHere = (href: string) => (href === '/' ? bare === '/' || ['/figures/', '/papers/'].some((p) => bare.startsWith(p)) : bare.startsWith(href));
 // アクセス解析は公開用のビルドだけで動かす
 const GA_ID = RELEASED ? 'G-5C6644JGXX' : '';
+// 開発者プロフィールへのリンク（data-profile）のクリックは profile_click として数える。link_place は about・figure・footer のどれか
 // ?ga=off を一度開いたブラウザは計測しない（運営者の端末を除くため。?ga=on で戻す）
 const gaText = {
   off: t('Analytics is off in this browser', 'このブラウザのアクセスは計測しません'),
@@ -99,6 +100,12 @@ const gaText = {
         document.head.append(s);
         gtag('js', new Date());
         gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        const countProfile = (e) => {
+          const a = e.target.closest?.('a[data-profile]');
+          if (a && e.button < 2) gtag('event', 'profile_click', { link_place: a.dataset.profile, link_url: a.href, page_language: document.documentElement.lang });
+        };
+        document.addEventListener('click', countProfile);
+        document.addEventListener('auxclick', countProfile);
       }
     </script>}
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replace(/</g, '\\u003c')} />}
@@ -129,7 +136,7 @@ const gaText = {
           <div class="foot-brand">
             <a class="brand" href={L('/')}>scFigures</a>
             <p class="muted">{t('Make figures similar to those in single-cell RNA-seq papers, from public data and code.', 'シングルセルRNA-seq の論文と似た図を、公開データとコードで作る。')}</p>
-            <p>Powered by <a href="https://sde-lab.com/">SDE Lab</a></p>
+            <p>Developed by <a href={PROFILE} data-profile="footer">Tatsuya Koreeda</a><br />Powered by <a href="https://sde-lab.com/">SDE Lab</a></p>
           </div>
           {foot.map(([title, links]) => (
             <nav aria-label={title}>
