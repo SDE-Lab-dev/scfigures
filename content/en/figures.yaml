@@ -93,3 +93,5 @@ CosMx で測った肝内胆管がんの切片で、細胞を 1 つずつ種類�
 前後に並ぶ 7 枚の脳の切片で、第三脳室の壁にある上衣細胞とタニサイトをクラスターごとに塗り分けた図。: Seven brain sections from rostral to caudal, with ependymal cells and tanycytes along the wall of the third ventricle colored by cluster.
 9 つの臓器のクロマチンの UMAP: UMAP of chromatin accessibility in nine organs
 クロマチンの開き具合が似た細胞を近くに置き、採った臓器で塗り分けた UMAP。: UMAP that places cells with similar chromatin accessibility close together, colored by organ of origin.
+中脳の切片での Th の発現: Th expression in midbrain sections
+マウスの脳の 3 枚の切片で、神経細胞の位置に Th（ドパミンを作る酵素）の発現を塗った図。: Three mouse brain sections, with neurons colored at their positions by expression of Th, an enzyme needed to make dopamine.

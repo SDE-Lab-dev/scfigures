@@ -320,3 +320,8 @@ GEO にあるマウスの 9 つの臓器のシングルセル ATAC-seq データ
 細胞を選ぶ基準が違い、原著の 51,248 細胞に対して、こちらはカウントの合計が 1,000 以上の 47,764 細胞を使った。: Cells were filtered by different criteria, with 47,764 cells with a total count of at least 1,000 here and 51,248 cells in the paper.
 島の並び方と向きは原著と違う。: The arrangement and orientation of the islands differ from the paper.
 公開データから描いた UMAP。肝臓、膵臓、大腸などの細胞は臓器ごとにまとまり、中央付近では心臓、肺、腎臓などの細胞の一部が混ざって集まる。: UMAP drawn from public data. Cells from the liver, pancreas, large intestine and other organs form separate groups, while some cells from the heart, lung, kidney and other organs gather together near the center.
+Zenodo にあるマウスの中脳の MERFISH データから神経細胞を選び、Th の発現を切片の中の位置に塗る。: Select neurons from mouse midbrain MERFISH data in Zenodo, and color them by Th expression at their positions in the sections.
+原著は 7 枚の切片を Seurat の RPCA で統合してから分けている。こちらは図に使われた 3 枚だけを、補正をせずに Scanpy で分けた。: The paper integrates seven sections with RPCA in Seurat before clustering. Here, only the three sections shown in the figure are clustered in Scanpy, without correction.
+細胞を除く基準の数値は原著の本文で確認できなかったため、転写産物 40 以上、体積 100 µm³ 超で中央値の 3 倍未満とした。: The cutoffs for removing cells were not found in the main text of the paper. Here, cells have at least 40 transcripts and a volume above 100 µm³ and below three times the median.
+切片の左右が原著と逆になっている。公開されている座標をそのまま使い、回転だけをした。: Left and right are reversed compared with the paper. The published coordinates are used as they are, with rotation only.
+公開データから描いた 3 枚の脳の切片。灰色の神経細胞の中で、中脳の腹側に Th の高い赤い細胞が左右に広がって並ぶ。: Three brain sections drawn from public data. Among neurons in gray, red cells with high Th extend to the left and right in the ventral midbrain.

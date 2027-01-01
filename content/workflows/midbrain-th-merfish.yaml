@@ -1,0 +1,130 @@
+title: MERFISH の切片で、神経細胞の遺伝子発現を位置に重ねて描く
+summary: マウスの中脳を通る 3 枚の切片から神経細胞を選び、Th の発現を細胞の位置に塗る。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: zenodo-13971633
+tools:
+- scanpy
+inputs:
+- file: cellpose_cell_by_gene_SliceA.csv
+  contents: 細胞ごとの遺伝子の数
+  url: https://zenodo.org/api/records/13971633/files/cellpose_cell_by_gene_SliceA.csv/content
+  size: 約 102 MB
+- file: cellpose_cell_metadata_SliceA.csv
+  contents: 細胞の位置と体積
+  url: https://zenodo.org/api/records/13971633/files/cellpose_cell_metadata_SliceA.csv/content
+  size: 約 19 MB
+- file: cell_by_gene_SliceE.csv
+  contents: 細胞ごとの遺伝子の数
+  url: https://zenodo.org/api/records/13971633/files/cell_by_gene_SliceE.csv/content
+  size: 約 116 MB
+- file: cell_metadata_SliceE.csv
+  contents: 細胞の位置と体積
+  url: https://zenodo.org/api/records/13971633/files/cell_metadata_SliceE.csv/content
+  size: 約 22 MB
+- file: cellpose_cell_by_gene_SliceB.csv
+  contents: 細胞ごとの遺伝子の数
+  url: https://zenodo.org/api/records/13971633/files/cellpose_cell_by_gene_SliceB.csv/content
+  size: 約 151 MB
+- file: cellpose_cell_metadata_SliceB.csv
+  contents: 細胞の位置と体積
+  url: https://zenodo.org/api/records/13971633/files/cellpose_cell_metadata_SliceB.csv/content
+  size: 約 28 MB
+setup: pip install scanpy igraph matplotlib
+run: python midbrain-th-merfish.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 3 枚の切片の表を読み込む
+  description: Zenodo から、切片 A、E、B の細胞ごとの遺伝子の数と、位置と体積の表を取得して読み込む。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    import anndata as ad
+    import pandas as pd
+
+    base = "https://zenodo.org/api/records/13971633/files/{}/content"
+    files = {
+        "A": ("cellpose_cell_by_gene_SliceA.csv", "cellpose_cell_metadata_SliceA.csv"),
+        "E": ("cell_by_gene_SliceE.csv", "cell_metadata_SliceE.csv"),
+        "B": ("cellpose_cell_by_gene_SliceB.csv", "cellpose_cell_metadata_SliceB.csv"),
+    }
+    slices = {}
+    for name, pair in files.items():
+        for file in pair:
+            if not Path(file).exists():
+                urlretrieve(base.format(file), file)
+        counts = pd.read_csv(pair[0], index_col=0)
+        cells = pd.read_csv(pair[1], index_col=0).loc[counts.index]
+        genes = [g for g in counts.columns if not g.startswith("Blank")]
+        data = ad.AnnData(counts[genes].astype("float32"), obs=cells[["volume", "center_x", "center_y"]])
+        data.obs_names = name + "_" + data.obs_names.astype(str)
+        slices[name] = data
+        print(name, data.shape)
+  caution: 名前が Blank で始まる列は、誤検出の量を見るための対照で、遺伝子ではないため除く。
+- title: 細胞を選び、発現量をそろえる
+  description: 3 枚をつなげ、転写産物が 40 未満の細胞と、体積が小さすぎるか大きすぎる細胞を除いて、合計をそろえて対数に直す。
+  code: |-
+    import numpy as np
+    import scanpy as sc
+
+    adata = ad.concat(slices, label="slice")
+    total = adata.X.sum(axis=1)
+    volume = adata.obs["volume"].to_numpy()
+    keep = (total >= 40) & (volume > 100) & (volume < 3 * np.median(volume))
+    adata = adata[keep].copy()
+    print(adata.n_obs, "cells")
+    sc.pp.normalize_total(adata)
+    sc.pp.log1p(adata)
+  caution: 体積が大きすぎるものは、2 つ以上の細胞が 1 つとして数えられている可能性がある。
+- title: 細胞をクラスターに分ける
+  description: 主成分分析と Leiden 法で分け、神経細胞とグリアのマーカー遺伝子の平均をクラスターごとに表示する。
+  code: |-
+    sc.pp.pca(adata, n_comps=30, random_state=0)
+    sc.pp.neighbors(adata, n_neighbors=15, random_state=0)
+    sc.tl.leiden(adata, resolution=1, flavor="igraph", n_iterations=2, random_state=0)
+    markers = ["Slc17a7", "Slc17a6", "Gad1", "Gad2", "Slc6a3", "Mbp", "Mog", "Aqp4", "Pdgfra"]
+    mean = adata.to_df()[markers].groupby(adata.obs["leiden"], observed=True).mean()
+    mean["cells"] = adata.obs["leiden"].value_counts()
+    print(mean.round(2).to_string())
+  caution: ほとんどのクラスターで Mbp が検出される。ミエリンの転写産物は細胞の外側にも広がっているため、神経細胞でないことの根拠には使わない。
+- title: 神経細胞のクラスターを選ぶ
+  description: グルタミン酸、GABA、ドパミンの神経細胞のマーカーのどれかが高いクラスターを残す。
+  code: |-
+    neuron = (mean["Slc17a7"] > 1) | (mean["Slc17a6"] > 0.5) | (mean["Gad1"] > 1) | (mean["Slc6a3"] > 0.3)
+    neurons = adata[adata.obs["leiden"].isin(mean.index[neuron])]
+    print("neuron clusters:", list(mean.index[neuron]), neurons.n_obs, "cells")
+  caution: しきい値は前の段階の表を見て決めた。ほかのデータでは、表を見て決め直す。
+- title: 切片の向きをそろえて Th を塗る
+  description: 切片ごとに回転して背側を上にし、Th の高い細胞があとに描かれる順で点を打つ。
+  code: |-
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+
+    colors = LinearSegmentedColormap.from_list("th", ["#d0d0d0", "#f6b3a7", "#ee3124"])
+    turn = {"A": 90, "E": 27, "B": -47}
+    figure, axes = plt.subplots(1, len(slices), figsize=(15, 4))
+    for axis, name in zip(axes, slices):
+        section = neurons[neurons.obs["slice"] == name]
+        angle = np.deg2rad(turn[name])
+        place = section.obs[["center_x", "center_y"]].to_numpy()
+        place = (place - place.mean(axis=0)) @ np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+        level = section.to_df()["Th"].to_numpy()
+        order = np.argsort(level)
+        points = axis.scatter(*place[order].T, c=level[order], s=1, cmap=colors, vmin=0, vmax=4, linewidths=0, rasterized=True)
+        axis.set_aspect("equal")
+        axis.invert_yaxis()
+        axis.axis("off")
+    bar = figure.colorbar(points, ax=axes, shrink=0.5, pad=0.01)
+    bar.set_label("Th (log-normalized)", fontsize=12)
+    figure.savefig("th_neurons.png", dpi=180, bbox_inches="tight")
+  caution: 回転の角度は図を見て決めた。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、anndata 0.10.9、pandas 3.0.6、numpy 1.26.4、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending
