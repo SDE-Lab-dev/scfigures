@@ -1,0 +1,35 @@
+title: Chromatin accessibility landscapes define stromal cell identities across tissues
+doi: 10.1038/s42003-026-09720-w
+pmcid: PMC13043806
+pmid: '41735542'
+authors:
+- Nooranikhojasteh A
+- Tavallaee G
+- Khuu N
+- Shen SY
+- Ouladan S
+- Raman A
+- Orouji E
+journal: Communications biology
+publishedAt: '2026-02-25'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: マウスの 9 つの臓器のクロマチンの開き具合
+summary: マウスの 9 つの臓器の凍結組織をシングルセル ATAC-seq で調べ、臓器と細胞の種類ごとに開いている領域を比べた。
+topics:
+- クロマチンの開き具合
+- 間質の細胞
+organisms:
+- Mus musculus
+tissue: 脳、心臓、肺、肝臓、腎臓、膵臓、脾臓、小腸、大腸
+datasets:
+- gse286329
+code:
+  state: open
+  url: https://github.com/OroujiLab/Mouse_Tissues_scATAC
+data:
+  state: open
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE286329
+review:
+  state: pending

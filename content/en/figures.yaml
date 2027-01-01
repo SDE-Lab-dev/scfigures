@@ -91,3 +91,5 @@ CosMx で測った肝内胆管がんの切片で、細胞を 1 つずつ種類�
 発現とピークの結びつきから推定した転写因子の活性を、造血幹細胞から赤血球系へ並べたメタセルごとに示したヒートマップ。: Heatmap of transcription factor activity inferred from links between expression and peaks, for metacells ordered from hematopoietic stem cells to erythroid cells.
 第三脳室の壁に並ぶ細胞: Cells lining the third ventricle
 前後に並ぶ 7 枚の脳の切片で、第三脳室の壁にある上衣細胞とタニサイトをクラスターごとに塗り分けた図。: Seven brain sections from rostral to caudal, with ependymal cells and tanycytes along the wall of the third ventricle colored by cluster.
+9 つの臓器のクロマチンの UMAP: UMAP of chromatin accessibility in nine organs
+クロマチンの開き具合が似た細胞を近くに置き、採った臓器で塗り分けた UMAP。: UMAP that places cells with similar chromatin accessibility close together, colored by organ of origin.

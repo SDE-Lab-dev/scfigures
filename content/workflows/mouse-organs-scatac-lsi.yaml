@@ -1,0 +1,121 @@
+title: シングルセル ATAC-seq の複数の試料を、LSI と UMAP で 1 枚にまとめる
+summary: ピークが別々に決められた 9 つの臓器のデータを共通の区画に数え直し、クロマチンの開き具合で細胞を並べる。
+language: python
+methods:
+- chromatin-accessibility
+dataset: gse286329
+tools: []
+inputs:
+- file: GSE286329_RAW.tar
+  contents: 9 つの臓器のピークの位置、細胞のバーコード、カウント行列
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE286nnn/GSE286329/suppl/GSE286329_RAW.tar
+  size: 約 866 MB
+setup: pip install umap-learn scikit-learn pandas matplotlib
+run: python mouse-organs-scatac-lsi.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 9 つの臓器のデータを取得する
+  description: GEO から、臓器ごとのピークの位置とカウント行列をまとめたファイルを取得して展開する。
+  code: |-
+    import tarfile
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    archive = "GSE286329_RAW.tar"
+    if not Path(archive).exists():
+        urlretrieve("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE286nnn/GSE286329/suppl/" + archive, archive)
+    if not Path("counts").exists():
+        with tarfile.open(archive) as tar:
+            tar.extractall("counts", filter="data")
+    matrices = sorted(Path("counts").glob("*_matrix.mtx.gz"))
+    print(len(matrices), "organs")
+  caution: ピークは臓器ごとに別々に決められているので、行列をそのままつなぐことはできない。
+- title: 共通の 5 kb の区画に数え直す
+  description: ピークの中央がどの区画に入るかを調べ、区画ごとにカウントを足す。9 つの臓器すべてにピークがある区画だけを残し、1 つの行列にまとめる。
+  code: |-
+    import gzip
+
+    import numpy as np
+    import pandas as pd
+    from scipy import sparse
+    from scipy.io import mmread
+
+    width = 5000
+    chromosomes = [f"chr{c}" for c in [*range(1, 20), "X"]]
+    offset = {c: i * 50_000 for i, c in enumerate(chromosomes)}
+    blocks, organ, organs_with_peak = [], [], np.zeros(1_000_000, int)
+    for path in matrices:
+        with gzip.open(path) as handle:
+            counts = mmread(handle).tocsr()
+        peaks = pd.read_csv(str(path).replace("matrix.mtx", "peaks.bed"), sep="\t", header=None, comment="#", usecols=[0, 1, 2])
+        use = peaks[0].isin(chromosomes).to_numpy()
+        bins = peaks.loc[use, 0].map(offset) + (peaks.loc[use, 1] + peaks.loc[use, 2]) // 2 // width
+        to_bin = sparse.csr_matrix((np.ones(use.sum(), "float32"), (bins, np.arange(use.sum()))), shape=(1_000_000, use.sum()))
+        cells = (to_bin @ counts[use]).T.tocsr()
+        cells = cells[np.asarray(cells.sum(axis=1)).ravel() >= 1000]
+        name = path.name.split("_", 1)[1].replace("_matrix.mtx.gz", "").replace("_", " ")
+        organs_with_peak[np.unique(bins)] += 1
+        blocks.append(cells)
+        organ += [name] * cells.shape[0]
+        print(name, cells.shape[0], "cells")
+    shared = organs_with_peak == len(matrices)
+    print(shared.sum(), "windows with a peak in every organ")
+    matrix = sparse.vstack(blocks).tocsr()[:, shared]
+    organ = np.array(organ)
+  caution: 一部の臓器にしかピークがない区画を残すと、ほかの臓器の値がすべて 0 になり、臓器の違いが実際より大きく見える。
+- title: TF-IDF と LSI で次元を減らす
+  description: 開いているかどうかの 0 と 1 に直し、区画を TF-IDF で重みづけして、特異値分解で 30 次元にする。
+  code: |-
+    from sklearn.decomposition import TruncatedSVD
+
+    matrix.data[:] = 1
+    open_cells = np.asarray(matrix.sum(axis=0)).ravel()
+    depth = np.asarray(matrix.sum(axis=1)).ravel()
+    tfidf = sparse.diags(1e4 / depth) @ matrix @ sparse.diags(len(organ) / open_cells)
+    tfidf = tfidf.tocsr().astype("float32")
+    tfidf.data = np.log1p(tfidf.data)
+    lsi = TruncatedSVD(n_components=30, random_state=0).fit_transform(tfidf)
+    with_depth = np.array([np.corrcoef(c, np.log(depth))[0, 1] for c in lsi.T])
+    print("correlation with depth:", with_depth[:5].round(2))
+    lsi = lsi[:, np.abs(with_depth) < 0.75]
+    lsi = (lsi - lsi.mean(axis=0)) / lsi.std(axis=0)
+  caution: 最初の成分は、細胞ごとに読まれた量とほぼ同じ動きをすることが多い。読まれた量との相関が 0.75 以上の成分は除く。
+- title: UMAP を計算する
+  description: 残した成分から、論文と同じ設定（近傍 40、最小距離 0.5、コサイン距離）で UMAP を計算する。
+  code: |-
+    import umap
+
+    position = umap.UMAP(n_neighbors=40, min_dist=0.5, metric="cosine", random_state=0).fit_transform(lsi)
+  caution: 島どうしの距離や島の大きさは、違いの大きさをそのまま表すものではない。
+- title: 臓器ごとに塗り分ける
+  description: 細胞を無作為な順に描き、臓器の名前を細胞の中央に置く。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    colors = {
+        "Brain": "#e41a1c", "Large Intestine": "#1f2f7a", "Heart": "#1b9e4b", "Kidney": "#8e24aa", "Liver": "#ff7f2a",
+        "Lung": "#f2dc00", "Pancreas": "#8fa9dc", "Small Intestine": "#c86fb5", "Spleen": "#d9a766",
+    }
+    assert set(organ) == set(colors)
+    order = np.random.default_rng(0).permutation(len(organ))
+    figure, axis = plt.subplots(figsize=(8, 7))
+    axis.scatter(*position[order].T, s=2, c=[colors[o] for o in organ[order]], linewidths=0, rasterized=True)
+    for name in colors:
+        axis.text(*np.median(position[organ == name], axis=0), name, ha="center", fontsize=12, weight="bold",
+                  bbox=dict(facecolor="white", alpha=0.7, linewidth=0, pad=1.5))
+    axis.set_xlabel("UMAP1", fontsize=12)
+    axis.set_ylabel("UMAP2", fontsize=12)
+    axis.set_xticks([])
+    axis.set_yticks([])
+    axis.spines[["top", "right"]].set_visible(False)
+    figure.tight_layout()
+    figure.savefig("organs.png", dpi=170)
+  caution: 臓器の順に描くと、あとから描いた臓器が上に重なり、混ざっている部分が見えなくなる。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、umap-learn 0.5.7、numpy 1.26.4、pandas 3.0.6、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

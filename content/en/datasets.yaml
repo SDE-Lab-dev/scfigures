@@ -48,3 +48,5 @@ IPF の患者 3 人と対照 4 人の肺、合わせて 11 切片の Visium。: 
 肝がんの患者 7 人から採った 15 検体の CosMx。細胞ごとの座標、細胞の種類、カウントがある。: CosMx data of 15 samples from seven patients with liver cancer, with positions, cell types and counts for each cell.
 乳がん: Breast cancer
 浸潤性乳管がんの凍結切片 1 枚の Visium。3,798 スポットの発現と組織の画像がある。: Visium data of one frozen section of invasive ductal carcinoma, with expression in 3,798 spots and a tissue image.
+脳、心臓、肺、肝臓、腎臓、膵臓、脾臓、小腸、大腸: Brain, heart, lung, liver, kidney, pancreas, spleen, small intestine and large intestine
+成体のマウスの 9 つの臓器。臓器ごとに、ピークと細胞のカウント行列がある。: Nine organs of adult mice, with a matrix of counts by peak and cell for each organ.
