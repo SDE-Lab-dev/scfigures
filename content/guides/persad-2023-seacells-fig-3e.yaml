@@ -1,0 +1,40 @@
+figure: persad-2023-seacells-fig-3e
+workflow: erythroid-tf-activity
+dataset: gse200046
+intro: GEO にある骨髄の CD34 陽性細胞のデータから、赤血球への分化に沿って、どの転写因子が働くかを推定して描く。
+differences:
+- 5 つの因子の活性の向きは原著と同じだが、ELF1 と KLF1 の値は原著の図より小さい。
+- 原著の図の上半分（メタセルで結びつけたピークを使う方法）だけを描いた。
+- SEACells のパッケージは使わず、論文の式を書き直した。発現をなめらかにする計算には、原著の一般化加法モデルではなく平滑化スプラインを使った。
+- 転写因子を発現で絞る基準は、著者の公開ノートブックの 0.9 から 0.5 にゆるめた。0.9 のままだと、ELF1 が対象から外れる。
+- 描いた 5 つの因子は、原著の図に合わせて選んだ。このコードで活性の大きい順に選んだものではない。
+image:
+  src: /made/persad-2023-seacells-fig-3e.webp
+  alt: 公開データから描いたヒートマップ。FLI1 は造血幹細胞で正、赤血球系で負になる。GATA1、GATA2、KLF1 は逆に、赤血球系へ進むほど正になる。
+run:
+  date: '2027-01-01'
+  seed: '0'
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: anndata
+    version: 0.10.9
+  - name: scanpy
+    version: 1.10.4
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: scipy
+    version: 1.13.1
+  - name: scikit-learn
+    version: 1.5.2
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips:
+- text: ここでの活性は、モチーフと発現から計算した推定値。転写因子のタンパク質の量や、DNA への結合を測ったものではない。
+  origin: ai
+review:
+  state: pending

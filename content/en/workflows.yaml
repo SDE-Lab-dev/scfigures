@@ -816,3 +816,25 @@ MERFISH で測ったマウスの脳で、線条体の D1 ニューロンの発�
 約 417 万細胞の 1,122 遺伝子の発現量: Expression of 1,122 genes in about 4.17 million cells
 約 2.1 GB: About 2.1 GB
 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、h5py 3.16.0、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。: The versions used are recorded (Python 3.11.8, pandas 3.0.6, numpy 1.26.4, h5py 3.16.0, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.
+データ、遺伝子の位置、モチーフの表を取得する: Download the data, gene positions and motif table
+GEO から発現とピークのファイル、UCSC から遺伝子の位置、著者の公開場所からピークごとのモチーフのスコアを取得する。: Download the expression and peak files from GEO, gene positions from UCSC, and motif scores for each peak from the location published by the authors.
+モチーフの表は、このデータのピークに対して計算されたもの。別のデータでは、ピークの配列からモチーフを探し直す。: The motif table was calculated for the peaks in this dataset. For other data, search for motifs again in the peak sequences.
+遺伝子の前後 100 kb のピークと発現の相関を、GC 含量と読まれた数が似た 100 個のピークと比べる。結びつくピークが 5 個以上ある遺伝子を残す。: Compare the correlation of each peak within 100 kb of a gene with 100 peaks of similar GC content and depth. Keep genes with five or more linked peaks.
+結びつくピークが少ない遺伝子を入れると、モチーフの行列がほとんど 0 になる。: Including genes with few linked peaks makes the motif matrix almost entirely zero.
+赤血球系で変わる遺伝子を選び、発現をなめらかにする: Select changing genes and smooth expression
+造血幹細胞（HSC）、MEP、赤血球系（Ery）で高い遺伝子を選ぶ。メタセルを擬似時間の順に並べ、発現の変化をなめらかな曲線に直す。: Select genes that are high in hematopoietic stem cells (HSC), MEP or erythroid cells (Ery). Order metacells by pseudotime and fit a smooth curve to expression.
+発現は遺伝子ごとに標準化する。そのため、この後の活性は 3 つの段階の中での相対的な値になる。: Expression is standardized for each gene, so the activity calculated later is relative within these three stages.
+遺伝子と転写因子の行列を作る: Build the gene by transcription factor matrix
+遺伝子ごとに、結びつくピークのモチーフのスコアを相関で重みづけして平均する。転写因子は、3 つの段階のどれかで発現が高いものに絞る。: For each gene, average the motif scores of its linked peaks, weighted by correlation. Keep transcription factors with high expression in one of the three stages.
+似たモチーフをもつ因子は区別しにくい。発現していない因子は、先に除いておく。: Factors with similar motifs are hard to tell apart. Remove factors that are not expressed first.
+Lasso 回帰で活性を推定する: Infer activity with lasso regression
+メタセルごとに、行列から発現を予測する。因子を 1 つ除いたときに予測の誤差が増えた量に、係数の符号を付けて活性とする。: For each metacell, predict expression from the matrix. Activity is the increase in prediction error when one factor is left out, with the sign of its coefficient.
+似たモチーフの因子が複数あると、Lasso はその中の一部だけを選ぶことがある。活性が 0 でも、働いていないとは限らない。: When several factors have similar motifs, lasso may select only some of them. An activity of 0 does not mean that the factor is inactive.
+原著と同じ 5 つの因子について、擬似時間の順に活性を並べる。: For the same five factors as in the paper, show activity in order of pseudotime.
+色の範囲は ±0.01 に区切っているため、それを超える値は同じ色になる。: Colors are limited to ±0.01, so larger values all have the same color.
+scATAC-seq と発現から転写因子の活性を推定する: Inferring transcription factor activity from scATAC-seq and expression
+骨髄の CD34 陽性細胞で、遺伝子に結びつくピークのモチーフから発現を予測し、赤血球への分化で働く転写因子を調べる。: In CD34+ bone marrow cells, predict expression from motifs in peaks linked to genes, and find transcription factors active in erythroid differentiation.
+246,113 ピークの 729 転写因子のモチーフのスコア: Motif scores of 729 transcription factors in 246,113 peaks
+約 78 MB: About 78 MB
+? 実行した版は記録したが（Python 3.11.8、anndata 0.10.9、scanpy 1.10.4、pandas 3.0.6、numpy 1.26.4、scipy 1.13.1、scikit-learn 1.5.2、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+: The versions used are recorded (Python 3.11.8, anndata 0.10.9, scanpy 1.10.4, pandas 3.0.6, numpy 1.26.4, scipy 1.13.1, scikit-learn 1.5.2, matplotlib 3.9.4), but a pinned environment is not yet provided.
