@@ -121,7 +121,7 @@ steps:
       ).sort_values("width", ascending=False)
       result.to_csv("celltype_pairs.csv")
       print(result.round(2).to_string())
-    caution: 細胞種の組へのまとめ方は本文に書かれていない。色は、図から読み取った 12 本の矢印の値との相関（0.995）で選んだ。相関は一定のずれを見ないので、log2 比は読み取った値と平均 0.37 違う。
+    caution: 本文の Methods は、細胞種の間の強さを、有意な組の数を組織の細胞数で重みづけたものと定義しているが、ここでは強さを合計する。色は、図から読み取った 12 本の矢印の値との相関（0.995）で選んだ。相関は一定のずれを見ないので、log2 比は読み取った値と平均 0.37 違う。
   - title: 図を描く
     description: 原著と同じ配置で、6 種類の細胞の間の矢印を描く。
     code: |-
