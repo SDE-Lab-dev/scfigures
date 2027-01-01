@@ -89,3 +89,5 @@ CosMx で測った肝内胆管がんの切片で、細胞を 1 つずつ種類�
 線条体の D1 ニューロンを分類（左）と発現の第 1 主成分（中央）で色分けし、第 1 主成分と脳の中の位置の関係を散布図（右）で示した図。: D1 neurons in the striatum colored by class (left) and by the first principal component of expression (middle), with a scatter plot of this component against position in the brain (right).
 赤血球への分化で働く転写因子: Transcription factor activity in erythroid differentiation
 発現とピークの結びつきから推定した転写因子の活性を、造血幹細胞から赤血球系へ並べたメタセルごとに示したヒートマップ。: Heatmap of transcription factor activity inferred from links between expression and peaks, for metacells ordered from hematopoietic stem cells to erythroid cells.
+第三脳室の壁に並ぶ細胞: Cells lining the third ventricle
+前後に並ぶ 7 枚の脳の切片で、第三脳室の壁にある上衣細胞とタニサイトをクラスターごとに塗り分けた図。: Seven brain sections from rostral to caudal, with ependymal cells and tanycytes along the wall of the third ventricle colored by cluster.

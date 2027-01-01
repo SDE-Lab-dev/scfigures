@@ -309,3 +309,8 @@ SEACells のパッケージは使わず、論文の式を書き直した。発�
 描いた 5 つの因子は、原著の図に合わせて選んだ。このコードで活性の大きい順に選んだものではない。: The five factors shown were chosen to match the figure in the paper, not by ranking activity in this code.
 公開データから描いたヒートマップ。FLI1 は造血幹細胞で正、赤血球系で負になる。GATA1、GATA2、KLF1 は逆に、赤血球系へ進むほど正になる。: Heatmap drawn from public data. FLI1 is positive in hematopoietic stem cells and negative in erythroid cells. GATA1, GATA2 and KLF1 show the opposite, becoming positive toward erythroid cells.
 ここでの活性は、モチーフと発現から計算した推定値。転写因子のタンパク質の量や、DNA への結合を測ったものではない。: Activity here is an estimate calculated from motifs and expression. It does not measure the amount of transcription factor protein or its binding to DNA.
+Allen Brain Cell Atlas にあるマウスの脳の MERFISH データから、第三脳室の壁に並ぶ細胞を、前後に並ぶ 7 切片で描く。: Use mouse brain MERFISH data in the Allen Brain Cell Atlas to draw cells lining the third ventricle in seven sections from rostral to caudal.
+原著の左側の 7 枚だけを描いた。右側の、脈絡叢などを示す 2 枚は描いていない。: Only the seven panels on the left of the figure in the paper are drawn. The two panels on the right, showing the choroid plexus and other cells, are not.
+切片の番号は論文に書かれていないため、タニサイトの数と切片の間隔（約 100 µm）から 077〜083 を選んだ。: The paper does not give section numbers. Sections 077–083 were chosen from the number of tanycytes and the spacing of about 100 µm.
+原著の凡例にあるクラスター 5243 は、この範囲に細胞がないため省いた。: Cluster 5243 in the legend of the paper is left out because it has no cells in this area.
+公開データから描いた 7 枚の切片。細長い第三脳室の上側に上衣細胞の紫とピンク、その下にタニサイトの橙と赤、一番下に緑が並ぶ。後ろの切片ほど、上側に紫の細胞が増える。: Seven sections drawn from public data. Along the narrow third ventricle, ependymal cells in purple and pink are at the top, tanycytes in orange and red below them, and green at the bottom. More caudal sections have more purple cells at the top.

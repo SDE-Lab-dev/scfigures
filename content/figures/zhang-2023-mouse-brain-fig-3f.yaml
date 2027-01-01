@@ -1,0 +1,18 @@
+paper: zhang-2023-mouse-brain
+label: Fig. 3f
+heading: 第三脳室の壁に並ぶ細胞
+plotType: spatial
+description: 前後に並ぶ 7 枚の脳の切片で、第三脳室の壁にある上衣細胞とタニサイトをクラスターごとに塗り分けた図。
+datasets:
+- zhuang-abca-1
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10719103/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06808-9/MediaObjects/41586_2023_6808_Fig3_HTML.png
+  panel:
+  - 34.6
+  - 75.4
+  - 76.4
+  - 97
+review:
+  state: pending

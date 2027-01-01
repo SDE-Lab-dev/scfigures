@@ -1,0 +1,85 @@
+title: 連続した切片で、組織の構造に沿った細胞の並びを見る
+summary: MERFISH で測ったマウスの脳の 7 切片で、第三脳室の壁に並ぶ上衣細胞とタニサイトを描く。
+language: python
+methods:
+- spatial-transcriptomics
+dataset: zhuang-abca-1
+tools: []
+inputs:
+- file: cell_metadata_with_cluster_annotation.csv
+  contents: 細胞の座標と分類
+  url: https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zhuang-ABCA-1/20241115/views/cell_metadata_with_cluster_annotation.csv
+  size: 約 871 MB
+setup: pip install pandas matplotlib
+run: python third-ventricle-cells.py
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: 細胞の表から 7 切片を取り出す
+  description: Allen Brain Cell Atlas から細胞の座標と分類の表を取得し、第三脳室を通る連続した 7 切片を選ぶ。
+  code: |-
+    from pathlib import Path
+    from urllib.request import urlretrieve
+
+    import pandas as pd
+
+    base = "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Zhuang-ABCA-1/20241115/views/"
+    file = "cell_metadata_with_cluster_annotation.csv"
+    if not Path(file).exists():
+        urlretrieve(base + file, file)
+    cells = pd.read_csv(file, usecols=["brain_section_label", "x", "y", "z", "subclass", "cluster"])
+    sections = [f"Zhuang-ABCA-1.{n:03d}" for n in range(77, 84)]
+    cells = cells[cells["brain_section_label"].isin(sections)]
+    print(cells.groupby("brain_section_label")["z"].first().round(2).to_string())
+  caution: 切片の番号は前後の順に並んでいる。別の構造を見るときは、目当ての細胞が多い切片を数えて選ぶ。
+- title: 第三脳室のまわりを切り出す
+  description: 切片ごとにタニサイトの中央の位置を求め、その左右 0.4 mm の範囲を残す。
+  code: |-
+    lining = cells[cells["subclass"].isin(["322 Tanycyte NN", "323 Ependymal NN"])]
+    tanycytes = lining[lining["subclass"] == "322 Tanycyte NN"]
+    midline = tanycytes[tanycytes["y"] > 5].groupby("brain_section_label")["x"].median()
+
+    def around_ventricle(table):
+        offset = table["x"] - table["brain_section_label"].map(midline)
+        return table.assign(offset=offset)[(offset.abs() < 0.4) & table["y"].between(4.9, 6.9)]
+
+    nearby, lining = around_ventricle(cells), around_ventricle(lining)
+    count = lining.groupby(["cluster", "brain_section_label"]).size().unstack(fill_value=0)
+    print(count.to_string())
+  caution: 切片ごとに置かれた位置が少し違う。中央をそろえないと、並べたときに左右へずれる。
+- title: クラスターで色を分けて並べる
+  description: ほかの細胞を灰色で描き、その上に上衣細胞とタニサイトをクラスターごとの色で重ねる。
+  code: |-
+    import matplotlib.pyplot as plt
+
+    colors = {
+        "5251": "#8e5ea2", "5256": "#f2a1c8", "5262": "#8ed3e0", "5244": "#a9c4e6", "5245": "#ff7f0e",
+        "5246": "#ffbb78", "5247": "#ff9896", "5248": "#98df8a", "5249": "#d62728", "5250": "#2ca02c",
+    }
+    figure, axes = plt.subplots(1, 7, figsize=(12, 5.2), sharex=True, sharey=True)
+    for axis, section in zip(axes, sections):
+        gray = nearby[nearby["brain_section_label"] == section]
+        axis.scatter(gray["offset"], gray["y"], s=3, color="#dddddd", linewidths=0)
+        shown = lining[lining["brain_section_label"] == section]
+        for name, color in colors.items():
+            group = shown[shown["cluster"].str.startswith(name)]
+            axis.scatter(group["offset"], group["y"], s=13, color=color, linewidths=0)
+        axis.set_title(section.split(".")[1], fontsize=12)
+        axis.set_aspect("equal")
+        axis.axis("off")
+    axes[0].invert_yaxis()
+    axes[0].plot([-0.35, 0.15], [6.95, 6.95], color="black", linewidth=3)
+    handles = [plt.Line2D([], [], marker="o", linestyle="", color=color) for color in colors.values()]
+    names = [f"{n} {'Ependymal' if n in ('5251', '5256', '5262') else 'Tanycyte'}" for n in colors]
+    figure.legend(handles, names, loc="center left", bbox_to_anchor=(0.99, 0.5), frameon=False, fontsize=11)
+    figure.text(0.5, 0.0, "Rostral to caudal", ha="center", fontsize=12)
+    figure.tight_layout(rect=(0, 0.04, 1, 1))
+    figure.savefig("ventricle.png", dpi=150, bbox_inches="tight")
+  caution: 縦横の比をそろえて描く。比が変わると、脳室の形がゆがむ。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（Python 3.11.8、pandas 3.0.6、numpy 1.26.4、matplotlib 3.9.4）、固定した環境はまだ提供していない。
+review:
+  state: pending

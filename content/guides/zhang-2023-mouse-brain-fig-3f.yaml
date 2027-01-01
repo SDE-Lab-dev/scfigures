@@ -1,0 +1,28 @@
+figure: zhang-2023-mouse-brain-fig-3f
+workflow: third-ventricle-cells
+dataset: zhuang-abca-1
+intro: Allen Brain Cell Atlas にあるマウスの脳の MERFISH データから、第三脳室の壁に並ぶ細胞を、前後に並ぶ 7 切片で描く。
+differences:
+- 原著の左側の 7 枚だけを描いた。右側の、脈絡叢などを示す 2 枚は描いていない。
+- 切片の番号は論文に書かれていないため、タニサイトの数と切片の間隔（約 100 µm）から 077〜083 を選んだ。
+- 原著の凡例にあるクラスター 5243 は、この範囲に細胞がないため省いた。
+image:
+  src: /made/zhang-2023-mouse-brain-fig-3f.webp
+  alt: 公開データから描いた 7 枚の切片。細長い第三脳室の上側に上衣細胞の紫とピンク、その下にタニサイトの橙と赤、一番下に緑が並ぶ。後ろの切片ほど、上側に紫の細胞が増える。
+run:
+  date: '2027-01-01'
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: pandas
+    version: 3.0.6
+  - name: numpy
+    version: 1.26.4
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending
