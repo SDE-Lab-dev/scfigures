@@ -1,0 +1,38 @@
+figure: muto-2021-human-kidney-fig-2a
+workflow: kidney-dar-heatmap
+dataset: gse151302
+intro: GEO にある 5 人の腎臓のシングル核 ATAC-seq から、細胞の種類ごとに開いている領域を選び、14 種類の細胞での開き具合をヒートマップで描く。
+differences:
+- 原著では白血球（LEUK）の領域が全体の 1 割以上を占めるが、こちらでは 168 行と少ない。足細胞（PODO）も少ない。細胞の数が少ない種類では、共通の領域の作り方と検定の違いで有意な領域が減ったと考えられる。
+- 原著は 5 人のデータを Cell Ranger でまとめて共通のピークを決めている。こちらは人ごとのピークのうち、重なるものを 1 つの領域にまとめた。
+- 原著は Tn5 の切断部位の数の平均、こちらは TF-IDF で補正した値の平均を使った。
+- 原著の右側にある、LRP2 の周りの断片の分布は描いていない。
+image:
+  src: /made/muto-2021-human-kidney-fig-2a.webp
+  alt: 公開データから描いたヒートマップ。14 種類の細胞を列に並べ、それぞれに特徴的な領域が左上から右下へ赤いまとまりで並ぶ。
+run:
+  date: '2027-01-01'
+  aiModel: Claude Opus 5.6
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: scipy
+    version: 1.13.1
+  - name: h5py
+    version: 3.16.0
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending

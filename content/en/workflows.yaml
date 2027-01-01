@@ -954,3 +954,13 @@ GEO から 5 人分のピークと細胞の行列を、CELLxGENE から著者が
 ヒトの腎臓のシングル核 ATAC-seq から、細胞の種類ごとに開いている領域を選び、プロモーターやイントロンなどに分けて割合を比べる。: Select regions more open in each cell type from single-nucleus ATAC-seq of the human kidney, assign them to promoters, introns and so on, and compare the shares.
 ? 実行した版は記録したが（Python 3.11.8、scanpy 1.10.4、anndata 0.10.9、numpy 1.26.4、pandas 3.0.6、scipy 1.13.1、h5py 3.16.0、matplotlib 3.9.4）、固定した環境はまだ提供していない。
 : The versions used are recorded (Python 3.11.8, scanpy 1.10.4, anndata 0.10.9, numpy 1.26.4, pandas 3.0.6, scipy 1.13.1, h5py 3.16.0, matplotlib 3.9.4), but a pinned environment is not yet provided.
+ピークの行列と細胞の種類を取得する: Download peak matrices and cell types
+GEO から 5 人分のピークと細胞の行列を、CELLxGENE から著者がつけた細胞の種類を取得する。: Download the matrices of peaks and cells for five donors from GEO, and the cell types assigned by the authors from CELLxGENE.
+GEO の行列には細胞の種類が入っていない。CELLxGENE のファイルは、細胞の種類だけを使う。: The matrices in GEO do not include cell types. Only the cell types are used from the CELLxGENE file.
+細胞の種類ごとの平均を z スコアにする: Convert the mean of each cell type to z-scores
+選んだ領域を細胞の種類の順に並べ、14 種類の細胞での平均を、領域ごとに z スコアにする。: List the selected regions in the order of cell types, and convert the means in the 14 cell types to z-scores for each region.
+同じ領域が 2 種類以上の細胞で選ばれることがあり、その場合は両方の位置に出る。12,589 行のうち、異なる領域は 7,905。: A region can be selected in more than one cell type and then appears in each place. The 12,589 rows include 7,905 different regions.
+行に領域、列に細胞の種類を置き、z スコアを青から赤で塗る。: Place regions in rows and cell types in columns, and color the z-scores from blue to red.
+行が画素より多いので、細かい横線は間引かれて見える。色の並びの大きなまとまりを読む。: There are more rows than pixels, so fine horizontal lines are thinned out. Read the large blocks of color.
+細胞ごとに開いている領域を、ヒートマップで比べる: Comparing open regions of each cell type in a heatmap
+ヒトの腎臓のシングル核 ATAC-seq から、細胞の種類ごとに開いている領域を選び、14 種類の細胞での開き具合を並べて比べる。: Select regions more open in each cell type from single-nucleus ATAC-seq of the human kidney, and compare their accessibility in 14 cell types.
