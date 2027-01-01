@@ -10,6 +10,7 @@ parameters:
 figures:
 - zhang-2023-mouse-brain-fig-4b
 - zhang-2023-mouse-brain-fig-5b
+- zhang-2023-mouse-brain-fig-3f
 evidence:
 - section: Methods
   quote: finding the 50 spatially nearest neighbours for each cell
