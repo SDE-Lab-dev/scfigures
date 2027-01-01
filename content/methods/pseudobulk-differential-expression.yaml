@@ -5,7 +5,7 @@ aliases:
 - pseudobulk
 - 火山図
 category: 群間比較
-order: 75
+order: 120
 tagline: 細胞を検体ごとに合計し、検体のばらつきを考えて、発現が違う遺伝子を調べる。
 figure: ammons-2024-canine-osteosarcoma-fig-3d
 principle: 同じ検体から採った細胞は互いに似ていて、独立した測定とはいえない。細胞を 1 つずつ数えて検定すると、差のある遺伝子が多く出すぎる。細胞の種類ごとにカウントを検体単位で合計し、バルク RNA-seq 用の統計モデルで比べると、検体の間のばらつきを考えに入れられる。

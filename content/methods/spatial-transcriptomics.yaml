@@ -4,7 +4,7 @@ aliases:
 - Visium
 - 空間解析
 category: 細胞集団の同定
-order: 120
+order: 20
 tagline: 組織切片のどこで、どの遺伝子が発現しているかを調べる。
 figure: du-2025-spatialbenchvisium-fig-3a
 principle: 位置のわかる点を並べたスライドに組織切片を載せ、点ごとに RNA を測る。点の座標に発現量を重ねると、組織の構造と遺伝子の関係を見られる。

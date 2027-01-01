@@ -4,7 +4,7 @@ aliases:
 - velocity
 - RNA 速度
 category: 状態変化の推定
-order: 70
+order: 40
 tagline: スプライス前後の RNA の量から、細胞の状態が変わる向きを推定する。
 figure: barile-2021-erythroid-fig-3e
 principle: 新しく転写された未成熟な RNA と、スプライスを終えた RNA の比を遺伝子ごとに見て、発現が増える途中か減る途中かを推定する。多数の遺伝子の向きを合わせ、次元削減の図の上に矢印として示すことが多い。

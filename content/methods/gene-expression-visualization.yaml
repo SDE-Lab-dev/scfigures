@@ -4,7 +4,7 @@ aliases:
 - FeaturePlot
 - Feature plot
 category: 細胞集団の同定
-order: 25
+order: 140
 tagline: 1 つの遺伝子の発現量を UMAP などに色で重ね、どの細胞で発現しているかを見る。
 figure: janssen-2023-background-noise-fig-4a
 principle: 細胞の配置は変えずに、点の色だけを遺伝子の発現量で塗り分ける。クラスターの境界と発現の範囲を見比べて、細胞の種類を決める手がかりや、結果の確認に使う。

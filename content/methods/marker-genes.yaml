@@ -5,7 +5,7 @@ aliases:
 - FindAllMarkers
 - rank_genes_groups
 category: 細胞集団の同定
-order: 30
+order: 150
 tagline: 集団ごとに特徴的に発現する遺伝子を探し、細胞の種類を決める手がかりにする。
 figure: liu-2022-breast-lymph-node-fig-5b
 principle: 1 つの集団とほかのすべての細胞で発現を比べ、その集団で高い遺伝子を選ぶ。発現量だけでなく、発現している細胞の割合も見ると、その集団に特有の遺伝子かどうかがわかる。知られている遺伝子と照らし合わせて、細胞の種類を決める。
