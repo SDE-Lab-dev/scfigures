@@ -122,3 +122,7 @@ T 細胞受容体: T cell receptor
 ヒトの腎臓の遺伝子発現と開いた領域: Gene expression and open chromatin in the human kidney
 成人 5 人の腎皮質をシングル核 RNA-seq とシングル核 ATAC-seq で調べ、細胞の種類ごとに開いている領域と転写因子を示した。近位尿細管の中で、VCAM1 を発現する細胞の集団も調べている。: Kidney cortex from five adults was examined with single-nucleus RNA-seq and ATAC-seq, showing open regions and transcription factors for each cell type. A group of proximal tubule cells that express VCAM1 was also studied.
 腎皮質: Kidney cortex
+乳がんの治療後に残る腫瘍のニッチ: Niches in breast tumors that remain after treatment
+BRCA1 を欠くマウスの乳腺腫瘍で、治療の前、薬のあとに残った時期、再発した時期の組織を空間トランスクリプトームで調べた。増殖、上皮間葉転換、低酸素などのニッチが、時期によってどう変わるかを示している。ヒトの乳がんの組織も調べた。: Mouse mammary tumors lacking BRCA1 were examined with spatial transcriptomics before treatment, while residual after drugs, and after recurrence. The study shows how niches such as proliferative, epithelial-mesenchymal transition and hypoxic change over time. Human breast cancer tissue was also examined.
+治療後に残る腫瘍: Residual tumors
+乳腺腫瘍: Mammary tumor

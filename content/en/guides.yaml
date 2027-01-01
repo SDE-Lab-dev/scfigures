@@ -347,3 +347,10 @@ GEO にある 5 人の腎臓のシングル核 ATAC-seq から、細胞の種類
 原著は Tn5 の切断部位の数の平均、こちらは TF-IDF で補正した値の平均を使った。: The paper uses the mean number of Tn5 cut sites. Here, the mean of values adjusted by TF-IDF is used.
 原著の右側にある、LRP2 の周りの断片の分布は描いていない。: Fragment coverage around LRP2, on the right side of the original panel, is not drawn.
 公開データから描いたヒートマップ。14 種類の細胞を列に並べ、それぞれに特徴的な領域が左上から右下へ赤いまとまりで並ぶ。: Heatmap drawn from public data, with 14 cell types in columns. Regions more open in each cell type form red blocks from the upper left to the lower right.
+GEO にあるマウスの乳腺腫瘍の 25 切片からニッチを求め、増殖、EMT、低酸素のスコアを、治療前から再発までの 7 切片に描く。: Find niches in 25 mouse mammary tumor sections in GEO, and draw proliferative, EMT and hypoxic scores on seven sections from before treatment to recurrence.
+? 原著は病理の注釈で選んだ 45,543 スポットを使っている。この注釈は GEO にないため、こちらは壊死した部分なども含む 63,556 スポットを使った。シスプラチンの 7 日後と TAC の約 30 日後で、原著では空いている中央にも点がある。
+: The paper uses 45,543 spots selected with pathology annotations. These annotations are not in GEO, so 63,556 spots were used here, including necrotic areas. In the sections 7 days after cisplatin and about 30 days after TAC, the center is empty in the paper but has spots here.
+シスプラチンの 7 日後の切片では、増殖のスコアが原著より広い範囲で高い。: In the section 7 days after cisplatin, the proliferative score is high over a wider area than in the paper.
+ニッチの番号は原著と違うため、目印の遺伝子で対応させた。増殖のニッチは、ほかのニッチとの差が小さい。: Niche numbers differ from the paper, so niches were matched by marker genes. The proliferative niche differs less clearly from the others.
+原著の下側にある、組織の染色画像と重ねた拡大図は描いていない。: Enlarged views over stained tissue images, in the lower part of the original panel, are not drawn.
+公開データから描いた 3 行 7 列の切片の図。増殖のスコアは治療前と約 30 日後で高く、TAC の 12 日後では低い。低酸素は治療前と TAC の約 30 日後で高い。: Sections drawn from public data in three rows and seven columns. The proliferative score is high before treatment and after about 30 days, and low 12 days after TAC. The hypoxic score is high before treatment and about 30 days after TAC.

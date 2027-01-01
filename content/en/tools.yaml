@@ -25,3 +25,4 @@ RNA velocity を確率モデル・動的モデルで推定する Python パッ�
 DNA 配列の中から、転写因子の結合モチーフを探す R パッケージ。: An R package that finds transcription factor binding motifs in DNA sequences.
 モチーフをもつ領域の開き具合の違いを、細胞ごとに求める R パッケージ。: An R package that calculates, for each cell, how accessibility varies in regions with a motif.
 空間トランスクリプトームのデータから、細胞間の信号の量と向きを推定する Python パッケージ。: Python package that infers the amount and direction of cell–cell signaling from spatial transcriptomics data.
+空間トランスクリプトームのデータから、組織の中の区画（ニッチ）と、それぞれで発現する遺伝子を求める Python パッケージ。: A Python package that finds tissue compartments (niches) and the genes expressed in each of them from spatial transcriptomics data.

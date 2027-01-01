@@ -1,0 +1,14 @@
+accession: GSE299631
+repository: GEO
+title: Spatiotemporal organisation of residual disease in mouse and human BRCA1-deficient mammary tumours and breast cancer
+url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299631
+dataType: spatial transcriptomics
+organisms:
+- Mus musculus
+tissue: 乳腺腫瘍
+design: BRCA1 を欠くマウスの乳腺腫瘍の Visium の切片。このサイトの図では、治療前、TAC またはシスプラチンの投与から 7 日、12 日、約 30 日の 25 切片を使う。
+access: open
+terms: GEO の公開データ。データ本体は再配布しない。
+retrievedAt: '2027-01-01'
+review:
+  state: pending

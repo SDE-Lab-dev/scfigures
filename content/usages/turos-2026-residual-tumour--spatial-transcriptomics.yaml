@@ -1,0 +1,20 @@
+paper: turos-2026-residual-tumour
+method: spatial-transcriptomics
+tools:
+- chrysalis
+purpose: 腫瘍の中のニッチが、治療の前、薬のあとに残った時期、再発した時期でどう変わるかを調べるため。
+procedure: 25 切片の空間的な発現を共通の低次元の空間にまとめ、Chrysalis でニッチに分けた。ニッチごとのスコアを切片の上に描き、時期の間で比べた。
+parameters:
+- name: 切片の数
+  value: '25'
+figures:
+- turos-2026-residual-tumour-fig-2d
+evidence:
+- section: Results
+  quote: We integrated spatial gene expression profiles into a shared embedding and applied our recently published machine learning-based framework, Chrysalis
+- section: Figure 2
+  quote: Spatial maps of compartment scores of proliferating (5), EMT (2), and hypoxic (10) niches in representative primary, residual,
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending
