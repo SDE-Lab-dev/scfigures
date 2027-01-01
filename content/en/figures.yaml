@@ -99,3 +99,5 @@ GATA2 の周りの開いた領域と遺伝子の結びつき: Open regions aroun
 GATA2 遺伝子の周りで開いている領域を 3 種類の細胞で並べ、発現と相関する領域を弧で結んだ図。: Open regions around the GATA2 gene in three cell types, with arcs to regions correlated with its expression.
 赤血球への分化で開く遺伝子と閉じる遺伝子: Genes that open and close during erythroid differentiation
 遺伝子ごとの開き具合が、造血幹細胞から赤血球系の細胞への分化に沿ってどう変わるかを線で示した図。: Lines showing how the accessibility of each gene changes during differentiation from hematopoietic stem cells to erythroid cells.
+腎臓の細胞ごとに開く領域のゲノム上の位置: Genomic locations of open regions in kidney cell types
+腎臓の 14 種類の細胞で、それぞれに特徴的に開いている領域が、プロモーター、エクソン、イントロン、遺伝子の間のどこにあるかを割合で示した図。: 'Share of regions that are more open in each of 14 kidney cell types, by location: promoter, exon, intron or between genes.'

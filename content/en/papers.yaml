@@ -119,3 +119,6 @@ T 細胞受容体: T cell receptor
 マウスの中脳のドパミンニューロンの分類: Classification of dopamine neurons in the mouse midbrain
 マウスの中脳のドパミンニューロンをシングル核 RNA-seq で分類し、MERFISH で切片の中の位置を調べた。パーキンソン病に関わる LRRK2 の変異の影響も比べた。: Dopamine neurons in the mouse midbrain were classified by single-nucleus RNA-seq, and their positions in tissue sections were examined with MERFISH. Effects of an LRRK2 mutation linked to Parkinson’s disease were also compared.
 ドパミンニューロンの種類: Dopamine neuron subtypes
+ヒトの腎臓の遺伝子発現と開いた領域: Gene expression and open chromatin in the human kidney
+成人 5 人の腎皮質をシングル核 RNA-seq とシングル核 ATAC-seq で調べ、細胞の種類ごとに開いている領域と転写因子を示した。近位尿細管の中で、VCAM1 を発現する細胞の集団も調べている。: Kidney cortex from five adults was examined with single-nucleus RNA-seq and ATAC-seq, showing open regions and transcription factors for each cell type. A group of proximal tubule cells that express VCAM1 was also studied.
+腎皮質: Kidney cortex

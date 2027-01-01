@@ -1,0 +1,37 @@
+figure: muto-2021-human-kidney-fig-2b
+workflow: kidney-dar-locations
+dataset: gse151302
+intro: GEO にある 5 人の腎臓のシングル核 ATAC-seq から、細胞の種類ごとに開いている領域を選び、ゲノム上の位置で分けて割合を描く。
+differences:
+- 原著は 5 人のデータを Cell Ranger でまとめて共通のピークを決めている。こちらは人ごとのピークのうち、重なるものを 1 つの領域にまとめた。
+- 領域の選び方のしきい値は原著に合わせ、Signac の代わりに Scanpy で検定した。位置は ChIPseeker の代わりに自前のコードで分けた。
+- 原著では 1st exon が各細胞で数 % あるが、こちらではほぼ 0 になった。最初のエクソンは転写開始点に近く、先にプロモーターに分けられるためと考えられる。
+image:
+  src: /made/muto-2021-human-kidney-fig-2b.webp
+  alt: 公開データから描いた積み上げ横棒グラフ。14 種類の細胞のどれでもプロモーター（1 kb 以内）が最も多く、PCT で 36%、LEUK で 88%。
+run:
+  date: '2027-01-01'
+  aiModel: Claude Opus 5.6
+  seed: 使わない
+  environment:
+  - name: Python
+    version: 3.11.8
+  - name: scanpy
+    version: 1.10.4
+  - name: anndata
+    version: 0.10.9
+  - name: numpy
+    version: 1.26.4
+  - name: pandas
+    version: 3.0.6
+  - name: scipy
+    version: 1.13.1
+  - name: h5py
+    version: 3.16.0
+  - name: matplotlib
+    version: 3.9.4
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending

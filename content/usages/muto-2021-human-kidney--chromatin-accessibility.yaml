@@ -1,0 +1,21 @@
+paper: muto-2021-human-kidney
+method: chromatin-accessibility
+tools: []
+purpose: 腎臓の細胞の種類ごとに、特徴的に開いている領域と、それがゲノムのどこにあるかを調べるため。
+procedure: Signac の FindMarkers で、細胞の種類ごとに開いている領域を選んだ。それぞれの領域を、転写開始点から 3 kb 以内のプロモーター、エクソン、イントロン、遺伝子の間などに分けた。
+parameters:
+- name: 対数変化量の下限
+  value: '0.25'
+- name: 領域が開いている細胞の割合の下限
+  value: 20%
+figures:
+- muto-2021-human-kidney-fig-2b
+evidence:
+- section: Methods
+  quote: FindMarkers function using a log-fold-change threshold of 0.25 for peaks present in at least 20% of cells (FDR < 0.05)
+- section: Results
+  quote: the majority of DAR were located in a promoter region within 3 kb of the nearest transcriptional start site
+extractedBy: ai
+extractedAt: '2027-01-01'
+review:
+  state: pending

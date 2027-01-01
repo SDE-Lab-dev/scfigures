@@ -134,3 +134,7 @@ LSI の反復: LSI iterations
 測った遺伝子の数: Number of genes measured
 ? 似た状態の細胞を SEACells でメタセルにまとめた。遺伝子ごとに前後 100 kb にあるピークを選び、メタセルごとの発現と開き具合の相関を計算した。遺伝子ごとに、相関するピークのうち開いているものの割合を求め、分化の順に比べた。結びつくピークのモチーフから発現を予測する Lasso 回帰を行い、転写因子の活性を推定した。遺伝子ごとの開き具合の推移は、一般化加法モデルで擬似時間に沿ってなめらかにした。
 : Cells in similar states were grouped into metacells with SEACells. For each gene, peaks within 100 kb on either side were selected, and the correlation between expression and accessibility was calculated across metacells. For each gene, the fraction of correlated peaks that are open was calculated and compared along differentiation. Lasso regression was used to predict expression from motifs in the linked peaks and infer transcription factor activity. The trend in accessibility of each gene was smoothed along pseudotime with generalized additive models.
+腎臓の細胞の種類ごとに、特徴的に開いている領域と、それがゲノムのどこにあるかを調べるため。: To find regions that are more open in each kidney cell type and where they are in the genome.
+Signac の FindMarkers で、細胞の種類ごとに開いている領域を選んだ。それぞれの領域を、転写開始点から 3 kb 以内のプロモーター、エクソン、イントロン、遺伝子の間などに分けた。: Regions more open in each cell type were selected with FindMarkers in Signac. Each region was assigned to a promoter within 3 kb of a transcription start site, an exon, an intron, a region between genes, and so on.
+対数変化量の下限: Minimum log fold change
+領域が開いている細胞の割合の下限: Minimum share of cells with the region open
