@@ -1,0 +1,18 @@
+paper: haviv-2024-envi
+label: Fig. 4b
+heading: 胚の脊髄で、頭側から尾側へ変わるニッチ
+plotType: spatial
+description: マウスの胚の seqFISH で、脊髄の細胞と神経中胚葉前駆細胞（NMP）を、まわりの環境の違いを表す値（COVET の拡散成分）で色分けした図。
+datasets:
+- seqfish-mouse-embryo
+license: CC BY 4.0
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11445396/
+image:
+  source: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41587-024-02193-4/MediaObjects/41587_2024_2193_Fig4_HTML.png
+  panel:
+  - 0
+  - 38.7
+  - 48.2
+  - 74.8
+review:
+  state: pending

@@ -1,0 +1,41 @@
+title: The covariance environment defines cellular niches for spatial inference
+doi: 10.1038/s41587-024-02193-4
+pmcid: PMC11445396
+pmid: '38565973'
+authors:
+- Haviv D
+- Remšík J
+- Gatie M
+- Snopkowski C
+- Takizawa M
+- Pereira N
+- Bashkin J
+- Jovanovich S
+- Nawy T
+- Chaligne R
+- Boire A
+- Hadjantonakis AK
+- Pe'er D
+journal: Nature biotechnology
+publishedAt: '2024-04-02'
+license: CC BY 4.0
+metadataSource: Europe PMC
+retrievedAt: '2027-01-01'
+heading: 遺伝子の共分散で細胞のニッチを表す
+summary: 近くにある細胞での遺伝子発現の共分散を使って、細胞のまわりの環境（ニッチ）を表す COVET と、空間データとシングルセル RNA-seq を統合する ENVI を提案した論文。マウスの胚や脳のデータで使い方を示している。
+topics:
+- マウスの胚
+- 空間のニッチ
+organisms:
+- Mus musculus
+tissue: 胚、脳
+datasets:
+- seqfish-mouse-embryo
+code:
+  state: open
+  url: https://github.com/dpeerlab/ENVI
+data:
+  state: open
+  url: https://content.cruk.cam.ac.uk/jmlab/SpatialMouseAtlas2020/
+review:
+  state: pending

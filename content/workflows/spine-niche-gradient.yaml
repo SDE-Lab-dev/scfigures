@@ -1,0 +1,104 @@
+title: まわりの細胞の共分散から、ニッチの連続した変化を描く
+summary: マウスの胚の seqFISH から、細胞のまわりの遺伝子発現の共分散（COVET）を求め、脊髄で頭側から尾側へ変わる様子を描く。
+language: r
+methods:
+- spatial-transcriptomics
+dataset: seqfish-mouse-embryo
+tools:
+- seurat
+inputs:
+- file: counts.Rds
+  contents: 遺伝子と細胞のカウント行列
+  url: https://content.cruk.cam.ac.uk/jmlab/SpatialMouseAtlas2020/counts.Rds
+  size: 約 8 MB
+- file: metadata.Rds
+  contents: 細胞の位置、胚の番号、細胞の種類
+  url: https://content.cruk.cam.ac.uk/jmlab/SpatialMouseAtlas2020/metadata.Rds
+  size: 約 27 MB
+setup: Rscript -e 'install.packages(c("Seurat", "RANN", "RSpectra", "ggplot2"))'
+run: Rscript spine-niche-gradient.R
+codeOrigin: ai
+executedAsIs: true
+executionNote: 2027-01-01 に、掲載コードをそのまま最後まで実行した（約 1 分）。ページの図は、この実行で作ったもの（データは取得済みのファイルを使用）。
+codeLicense: MIT
+steps:
+- title: マウスの胚の seqFISH のデータを取得する
+  description: 遺伝子のカウントと、細胞の位置や種類の表を、著者の配布ページから取得する。
+  code: |-
+    base <- "https://content.cruk.cam.ac.uk/jmlab/SpatialMouseAtlas2020/"
+    options(timeout = 3600)
+    for (file in c("counts.Rds", "metadata.Rds")) {
+      if (!file.exists(file)) download.file(paste0(base, file), file, mode = "wb")
+    }
+  caution: 配布ページには 5 GB 近いファイルもあるが、この図に要るのは 2 つだけで、合わせて約 35 MB。
+- title: 1 個目の胚を選び、脊髄の細胞を決める
+  description: 総カウントが 600 を超える細胞を除き、著者がつけた種類が脊髄（Spinal cord）と NMP の 2,708 細胞を選ぶ。
+  code: |-
+    suppressPackageStartupMessages(library(Matrix))
+
+    counts <- readRDS("counts.Rds")
+    cells <- as.data.frame(readRDS("metadata.Rds"))
+    cells <- cells[match(colnames(counts), cells$uniqueID), ]
+    keep <- cells$embryo == "embryo1" & colSums(counts) <= 600
+    counts <- counts[, keep]
+    cells <- cells[keep, ]
+    xy <- cbind(cells$x_global_affine, -cells$y_global_affine)
+    spine <- which(cells$celltype_mapped_refined %in% c("NMP", "Spinal cord"))
+    print(c(cells = ncol(counts), spine = length(spine)))
+  caution: データには深さの違う 2 つの面の細胞が入っている。ここでは分けずに、平面の位置だけで近さを決める。
+- title: まわりの 8 細胞から COVET を求める
+  description: 変動の大きい 64 遺伝子を選ぶ。脊髄の細胞ごとに、近くの 8 細胞での発現を胚全体の平均からの差にして共分散を求め、行列の平方根をとる。
+  code: |-
+    suppressPackageStartupMessages(library(Seurat))
+
+    top <- FindVariableFeatures(counts, verbose = FALSE)
+    genes <- rownames(top)[order(-top$vst.variance.standardized)][1:64]
+    expression <- log1p(t(as.matrix(counts[genes, ])))
+    centered <- sweep(expression, 2, colMeans(expression))
+    near <- RANN::nn2(xy, xy[spine, ], k = 9)$nn.idx[, -1]
+    covet <- t(apply(near, 1, function(i) {
+      e <- eigen(crossprod(centered[i, ]) / 7, symmetric = TRUE)
+      as.vector(e$vectors %*% (sqrt(pmax(e$values, 0)) * t(e$vectors)))
+    }))
+  caution: 胚全体の平均からの差を使うことで、細胞どうしの COVET を比べられるようになる。8 細胞だけの平均を引くと、発現の高さの違いが消える。
+- title: COVET の近さから拡散成分を求める
+  description: COVET の近い細胞を 30 個ずつつないだグラフを作り、その 2 番目の固有ベクトルを最初の拡散成分とする。
+  code: |-
+    n <- length(spine)
+    nn <- RANN::nn2(covet, covet, k = 31)
+    width <- nn$nn.dists[, 11]
+    weight <- exp(-(nn$nn.dists[, -1] / width)^2)
+    graph <- sparseMatrix(i = rep(1:n, 30), j = as.vector(nn$nn.idx[, -1]), x = as.vector(weight), dims = c(n, n))
+    graph <- graph + t(graph)
+    d <- 1 / sqrt(rowSums(graph))
+    e <- RSpectra::eigs_sym(Diagonal(x = d) %*% graph %*% Diagonal(x = d), 4, opts = list(initvec = rep(1, n)))
+    print(e$values)
+    component <- e$vectors[, 2] * d
+    if (cor(component, counts["Hoxb9", spine]) < 0) component <- -component
+    limits <- quantile(component, c(0.02, 0.98))
+    score <- pmin(pmax((component - limits[1]) / diff(limits), 0), 1)
+  caution: 固有ベクトルの向きに意味はない。尾側で高い Hoxb9 と同じ向きにそろえ、上下 2% を端の色にまとめた。
+- title: 胚の上に描く
+  description: 全細胞を薄い色で置き、その上に脊髄の細胞を拡散成分の色で重ねる。
+  code: |-
+    library(ggplot2)
+
+    background <- data.frame(x = xy[, 1], y = xy[, 2])
+    points <- cbind(background[spine, ], score)
+    plot <- ggplot(background, aes(x, y)) +
+      geom_point(size = 0.25, color = "#d8c7ab") +
+      geom_point(data = points, aes(fill = score), shape = 21, size = 1.9, stroke = 0.3) +
+      scale_fill_viridis_c(option = "plasma", breaks = c(0, 1), name = "COVET 1st DC") +
+      guides(fill = guide_colorbar(title.position = "top", title.hjust = 0.5)) +
+      annotate("segment", x = 0.6, xend = 1.5, y = -3.6, yend = -3.6, arrow = arrow(ends = "both", length = unit(2.5, "mm"), type = "closed")) +
+      annotate("text", x = c(0.4, 1.7), y = -3.6, label = c("A", "P"), size = 5) +
+      coord_equal() +
+      theme_void(base_size = 15) +
+      theme(legend.position = "top", legend.key.width = unit(12, "mm"), legend.key.height = unit(4, "mm"), plot.margin = margin(8, 8, 8, 8))
+    ggsave("spine-niche-gradient.png", plot, width = 5.2, height = 6.8, dpi = 300, bg = "white")
+  caution: 離れた場所にも脊髄と分類された細胞が少しある。分類の誤りの可能性があるため、連続した帯の部分を読む。
+environment:
+  state: not_pinned
+  note: 実行した版は記録したが（R 4.4.3、Matrix 1.7.2、Seurat 4.3.0、RANN 2.6.2、RSpectra 0.16.2、ggplot2 3.5.1）、固定した環境はまだ提供していない。
+review:
+  state: pending

@@ -1,0 +1,8 @@
+name: ENVI
+language:
+- Python
+repository: https://github.com/dpeerlab/ENVI
+license: MIT
+description: 細胞のまわりの環境を遺伝子の共分散で表し（COVET）、空間データとシングルセル RNA-seq を統合する Python パッケージ。
+review:
+  state: pending

@@ -1,0 +1,34 @@
+figure: haviv-2024-envi-fig-4b
+workflow: spine-niche-gradient
+dataset: seqfish-mouse-embryo
+intro: 公開されているマウスの胚の seqFISH から、細胞のまわりの環境を表す COVET を計算し、脊髄での連続した変化を胚の上に描く。
+differences:
+- 原著は、ENVI でシングルセル RNA-seq から推定した COVET も合わせて拡散成分を求めている。こちらは seqFISH だけで求めた。
+- 色が紫から黄に切り替わる位置が、原著より頭側に寄っている。下側の帯の右半分が、原著では赤紫から橙、こちらでは黄色に近い。
+- 64 遺伝子の選び方は原著のコードと同じ方法ではなく、Seurat の変動遺伝子の順位を使った。
+- 原著にある相関係数（r）は計算していない。
+image:
+  src: /made/haviv-2024-envi-fig-4b.webp
+  alt: 公開データから描いたマウスの胚の図。脊髄の細胞の色が、左の頭側の紫から、右の尾側の黄色へ連続して変わる。
+run:
+  date: '2027-01-01'
+  aiModel: Claude Opus 5.6
+  seed: 使わない
+  environment:
+  - name: R
+    version: 4.4.3
+  - name: Matrix
+    version: 1.7.2
+  - name: Seurat
+    version: 4.3.0
+  - name: RANN
+    version: 2.6.2
+  - name: RSpectra
+    version: 0.16.2
+  - name: ggplot2
+    version: 3.5.1
+  - name: OS
+    version: macOS 26.7.5（Intel）
+tips: []
+review:
+  state: pending
