@@ -30,7 +30,7 @@ const similar = g.papers
   description={p.summary}
   jsonLd={{ '@type': 'WebPage', name: p.heading, inLanguage: lang, url: new URL(Astro.url.pathname, Astro.site).href, about: { '@type': 'ScholarlyArticle', headline: p.title, name: p.title, author: p.authors.map((name) => ({ '@type': 'Person', name })), datePublished: p.publishedAt, isPartOf: { '@type': 'Periodical', name: p.journal }, identifier: `doi:${p.doi}`, sameAs: doi } }}
 >
-  <p class="crumb"><a href={L('/')}>{t('Figures', 'Figure')}</a>{t(' / Paper', ' ／ 論文')}</p>
+  <p class="crumb"><a href={L('/')}>{t('Figures', 'Figures')}</a>{t(' / Paper', ' ／ 論文')}</p>
   <header class="page-head">
     <h1>{p.heading}</h1>
     {p.title !== p.heading && <p class="en" lang="en">{p.title}</p>}

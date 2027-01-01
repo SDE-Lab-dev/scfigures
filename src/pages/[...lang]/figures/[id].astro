@@ -25,7 +25,7 @@ const alike = g.figures.filter((x) => x.id !== figure.id && x.data.plotType === 
 ---
 <Base title={`${f.heading}${paren(`${shortCite(paper)} ${f.label}`)}`} description={f.description}>
   <div class="figpage">
-  <p class="crumb"><a href={L('/')}>{t('Figures', 'Figure')}</a>{t(' / ', ' ／ ')}<a href={L(`/papers/${paper.id}/`)}>{shortCite(paper)}</a></p>
+  <p class="crumb"><a href={L('/')}>{t('Figures', 'Figures')}</a>{t(' / ', ' ／ ')}<a href={L(`/papers/${paper.id}/`)}>{shortCite(paper)}</a></p>
   <header class="page-head">
     <p class="row"><strong>{f.label}</strong></p>
     <h1>{f.heading}</h1>
