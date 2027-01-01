@@ -103,7 +103,7 @@ test('original figures are CC BY or CC0 and carry source and license', () => {
     const h = html(`figures/${f.id}`);
     assert.ok(h.includes(`src="/figures/panel/${f.id}.webp"`) && h.includes(`https://doi.org/${papers.get(f.paper).doi}`) && h.includes('creativecommons.org/'), f.id);
   }
-  const known = new Set([...figs.map((f) => `/figures/panel/${f.id}.webp`), ...yaml('guides').map((g) => g.image.src)]);
+  const known = new Set([...figs.map((f) => `/figures/panel/${f.id}.webp`), ...yaml('guides').map((g) => g.image.src), '/developer.webp']);
   for (const { f, html: h } of pages)
     for (const [tag] of h.matchAll(/<img\s[^>]*>/g)) {
       if (tag.includes('id="lb-img"')) continue;
@@ -144,11 +144,21 @@ test('every page exists in English and Japanese and links to the other', () => {
 
 test('English pages have no Japanese, and Japanese pages link to Japanese pages', () => {
   for (const { f, html: h } of pages) {
-    const s = h.replace(/<p class="lang"[\s\S]*?<\/p>/, '');
+    const s = h.replace(/<p class="lang"[\s\S]*?<\/p>/, '').replace(/<span class="muted" lang="ja"[^>]*>是枝 達也<\/span>/, ''); // the developer's name in Japanese
     if (!f.startsWith('ja/')) assert.ok(!JA.test(s), `${f}: ${s.match(/.{0,40}[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef].{0,40}/)?.[0]}`);
     else for (const [, u] of s.matchAll(/<a [^>]*?href="(\/[^"]*)"/g)) assert.ok(/^\/(ja|figures\/panel)\//.test(u), `${f} -> ${u}`);
   }
   for (const f of files.filter((x) => /\.(json|csv|txt|R|py|qmd)$/.test(x) && !path.relative(dist, x).startsWith('ja/'))) assert.ok(!JA.test(readFileSync(f, 'utf8')), path.relative(dist, f));
+});
+
+test('the developer is named in the footer, on About and on figure pages, with one link target', () => {
+  const PROFILE = 'https://sde-lab.com/profile/';
+  const places = (h) => [...h.matchAll(/<a [^>]*data-profile="([^"]+)"[^>]*>/g)].map(([tag, place]) => { assert.ok(tag.includes(`href="${PROFILE}"`), tag); return place; }).sort();
+  for (const { f, html: h } of pages) {
+    const want = /^(ja\/)?about\//.test(f) ? ['about', 'footer'] : /^(ja\/)?figures\//.test(f) ? ['figure', 'footer'] : ['footer'];
+    assert.deepEqual(places(h), want, f);
+    assert.equal(h.split(PROFILE).length - 1, want.length, `${f}: a profile link without data-profile`);
+  }
 });
 
 test('no unused translations', () => {

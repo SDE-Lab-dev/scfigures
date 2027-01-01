@@ -1,0 +1,33 @@
+---
+// Who plans and develops this site. Facts come from the SDE Lab profile page; keep them in line with it.
+import { i18n } from '../lib/i18n';
+import { DEVELOPER, PROFILE } from '../lib/site';
+
+interface Props {
+  /** full: section on the About page. note: one line at the end of a figure page. */
+  variant: 'full' | 'note';
+}
+const { variant } = Astro.props;
+const { lang, t, L } = i18n(Astro.url);
+---
+{variant === 'full' ? (
+  <section class="block" id="developer">
+    <h2>{t('Developer', '開発者')}</h2>
+    <div class="developer">
+      <img src={DEVELOPER.photo} width="320" height="400" alt={t('Portrait of Tatsuya Koreeda', '是枝 達也の顔写真')} loading="lazy" />
+      <div>
+        <h3>{lang === 'ja' ? <>是枝 達也 <span class="muted" lang="en">Tatsuya Koreeda</span></> : <>Tatsuya Koreeda <span class="muted" lang="ja">是枝 達也</span></>}</h3>
+        <p class="small muted">{t('Representative, Science Data Engineering Lab (SDE Lab)', 'サイエンスデータエンジニアリングラボ（SDE Lab）代表')}</p>
+        <p class="prose">{t('Tatsuya Koreeda plans and develops scFigures, and works on the analysis of life science data as a researcher and on data platforms as a data engineer.', 'scFigures を企画・開発しています。研究者として生命科学データの解析に取り組み、データエンジニアとしてデータ基盤の設計・運用に携わっています。')}</p>
+        <dl class="facts">
+          <dt>{t('Areas of work', '専門領域')}</dt>
+          <dd>{t('Life science data analysis; design and operation of data platforms, mainly with Snowflake', '生命科学データの解析、Snowflake を中心としたデータ基盤の設計・運用')}</dd>
+        </dl>
+        <p><a href={PROFILE} data-profile="about">{t('Profile on the SDE Lab website (in Japanese)', 'プロフィール（SDE Lab のサイト）')}</a></p>
+        <p class="small muted">{t('Being listed here does not mean that each page has been reviewed by the developer. See ', '開発者の紹介は、各ページの内容を本人が確認したことを示すものではありません。AI が作成した内容の扱いは')}<a href={L('/about/#labels')}>{t('Sources of information', '「情報の出どころ」')}</a>{t(' for how AI-written content is handled.', 'をご覧ください。')}</p>
+      </div>
+    </div>
+  </section>
+) : (
+  <p class="developer-note small muted">{t('scFigures is planned and developed by ', 'scFigures の企画・開発：')}<a href={PROFILE} data-profile="figure">{t('Tatsuya Koreeda', '是枝 達也')}</a>{t(', who works on life science data analysis and data engineering.', '（生命科学データの解析、データエンジニアリング）')}</p>
+)}

@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Compare from '../../../components/Compare.astro';
+import Developer from '../../../components/Developer.astro';
 import FigureCard from '../../../components/FigureCard.astro';
 import FigureImage from '../../../components/FigureImage.astro';
 import Origin from '../../../components/Origin.astro';
@@ -69,4 +70,6 @@ const alike = g.figures.filter((x) => x.id !== figure.id && x.data.plotType === 
   {us.length > 0 && <section class="block"><h2>{t('Methods used in this figure', 'この図に使われた解析手法')}</h2><div style="margin-top:1rem">{us.map((u) => { const m = g.method(u.data.method.id); return <article class="usage"><div><h3><a href={L(`/methods/${m.id}/`)}>{m.data.heading}</a></h3><p class="small muted">{m.data.tagline}</p></div><UsageBody usage={u} /></article>; })}</div></section>}
 
   {alike.length > 0 && <section class="block"><h2>{t(`${PLOT[f.plotType].en} figures from other papers`, `ほかの論文の${PLOT[f.plotType].ja}`)}</h2><ul class="figgrid">{alike.map((x) => <li class="figcard"><FigureCard figure={x} /></li>)}</ul></section>}
+
+  <Developer variant="note" />
 </Base>
