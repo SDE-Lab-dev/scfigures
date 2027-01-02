@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
 import Lightbox from '../components/Lightbox.astro';
 import { i18n, LANGS } from '../lib/i18n';
+import { OG } from '../lib/og';
 import { RELEASED } from '../lib/release';
 import { REPO, profile, sdeLab } from '../lib/site';
 
@@ -14,12 +15,16 @@ interface Props {
   description: string;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
+  /** Preview image when the page is shared. The default shows several figures of the site. */
+  image?: { name: string; alt: string };
 }
-const { title, description, jsonLd, noindex = false } = Astro.props;
+const { title, description, jsonLd, noindex = false, image } = Astro.props;
 const side = Astro.slots.has('side');
 const { lang, t, L, bare, paths } = i18n(Astro.url);
 const full = title ? `${title} | scFigures` : t('scFigures | Make figures like those in single-cell RNA-seq papers', 'scFigures | シングルセルRNA-seq論文のような図を、自分で作る');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(`/og/${image?.name ?? 'home'}.jpg`, Astro.site).href;
+const ogAlt = image?.alt ?? t('Examples of figures made on scFigures', 'scFigures で作った図の例');
 const nav = [
   ['/', t('Figures', 'Figures')],
   ['/about/', t('About', '概要')],
@@ -75,6 +80,12 @@ const gaText = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={t('en_US', 'ja_JP')} />
+    <meta property="og:site_name" content="scFigures" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(OG.width)} />
+    <meta property="og:image:height" content={String(OG.height)} />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     {GA_ID && <script is:inline define:vars={{ GA_ID, gaText }}>
       const mode = new URLSearchParams(location.search).get('ga');
       let off = false;
