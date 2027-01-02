@@ -24,6 +24,7 @@
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "@fontsource/ibm-plex-sans": "^6.0.1",
     "astro": "^5.18.2",
+    "sharp": "^0.34.5",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

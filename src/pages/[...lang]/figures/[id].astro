@@ -23,7 +23,7 @@ const us = g.usages.filter((u) => u.data.figures.some((x) => x.id === figure.id)
 const vs = g.guidesOfFigure(figure.id);
 const alike = g.figures.filter((x) => x.id !== figure.id && x.data.plotType === f.plotType && x.data.paper.id !== f.paper.id).slice(0, 4);
 ---
-<Base title={`${f.heading}${paren(`${shortCite(paper)} ${f.label}`)}`} description={f.description}>
+<Base title={`${f.heading}${paren(`${shortCite(paper)} ${f.label}`)}`} description={f.description} image={vs[0] && { name: figure.id, alt: vs[0].data.image.alt }}>
   <div class="figpage">
   <p class="crumb"><a href={L('/')}>{t('Figures', 'Figures')}</a>{t(' / ', ' ／ ')}<a href={L(`/papers/${paper.id}/`)}>{shortCite(paper)}</a></p>
   <header class="page-head">

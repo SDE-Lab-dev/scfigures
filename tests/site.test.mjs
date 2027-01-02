@@ -195,3 +195,12 @@ test('each method is represented by a figure that used it', () => {
     assert.ok(h.includes(`href="/${l}methods/${m.id}/"`), `${m.id}: the top page does not link to the method`);
   }
 });
+
+test('every page has a preview image for sharing', () => {
+  for (const { f, html: h } of pages) {
+    const src = h.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(src && existsSync(path.join(dist, new URL(src).pathname)), f);
+    assert.ok(h.includes('name="twitter:card" content="summary_large_image"'), f);
+  }
+  for (const l of LANGS) for (const e of yaml('figures')) assert.ok(html(`${l}figures/${e.id}`).includes(`/og/${e.id}.jpg"`), e.id);
+});
